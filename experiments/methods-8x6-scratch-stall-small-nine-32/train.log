@@ -1,0 +1,594 @@
+Training 8x6 n-tuple network (177,849,856 weights) to 100,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games     1,000  moves      0.9M  avg score    14494  max   57116  ≥2048  12.6%  ≥4096   0.1%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  342.1 games/s
+  games     2,000  moves      2.2M  avg score    24776  max   70044  ≥2048  49.7%  ≥4096   2.3%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  255.6 games/s
+  games     3,000  moves      3.9M  avg score    32391  max  126664  ≥2048  70.1%  ≥4096   8.9%  ≥8192   0.1%  ≥16384   0.0%  ≥32768  0.0%  |  205.9 games/s
+  games     4,000  moves      5.7M  avg score    38074  max   96116  ≥2048  79.7%  ≥4096  17.4%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  195.4 games/s
+  games     5,000  moves      7.6M  avg score    42603  max  129308  ≥2048  81.2%  ≥4096  29.4%  ≥8192   0.6%  ≥16384   0.0%  ≥32768  0.0%  |  181.2 games/s
+  games     6,000  moves      9.6M  avg score    44589  max  124408  ≥2048  82.6%  ≥4096  32.6%  ≥8192   0.4%  ≥16384   0.0%  ≥32768  0.0%  |  176.8 games/s
+  games     7,000  moves     11.8M  avg score    49272  max  128160  ≥2048  87.9%  ≥4096  39.6%  ≥8192   1.6%  ≥16384   0.0%  ≥32768  0.0%  |  161.8 games/s
+  games     8,000  moves     14.2M  avg score    54185  max  164212  ≥2048  89.6%  ≥4096  49.1%  ≥8192   2.8%  ≥16384   0.0%  ≥32768  0.0%  |  151.8 games/s
+  games     9,000  moves     16.6M  avg score    56548  max  145656  ≥2048  90.4%  ≥4096  51.7%  ≥8192   3.6%  ≥16384   0.0%  ≥32768  0.0%  |  146.8 games/s
+  games    10,000  moves     19.1M  avg score    59807  max  162160  ≥2048  92.1%  ≥4096  55.5%  ≥8192   5.3%  ≥16384   0.0%  ≥32768  0.0%  |  144.7 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (10,000 games, 2.13 GB in 2.2 s)
+  games    11,000  moves     21.7M  avg score    61282  max  177372  ≥2048  93.5%  ≥4096  58.5%  ≥8192   5.0%  ≥16384   0.0%  ≥32768  0.0%  |  624.9 games/s
+  games    12,000  moves     24.4M  avg score    63375  max  171524  ≥2048  93.4%  ≥4096  60.6%  ≥8192   6.3%  ≥16384   0.0%  ≥32768  0.0%  |  627.1 games/s
+  games    13,000  moves     27.2M  avg score    66330  max  178604  ≥2048  93.2%  ≥4096  63.0%  ≥8192   9.4%  ≥16384   0.0%  ≥32768  0.0%  |  607.3 games/s
+  games    14,000  moves     30.0M  avg score    66641  max  175048  ≥2048  94.1%  ≥4096  64.0%  ≥8192   7.8%  ≥16384   0.0%  ≥32768  0.0%  |  604.0 games/s
+  games    15,000  moves     33.0M  avg score    71799  max  178004  ≥2048  94.7%  ≥4096  67.4%  ≥8192  12.5%  ≥16384   0.0%  ≥32768  0.0%  |  551.0 games/s
+  games    16,000  moves     36.1M  avg score    73923  max  173208  ≥2048  94.5%  ≥4096  69.4%  ≥8192  14.7%  ≥16384   0.0%  ≥32768  0.0%  |  534.1 games/s
+  games    17,000  moves     39.0M  avg score    71737  max  179924  ≥2048  93.3%  ≥4096  66.4%  ≥8192  15.2%  ≥16384   0.0%  ≥32768  0.0%  |  563.8 games/s
+  games    18,000  moves     42.2M  avg score    77016  max  180724  ≥2048  95.4%  ≥4096  69.9%  ≥8192  16.5%  ≥16384   0.0%  ≥32768  0.0%  |  532.2 games/s
+  games    19,000  moves     45.4M  avg score    78989  max  278556  ≥2048  96.2%  ≥4096  74.1%  ≥8192  19.5%  ≥16384   0.1%  ≥32768  0.0%  |  517.6 games/s
+  games    20,000  moves     48.7M  avg score    81106  max  234408  ≥2048  95.7%  ≥4096  73.4%  ≥8192  22.3%  ≥16384   0.4%  ≥32768  0.0%  |  508.8 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (20,000 games, 2.13 GB in 3.0 s)
+  games    21,000  moves     52.0M  avg score    80349  max  227236  ≥2048  95.8%  ≥4096  71.4%  ≥8192  22.3%  ≥16384   0.1%  ≥32768  0.0%  |  496.3 games/s
+  games    22,000  moves     55.4M  avg score    83628  max  258296  ≥2048  94.5%  ≥4096  75.1%  ≥8192  25.1%  ≥16384   0.1%  ≥32768  0.0%  |  486.5 games/s
+  games    23,000  moves     58.9M  avg score    83699  max  200892  ≥2048  95.7%  ≥4096  75.3%  ≥8192  25.8%  ≥16384   0.0%  ≥32768  0.0%  |  472.7 games/s
+  games    24,000  moves     62.5M  avg score    87772  max  195644  ≥2048  96.0%  ≥4096  77.8%  ≥8192  26.5%  ≥16384   0.0%  ≥32768  0.0%  |  474.0 games/s
+  games    25,000  moves     66.1M  avg score    90993  max  215656  ≥2048  96.0%  ≥4096  78.6%  ≥8192  31.9%  ≥16384   0.0%  ≥32768  0.0%  |  463.7 games/s
+  games    26,000  moves     69.7M  avg score    87976  max  250224  ≥2048  95.3%  ≥4096  77.5%  ≥8192  28.0%  ≥16384   0.3%  ≥32768  0.0%  |  467.5 games/s
+  games    27,000  moves     73.3M  avg score    91278  max  289568  ≥2048  95.1%  ≥4096  75.7%  ≥8192  33.0%  ≥16384   0.5%  ≥32768  0.0%  |  454.6 games/s
+  games    28,000  moves     77.1M  avg score    94857  max  278620  ≥2048  95.3%  ≥4096  79.1%  ≥8192  35.4%  ≥16384   0.4%  ≥32768  0.0%  |  437.4 games/s
+  games    29,000  moves     81.0M  avg score    98922  max  281424  ≥2048  96.8%  ≥4096  82.3%  ≥8192  40.7%  ≥16384   0.3%  ≥32768  0.0%  |  439.3 games/s
+  games    30,000  moves     85.0M  avg score   101696  max  269968  ≥2048  97.7%  ≥4096  82.3%  ≥8192  39.8%  ≥16384   0.6%  ≥32768  0.0%  |  422.1 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (30,000 games, 2.13 GB in 2.1 s)
+  games    31,000  moves     89.0M  avg score   101939  max  313828  ≥2048  96.6%  ≥4096  83.1%  ≥8192  40.9%  ≥16384   0.8%  ≥32768  0.0%  |  406.8 games/s
+  games    32,000  moves     93.1M  avg score   104758  max  282360  ≥2048  97.5%  ≥4096  84.3%  ≥8192  43.0%  ≥16384   1.0%  ≥32768  0.0%  |  405.1 games/s
+  games    33,000  moves     97.1M  avg score   102709  max  342564  ≥2048  96.7%  ≥4096  81.7%  ≥8192  41.9%  ≥16384   1.1%  ≥32768  0.0%  |  420.0 games/s
+  games    34,000  moves    101.4M  avg score   107565  max  286632  ≥2048  97.3%  ≥4096  84.3%  ≥8192  47.5%  ≥16384   0.9%  ≥32768  0.0%  |  403.1 games/s
+  games    35,000  moves    105.5M  avg score   104666  max  322548  ≥2048  96.5%  ≥4096  82.9%  ≥8192  42.6%  ≥16384   2.4%  ≥32768  0.0%  |  324.1 games/s
+  games    36,000  moves    109.6M  avg score   105011  max  310580  ≥2048  97.1%  ≥4096  85.5%  ≥8192  42.9%  ≥16384   1.1%  ≥32768  0.0%  |  402.4 games/s
+  games    37,000  moves    113.9M  avg score   107454  max  287152  ≥2048  97.4%  ≥4096  84.8%  ≥8192  44.5%  ≥16384   0.8%  ≥32768  0.0%  |  405.5 games/s
+  games    38,000  moves    118.1M  avg score   109577  max  311568  ≥2048  97.0%  ≥4096  84.8%  ≥8192  46.9%  ≥16384   2.4%  ≥32768  0.0%  |  394.9 games/s
+  games    39,000  moves    122.5M  avg score   108136  max  319752  ≥2048  97.4%  ≥4096  85.7%  ≥8192  45.0%  ≥16384   2.1%  ≥32768  0.0%  |  388.0 games/s
+  games    40,000  moves    126.8M  avg score   109968  max  288620  ≥2048  98.4%  ≥4096  88.2%  ≥8192  45.2%  ≥16384   1.5%  ≥32768  0.0%  |  387.3 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (40,000 games, 2.13 GB in 2.6 s)
+  games    41,000  moves    131.2M  avg score   111307  max  326520  ≥2048  97.4%  ≥4096  89.9%  ≥8192  51.4%  ≥16384   1.2%  ≥32768  0.0%  |  371.7 games/s
+  games    42,000  moves    135.6M  avg score   110302  max  367180  ≥2048  97.6%  ≥4096  87.7%  ≥8192  47.7%  ≥16384   2.2%  ≥32768  0.0%  |  385.6 games/s
+  games    43,000  moves    140.1M  avg score   116523  max  364336  ≥2048  97.7%  ≥4096  89.9%  ≥8192  51.5%  ≥16384   3.4%  ≥32768  0.0%  |  369.8 games/s
+  games    44,000  moves    144.7M  avg score   119003  max  308936  ≥2048  97.6%  ≥4096  89.4%  ≥8192  56.7%  ≥16384   3.4%  ≥32768  0.0%  |  355.7 games/s
+  games    45,000  moves    149.4M  avg score   119385  max  317040  ≥2048  97.8%  ≥4096  89.4%  ≥8192  58.6%  ≥16384   2.2%  ≥32768  0.0%  |  356.9 games/s
+  games    46,000  moves    154.1M  avg score   123438  max  385428  ≥2048  98.5%  ≥4096  90.1%  ≥8192  60.7%  ≥16384   3.2%  ≥32768  0.0%  |  349.2 games/s
+  games    47,000  moves    158.8M  avg score   122687  max  332692  ≥2048  97.5%  ≥4096  89.4%  ≥8192  59.3%  ≥16384   3.9%  ≥32768  0.0%  |  354.5 games/s
+  games    48,000  moves    163.6M  avg score   122216  max  363136  ≥2048  97.1%  ≥4096  89.6%  ≥8192  60.6%  ≥16384   3.8%  ≥32768  0.0%  |  346.2 games/s
+  games    49,000  moves    168.4M  avg score   125030  max  330224  ≥2048  98.5%  ≥4096  89.9%  ≥8192  62.9%  ≥16384   3.4%  ≥32768  0.0%  |  348.2 games/s
+  games    50,000  moves    173.2M  avg score   127420  max  333828  ≥2048  97.8%  ≥4096  91.5%  ≥8192  61.0%  ≥16384   4.9%  ≥32768  0.0%  |  347.1 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (50,000 games, 2.13 GB in 2.5 s)
+  games    51,000  moves    178.1M  avg score   130066  max  342900  ≥2048  97.0%  ≥4096  90.3%  ≥8192  64.7%  ≥16384   4.3%  ≥32768  0.0%  |  338.4 games/s
+  games    52,000  moves    183.0M  avg score   128717  max  358324  ≥2048  98.2%  ≥4096  88.1%  ≥8192  62.5%  ≥16384   6.2%  ≥32768  0.0%  |  337.9 games/s
+  games    53,000  moves    188.0M  avg score   131159  max  366332  ≥2048  96.5%  ≥4096  88.9%  ≥8192  64.8%  ≥16384   5.0%  ≥32768  0.0%  |  332.8 games/s
+  games    54,000  moves    193.2M  avg score   136473  max  377840  ≥2048  98.6%  ≥4096  91.6%  ≥8192  67.4%  ≥16384   6.3%  ≥32768  0.0%  |  315.0 games/s
+  games    55,000  moves    198.3M  avg score   132990  max  367208  ≥2048  98.4%  ≥4096  89.7%  ≥8192  66.0%  ≥16384   4.9%  ≥32768  0.0%  |  332.3 games/s
+  games    56,000  moves    203.5M  avg score   135760  max  366304  ≥2048  98.0%  ≥4096  91.9%  ≥8192  66.6%  ≥16384   5.5%  ≥32768  0.0%  |  327.7 games/s
+  games    57,000  moves    208.8M  avg score   140156  max  367300  ≥2048  98.0%  ≥4096  92.6%  ≥8192  68.6%  ≥16384   7.8%  ≥32768  0.0%  |  318.0 games/s
+  games    58,000  moves    214.1M  avg score   139535  max  361096  ≥2048  98.5%  ≥4096  93.2%  ≥8192  69.2%  ≥16384   6.3%  ≥32768  0.0%  |  318.4 games/s
+  games    59,000  moves    219.5M  avg score   142832  max  379160  ≥2048  98.8%  ≥4096  92.1%  ≥8192  69.7%  ≥16384   8.2%  ≥32768  0.0%  |  306.2 games/s
+  games    60,000  moves    224.9M  avg score   141149  max  378384  ≥2048  97.6%  ≥4096  91.8%  ≥8192  69.2%  ≥16384   8.8%  ≥32768  0.0%  |  303.7 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (60,000 games, 2.13 GB in 3.1 s)
+  games    61,000  moves    230.4M  avg score   147211  max  363612  ≥2048  98.1%  ≥4096  91.9%  ≥8192  73.3%  ≥16384  10.2%  ≥32768  0.0%  |  299.4 games/s
+  games    62,000  moves    235.9M  avg score   144691  max  461340  ≥2048  98.5%  ≥4096  93.3%  ≥8192  71.2%  ≥16384   8.2%  ≥32768  0.1%  |  300.9 games/s
+  games    63,000  moves    241.4M  avg score   144007  max  343016  ≥2048  98.3%  ≥4096  91.4%  ≥8192  71.1%  ≥16384   9.1%  ≥32768  0.0%  |  300.2 games/s
+  games    64,000  moves    246.9M  avg score   147251  max  372036  ≥2048  98.4%  ≥4096  93.2%  ≥8192  70.7%  ≥16384  10.8%  ≥32768  0.0%  |  303.8 games/s
+  games    65,000  moves    252.5M  avg score   147876  max  372132  ≥2048  98.4%  ≥4096  92.3%  ≥8192  72.6%  ≥16384  10.6%  ≥32768  0.0%  |  303.5 games/s
+  games    66,000  moves    258.1M  avg score   148563  max  387116  ≥2048  98.2%  ≥4096  91.7%  ≥8192  70.8%  ≥16384  12.3%  ≥32768  0.0%  |  301.4 games/s
+  games    67,000  moves    263.8M  avg score   152946  max  475284  ≥2048  98.3%  ≥4096  94.4%  ≥8192  75.9%  ≥16384  11.7%  ≥32768  0.1%  |  298.2 games/s
+  games    68,000  moves    269.4M  avg score   149830  max  383280  ≥2048  98.1%  ≥4096  93.3%  ≥8192  73.4%  ≥16384  11.9%  ≥32768  0.0%  |  298.7 games/s
+  games    69,000  moves    275.0M  avg score   147984  max  374552  ≥2048  97.2%  ≥4096  92.8%  ≥8192  70.9%  ≥16384  11.0%  ≥32768  0.0%  |  305.8 games/s
+  games    70,000  moves    280.6M  avg score   148556  max  382608  ≥2048  98.0%  ≥4096  92.8%  ≥8192  70.7%  ≥16384  10.7%  ≥32768  0.0%  |  304.3 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (70,000 games, 2.13 GB in 2.5 s)
+  games    71,000  moves    286.2M  avg score   149964  max  470344  ≥2048  98.8%  ≥4096  92.8%  ≥8192  74.2%  ≥16384  10.5%  ≥32768  0.1%  |  299.0 games/s
+  games    72,000  moves    292.0M  avg score   156616  max  382424  ≥2048  98.0%  ≥4096  92.7%  ≥8192  75.8%  ≥16384  13.0%  ≥32768  0.0%  |  288.0 games/s
+  games    73,000  moves    297.8M  avg score   155319  max  374476  ≥2048  98.9%  ≥4096  95.1%  ≥8192  74.1%  ≥16384  13.5%  ≥32768  0.0%  |  288.8 games/s
+  games    74,000  moves    303.6M  avg score   153989  max  364692  ≥2048  98.4%  ≥4096  92.5%  ≥8192  73.6%  ≥16384  13.9%  ≥32768  0.0%  |  292.9 games/s
+  games    75,000  moves    309.3M  avg score   153805  max  386848  ≥2048  98.7%  ≥4096  93.0%  ≥8192  72.7%  ≥16384  13.5%  ≥32768  0.0%  |  291.2 games/s
+  games    76,000  moves    315.1M  avg score   152614  max  375572  ≥2048  98.5%  ≥4096  92.5%  ≥8192  72.6%  ≥16384  14.8%  ≥32768  0.0%  |  291.2 games/s
+  games    77,000  moves    320.9M  avg score   153062  max  385100  ≥2048  97.9%  ≥4096  92.2%  ≥8192  72.7%  ≥16384  13.0%  ≥32768  0.0%  |  289.6 games/s
+  games    78,000  moves    326.9M  avg score   159784  max  366584  ≥2048  98.0%  ≥4096  94.3%  ≥8192  78.0%  ≥16384  15.2%  ≥32768  0.0%  |  283.0 games/s
+  games    79,000  moves    332.8M  avg score   157695  max  382324  ≥2048  98.2%  ≥4096  92.8%  ≥8192  75.0%  ≥16384  15.8%  ≥32768  0.0%  |  284.8 games/s
+  games    80,000  moves    338.7M  avg score   156000  max  492804  ≥2048  98.2%  ≥4096  91.9%  ≥8192  74.0%  ≥16384  15.1%  ≥32768  0.1%  |  280.7 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (80,000 games, 2.13 GB in 2.9 s)
+  games    81,000  moves    344.7M  avg score   165251  max  387380  ≥2048  98.6%  ≥4096  93.5%  ≥8192  77.2%  ≥16384  19.6%  ≥32768  0.0%  |  271.5 games/s
+  games    82,000  moves    350.9M  avg score   165877  max  492432  ≥2048  97.9%  ≥4096  92.7%  ≥8192  78.0%  ≥16384  19.8%  ≥32768  0.1%  |  270.6 games/s
+  games    83,000  moves    357.0M  avg score   163958  max  387520  ≥2048  98.9%  ≥4096  94.0%  ≥8192  77.3%  ≥16384  19.0%  ≥32768  0.0%  |  277.3 games/s
+  games    84,000  moves    363.2M  avg score   167231  max  518796  ≥2048  98.6%  ≥4096  94.3%  ≥8192  77.1%  ≥16384  20.5%  ≥32768  0.2%  |  273.4 games/s
+  games    85,000  moves    369.5M  avg score   168423  max  387364  ≥2048  98.9%  ≥4096  94.3%  ≥8192  77.7%  ≥16384  20.9%  ≥32768  0.0%  |  271.7 games/s
+  games    86,000  moves    375.9M  avg score   172310  max  514396  ≥2048  99.0%  ≥4096  95.1%  ≥8192  79.6%  ≥16384  22.9%  ≥32768  0.1%  |  264.4 games/s
+  games    87,000  moves    382.3M  avg score   170888  max  515520  ≥2048  99.0%  ≥4096  95.4%  ≥8192  79.2%  ≥16384  21.3%  ≥32768  0.1%  |  265.1 games/s
+  games    88,000  moves    388.6M  avg score   171443  max  499160  ≥2048  98.3%  ≥4096  94.4%  ≥8192  77.5%  ≥16384  21.7%  ≥32768  0.2%  |  265.7 games/s
+  games    89,000  moves    394.8M  avg score   166156  max  498296  ≥2048  98.4%  ≥4096  94.0%  ≥8192  76.4%  ≥16384  21.3%  ≥32768  0.1%  |  272.5 games/s
+  games    90,000  moves    401.2M  avg score   171964  max  486756  ≥2048  98.5%  ≥4096  93.3%  ≥8192  78.4%  ≥16384  22.4%  ≥32768  0.1%  |  265.6 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (90,000 games, 2.13 GB in 2.9 s)
+  games    91,000  moves    407.6M  avg score   173170  max  537096  ≥2048  98.6%  ≥4096  94.7%  ≥8192  79.0%  ≥16384  23.0%  ≥32768  0.4%  |  261.7 games/s
+  games    92,000  moves    414.1M  avg score   179083  max  552484  ≥2048  99.4%  ≥4096  96.0%  ≥8192  81.9%  ≥16384  26.1%  ≥32768  0.4%  |  255.3 games/s
+  games    93,000  moves    420.7M  avg score   178271  max  472476  ≥2048  98.2%  ≥4096  94.2%  ≥8192  80.6%  ≥16384  26.7%  ≥32768  0.1%  |  262.0 games/s
+  games    94,000  moves    427.1M  avg score   175262  max  468768  ≥2048  98.6%  ≥4096  91.8%  ≥8192  79.2%  ≥16384  26.1%  ≥32768  0.1%  |  259.6 games/s
+  games    95,000  moves    433.6M  avg score   176940  max  509204  ≥2048  99.3%  ≥4096  93.8%  ≥8192  79.1%  ≥16384  27.5%  ≥32768  0.2%  |  259.7 games/s
+  games    96,000  moves    440.1M  avg score   180857  max  513140  ≥2048  99.4%  ≥4096  94.9%  ≥8192  79.9%  ≥16384  28.2%  ≥32768  0.1%  |  253.6 games/s
+  games    97,000  moves    446.9M  avg score   184330  max  538000  ≥2048  99.2%  ≥4096  95.0%  ≥8192  80.5%  ≥16384  29.4%  ≥32768  0.4%  |  247.1 games/s
+  games    98,000  moves    453.6M  avg score   187656  max  583412  ≥2048  99.0%  ≥4096  95.2%  ≥8192  82.4%  ≥16384  30.1%  ≥32768  0.5%  |  249.7 games/s
+  games    99,000  moves    460.5M  avg score   186922  max  529956  ≥2048  99.1%  ≥4096  94.9%  ≥8192  79.9%  ≥16384  31.6%  ≥32768  0.5%  |  248.8 games/s
+  games   100,000  moves    467.3M  avg score   185189  max  563536  ≥2048  98.8%  ≥4096  94.8%  ≥8192  80.9%  ≥16384  29.0%  ≥32768  0.6%  |  249.1 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (100,000 games, 2.13 GB in 3.0 s)
+
+Training complete
+{
+  "games_played": 100000,
+  "checkpoint_path": "checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz",
+  "interrupted": false
+}
+Resuming from checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz at 100,000 games
+Training 8x6 n-tuple network (177,849,856 weights) to 200,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   101,000  moves    474.7M  avg score   185012  max  387764  ≥2048  99.1%  ≥4096  94.5%  ≥8192  79.7%  ≥16384  30.9%  ≥32768  0.0%  |  211.6 games/s
+  games   102,000  moves    481.5M  avg score   186784  max  518460  ≥2048  98.9%  ≥4096  95.0%  ≥8192  80.6%  ≥16384  30.1%  ≥32768  0.1%  |  242.1 games/s
+  games   103,000  moves    488.4M  avg score   187318  max  533104  ≥2048  99.4%  ≥4096  94.6%  ≥8192  79.6%  ≥16384  31.1%  ≥32768  0.4%  |  247.7 games/s
+  games   104,000  moves    495.3M  avg score   190020  max  514988  ≥2048  98.9%  ≥4096  94.6%  ≥8192  80.7%  ≥16384  32.9%  ≥32768  0.4%  |  244.9 games/s
+  games   105,000  moves    502.2M  avg score   189785  max  530024  ≥2048  99.4%  ≥4096  96.2%  ≥8192  81.3%  ≥16384  29.8%  ≥32768  0.8%  |  245.7 games/s
+  games   106,000  moves    509.4M  avg score   196696  max  565268  ≥2048  98.4%  ≥4096  95.4%  ≥8192  83.4%  ≥16384  35.3%  ≥32768  0.9%  |  235.7 games/s
+  games   107,000  moves    516.5M  avg score   196921  max  527256  ≥2048  99.0%  ≥4096  94.6%  ≥8192  82.4%  ≥16384  35.1%  ≥32768  0.3%  |  237.4 games/s
+  games   108,000  moves    523.7M  avg score   194920  max  527740  ≥2048  99.3%  ≥4096  94.7%  ≥8192  82.2%  ≥16384  35.3%  ≥32768  0.6%  |  234.9 games/s
+  games   109,000  moves    530.5M  avg score   188284  max  488796  ≥2048  99.1%  ≥4096  95.5%  ≥8192  81.6%  ≥16384  31.2%  ≥32768  0.2%  |  248.0 games/s
+  games   110,000  moves    537.6M  avg score   194670  max  540124  ≥2048  98.9%  ≥4096  94.4%  ≥8192  81.4%  ≥16384  34.8%  ≥32768  0.6%  |  242.6 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (110,000 games, 2.13 GB in 3.0 s)
+  games   111,000  moves    544.7M  avg score   197261  max  530988  ≥2048  97.8%  ≥4096  94.2%  ≥8192  80.9%  ≥16384  36.3%  ≥32768  0.4%  |  231.7 games/s
+  games   112,000  moves    551.9M  avg score   198392  max  504096  ≥2048  98.4%  ≥4096  95.7%  ≥8192  83.6%  ≥16384  36.4%  ≥32768  0.1%  |  237.2 games/s
+  games   113,000  moves    559.0M  avg score   194076  max  549280  ≥2048  97.9%  ≥4096  93.9%  ≥8192  79.7%  ≥16384  34.2%  ≥32768  0.5%  |  239.3 games/s
+  games   114,000  moves    566.1M  avg score   195613  max  565508  ≥2048  99.4%  ≥4096  95.4%  ≥8192  81.8%  ≥16384  34.4%  ≥32768  0.5%  |  242.1 games/s
+  games   115,000  moves    573.4M  avg score   205176  max  585796  ≥2048  98.6%  ≥4096  95.0%  ≥8192  81.1%  ≥16384  39.0%  ≥32768  1.3%  |  231.5 games/s
+  games   116,000  moves    580.6M  avg score   198687  max  555040  ≥2048  99.0%  ≥4096  96.4%  ≥8192  82.3%  ≥16384  36.2%  ≥32768  0.6%  |  234.7 games/s
+  games   117,000  moves    587.7M  avg score   194593  max  531408  ≥2048  98.9%  ≥4096  94.4%  ≥8192  79.7%  ≥16384  34.9%  ≥32768  0.7%  |  236.8 games/s
+  games   118,000  moves    595.0M  avg score   198727  max  565460  ≥2048  98.5%  ≥4096  94.2%  ≥8192  81.9%  ≥16384  36.5%  ≥32768  1.0%  |  237.3 games/s
+  games   119,000  moves    602.3M  avg score   202766  max  542728  ≥2048  98.9%  ≥4096  94.6%  ≥8192  80.6%  ≥16384  39.0%  ≥32768  1.1%  |  232.3 games/s
+  games   120,000  moves    609.6M  avg score   198730  max  534480  ≥2048  99.0%  ≥4096  95.7%  ≥8192  82.1%  ≥16384  35.7%  ≥32768  0.6%  |  231.1 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (120,000 games, 2.13 GB in 3.1 s)
+  games   121,000  moves    616.8M  avg score   201989  max  553248  ≥2048  98.4%  ≥4096  94.2%  ≥8192  82.9%  ≥16384  37.6%  ≥32768  1.2%  |  231.1 games/s
+  games   122,000  moves    624.4M  avg score   209618  max  543720  ≥2048  98.6%  ≥4096  95.6%  ≥8192  84.9%  ≥16384  40.1%  ≥32768  1.3%  |  228.3 games/s
+  games   123,000  moves    631.8M  avg score   208441  max  603752  ≥2048  99.1%  ≥4096  95.6%  ≥8192  83.1%  ≥16384  40.3%  ≥32768  0.5%  |  228.7 games/s
+  games   124,000  moves    639.4M  avg score   209763  max  574972  ≥2048  98.6%  ≥4096  95.1%  ≥8192  85.3%  ≥16384  40.0%  ≥32768  1.1%  |  228.5 games/s
+  games   125,000  moves    647.2M  avg score   215342  max  547680  ≥2048  99.9%  ≥4096  95.5%  ≥8192  86.1%  ≥16384  41.1%  ≥32768  1.2%  |  216.5 games/s
+  games   126,000  moves    654.7M  avg score   209928  max  585704  ≥2048  99.3%  ≥4096  96.1%  ≥8192  80.7%  ≥16384  41.3%  ≥32768  1.0%  |  225.4 games/s
+  games   127,000  moves    662.4M  avg score   213353  max  584608  ≥2048  99.3%  ≥4096  96.2%  ≥8192  84.1%  ≥16384  41.7%  ≥32768  1.6%  |  224.2 games/s
+  games   128,000  moves    670.2M  avg score   214655  max  534448  ≥2048  98.8%  ≥4096  95.8%  ≥8192  85.0%  ≥16384  44.0%  ≥32768  1.1%  |  219.3 games/s
+  games   129,000  moves    677.7M  avg score   207660  max  602152  ≥2048  99.0%  ≥4096  95.5%  ≥8192  85.9%  ≥16384  40.2%  ≥32768  0.6%  |  229.3 games/s
+  games   130,000  moves    685.6M  avg score   218259  max  617244  ≥2048  98.5%  ≥4096  95.9%  ≥8192  84.6%  ≥16384  45.3%  ≥32768  1.0%  |  217.7 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (130,000 games, 2.13 GB in 2.6 s)
+  games   131,000  moves    693.4M  avg score   219325  max  534808  ≥2048  99.1%  ≥4096  97.0%  ≥8192  85.2%  ≥16384  44.4%  ≥32768  0.8%  |  211.0 games/s
+  games   132,000  moves    701.3M  avg score   222447  max  603224  ≥2048  99.2%  ≥4096  96.4%  ≥8192  84.8%  ≥16384  44.9%  ≥32768  2.1%  |  217.0 games/s
+  games   133,000  moves    709.1M  avg score   216621  max  587008  ≥2048  99.1%  ≥4096  96.5%  ≥8192  84.3%  ≥16384  44.4%  ≥32768  1.4%  |  218.1 games/s
+  games   134,000  moves    716.9M  avg score   215865  max  581396  ≥2048  99.5%  ≥4096  95.7%  ≥8192  82.7%  ≥16384  42.9%  ≥32768  1.6%  |  216.0 games/s
+  games   135,000  moves    725.0M  avg score   227366  max  604048  ≥2048  99.0%  ≥4096  95.6%  ≥8192  85.5%  ≥16384  49.1%  ≥32768  2.3%  |  209.6 games/s
+  games   136,000  moves    732.9M  avg score   218167  max  566488  ≥2048  99.5%  ≥4096  96.3%  ≥8192  83.7%  ≥16384  44.5%  ≥32768  1.6%  |  214.0 games/s
+  games   137,000  moves    740.9M  avg score   224528  max  568280  ≥2048  99.0%  ≥4096  95.5%  ≥8192  84.2%  ≥16384  47.9%  ≥32768  1.6%  |  210.9 games/s
+  games   138,000  moves    749.0M  avg score   227202  max  576812  ≥2048  99.5%  ≥4096  96.5%  ≥8192  85.0%  ≥16384  47.1%  ≥32768  2.1%  |  211.0 games/s
+  games   139,000  moves    757.1M  avg score   225221  max  620444  ≥2048  99.5%  ≥4096  97.2%  ≥8192  85.2%  ≥16384  45.3%  ≥32768  2.2%  |  211.0 games/s
+  games   140,000  moves    765.2M  avg score   228308  max  607352  ≥2048  99.1%  ≥4096  96.5%  ≥8192  86.2%  ≥16384  47.9%  ≥32768  1.2%  |  209.6 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (140,000 games, 2.13 GB in 2.8 s)
+  games   141,000  moves    773.5M  avg score   230529  max  584612  ≥2048  98.6%  ≥4096  95.5%  ≥8192  85.4%  ≥16384  48.5%  ≥32768  2.9%  |  198.8 games/s
+  games   142,000  moves    781.4M  avg score   223094  max  565664  ≥2048  99.2%  ≥4096  95.5%  ≥8192  85.0%  ≥16384  46.8%  ≥32768  1.4%  |  217.1 games/s
+  games   143,000  moves    789.8M  avg score   234924  max  565652  ≥2048  98.9%  ≥4096  96.3%  ≥8192  86.2%  ≥16384  51.3%  ≥32768  1.8%  |  207.4 games/s
+  games   144,000  moves    797.9M  avg score   228220  max  598732  ≥2048  98.3%  ≥4096  94.8%  ≥8192  83.3%  ≥16384  49.6%  ≥32768  3.0%  |  207.5 games/s
+  games   145,000  moves    806.1M  avg score   231967  max  607096  ≥2048  98.9%  ≥4096  96.6%  ≥8192  87.1%  ≥16384  47.8%  ≥32768  2.6%  |  210.0 games/s
+  games   146,000  moves    814.3M  avg score   234465  max  584948  ≥2048  99.0%  ≥4096  95.5%  ≥8192  87.3%  ≥16384  50.4%  ≥32768  2.5%  |  208.0 games/s
+  games   147,000  moves    822.6M  avg score   232500  max  577504  ≥2048  99.3%  ≥4096  96.5%  ≥8192  85.6%  ≥16384  49.7%  ≥32768  2.5%  |  206.8 games/s
+  games   148,000  moves    830.8M  avg score   230877  max  564716  ≥2048  99.0%  ≥4096  95.4%  ≥8192  86.4%  ≥16384  49.2%  ≥32768  2.3%  |  203.8 games/s
+  games   149,000  moves    839.0M  avg score   232860  max  577548  ≥2048  99.1%  ≥4096  96.1%  ≥8192  87.7%  ≥16384  50.3%  ≥32768  1.4%  |  208.9 games/s
+  games   150,000  moves    847.3M  avg score   235205  max  597092  ≥2048  99.5%  ≥4096  97.2%  ≥8192  86.2%  ≥16384  49.9%  ≥32768  2.4%  |  206.7 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (150,000 games, 2.13 GB in 2.9 s)
+  games   151,000  moves    855.5M  avg score   230893  max  586804  ≥2048  99.1%  ≥4096  95.8%  ≥8192  86.0%  ≥16384  49.1%  ≥32768  2.8%  |  205.7 games/s
+  games   152,000  moves    863.9M  avg score   236324  max  577256  ≥2048  99.0%  ≥4096  95.5%  ≥8192  85.8%  ≥16384  52.1%  ≥32768  2.5%  |  203.0 games/s
+  games   153,000  moves    872.3M  avg score   241337  max  617492  ≥2048  99.1%  ≥4096  96.0%  ≥8192  87.8%  ≥16384  52.5%  ≥32768  2.7%  |  204.3 games/s
+  games   154,000  moves    880.9M  avg score   240725  max  567264  ≥2048  98.6%  ≥4096  96.7%  ≥8192  88.1%  ≥16384  52.3%  ≥32768  2.7%  |  200.7 games/s
+  games   155,000  moves    889.3M  avg score   238415  max  585084  ≥2048  98.9%  ≥4096  96.7%  ≥8192  87.4%  ≥16384  52.0%  ≥32768  2.3%  |  203.0 games/s
+  games   156,000  moves    897.8M  avg score   237752  max  581700  ≥2048  99.4%  ≥4096  96.4%  ≥8192  86.0%  ≥16384  52.5%  ≥32768  2.6%  |  203.3 games/s
+  games   157,000  moves    906.3M  avg score   238556  max  585136  ≥2048  99.3%  ≥4096  96.1%  ≥8192  85.0%  ≥16384  51.4%  ≥32768  2.9%  |  202.3 games/s
+  games   158,000  moves    914.9M  avg score   242820  max  627492  ≥2048  99.5%  ≥4096  97.1%  ≥8192  87.3%  ≥16384  52.4%  ≥32768  3.4%  |  197.2 games/s
+  games   159,000  moves    923.5M  avg score   238117  max  577604  ≥2048  99.4%  ≥4096  96.4%  ≥8192  86.6%  ≥16384  51.5%  ≥32768  2.5%  |  202.0 games/s
+  games   160,000  moves    932.0M  avg score   240037  max  577500  ≥2048  99.0%  ≥4096  97.3%  ≥8192  86.9%  ≥16384  51.7%  ≥32768  2.5%  |  200.3 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (160,000 games, 2.13 GB in 3.5 s)
+  games   161,000  moves    940.6M  avg score   243674  max  596848  ≥2048  99.2%  ≥4096  96.9%  ≥8192  87.4%  ≥16384  53.4%  ≥32768  2.9%  |  197.7 games/s
+  games   162,000  moves    949.0M  avg score   237127  max  572824  ≥2048  98.7%  ≥4096  96.7%  ≥8192  86.6%  ≥16384  52.2%  ≥32768  2.1%  |  205.4 games/s
+  games   163,000  moves    957.7M  avg score   248160  max  608524  ≥2048  98.8%  ≥4096  96.8%  ≥8192  88.0%  ≥16384  57.1%  ≥32768  2.8%  |  200.6 games/s
+  games   164,000  moves    966.6M  avg score   252888  max  587224  ≥2048  99.5%  ≥4096  97.9%  ≥8192  88.9%  ≥16384  56.8%  ≥32768  3.8%  |  194.9 games/s
+  games   165,000  moves    975.4M  avg score   246193  max  583232  ≥2048  99.5%  ≥4096  97.6%  ≥8192  87.7%  ≥16384  54.1%  ≥32768  3.8%  |  194.7 games/s
+  games   166,000  moves    984.3M  avg score   255518  max  605920  ≥2048  99.0%  ≥4096  97.5%  ≥8192  87.1%  ≥16384  59.5%  ≥32768  4.3%  |  196.4 games/s
+  games   167,000  moves    993.1M  avg score   250660  max  601124  ≥2048  99.0%  ≥4096  97.0%  ≥8192  86.9%  ≥16384  56.0%  ≥32768  3.7%  |  196.0 games/s
+  games   168,000  moves   1001.7M  avg score   247417  max  602952  ≥2048  99.2%  ≥4096  96.0%  ≥8192  86.8%  ≥16384  55.9%  ≥32768  3.2%  |  200.5 games/s
+  games   169,000  moves   1010.5M  avg score   246629  max  595032  ≥2048  99.0%  ≥4096  95.7%  ≥8192  87.2%  ≥16384  55.2%  ≥32768  2.9%  |  196.8 games/s
+  games   170,000  moves   1019.2M  avg score   244070  max  608456  ≥2048  99.3%  ≥4096  96.2%  ≥8192  86.4%  ≥16384  54.0%  ≥32768  3.6%  |  194.7 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (170,000 games, 2.13 GB in 3.0 s)
+  games   171,000  moves   1028.0M  avg score   246540  max  622724  ≥2048  99.1%  ≥4096  97.0%  ≥8192  87.7%  ≥16384  54.1%  ≥32768  3.5%  |  190.2 games/s
+  games   172,000  moves   1036.7M  avg score   249046  max  585936  ≥2048  99.2%  ≥4096  97.2%  ≥8192  88.4%  ≥16384  53.9%  ≥32768  3.7%  |  196.4 games/s
+  games   173,000  moves   1045.8M  avg score   257516  max  627072  ≥2048  99.4%  ≥4096  97.1%  ≥8192  89.4%  ≥16384  57.1%  ≥32768  4.0%  |  187.8 games/s
+  games   174,000  moves   1054.7M  avg score   255083  max  617232  ≥2048  99.4%  ≥4096  97.1%  ≥8192  87.9%  ≥16384  56.7%  ≥32768  4.7%  |  190.8 games/s
+  games   175,000  moves   1063.5M  avg score   245667  max  585688  ≥2048  99.0%  ≥4096  96.3%  ≥8192  86.7%  ≥16384  53.5%  ≥32768  2.9%  |  196.3 games/s
+  games   176,000  moves   1072.3M  avg score   248909  max  586224  ≥2048  99.3%  ≥4096  97.4%  ≥8192  89.1%  ≥16384  54.8%  ≥32768  2.7%  |  193.8 games/s
+  games   177,000  moves   1081.1M  avg score   249287  max  581456  ≥2048  98.5%  ≥4096  95.2%  ≥8192  86.8%  ≥16384  55.9%  ≥32768  4.1%  |  195.2 games/s
+  games   178,000  moves   1090.2M  avg score   255047  max  625808  ≥2048  99.4%  ≥4096  96.4%  ≥8192  88.7%  ≥16384  57.9%  ≥32768  4.0%  |  188.8 games/s
+  games   179,000  moves   1099.3M  avg score   256807  max  606528  ≥2048  99.4%  ≥4096  96.6%  ≥8192  88.2%  ≥16384  57.5%  ≥32768  4.1%  |  190.8 games/s
+  games   180,000  moves   1108.5M  avg score   259369  max  629928  ≥2048  99.9%  ≥4096  98.4%  ≥8192  90.2%  ≥16384  58.2%  ≥32768  4.8%  |  183.9 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (180,000 games, 2.13 GB in 3.4 s)
+  games   181,000  moves   1117.3M  avg score   250078  max  623628  ≥2048  99.2%  ≥4096  97.4%  ≥8192  88.1%  ≥16384  56.5%  ≥32768  3.6%  |  192.9 games/s
+  games   182,000  moves   1126.3M  avg score   257111  max  603432  ≥2048  99.4%  ≥4096  96.7%  ≥8192  89.0%  ≥16384  56.7%  ≥32768  5.0%  |  190.7 games/s
+  games   183,000  moves   1135.3M  avg score   252054  max  601592  ≥2048  99.8%  ≥4096  97.1%  ≥8192  88.5%  ≥16384  54.8%  ≥32768  4.0%  |  189.9 games/s
+  games   184,000  moves   1144.5M  avg score   258200  max  605636  ≥2048  99.6%  ≥4096  98.2%  ≥8192  87.3%  ≥16384  58.7%  ≥32768  3.6%  |  190.5 games/s
+  games   185,000  moves   1153.6M  avg score   259004  max  605304  ≥2048  99.1%  ≥4096  97.6%  ≥8192  89.0%  ≥16384  57.9%  ≥32768  4.6%  |  186.3 games/s
+  games   186,000  moves   1162.7M  avg score   256138  max  611308  ≥2048  98.9%  ≥4096  96.0%  ≥8192  87.3%  ≥16384  57.6%  ≥32768  4.7%  |  186.8 games/s
+  games   187,000  moves   1171.9M  avg score   263224  max  608380  ≥2048  99.1%  ≥4096  97.2%  ≥8192  88.8%  ≥16384  59.2%  ≥32768  5.3%  |  185.6 games/s
+  games   188,000  moves   1181.1M  avg score   259095  max  627120  ≥2048  99.4%  ≥4096  96.3%  ≥8192  88.1%  ≥16384  59.6%  ≥32768  4.7%  |  188.8 games/s
+  games   189,000  moves   1190.4M  avg score   264757  max  605412  ≥2048  98.9%  ≥4096  95.6%  ≥8192  88.6%  ≥16384  61.6%  ≥32768  5.5%  |  186.2 games/s
+  games   190,000  moves   1199.5M  avg score   259227  max  607108  ≥2048  99.1%  ≥4096  97.0%  ≥8192  89.0%  ≥16384  58.2%  ≥32768  4.7%  |  189.7 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (190,000 games, 2.13 GB in 3.2 s)
+  games   191,000  moves   1208.7M  avg score   260566  max  605504  ≥2048  99.3%  ≥4096  95.5%  ≥8192  88.2%  ≥16384  59.2%  ≥32768  3.9%  |  185.4 games/s
+  games   192,000  moves   1217.6M  avg score   249111  max  629272  ≥2048  98.4%  ≥4096  96.8%  ≥8192  86.0%  ≥16384  54.9%  ≥32768  3.8%  |  194.1 games/s
+  games   193,000  moves   1226.6M  avg score   261097  max  625008  ≥2048  99.6%  ≥4096  97.9%  ≥8192  89.0%  ≥16384  61.1%  ≥32768  2.9%  |  187.4 games/s
+  games   194,000  moves   1235.8M  avg score   262112  max  628696  ≥2048  98.9%  ≥4096  96.9%  ≥8192  91.1%  ≥16384  59.6%  ≥32768  4.4%  |  186.4 games/s
+  games   195,000  moves   1245.1M  avg score   266144  max  622316  ≥2048  99.4%  ≥4096  97.6%  ≥8192  89.8%  ≥16384  61.8%  ≥32768  3.9%  |  185.3 games/s
+  games   196,000  moves   1254.6M  avg score   272286  max  628296  ≥2048  99.6%  ≥4096  96.4%  ≥8192  88.9%  ≥16384  63.2%  ≥32768  6.3%  |  178.2 games/s
+  games   197,000  moves   1263.5M  avg score   257570  max  602656  ≥2048  99.1%  ≥4096  95.8%  ≥8192  89.0%  ≥16384  57.1%  ≥32768  5.1%  |  193.2 games/s
+  games   198,000  moves   1272.5M  avg score   256819  max  621048  ≥2048  99.1%  ≥4096  97.3%  ≥8192  88.9%  ≥16384  57.1%  ≥32768  3.5%  |  190.8 games/s
+  games   199,000  moves   1281.7M  avg score   262726  max  585384  ≥2048  99.7%  ≥4096  97.9%  ≥8192  89.3%  ≥16384  59.3%  ≥32768  4.5%  |  187.1 games/s
+  games   200,000  moves   1291.1M  avg score   265869  max  630340  ≥2048  99.1%  ≥4096  96.3%  ≥8192  89.4%  ≥16384  60.2%  ≥32768  5.6%  |  184.8 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (200,000 games, 2.13 GB in 3.1 s)
+
+Training complete
+{
+  "games_played": 200000,
+  "checkpoint_path": "checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz",
+  "interrupted": false
+}
+Resuming from checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz at 200,000 games
+Training 8x6 n-tuple network (177,849,856 weights) to 300,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   201,000  moves   1301.3M  avg score   266551  max  620416  ≥2048  98.8%  ≥4096  95.7%  ≥8192  89.3%  ≥16384  61.1%  ≥32768  6.0%  |  155.8 games/s
+  games   202,000  moves   1310.6M  avg score   265223  max  628100  ≥2048  98.6%  ≥4096  95.3%  ≥8192  86.5%  ≥16384  62.0%  ≥32768  5.2%  |  185.7 games/s
+  games   203,000  moves   1319.9M  avg score   263535  max  629564  ≥2048  99.0%  ≥4096  96.8%  ≥8192  88.8%  ≥16384  59.4%  ≥32768  5.2%  |  184.4 games/s
+  games   204,000  moves   1329.4M  avg score   266931  max  617856  ≥2048  99.0%  ≥4096  96.7%  ≥8192  88.3%  ≥16384  61.9%  ≥32768  5.5%  |  181.4 games/s
+  games   205,000  moves   1338.7M  avg score   264356  max  628444  ≥2048  99.0%  ≥4096  96.0%  ≥8192  88.2%  ≥16384  60.1%  ≥32768  4.8%  |  185.8 games/s
+  games   206,000  moves   1348.0M  avg score   264323  max  626008  ≥2048  99.1%  ≥4096  95.9%  ≥8192  89.8%  ≥16384  60.6%  ≥32768  4.6%  |  185.5 games/s
+  games   207,000  moves   1357.7M  avg score   273668  max  610308  ≥2048  99.6%  ≥4096  97.8%  ≥8192  90.1%  ≥16384  62.6%  ≥32768  6.7%  |  179.9 games/s
+  games   208,000  moves   1366.9M  avg score   261619  max  613484  ≥2048  99.6%  ≥4096  97.1%  ≥8192  88.1%  ≥16384  59.0%  ≥32768  4.1%  |  184.1 games/s
+  games   209,000  moves   1376.4M  avg score   271519  max  598644  ≥2048  98.9%  ≥4096  96.1%  ≥8192  89.2%  ≥16384  63.0%  ≥32768  5.2%  |  183.3 games/s
+  games   210,000  moves   1385.7M  avg score   264381  max  606768  ≥2048  98.9%  ≥4096  97.1%  ≥8192  89.4%  ≥16384  61.6%  ≥32768  4.7%  |  184.0 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (210,000 games, 2.13 GB in 3.5 s)
+  games   211,000  moves   1395.3M  avg score   267798  max  628264  ≥2048  98.8%  ≥4096  95.4%  ≥8192  89.2%  ≥16384  62.2%  ≥32768  4.9%  |  177.9 games/s
+  games   212,000  moves   1404.9M  avg score   273616  max  628412  ≥2048  99.3%  ≥4096  97.3%  ≥8192  89.3%  ≥16384  63.1%  ≥32768  5.4%  |  177.1 games/s
+  games   213,000  moves   1414.3M  avg score   267472  max  610164  ≥2048  99.5%  ≥4096  97.0%  ≥8192  89.6%  ≥16384  59.6%  ≥32768  6.6%  |  184.5 games/s
+  games   214,000  moves   1424.0M  avg score   275480  max  629704  ≥2048  99.6%  ≥4096  97.4%  ≥8192  91.4%  ≥16384  63.9%  ≥32768  5.4%  |  179.4 games/s
+  games   215,000  moves   1433.5M  avg score   269686  max  626924  ≥2048  99.3%  ≥4096  97.4%  ≥8192  90.9%  ≥16384  60.4%  ≥32768  5.7%  |  182.1 games/s
+  games   216,000  moves   1442.8M  avg score   265403  max  610828  ≥2048  99.4%  ≥4096  97.6%  ≥8192  89.9%  ≥16384  59.9%  ≥32768  4.9%  |  185.9 games/s
+  games   217,000  moves   1452.5M  avg score   274336  max  610436  ≥2048  99.6%  ≥4096  98.1%  ≥8192  90.2%  ≥16384  63.2%  ≥32768  6.7%  |  179.1 games/s
+  games   218,000  moves   1462.1M  avg score   270806  max  624384  ≥2048  99.5%  ≥4096  97.3%  ≥8192  89.5%  ≥16384  63.0%  ≥32768  4.7%  |  179.2 games/s
+  games   219,000  moves   1471.3M  avg score   265821  max  628484  ≥2048  99.1%  ≥4096  97.5%  ≥8192  89.2%  ≥16384  59.1%  ≥32768  5.8%  |  185.2 games/s
+  games   220,000  moves   1481.0M  avg score   274905  max  615316  ≥2048  99.0%  ≥4096  96.6%  ≥8192  90.2%  ≥16384  63.4%  ≥32768  7.1%  |  172.3 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (220,000 games, 2.13 GB in 2.8 s)
+  games   221,000  moves   1490.3M  avg score   265467  max  610280  ≥2048  98.9%  ≥4096  97.0%  ≥8192  88.9%  ≥16384  59.2%  ≥32768  5.9%  |  178.3 games/s
+  games   222,000  moves   1500.1M  avg score   279699  max  629600  ≥2048  99.4%  ≥4096  97.8%  ≥8192  92.2%  ≥16384  63.8%  ≥32768  6.4%  |  177.1 games/s
+  games   223,000  moves   1509.7M  avg score   272446  max  629236  ≥2048  99.4%  ≥4096  96.5%  ≥8192  90.5%  ≥16384  60.6%  ≥32768  5.6%  |  179.5 games/s
+  games   224,000  moves   1519.3M  avg score   274706  max  620472  ≥2048  98.8%  ≥4096  97.5%  ≥8192  90.8%  ≥16384  62.5%  ≥32768  6.4%  |  177.2 games/s
+  games   225,000  moves   1528.8M  avg score   270387  max  605372  ≥2048  99.3%  ≥4096  96.9%  ≥8192  89.7%  ≥16384  62.5%  ≥32768  5.9%  |  181.8 games/s
+  games   226,000  moves   1538.3M  avg score   271543  max  631588  ≥2048  99.6%  ≥4096  97.8%  ≥8192  89.7%  ≥16384  60.9%  ≥32768  6.8%  |  181.4 games/s
+  games   227,000  moves   1548.0M  avg score   275564  max  645312  ≥2048  99.0%  ≥4096  95.7%  ≥8192  89.5%  ≥16384  62.5%  ≥32768  7.2%  |  176.1 games/s
+  games   228,000  moves   1557.8M  avg score   279114  max  609924  ≥2048  99.1%  ≥4096  97.8%  ≥8192  90.5%  ≥16384  65.1%  ≥32768  5.9%  |  178.5 games/s
+  games   229,000  moves   1567.6M  avg score   278586  max  629556  ≥2048  99.4%  ≥4096  96.9%  ≥8192  90.3%  ≥16384  64.0%  ≥32768  6.4%  |  174.0 games/s
+  games   230,000  moves   1576.8M  avg score   268566  max  629984  ≥2048  98.9%  ≥4096  96.2%  ≥8192  89.5%  ≥16384  60.5%  ≥32768  5.7%  |  183.7 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (230,000 games, 2.13 GB in 3.2 s)
+  games   231,000  moves   1586.5M  avg score   276460  max  623536  ≥2048  99.4%  ≥4096  97.3%  ≥8192  90.3%  ≥16384  63.9%  ≥32768  6.1%  |  173.1 games/s
+  games   232,000  moves   1595.9M  avg score   268059  max  625892  ≥2048  99.3%  ≥4096  96.8%  ≥8192  89.1%  ≥16384  59.9%  ≥32768  6.2%  |  181.7 games/s
+  games   233,000  moves   1605.9M  avg score   280738  max  629300  ≥2048  99.0%  ≥4096  97.5%  ≥8192  89.1%  ≥16384  63.5%  ≥32768  8.7%  |  169.8 games/s
+  games   234,000  moves   1615.5M  avg score   276484  max  620252  ≥2048  99.4%  ≥4096  96.5%  ≥8192  88.3%  ≥16384  64.2%  ≥32768  7.8%  |  179.0 games/s
+  games   235,000  moves   1625.0M  avg score   273623  max  627312  ≥2048  99.4%  ≥4096  97.7%  ≥8192  90.4%  ≥16384  63.2%  ≥32768  5.4%  |  182.0 games/s
+  games   236,000  moves   1634.8M  avg score   277217  max  616420  ≥2048  99.2%  ≥4096  96.1%  ≥8192  89.0%  ≥16384  64.9%  ≥32768  5.7%  |  176.3 games/s
+  games   237,000  moves   1644.6M  avg score   279342  max  627808  ≥2048  98.9%  ≥4096  97.3%  ≥8192  91.8%  ≥16384  64.8%  ≥32768  5.0%  |  178.5 games/s
+  games   238,000  moves   1654.4M  avg score   279887  max  628332  ≥2048  99.5%  ≥4096  98.0%  ≥8192  91.2%  ≥16384  64.5%  ≥32768  6.8%  |  175.8 games/s
+  games   239,000  moves   1663.9M  avg score   277758  max  612928  ≥2048  99.5%  ≥4096  97.5%  ≥8192  89.9%  ≥16384  64.4%  ≥32768  7.1%  |  178.5 games/s
+  games   240,000  moves   1673.8M  avg score   282262  max  609700  ≥2048  99.3%  ≥4096  97.0%  ≥8192  91.3%  ≥16384  65.5%  ≥32768  7.1%  |  179.8 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (240,000 games, 2.13 GB in 3.5 s)
+  games   241,000  moves   1683.8M  avg score   285113  max  629228  ≥2048  99.4%  ≥4096  97.6%  ≥8192  90.6%  ≥16384  65.9%  ≥32768  7.8%  |  173.8 games/s
+  games   242,000  moves   1693.3M  avg score   273791  max  611468  ≥2048  99.1%  ≥4096  96.7%  ≥8192  88.4%  ≥16384  62.8%  ≥32768  6.0%  |  176.7 games/s
+  games   243,000  moves   1703.5M  avg score   288335  max  629336  ≥2048  99.1%  ≥4096  96.9%  ≥8192  90.8%  ≥16384  68.0%  ≥32768  8.0%  |  173.9 games/s
+  games   244,000  moves   1713.0M  avg score   270655  max  631932  ≥2048  99.5%  ≥4096  96.7%  ≥8192  88.7%  ≥16384  60.1%  ≥32768  7.0%  |  184.7 games/s
+  games   245,000  moves   1722.8M  avg score   282531  max  629820  ≥2048  99.4%  ≥4096  97.1%  ≥8192  90.2%  ≥16384  65.4%  ≥32768  6.2%  |  177.1 games/s
+  games   246,000  moves   1732.6M  avg score   280131  max  629256  ≥2048  99.1%  ≥4096  97.7%  ≥8192  90.8%  ≥16384  63.9%  ≥32768  7.0%  |  181.2 games/s
+  games   247,000  moves   1742.4M  avg score   279133  max  628596  ≥2048  99.0%  ≥4096  96.8%  ≥8192  90.3%  ≥16384  64.8%  ≥32768  6.3%  |  180.9 games/s
+  games   248,000  moves   1752.0M  avg score   280938  max  653924  ≥2048  99.0%  ≥4096  96.8%  ≥8192  90.7%  ≥16384  64.5%  ≥32768  8.2%  |  182.6 games/s
+  games   249,000  moves   1761.8M  avg score   280672  max  620624  ≥2048  99.2%  ≥4096  97.0%  ≥8192  90.8%  ≥16384  65.1%  ≥32768  6.5%  |  179.1 games/s
+  games   250,000  moves   1771.8M  avg score   287101  max  629288  ≥2048  99.5%  ≥4096  97.5%  ≥8192  92.0%  ≥16384  66.2%  ≥32768  7.2%  |  175.7 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (250,000 games, 2.13 GB in 3.1 s)
+  games   251,000  moves   1781.7M  avg score   285262  max  631520  ≥2048  99.9%  ≥4096  97.1%  ≥8192  90.5%  ≥16384  66.4%  ≥32768  7.7%  |  176.3 games/s
+  games   252,000  moves   1791.7M  avg score   290693  max  628368  ≥2048  99.0%  ≥4096  97.8%  ≥8192  91.3%  ≥16384  68.3%  ≥32768  8.1%  |  171.5 games/s
+  games   253,000  moves   1801.5M  avg score   279259  max  629588  ≥2048  99.1%  ≥4096  97.1%  ≥8192  90.0%  ≥16384  64.9%  ≥32768  7.0%  |  180.1 games/s
+  games   254,000  moves   1811.3M  avg score   285452  max  629400  ≥2048  99.1%  ≥4096  97.0%  ≥8192  90.6%  ≥16384  65.0%  ≥32768  8.7%  |  179.3 games/s
+  games   255,000  moves   1821.2M  avg score   280447  max  628072  ≥2048  99.3%  ≥4096  97.8%  ≥8192  90.8%  ≥16384  62.9%  ≥32768  7.6%  |  177.0 games/s
+  games   256,000  moves   1831.0M  avg score   284927  max  629464  ≥2048  99.4%  ≥4096  97.2%  ≥8192  91.1%  ≥16384  67.0%  ≥32768  7.3%  |  177.3 games/s
+  games   257,000  moves   1841.0M  avg score   284878  max  629792  ≥2048  99.1%  ≥4096  97.8%  ≥8192  90.4%  ≥16384  65.9%  ≥32768  7.5%  |  177.1 games/s
+  games   258,000  moves   1851.0M  avg score   291340  max  629656  ≥2048  99.4%  ≥4096  97.6%  ≥8192  91.8%  ≥16384  68.6%  ≥32768  8.4%  |  174.5 games/s
+  games   259,000  moves   1860.7M  avg score   274991  max  631872  ≥2048  99.2%  ≥4096  96.8%  ≥8192  88.7%  ≥16384  64.3%  ≥32768  6.3%  |  180.6 games/s
+  games   260,000  moves   1870.6M  avg score   283459  max  625428  ≥2048  99.0%  ≥4096  97.5%  ≥8192  90.0%  ≥16384  66.8%  ≥32768  6.2%  |  176.2 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (260,000 games, 2.13 GB in 3.3 s)
+  games   261,000  moves   1880.8M  avg score   291640  max  655396  ≥2048  99.5%  ≥4096  98.0%  ≥8192  93.4%  ≥16384  67.4%  ≥32768  7.6%  |  168.1 games/s
+  games   262,000  moves   1890.7M  avg score   292416  max  629964  ≥2048  99.5%  ≥4096  98.2%  ≥8192  90.8%  ≥16384  67.6%  ≥32768  9.4%  |  172.3 games/s
+  games   263,000  moves   1900.4M  avg score   277804  max  629876  ≥2048  99.1%  ≥4096  96.1%  ≥8192  89.5%  ≥16384  64.0%  ≥32768  7.0%  |  175.5 games/s
+  games   264,000  moves   1910.1M  avg score   277301  max  629760  ≥2048  99.4%  ≥4096  97.9%  ≥8192  90.2%  ≥16384  63.8%  ≥32768  5.6%  |  179.3 games/s
+  games   265,000  moves   1920.3M  avg score   291752  max  629964  ≥2048  99.4%  ≥4096  97.9%  ≥8192  92.9%  ≥16384  67.9%  ≥32768  7.8%  |  168.4 games/s
+  games   266,000  moves   1930.1M  avg score   284344  max  627800  ≥2048  99.6%  ≥4096  97.2%  ≥8192  89.4%  ≥16384  66.9%  ≥32768  7.1%  |  173.8 games/s
+  games   267,000  moves   1940.0M  avg score   283442  max  650336  ≥2048  99.7%  ≥4096  97.3%  ≥8192  90.1%  ≥16384  64.6%  ≥32768  7.7%  |  168.1 games/s
+  games   268,000  moves   1950.0M  avg score   288175  max  627480  ≥2048  99.5%  ≥4096  97.5%  ≥8192  91.7%  ≥16384  67.6%  ≥32768  8.2%  |  168.9 games/s
+  games   269,000  moves   1959.9M  avg score   285405  max  627800  ≥2048  99.4%  ≥4096  97.3%  ≥8192  90.3%  ≥16384  65.6%  ≥32768  7.2%  |  172.7 games/s
+  games   270,000  moves   1970.1M  avg score   290445  max  662464  ≥2048  99.5%  ≥4096  96.8%  ≥8192  92.4%  ≥16384  68.0%  ≥32768  8.6%  |  168.3 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (270,000 games, 2.13 GB in 3.4 s)
+  games   271,000  moves   1980.2M  avg score   288934  max  629632  ≥2048  98.9%  ≥4096  96.5%  ≥8192  89.6%  ≥16384  69.3%  ≥32768  6.5%  |  160.1 games/s
+  games   272,000  moves   1990.2M  avg score   289043  max  632968  ≥2048  99.3%  ≥4096  98.0%  ≥8192  93.5%  ≥16384  67.4%  ≥32768  7.8%  |  169.6 games/s
+  games   273,000  moves   2000.2M  avg score   282114  max  630144  ≥2048  98.8%  ≥4096  96.4%  ≥8192  91.6%  ≥16384  65.2%  ≥32768  6.2%  |  170.0 games/s
+  games   274,000  moves   2010.2M  avg score   289117  max  628944  ≥2048  99.1%  ≥4096  97.3%  ≥8192  91.2%  ≥16384  66.5%  ≥32768  7.5%  |  173.1 games/s
+  games   275,000  moves   2020.3M  avg score   290247  max  626980  ≥2048  99.3%  ≥4096  97.5%  ≥8192  90.4%  ≥16384  67.6%  ≥32768  8.8%  |  170.0 games/s
+  games   276,000  moves   2030.3M  avg score   286619  max  629644  ≥2048  99.3%  ≥4096  96.9%  ≥8192  90.3%  ≥16384  66.4%  ≥32768  7.7%  |  170.6 games/s
+  games   277,000  moves   2040.4M  avg score   290153  max  665084  ≥2048  98.6%  ≥4096  96.7%  ≥8192  90.7%  ≥16384  67.8%  ≥32768  7.5%  |  170.0 games/s
+  games   278,000  moves   2050.3M  avg score   282333  max  619340  ≥2048  99.6%  ≥4096  97.6%  ≥8192  92.6%  ≥16384  66.3%  ≥32768  5.6%  |  175.2 games/s
+  games   279,000  moves   2060.3M  avg score   290507  max  630024  ≥2048  99.2%  ≥4096  98.0%  ≥8192  91.4%  ≥16384  66.9%  ≥32768  8.3%  |  172.8 games/s
+  games   280,000  moves   2070.5M  avg score   292115  max  629896  ≥2048  99.5%  ≥4096  97.7%  ≥8192  92.9%  ≥16384  68.6%  ≥32768  7.3%  |  167.3 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (280,000 games, 2.13 GB in 3.6 s)
+  games   281,000  moves   2080.6M  avg score   290690  max  629992  ≥2048  99.1%  ≥4096  96.9%  ≥8192  89.6%  ≥16384  67.5%  ≥32768  8.5%  |  165.9 games/s
+  games   282,000  moves   2090.6M  avg score   283714  max  630036  ≥2048  99.3%  ≥4096  97.5%  ≥8192  91.7%  ≥16384  64.5%  ≥32768  7.7%  |  169.0 games/s
+  games   283,000  moves   2100.6M  avg score   285757  max  623964  ≥2048  99.5%  ≥4096  98.2%  ≥8192  91.6%  ≥16384  67.0%  ≥32768  6.6%  |  170.5 games/s
+  games   284,000  moves   2110.5M  avg score   285823  max  628256  ≥2048  99.0%  ≥4096  97.6%  ≥8192  92.7%  ≥16384  67.0%  ≥32768  7.1%  |  171.4 games/s
+  games   285,000  moves   2120.4M  avg score   283249  max  629080  ≥2048  99.4%  ≥4096  98.1%  ≥8192  91.3%  ≥16384  63.7%  ≥32768  7.2%  |  175.0 games/s
+  games   286,000  moves   2130.6M  avg score   294983  max  621448  ≥2048  99.1%  ≥4096  97.0%  ≥8192  92.0%  ≥16384  68.2%  ≥32768  9.6%  |  165.8 games/s
+  games   287,000  moves   2140.9M  avg score   295437  max  722892  ≥2048  99.0%  ≥4096  97.4%  ≥8192  91.3%  ≥16384  68.8%  ≥32768 10.0%  |  164.9 games/s
+  games   288,000  moves   2151.4M  avg score   297797  max  630296  ≥2048  99.4%  ≥4096  98.0%  ≥8192  92.6%  ≥16384  69.7%  ≥32768  8.4%  |  166.2 games/s
+  games   289,000  moves   2161.8M  avg score   299268  max  623564  ≥2048  99.5%  ≥4096  97.0%  ≥8192  92.4%  ≥16384  71.0%  ≥32768  9.7%  |  162.4 games/s
+  games   290,000  moves   2172.1M  avg score   302060  max  630056  ≥2048  99.5%  ≥4096  97.7%  ≥8192  92.5%  ≥16384  71.0%  ≥32768  9.3%  |  164.0 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (290,000 games, 2.13 GB in 3.4 s)
+  games   291,000  moves   2182.6M  avg score   299427  max  627432  ≥2048  98.1%  ≥4096  96.1%  ≥8192  90.6%  ≥16384  70.2%  ≥32768  9.6%  |  153.4 games/s
+  games   292,000  moves   2193.2M  avg score   304832  max  631460  ≥2048  99.5%  ≥4096  97.9%  ≥8192  92.0%  ≥16384  71.4%  ≥32768 10.4%  |  160.8 games/s
+  games   293,000  moves   2203.5M  avg score   295384  max  682700  ≥2048  99.6%  ≥4096  98.1%  ≥8192  93.2%  ≥16384  68.5%  ≥32768  9.1%  |  166.1 games/s
+  games   294,000  moves   2213.6M  avg score   293224  max  631484  ≥2048  99.4%  ≥4096  98.6%  ≥8192  92.7%  ≥16384  69.6%  ≥32768  7.9%  |  168.2 games/s
+  games   295,000  moves   2224.2M  avg score   304765  max  652988  ≥2048  99.5%  ≥4096  98.0%  ≥8192  91.8%  ≥16384  72.4%  ≥32768  9.9%  |  159.8 games/s
+  games   296,000  moves   2234.3M  avg score   293263  max  696388  ≥2048  99.4%  ≥4096  98.0%  ≥8192  91.0%  ≥16384  67.9%  ≥32768  8.6%  |  167.0 games/s
+  games   297,000  moves   2244.6M  avg score   297155  max  731280  ≥2048  99.4%  ≥4096  98.4%  ≥8192  92.3%  ≥16384  69.2%  ≥32768  9.4%  |  165.4 games/s
+  games   298,000  moves   2254.7M  avg score   288043  max  631352  ≥2048  98.8%  ≥4096  96.7%  ≥8192  90.3%  ≥16384  67.1%  ≥32768  8.5%  |  169.3 games/s
+  games   299,000  moves   2264.9M  avg score   292140  max  629744  ≥2048  98.7%  ≥4096  96.2%  ≥8192  89.8%  ≥16384  68.0%  ≥32768  9.1%  |  167.6 games/s
+  games   300,000  moves   2275.3M  avg score   302081  max  629516  ≥2048  99.6%  ≥4096  97.5%  ≥8192  91.6%  ≥16384  70.5%  ≥32768 10.1%  |  166.2 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (300,000 games, 2.13 GB in 3.7 s)
+
+Training complete
+{
+  "games_played": 300000,
+  "checkpoint_path": "checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz",
+  "interrupted": false
+}
+Resuming from checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz at 300,000 games
+Training 8x6 n-tuple network (177,849,856 weights) to 400,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   301,000  moves   2286.5M  avg score   295172  max  629420  ≥2048  99.2%  ≥4096  98.0%  ≥8192  90.4%  ≥16384  67.8%  ≥32768  9.7%  |  143.4 games/s
+  games   302,000  moves   2296.7M  avg score   293766  max  631608  ≥2048  99.2%  ≥4096  97.1%  ≥8192  90.9%  ≥16384  69.2%  ≥32768  8.4%  |  166.3 games/s
+  games   303,000  moves   2307.0M  avg score   296771  max  629668  ≥2048  99.5%  ≥4096  98.3%  ≥8192  91.2%  ≥16384  68.4%  ≥32768  9.6%  |  168.9 games/s
+  games   304,000  moves   2317.4M  avg score   302857  max  627708  ≥2048  99.2%  ≥4096  97.3%  ≥8192  92.1%  ≥16384  69.7%  ≥32768 11.3%  |  160.6 games/s
+  games   305,000  moves   2327.7M  avg score   297253  max  630136  ≥2048  99.6%  ≥4096  97.8%  ≥8192  92.8%  ≥16384  69.2%  ≥32768  8.4%  |  163.1 games/s
+  games   306,000  moves   2338.0M  avg score   294208  max  629944  ≥2048  99.4%  ≥4096  97.1%  ≥8192  90.3%  ≥16384  68.7%  ≥32768  9.2%  |  167.4 games/s
+  games   307,000  moves   2348.0M  avg score   291366  max  629264  ≥2048  99.0%  ≥4096  97.0%  ≥8192  90.7%  ≥16384  68.0%  ≥32768  8.1%  |  172.9 games/s
+  games   308,000  moves   2358.2M  avg score   295637  max  627420  ≥2048  99.5%  ≥4096  97.6%  ≥8192  92.5%  ≥16384  69.7%  ≥32768  8.6%  |  168.0 games/s
+  games   309,000  moves   2368.7M  avg score   304756  max  629764  ≥2048  99.1%  ≥4096  97.6%  ≥8192  92.3%  ≥16384  70.7%  ≥32768 10.7%  |  162.7 games/s
+  games   310,000  moves   2379.3M  avg score   303928  max  629012  ≥2048  99.4%  ≥4096  98.2%  ≥8192  93.9%  ≥16384  70.7%  ≥32768  9.8%  |  163.4 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (310,000 games, 2.13 GB in 3.5 s)
+  games   311,000  moves   2389.7M  avg score   303154  max  628396  ≥2048  99.6%  ≥4096  97.6%  ≥8192  91.5%  ≥16384  68.9%  ≥32768 11.1%  |  155.5 games/s
+  games   312,000  moves   2400.1M  avg score   295305  max  654332  ≥2048  99.5%  ≥4096  97.6%  ≥8192  92.9%  ≥16384  68.0%  ≥32768  8.9%  |  164.0 games/s
+  games   313,000  moves   2410.5M  avg score   304967  max  629108  ≥2048  99.1%  ≥4096  97.1%  ≥8192  90.4%  ≥16384  70.8%  ≥32768 11.5%  |  162.4 games/s
+  games   314,000  moves   2421.0M  avg score   295432  max  629424  ≥2048  99.3%  ≥4096  98.0%  ≥8192  92.1%  ≥16384  66.6%  ≥32768  8.4%  |  163.7 games/s
+  games   315,000  moves   2431.5M  avg score   302850  max  712132  ≥2048  99.8%  ≥4096  98.1%  ≥8192  92.6%  ≥16384  69.8%  ≥32768 10.3%  |  162.0 games/s
+  games   316,000  moves   2441.8M  avg score   301056  max  629632  ≥2048  99.7%  ≥4096  98.1%  ≥8192  93.1%  ≥16384  70.4%  ≥32768  9.9%  |  164.9 games/s
+  games   317,000  moves   2452.0M  avg score   295084  max  629520  ≥2048  99.4%  ≥4096  97.7%  ≥8192  91.3%  ≥16384  67.7%  ≥32768 10.4%  |  165.1 games/s
+  games   318,000  moves   2462.4M  avg score   295983  max  625940  ≥2048  99.0%  ≥4096  97.3%  ≥8192  91.2%  ≥16384  68.7%  ≥32768  8.5%  |  166.5 games/s
+  games   319,000  moves   2472.6M  avg score   301814  max  630668  ≥2048  99.5%  ≥4096  98.2%  ≥8192  93.0%  ≥16384  70.1%  ≥32768  9.8%  |  166.0 games/s
+  games   320,000  moves   2482.9M  avg score   296756  max  628492  ≥2048  99.4%  ≥4096  97.5%  ≥8192  92.1%  ≥16384  67.4%  ≥32768  9.9%  |  166.3 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (320,000 games, 2.13 GB in 3.6 s)
+  games   321,000  moves   2493.4M  avg score   299800  max  629740  ≥2048  99.4%  ≥4096  96.9%  ≥8192  93.3%  ≥16384  70.4%  ≥32768  9.4%  |  156.2 games/s
+  games   322,000  moves   2503.8M  avg score   299935  max  629708  ≥2048  99.4%  ≥4096  97.1%  ≥8192  91.1%  ≥16384  68.7%  ≥32768 10.8%  |  163.4 games/s
+  games   323,000  moves   2514.1M  avg score   298206  max  629344  ≥2048  99.0%  ≥4096  96.5%  ≥8192  91.8%  ≥16384  69.9%  ≥32768  9.7%  |  161.0 games/s
+  games   324,000  moves   2524.7M  avg score   305376  max  628900  ≥2048  99.5%  ≥4096  98.2%  ≥8192  93.7%  ≥16384  73.2%  ≥32768  9.2%  |  161.0 games/s
+  games   325,000  moves   2535.1M  avg score   298554  max  629376  ≥2048  99.4%  ≥4096  97.8%  ≥8192  92.7%  ≥16384  69.7%  ≥32768  8.8%  |  163.6 games/s
+  games   326,000  moves   2545.6M  avg score   302073  max  628444  ≥2048  99.4%  ≥4096  98.3%  ≥8192  92.6%  ≥16384  70.1%  ≥32768  9.9%  |  157.6 games/s
+  games   327,000  moves   2556.1M  avg score   298659  max  629712  ≥2048  99.0%  ≥4096  97.5%  ≥8192  91.4%  ≥16384  67.8%  ≥32768  9.9%  |  162.8 games/s
+  games   328,000  moves   2566.6M  avg score   302986  max  694832  ≥2048  98.5%  ≥4096  96.7%  ≥8192  92.6%  ≥16384  69.6%  ≥32768  9.8%  |  158.2 games/s
+  games   329,000  moves   2577.0M  avg score   301830  max  629596  ≥2048  99.5%  ≥4096  98.2%  ≥8192  92.2%  ≥16384  69.6%  ≥32768 10.2%  |  164.8 games/s
+  games   330,000  moves   2587.3M  avg score   301974  max  651696  ≥2048  99.2%  ≥4096  97.8%  ≥8192  93.0%  ≥16384  71.1%  ≥32768  9.1%  |  164.9 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (330,000 games, 2.13 GB in 3.9 s)
+  games   331,000  moves   2598.0M  avg score   306944  max  630212  ≥2048  99.8%  ≥4096  98.0%  ≥8192  92.0%  ≥16384  71.0%  ≥32768 10.2%  |  154.3 games/s
+  games   332,000  moves   2608.6M  avg score   305756  max  629848  ≥2048  99.4%  ≥4096  98.6%  ≥8192  93.9%  ≥16384  70.4%  ≥32768  9.7%  |  158.4 games/s
+  games   333,000  moves   2619.4M  avg score   307845  max  673328  ≥2048  99.0%  ≥4096  97.1%  ≥8192  90.8%  ≥16384  72.4%  ≥32768 11.5%  |  158.0 games/s
+  games   334,000  moves   2630.1M  avg score   310063  max  651620  ≥2048  99.6%  ≥4096  98.5%  ≥8192  93.1%  ≥16384  72.8%  ≥32768  9.7%  |  159.3 games/s
+  games   335,000  moves   2640.5M  avg score   301548  max  653480  ≥2048  99.5%  ≥4096  97.6%  ≥8192  91.7%  ≥16384  68.9%  ≥32768 10.9%  |  162.1 games/s
+  games   336,000  moves   2651.1M  avg score   302322  max  630656  ≥2048  99.6%  ≥4096  98.5%  ≥8192  92.2%  ≥16384  71.0%  ≥32768  9.4%  |  160.2 games/s
+  games   337,000  moves   2661.8M  avg score   310462  max  674976  ≥2048  99.5%  ≥4096  97.7%  ≥8192  93.5%  ≥16384  72.8%  ≥32768 10.6%  |  157.7 games/s
+  games   338,000  moves   2672.3M  avg score   301655  max  697124  ≥2048  99.4%  ≥4096  98.0%  ≥8192  92.3%  ≥16384  68.8%  ≥32768 10.9%  |  163.0 games/s
+  games   339,000  moves   2683.0M  avg score   306149  max  629604  ≥2048  99.1%  ≥4096  97.7%  ≥8192  91.7%  ≥16384  71.2%  ≥32768 10.4%  |  159.1 games/s
+  games   340,000  moves   2693.6M  avg score   308487  max  630036  ≥2048  99.5%  ≥4096  97.9%  ≥8192  93.5%  ≥16384  73.3%  ≥32768 10.4%  |  160.1 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (340,000 games, 2.13 GB in 4.0 s)
+  games   341,000  moves   2704.2M  avg score   301466  max  626800  ≥2048  99.3%  ≥4096  97.8%  ≥8192  91.8%  ≥16384  69.5%  ≥32768 10.2%  |  152.8 games/s
+  games   342,000  moves   2714.6M  avg score   305833  max  630096  ≥2048  98.9%  ≥4096  96.8%  ≥8192  92.4%  ≥16384  71.8%  ≥32768 11.3%  |  162.0 games/s
+  games   343,000  moves   2725.3M  avg score   312748  max  662352  ≥2048  99.2%  ≥4096  98.2%  ≥8192  93.9%  ≥16384  71.0%  ≥32768 13.8%  |  157.3 games/s
+  games   344,000  moves   2736.2M  avg score   314954  max  629372  ≥2048  99.4%  ≥4096  98.1%  ≥8192  93.5%  ≥16384  73.4%  ≥32768 12.5%  |  157.3 games/s
+  games   345,000  moves   2746.8M  avg score   310052  max  632776  ≥2048  99.4%  ≥4096  97.7%  ≥8192  92.1%  ≥16384  71.4%  ≥32768 11.9%  |  159.2 games/s
+  games   346,000  moves   2757.4M  avg score   309979  max  629972  ≥2048  98.7%  ≥4096  97.0%  ≥8192  92.9%  ≥16384  73.0%  ≥32768 10.7%  |  160.8 games/s
+  games   347,000  moves   2768.0M  avg score   304816  max  629748  ≥2048  99.0%  ≥4096  96.9%  ≥8192  92.3%  ≥16384  72.0%  ≥32768 10.9%  |  163.5 games/s
+  games   348,000  moves   2778.8M  avg score   315541  max  630128  ≥2048  99.4%  ≥4096  98.5%  ≥8192  93.3%  ≥16384  72.9%  ≥32768 12.8%  |  159.4 games/s
+  games   349,000  moves   2789.5M  avg score   305545  max  628484  ≥2048  99.4%  ≥4096  97.5%  ≥8192  92.2%  ≥16384  71.1%  ≥32768 10.4%  |  159.4 games/s
+  games   350,000  moves   2800.2M  avg score   308988  max  693888  ≥2048  99.6%  ≥4096  97.9%  ≥8192  93.6%  ≥16384  73.9%  ≥32768  8.9%  |  157.3 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (350,000 games, 2.13 GB in 3.9 s)
+  games   351,000  moves   2810.9M  avg score   313295  max  629396  ≥2048  99.5%  ≥4096  98.6%  ≥8192  93.0%  ≥16384  71.7%  ≥32768 12.4%  |  150.5 games/s
+  games   352,000  moves   2821.4M  avg score   305176  max  628924  ≥2048  99.4%  ≥4096  97.8%  ≥8192  91.8%  ≥16384  70.6%  ≥32768 11.2%  |  155.7 games/s
+  games   353,000  moves   2831.7M  avg score   302140  max  629196  ≥2048  99.3%  ≥4096  97.3%  ≥8192  91.5%  ≥16384  69.1%  ≥32768 11.1%  |  165.0 games/s
+  games   354,000  moves   2842.5M  avg score   308135  max  629168  ≥2048  99.5%  ≥4096  97.2%  ≥8192  92.6%  ≥16384  71.9%  ≥32768 11.6%  |  158.3 games/s
+  games   355,000  moves   2853.0M  avg score   306404  max  630200  ≥2048  99.4%  ≥4096  98.0%  ≥8192  93.4%  ≥16384  73.8%  ≥32768  9.9%  |  161.6 games/s
+  games   356,000  moves   2863.8M  avg score   308461  max  630120  ≥2048  99.5%  ≥4096  98.3%  ≥8192  92.4%  ≥16384  72.8%  ≥32768 10.1%  |  159.1 games/s
+  games   357,000  moves   2874.5M  avg score   308286  max  628912  ≥2048  99.1%  ≥4096  96.0%  ≥8192  90.6%  ≥16384  70.9%  ≥32768 13.0%  |  159.0 games/s
+  games   358,000  moves   2885.0M  avg score   300291  max  679020  ≥2048  99.0%  ≥4096  97.5%  ≥8192  92.4%  ≥16384  70.1%  ≥32768  9.3%  |  161.0 games/s
+  games   359,000  moves   2895.7M  avg score   308973  max  629872  ≥2048  99.0%  ≥4096  97.0%  ≥8192  92.1%  ≥16384  70.5%  ≥32768 11.8%  |  159.2 games/s
+  games   360,000  moves   2906.4M  avg score   313606  max  629468  ≥2048  99.5%  ≥4096  97.9%  ≥8192  92.8%  ≥16384  73.0%  ≥32768 11.8%  |  159.6 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (360,000 games, 2.13 GB in 3.7 s)
+  games   361,000  moves   2917.0M  avg score   306793  max  629912  ≥2048  99.5%  ≥4096  97.5%  ≥8192  92.5%  ≥16384  70.6%  ≥32768 11.7%  |  153.2 games/s
+  games   362,000  moves   2927.7M  avg score   307608  max  674400  ≥2048  99.6%  ≥4096  97.9%  ≥8192  92.0%  ≥16384  71.5%  ≥32768  9.6%  |  158.8 games/s
+  games   363,000  moves   2938.2M  avg score   310448  max  631440  ≥2048  99.7%  ≥4096  98.2%  ≥8192  93.1%  ≥16384  70.1%  ≥32768 13.8%  |  158.9 games/s
+  games   364,000  moves   2949.1M  avg score   308266  max  627972  ≥2048  99.0%  ≥4096  97.8%  ≥8192  92.4%  ≥16384  72.2%  ≥32768 10.6%  |  157.0 games/s
+  games   365,000  moves   2960.0M  avg score   315134  max  628488  ≥2048  99.0%  ≥4096  98.4%  ≥8192  92.7%  ≥16384  72.9%  ≥32768 12.7%  |  154.4 games/s
+  games   366,000  moves   2970.7M  avg score   309835  max  732112  ≥2048  99.5%  ≥4096  98.1%  ≥8192  91.8%  ≥16384  70.0%  ≥32768 12.5%  |  160.3 games/s
+  games   367,000  moves   2981.6M  avg score   312753  max  629064  ≥2048  99.6%  ≥4096  97.7%  ≥8192  92.6%  ≥16384  72.1%  ≥32768 11.4%  |  153.1 games/s
+  games   368,000  moves   2992.2M  avg score   306856  max  629788  ≥2048  99.5%  ≥4096  98.0%  ≥8192  93.3%  ≥16384  70.5%  ≥32768 10.8%  |  160.8 games/s
+  games   369,000  moves   3003.1M  avg score   315637  max  721388  ≥2048  99.1%  ≥4096  98.0%  ≥8192  93.1%  ≥16384  73.4%  ≥32768 12.7%  |  155.4 games/s
+  games   370,000  moves   3013.9M  avg score   307624  max  716904  ≥2048  99.2%  ≥4096  97.6%  ≥8192  91.1%  ≥16384  69.9%  ≥32768 12.6%  |  158.5 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (370,000 games, 2.13 GB in 3.7 s)
+  games   371,000  moves   3024.8M  avg score   313769  max  628024  ≥2048  99.6%  ≥4096  98.2%  ≥8192  93.3%  ≥16384  72.1%  ≥32768 12.7%  |  148.4 games/s
+  games   372,000  moves   3035.4M  avg score   308007  max  628312  ≥2048  99.5%  ≥4096  97.3%  ≥8192  92.4%  ≥16384  71.6%  ≥32768 11.3%  |  160.4 games/s
+  games   373,000  moves   3045.9M  avg score   303906  max  652292  ≥2048  99.6%  ≥4096  98.5%  ≥8192  92.6%  ≥16384  72.2%  ≥32768  9.4%  |  159.8 games/s
+  games   374,000  moves   3057.0M  avg score   316931  max  650080  ≥2048  99.8%  ≥4096  98.6%  ≥8192  93.6%  ≥16384  73.8%  ≥32768 12.9%  |  155.5 games/s
+  games   375,000  moves   3067.4M  avg score   305497  max  670640  ≥2048  99.4%  ≥4096  96.9%  ≥8192  91.3%  ≥16384  71.2%  ≥32768 10.4%  |  160.2 games/s
+  games   376,000  moves   3078.4M  avg score   320014  max  711744  ≥2048  99.6%  ≥4096  97.9%  ≥8192  93.8%  ≥16384  73.7%  ≥32768 13.4%  |  154.4 games/s
+  games   377,000  moves   3089.1M  avg score   311808  max  629276  ≥2048  99.6%  ≥4096  97.9%  ≥8192  91.3%  ≥16384  72.3%  ≥32768 12.4%  |  157.5 games/s
+  games   378,000  moves   3099.9M  avg score   313595  max  627796  ≥2048  99.8%  ≥4096  98.8%  ≥8192  92.4%  ≥16384  73.5%  ≥32768 11.1%  |  156.5 games/s
+  games   379,000  moves   3110.6M  avg score   311311  max  629716  ≥2048  99.6%  ≥4096  98.6%  ≥8192  94.1%  ≥16384  72.9%  ≥32768 10.7%  |  158.1 games/s
+  games   380,000  moves   3121.2M  avg score   303997  max  629964  ≥2048  99.5%  ≥4096  97.6%  ≥8192  90.1%  ≥16384  67.5%  ≥32768 12.7%  |  162.2 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (380,000 games, 2.13 GB in 3.8 s)
+  games   381,000  moves   3132.1M  avg score   317749  max  629792  ≥2048  99.7%  ≥4096  98.9%  ≥8192  91.7%  ≥16384  73.1%  ≥32768 14.3%  |  145.7 games/s
+  games   382,000  moves   3143.0M  avg score   316494  max  676492  ≥2048  99.5%  ≥4096  97.7%  ≥8192  91.8%  ≥16384  73.9%  ≥32768 12.4%  |  155.2 games/s
+  games   383,000  moves   3153.8M  avg score   311089  max  630068  ≥2048  99.1%  ≥4096  97.5%  ≥8192  91.9%  ≥16384  70.8%  ≥32768 13.3%  |  157.3 games/s
+  games   384,000  moves   3164.6M  avg score   317365  max  673336  ≥2048  99.7%  ≥4096  97.6%  ≥8192  93.0%  ≥16384  73.7%  ≥32768 12.3%  |  158.7 games/s
+  games   385,000  moves   3175.4M  avg score   317608  max  629508  ≥2048  99.0%  ≥4096  97.5%  ≥8192  93.6%  ≥16384  74.4%  ≥32768 13.1%  |  158.4 games/s
+  games   386,000  moves   3186.4M  avg score   316040  max  629844  ≥2048  99.8%  ≥4096  97.7%  ≥8192  91.2%  ≥16384  73.2%  ≥32768 12.9%  |  154.5 games/s
+  games   387,000  moves   3197.2M  avg score   310632  max  629864  ≥2048  99.6%  ≥4096  98.0%  ≥8192  93.1%  ≥16384  72.5%  ≥32768 10.5%  |  157.1 games/s
+  games   388,000  moves   3208.1M  avg score   318879  max  675164  ≥2048  99.4%  ≥4096  97.4%  ≥8192  93.2%  ≥16384  74.5%  ≥32768 12.3%  |  154.4 games/s
+  games   389,000  moves   3219.1M  avg score   317003  max  629752  ≥2048  99.1%  ≥4096  98.2%  ≥8192  92.9%  ≥16384  72.4%  ≥32768 13.2%  |  155.3 games/s
+  games   390,000  moves   3229.6M  avg score   301766  max  630216  ≥2048  99.7%  ≥4096  98.1%  ≥8192  90.9%  ≥16384  68.9%  ≥32768 10.7%  |  161.1 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (390,000 games, 2.13 GB in 3.6 s)
+  games   391,000  moves   3240.3M  avg score   306092  max  662400  ≥2048  99.5%  ≥4096  98.5%  ≥8192  92.3%  ≥16384  70.9%  ≥32768 10.1%  |  152.2 games/s
+  games   392,000  moves   3251.2M  avg score   311600  max  629356  ≥2048  99.5%  ≥4096  98.0%  ≥8192  92.9%  ≥16384  71.6%  ≥32768 11.6%  |  153.9 games/s
+  games   393,000  moves   3262.2M  avg score   314686  max  629408  ≥2048  99.1%  ≥4096  97.5%  ≥8192  93.1%  ≥16384  74.4%  ≥32768 11.6%  |  156.1 games/s
+  games   394,000  moves   3273.2M  avg score   313844  max  658700  ≥2048  99.9%  ≥4096  98.5%  ≥8192  92.2%  ≥16384  71.1%  ≥32768 13.1%  |  154.5 games/s
+  games   395,000  moves   3284.0M  avg score   310652  max  629696  ≥2048  99.4%  ≥4096  98.4%  ≥8192  93.2%  ≥16384  71.6%  ≥32768 10.9%  |  157.4 games/s
+  games   396,000  moves   3295.0M  avg score   319633  max  629672  ≥2048  99.5%  ≥4096  97.9%  ≥8192  92.2%  ≥16384  74.7%  ≥32768 12.9%  |  155.5 games/s
+  games   397,000  moves   3305.7M  avg score   308604  max  629880  ≥2048  99.5%  ≥4096  97.5%  ≥8192  90.0%  ≥16384  70.5%  ≥32768 11.1%  |  159.2 games/s
+  games   398,000  moves   3316.7M  avg score   321315  max  720868  ≥2048  99.2%  ≥4096  98.0%  ≥8192  93.1%  ≥16384  74.7%  ≥32768 14.0%  |  154.4 games/s
+  games   399,000  moves   3327.8M  avg score   322407  max  628888  ≥2048  99.5%  ≥4096  98.0%  ≥8192  93.8%  ≥16384  74.6%  ≥32768 14.1%  |  153.7 games/s
+  games   400,000  moves   3338.5M  avg score   314432  max  629868  ≥2048  99.1%  ≥4096  97.4%  ≥8192  93.9%  ≥16384  71.7%  ≥32768 12.5%  |  157.3 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (400,000 games, 2.13 GB in 4.0 s)
+
+Training complete
+{
+  "games_played": 400000,
+  "checkpoint_path": "checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz",
+  "interrupted": false
+}
+Resuming from checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz at 400,000 games
+Training 8x6 n-tuple network (177,849,856 weights) to 500,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   401,000  moves   3350.2M  avg score   307962  max  720972  ≥2048  99.6%  ≥4096  98.0%  ≥8192  92.8%  ≥16384  69.4%  ≥32768 12.6%  |  136.8 games/s
+  games   402,000  moves   3361.0M  avg score   312541  max  629400  ≥2048  99.5%  ≥4096  98.0%  ≥8192  92.2%  ≥16384  71.4%  ≥32768 12.1%  |  157.3 games/s
+  games   403,000  moves   3371.9M  avg score   311656  max  629012  ≥2048  99.5%  ≥4096  97.5%  ≥8192  92.5%  ≥16384  71.3%  ≥32768 11.9%  |  155.6 games/s
+  games   404,000  moves   3382.5M  avg score   305916  max  629388  ≥2048  99.5%  ≥4096  98.2%  ≥8192  93.7%  ≥16384  69.1%  ≥32768 11.0%  |  161.2 games/s
+  games   405,000  moves   3393.4M  avg score   317116  max  629312  ≥2048  99.6%  ≥4096  97.6%  ≥8192  93.4%  ≥16384  72.4%  ≥32768 13.0%  |  156.6 games/s
+  games   406,000  moves   3404.3M  avg score   315587  max  629956  ≥2048  99.4%  ≥4096  97.0%  ≥8192  92.2%  ≥16384  71.4%  ≥32768 14.1%  |  157.2 games/s
+  games   407,000  moves   3415.4M  avg score   318893  max  629384  ≥2048  98.9%  ≥4096  97.8%  ≥8192  93.6%  ≥16384  74.7%  ≥32768 12.2%  |  152.4 games/s
+  games   408,000  moves   3426.5M  avg score   320742  max  649584  ≥2048  99.3%  ≥4096  97.9%  ≥8192  94.3%  ≥16384  75.7%  ≥32768 11.7%  |  151.4 games/s
+  games   409,000  moves   3437.3M  avg score   308781  max  627304  ≥2048  99.6%  ≥4096  98.5%  ≥8192  91.2%  ≥16384  70.6%  ≥32768 11.6%  |  156.6 games/s
+  games   410,000  moves   3448.2M  avg score   315665  max  697380  ≥2048  99.4%  ≥4096  98.1%  ≥8192  93.3%  ≥16384  73.8%  ≥32768 12.2%  |  155.1 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (410,000 games, 2.13 GB in 3.8 s)
+  games   411,000  moves   3459.2M  avg score   321236  max  629920  ≥2048  99.2%  ≥4096  98.1%  ≥8192  93.3%  ≥16384  73.5%  ≥32768 14.5%  |  145.7 games/s
+  games   412,000  moves   3470.1M  avg score   315452  max  722988  ≥2048  99.1%  ≥4096  97.1%  ≥8192  93.2%  ≥16384  72.6%  ≥32768 12.8%  |  157.1 games/s
+  games   413,000  moves   3481.2M  avg score   316761  max  629504  ≥2048  99.4%  ≥4096  97.9%  ≥8192  93.1%  ≥16384  73.5%  ≥32768 12.0%  |  153.6 games/s
+  games   414,000  moves   3492.0M  avg score   316699  max  694392  ≥2048  99.4%  ≥4096  97.9%  ≥8192  92.2%  ≥16384  72.8%  ≥32768 12.4%  |  154.3 games/s
+  games   415,000  moves   3503.1M  avg score   321778  max  629136  ≥2048  99.9%  ≥4096  98.7%  ≥8192  94.0%  ≥16384  75.1%  ≥32768 11.2%  |  152.8 games/s
+  games   416,000  moves   3514.1M  avg score   318640  max  675240  ≥2048  99.4%  ≥4096  98.5%  ≥8192  93.8%  ≥16384  74.0%  ≥32768 13.0%  |  154.2 games/s
+  games   417,000  moves   3524.9M  avg score   315839  max  629224  ≥2048  99.4%  ≥4096  97.9%  ≥8192  93.6%  ≥16384  74.1%  ≥32768 12.5%  |  157.5 games/s
+  games   418,000  moves   3535.9M  avg score   318856  max  630136  ≥2048  99.7%  ≥4096  98.1%  ≥8192  91.8%  ≥16384  74.4%  ≥32768 12.9%  |  153.7 games/s
+  games   419,000  moves   3546.7M  avg score   311591  max  630040  ≥2048  99.6%  ≥4096  98.3%  ≥8192  93.4%  ≥16384  71.1%  ≥32768 11.3%  |  155.0 games/s
+  games   420,000  moves   3557.6M  avg score   312401  max  626988  ≥2048  98.9%  ≥4096  97.7%  ≥8192  91.7%  ≥16384  71.8%  ≥32768 11.7%  |  155.0 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (420,000 games, 2.13 GB in 4.0 s)
+  games   421,000  moves   3568.7M  avg score   319915  max  629636  ≥2048  99.8%  ≥4096  98.0%  ≥8192  93.4%  ≥16384  73.5%  ≥32768 13.7%  |  145.2 games/s
+  games   422,000  moves   3579.6M  avg score   313130  max  628664  ≥2048  99.6%  ≥4096  98.1%  ≥8192  93.6%  ≥16384  74.2%  ≥32768  9.9%  |  156.2 games/s
+  games   423,000  moves   3590.6M  avg score   323503  max  628320  ≥2048  99.2%  ≥4096  97.6%  ≥8192  93.1%  ≥16384  73.4%  ≥32768 14.4%  |  153.0 games/s
+  games   424,000  moves   3601.7M  avg score   319891  max  629668  ≥2048  99.6%  ≥4096  98.5%  ≥8192  92.5%  ≥16384  74.1%  ≥32768 13.1%  |  153.7 games/s
+  games   425,000  moves   3612.8M  avg score   323581  max  675616  ≥2048  99.9%  ≥4096  97.9%  ≥8192  92.7%  ≥16384  73.7%  ≥32768 14.8%  |  152.4 games/s
+  games   426,000  moves   3623.7M  avg score   316758  max  658344  ≥2048  99.5%  ≥4096  98.3%  ≥8192  93.6%  ≥16384  72.2%  ≥32768 12.6%  |  155.8 games/s
+  games   427,000  moves   3634.5M  avg score   314952  max  712768  ≥2048  99.2%  ≥4096  97.6%  ≥8192  93.2%  ≥16384  72.2%  ≥32768 12.2%  |  155.6 games/s
+  games   428,000  moves   3645.3M  avg score   317798  max  630080  ≥2048  99.2%  ≥4096  98.1%  ≥8192  91.8%  ≥16384  72.0%  ≥32768 13.6%  |  156.2 games/s
+  games   429,000  moves   3656.3M  avg score   316979  max  628184  ≥2048  98.8%  ≥4096  97.6%  ≥8192  93.3%  ≥16384  72.6%  ≥32768 13.5%  |  153.5 games/s
+  games   430,000  moves   3667.4M  avg score   324178  max  630056  ≥2048  99.5%  ≥4096  97.7%  ≥8192  92.6%  ≥16384  72.6%  ≥32768 15.3%  |  152.0 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (430,000 games, 2.13 GB in 3.8 s)
+  games   431,000  moves   3678.3M  avg score   310895  max  653840  ≥2048  99.5%  ≥4096  98.1%  ≥8192  92.7%  ≥16384  71.0%  ≥32768 11.3%  |  149.9 games/s
+  games   432,000  moves   3689.6M  avg score   324830  max  629832  ≥2048  99.8%  ≥4096  98.5%  ≥8192  94.1%  ≥16384  74.8%  ≥32768 13.3%  |  147.4 games/s
+  games   433,000  moves   3700.5M  avg score   315855  max  628988  ≥2048  99.2%  ≥4096  97.3%  ≥8192  92.5%  ≥16384  73.4%  ≥32768 12.3%  |  151.9 games/s
+  games   434,000  moves   3711.4M  avg score   319342  max  629000  ≥2048  99.5%  ≥4096  97.7%  ≥8192  92.4%  ≥16384  73.2%  ≥32768 12.8%  |  152.0 games/s
+  games   435,000  moves   3722.4M  avg score   316964  max  630332  ≥2048  99.5%  ≥4096  98.2%  ≥8192  92.7%  ≥16384  74.0%  ≥32768 12.5%  |  152.1 games/s
+  games   436,000  moves   3733.4M  avg score   319150  max  630184  ≥2048  99.3%  ≥4096  97.8%  ≥8192  92.7%  ≥16384  74.5%  ≥32768 12.6%  |  153.1 games/s
+  games   437,000  moves   3744.5M  avg score   323931  max  628492  ≥2048  99.1%  ≥4096  97.2%  ≥8192  91.4%  ≥16384  72.9%  ≥32768 15.9%  |  151.8 games/s
+  games   438,000  moves   3755.7M  avg score   319008  max  674728  ≥2048  99.7%  ≥4096  98.5%  ≥8192  94.6%  ≥16384  74.1%  ≥32768 11.8%  |  150.3 games/s
+  games   439,000  moves   3766.4M  avg score   313596  max  628312  ≥2048  99.5%  ≥4096  98.5%  ≥8192  91.4%  ≥16384  71.8%  ≥32768 12.3%  |  157.4 games/s
+  games   440,000  moves   3777.5M  avg score   320396  max  628968  ≥2048  99.6%  ≥4096  98.2%  ≥8192  92.9%  ≥16384  75.3%  ≥32768 12.9%  |  152.0 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (440,000 games, 2.13 GB in 3.9 s)
+  games   441,000  moves   3788.5M  avg score   319377  max  695276  ≥2048  99.5%  ≥4096  97.6%  ≥8192  93.4%  ≥16384  74.7%  ≥32768 12.2%  |  146.6 games/s
+  games   442,000  moves   3799.7M  avg score   328746  max  629700  ≥2048  99.9%  ≥4096  99.0%  ≥8192  94.6%  ≥16384  75.5%  ≥32768 14.7%  |  150.3 games/s
+  games   443,000  moves   3810.5M  avg score   311662  max  628924  ≥2048  99.6%  ≥4096  98.1%  ≥8192  92.6%  ≥16384  71.6%  ≥32768 12.1%  |  157.8 games/s
+  games   444,000  moves   3821.6M  avg score   321880  max  628212  ≥2048  99.9%  ≥4096  98.1%  ≥8192  93.8%  ≥16384  73.8%  ≥32768 14.7%  |  151.7 games/s
+  games   445,000  moves   3832.9M  avg score   323237  max  629968  ≥2048  99.5%  ≥4096  97.5%  ≥8192  95.4%  ≥16384  75.9%  ≥32768 12.7%  |  151.6 games/s
+  games   446,000  moves   3843.8M  avg score   316891  max  685692  ≥2048  98.6%  ≥4096  97.8%  ≥8192  93.1%  ≥16384  73.2%  ≥32768 11.8%  |  156.0 games/s
+  games   447,000  moves   3854.6M  avg score   316410  max  646752  ≥2048  99.4%  ≥4096  98.2%  ≥8192  93.4%  ≥16384  71.6%  ≥32768 13.4%  |  155.6 games/s
+  games   448,000  moves   3865.6M  avg score   325799  max  716504  ≥2048  99.0%  ≥4096  97.9%  ≥8192  91.9%  ≥16384  75.4%  ≥32768 15.2%  |  151.3 games/s
+  games   449,000  moves   3876.8M  avg score   325152  max  630100  ≥2048  99.3%  ≥4096  97.5%  ≥8192  92.4%  ≥16384  74.3%  ≥32768 14.6%  |  151.0 games/s
+  games   450,000  moves   3887.6M  avg score   315425  max  718084  ≥2048  99.6%  ≥4096  96.9%  ≥8192  91.7%  ≥16384  71.2%  ≥32768 13.1%  |  155.8 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (450,000 games, 2.13 GB in 3.9 s)
+  games   451,000  moves   3898.7M  avg score   320425  max  722024  ≥2048  99.5%  ≥4096  98.4%  ≥8192  93.4%  ≥16384  73.4%  ≥32768 13.7%  |  146.0 games/s
+  games   452,000  moves   3909.7M  avg score   323145  max  631852  ≥2048  99.1%  ≥4096  97.9%  ≥8192  94.0%  ≥16384  73.0%  ≥32768 14.1%  |  153.0 games/s
+  games   453,000  moves   3920.8M  avg score   321311  max  712112  ≥2048  99.0%  ≥4096  97.8%  ≥8192  92.2%  ≥16384  72.6%  ≥32768 14.2%  |  152.6 games/s
+  games   454,000  moves   3931.8M  avg score   316579  max  666572  ≥2048  99.4%  ≥4096  98.3%  ≥8192  93.2%  ≥16384  72.5%  ≥32768 13.1%  |  152.5 games/s
+  games   455,000  moves   3943.0M  avg score   328061  max  629468  ≥2048  99.7%  ≥4096  98.9%  ≥8192  93.9%  ≥16384  76.4%  ≥32768 14.2%  |  149.6 games/s
+  games   456,000  moves   3954.7M  avg score   336592  max  715996  ≥2048  99.8%  ≥4096  98.7%  ≥8192  95.0%  ≥16384  77.1%  ≥32768 16.2%  |  145.8 games/s
+  games   457,000  moves   3965.8M  avg score   320028  max  766472  ≥2048  99.3%  ≥4096  98.0%  ≥8192  92.3%  ≥16384  72.9%  ≥32768 13.6%  |  147.1 games/s
+  games   458,000  moves   3977.0M  avg score   326715  max  717612  ≥2048  99.6%  ≥4096  97.7%  ≥8192  93.9%  ≥16384  74.1%  ≥32768 15.4%  |  151.4 games/s
+  games   459,000  moves   3988.2M  avg score   321297  max  629200  ≥2048  99.4%  ≥4096  97.9%  ≥8192  93.5%  ≥16384  74.5%  ≥32768 11.6%  |  152.4 games/s
+  games   460,000  moves   3999.4M  avg score   323406  max  694692  ≥2048  99.8%  ≥4096  98.6%  ≥8192  92.8%  ≥16384  73.5%  ≥32768 14.3%  |  151.1 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (460,000 games, 2.13 GB in 3.7 s)
+  games   461,000  moves   4010.5M  avg score   321512  max  629688  ≥2048  99.8%  ≥4096  98.0%  ≥8192  93.6%  ≥16384  72.1%  ≥32768 14.1%  |  146.2 games/s
+  games   462,000  moves   4021.8M  avg score   326285  max  629684  ≥2048  99.9%  ≥4096  98.3%  ≥8192  93.7%  ≥16384  74.3%  ≥32768 13.4%  |  148.9 games/s
+  games   463,000  moves   4033.0M  avg score   323792  max  718152  ≥2048  99.3%  ≥4096  98.0%  ≥8192  94.4%  ≥16384  76.2%  ≥32768 13.3%  |  151.3 games/s
+  games   464,000  moves   4043.9M  avg score   316733  max  631484  ≥2048  99.0%  ≥4096  97.2%  ≥8192  92.4%  ≥16384  71.9%  ≥32768 12.9%  |  153.3 games/s
+  games   465,000  moves   4055.3M  avg score   329751  max  629648  ≥2048  99.8%  ≥4096  98.4%  ≥8192  94.7%  ≥16384  75.9%  ≥32768 14.0%  |  149.6 games/s
+  games   466,000  moves   4066.6M  avg score   323455  max  629704  ≥2048  99.1%  ≥4096  98.2%  ≥8192  92.4%  ≥16384  74.4%  ≥32768 14.5%  |  147.8 games/s
+  games   467,000  moves   4077.7M  avg score   324726  max  629212  ≥2048  99.6%  ≥4096  99.1%  ≥8192  95.6%  ≥16384  75.5%  ≥32768 12.4%  |  149.5 games/s
+  games   468,000  moves   4089.1M  avg score   333356  max  629468  ≥2048  99.9%  ≥4096  98.9%  ≥8192  95.3%  ≥16384  78.0%  ≥32768 14.2%  |  145.6 games/s
+  games   469,000  moves   4100.4M  avg score   330845  max  629632  ≥2048  99.8%  ≥4096  98.2%  ≥8192  93.9%  ≥16384  76.9%  ≥32768 14.9%  |  140.3 games/s
+  games   470,000  moves   4112.0M  avg score   339020  max  628368  ≥2048  99.4%  ≥4096  98.2%  ≥8192  95.2%  ≥16384  78.9%  ≥32768 14.8%  |  143.4 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (470,000 games, 2.13 GB in 5.9 s)
+  games   471,000  moves   4123.1M  avg score   323070  max  627748  ≥2048  99.7%  ≥4096  98.0%  ≥8192  93.7%  ≥16384  74.6%  ≥32768 12.8%  |  144.9 games/s
+  games   472,000  moves   4134.0M  avg score   317566  max  692420  ≥2048  98.6%  ≥4096  97.4%  ≥8192  92.3%  ≥16384  72.4%  ≥32768 13.1%  |  149.4 games/s
+  games   473,000  moves   4145.4M  avg score   334014  max  672672  ≥2048  99.4%  ≥4096  97.7%  ≥8192  94.1%  ≥16384  77.4%  ≥32768 15.4%  |  141.6 games/s
+  games   474,000  moves   4156.6M  avg score   327242  max  627708  ≥2048  99.5%  ≥4096  98.0%  ≥8192  94.2%  ≥16384  74.0%  ≥32768 15.0%  |  148.1 games/s
+  games   475,000  moves   4167.9M  avg score   326509  max  697908  ≥2048  99.6%  ≥4096  97.9%  ≥8192  93.5%  ≥16384  76.4%  ≥32768 13.3%  |  146.5 games/s
+  games   476,000  moves   4179.0M  avg score   318436  max  651840  ≥2048  99.8%  ≥4096  98.1%  ≥8192  92.6%  ≥16384  75.6%  ≥32768 11.1%  |  150.4 games/s
+  games   477,000  moves   4190.2M  avg score   324787  max  629672  ≥2048  99.2%  ≥4096  97.5%  ≥8192  92.1%  ≥16384  74.1%  ≥32768 14.3%  |  147.9 games/s
+  games   478,000  moves   4201.4M  avg score   331359  max  625996  ≥2048  99.6%  ≥4096  98.0%  ≥8192  92.6%  ≥16384  74.5%  ≥32768 16.8%  |  146.8 games/s
+  games   479,000  moves   4212.6M  avg score   324130  max  627508  ≥2048  99.6%  ≥4096  98.4%  ≥8192  94.8%  ≥16384  75.9%  ≥32768 12.1%  |  147.5 games/s
+  games   480,000  moves   4224.1M  avg score   330003  max  629352  ≥2048  99.3%  ≥4096  97.5%  ≥8192  94.0%  ≥16384  76.0%  ≥32768 14.5%  |  141.7 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (480,000 games, 2.13 GB in 5.0 s)
+  games   481,000  moves   4235.5M  avg score   328928  max  629432  ≥2048  99.3%  ≥4096  98.2%  ≥8192  93.7%  ≥16384  75.6%  ≥32768 14.7%  |  138.6 games/s
+  games   482,000  moves   4246.6M  avg score   320955  max  697976  ≥2048  99.4%  ≥4096  98.5%  ≥8192  94.5%  ≥16384  75.8%  ≥32768 12.0%  |  147.6 games/s
+  games   483,000  moves   4257.7M  avg score   327248  max  694988  ≥2048  99.1%  ≥4096  97.2%  ≥8192  95.3%  ≥16384  77.1%  ≥32768 12.9%  |  148.4 games/s
+  games   484,000  moves   4268.8M  avg score   322935  max  629364  ≥2048  99.3%  ≥4096  97.7%  ≥8192  93.0%  ≥16384  74.7%  ≥32768 13.1%  |  145.3 games/s
+  games   485,000  moves   4280.1M  avg score   331724  max  629600  ≥2048  99.5%  ≥4096  98.5%  ≥8192  94.3%  ≥16384  76.9%  ≥32768 14.1%  |  140.4 games/s
+  games   486,000  moves   4291.4M  avg score   329657  max  675112  ≥2048  99.6%  ≥4096  99.0%  ≥8192  93.9%  ≥16384  74.0%  ≥32768 15.2%  |  140.5 games/s
+  games   487,000  moves   4302.6M  avg score   324200  max  633936  ≥2048  99.6%  ≥4096  97.7%  ≥8192  93.3%  ≥16384  75.5%  ≥32768 13.3%  |  142.1 games/s
+  games   488,000  moves   4313.8M  avg score   327350  max  629652  ≥2048  99.1%  ≥4096  97.6%  ≥8192  93.3%  ≥16384  75.5%  ≥32768 14.0%  |  138.9 games/s
+  games   489,000  moves   4325.2M  avg score   332220  max  732148  ≥2048  99.2%  ≥4096  97.8%  ≥8192  93.8%  ≥16384  75.8%  ≥32768 15.8%  |  141.7 games/s
+  games   490,000  moves   4336.4M  avg score   327155  max  628636  ≥2048  99.2%  ≥4096  97.5%  ≥8192  93.4%  ≥16384  74.7%  ≥32768 14.3%  |  145.9 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (490,000 games, 2.13 GB in 5.8 s)
+  games   491,000  moves   4347.4M  avg score   321984  max  630200  ≥2048  99.5%  ≥4096  98.6%  ≥8192  93.3%  ≥16384  73.0%  ≥32768 14.1%  |  149.2 games/s
+  games   492,000  moves   4358.4M  avg score   323606  max  629932  ≥2048  99.6%  ≥4096  98.1%  ≥8192  94.4%  ≥16384  74.7%  ≥32768 12.6%  |  148.0 games/s
+  games   493,000  moves   4369.7M  avg score   327011  max  629960  ≥2048  99.4%  ≥4096  98.2%  ≥8192  93.4%  ≥16384  75.5%  ≥32768 14.1%  |  146.9 games/s
+  games   494,000  moves   4381.1M  avg score   329246  max  631244  ≥2048  99.5%  ≥4096  97.2%  ≥8192  92.1%  ≥16384  76.5%  ≥32768 15.5%  |  141.7 games/s
+  games   495,000  moves   4392.2M  avg score   322989  max  626048  ≥2048  99.4%  ≥4096  97.7%  ≥8192  93.0%  ≥16384  73.2%  ≥32768 14.4%  |  145.9 games/s
+  games   496,000  moves   4403.4M  avg score   324774  max  629756  ≥2048  99.6%  ≥4096  98.5%  ≥8192  94.7%  ≥16384  74.4%  ≥32768 14.6%  |  137.4 games/s
+  games   497,000  moves   4414.8M  avg score   324480  max  629280  ≥2048  99.2%  ≥4096  97.9%  ≥8192  93.2%  ≥16384  74.1%  ≥32768 13.6%  |  143.5 games/s
+  games   498,000  moves   4426.0M  avg score   323749  max  627216  ≥2048  99.3%  ≥4096  98.5%  ≥8192  93.9%  ≥16384  74.0%  ≥32768 13.9%  |  146.2 games/s
+  games   499,000  moves   4437.6M  avg score   336681  max  629964  ≥2048  99.5%  ≥4096  98.7%  ≥8192  93.9%  ≥16384  76.3%  ≥32768 16.0%  |  141.0 games/s
+  games   500,000  moves   4448.8M  avg score   326041  max  627748  ≥2048  99.4%  ≥4096  98.6%  ≥8192  93.1%  ≥16384  75.3%  ≥32768 15.0%  |  145.1 games/s
+  saved checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz (500,000 games, 2.13 GB in 4.6 s)
+
+Training complete
+{
+  "games_played": 500000,
+  "checkpoint_path": "checkpoints/ntuple/methods-8x6-scratch-stall-small-nine-32/latest.npz",
+  "interrupted": false
+}
