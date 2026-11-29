@@ -19,28 +19,26 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from deep_2048.agents.ntuple import NTupleNetwork
-from deep_2048.agents.ntuple.network import CoherenceTraces, load_traces
+from deep_2048.agents.ntuple.network import SCALE_WEIGHTS, CoherenceTraces, load_traces
 
 
 def add_stage(network: NTupleNetwork, stage_tile: int) -> NTupleNetwork:
     """Return the network with a second stage from stage_tile, copied from its single stage."""
     if network.stage_tile is not None:
         raise ValueError(f"The network already has a second stage from {network.stage_tile}")
-    tables = sum(16 ** len(t) for t in network.tuples)
+    tables = _stage_block(network)
     weights = np.concatenate([network.weights[:tables], network.weights[:tables], network.weights[tables:]])
-    return NTupleNetwork(
-        network.tuples,
-        weights,
-        downgrade_tile=network.downgrade_tile,
-        scale_feature=network.scale_feature,
-        scale_when_downgraded=network.scale_when_downgraded,
-        stage_tile=stage_tile,
-    )
+    return NTupleNetwork(network.tuples, weights, **network.features | {"stage_tile": stage_tile})
+
+
+def _stage_block(network: NTupleNetwork) -> int:
+    """How many weights a stage owns: every table, the small-tile ones included (only the count term is shared)."""
+    return network.weights.size - (SCALE_WEIGHTS if network.scale_feature else 0)
 
 
 def add_stage_to_traces(traces: CoherenceTraces, network: NTupleNetwork) -> CoherenceTraces:
     """Return the temporal coherence sums laid out for the network with a second stage, copied from the first."""
-    tables = sum(16 ** len(t) for t in network.tuples)
+    tables = _stage_block(network)
     return CoherenceTraces.from_arrays(*(np.concatenate([sums[:tables], sums[:tables], sums[tables:]]) for sums in (traces.errors, traces.abs_errors)))
 
 

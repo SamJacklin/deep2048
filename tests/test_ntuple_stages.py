@@ -54,3 +54,13 @@ def test_a_move_into_the_next_stage_is_valued_in_the_current_one() -> None:
     assert bb.max_exponent(afterstate) == 8
     assert evaluate(network.weights, network.layout, afterstate, state) == 0.0  # read in the 128 board's stage
     assert evaluate(network.weights, network.layout, afterstate, afterstate) == len(SMALL_TUPLES) * bb.NUM_SYMMETRIES
+
+
+def test_an_added_stage_copies_the_small_tile_tables_too() -> None:
+    single = NTupleNetwork(SMALL_TUPLES, downgrade_tile=1024, small_tables=True, small_shapes=(((0, 1, 2, 4), 64),))
+    single.weights[:] = np.random.default_rng(0).normal(size=single.weights.size)
+    staged = add_stage(single, 256)
+    assert staged.weights.size == 2 * single.weights.size and staged.small_shapes == single.small_shapes
+    for board in random_boards(200, seed=1):
+        packed = bb.from_array(board)
+        assert staged.value(packed) == single.value(packed)
