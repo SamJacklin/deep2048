@@ -110,6 +110,12 @@ class TupleLayout(NamedTuple):
         scale_by_state: bool = False,
         downgrade_repeat: bool = False,
         small_tables: bool = False,
+        small_overflow: int = 0,
+        small_limit_tile: int = 128,
+        small_contexts: int = 1,
+        small_ninth: bool = False,
+        small_overflow_rate: float = 1.0,
+        small_shapes: tuple[tuple[tuple[int, ...], int], ...] = (),
     ) -> "TupleLayout":
         max_runs = max(len(t) for t in tuples)
         offsets = np.zeros(len(tuples), dtype=np.int64)
@@ -131,7 +137,33 @@ class TupleLayout(NamedTuple):
 
         # The small-tile tables follow the tuples'. A second stage is a second copy of every table, theirs included
         small_offset = table_start if small_tables else -1
-        table_start += SMALL_TABLES * AREA_WEIGHTS if small_tables else 0
+        if small_overflow not in (0, 1, 2) or (small_overflow and not small_tables):
+            raise ValueError(f"small_overflow is 0, 1 or 2 and needs small_tables, not {small_overflow}")
+        small_limit = small_limit_tile.bit_length() - 1
+        changed = small_limit != 7 or small_contexts != 1 or small_ninth
+        if small_limit_tile not in (128, 256, 512) or not 1 <= small_contexts <= 8 or (changed and not small_tables):
+            raise ValueError("small_limit_tile is 128, 256 or 512 and small_contexts 1 to 8, and they and small_ninth need small_tables")
+        if small_overflow and changed:
+            raise ValueError("small_overflow can't be combined with small_limit_tile, small_contexts or small_ninth")
+        if small_overflow_rate != 1.0 and not small_overflow:
+            raise ValueError("small_overflow_rate needs small_overflow")
+        shape_cells, shape_sizes, shape_limits, shape_offsets = _NO_CELLS, _NO_SHAPES, _NO_SHAPES, _NO_SHAPES
+        if small_shapes:
+            if not small_tables:
+                raise ValueError("small_shapes needs small_tables")
+            for cells, tile in small_shapes:
+                if not 2 <= len(cells) == len(set(cells)) <= 12 or not all(0 <= c < bb.NUM_CELLS for c in cells) or tile not in (4, 8, 16, 32, 64, 128, 256, 512):
+                    raise ValueError(f"A small-tile shape is 2 to 12 different cells and a largest tile from 4 to 512, not {cells}@{tile}")
+            shape_cells = np.zeros((len(small_shapes), max(len(cells) for cells, _ in small_shapes)), dtype=np.int64)
+            for t, (cells, _) in enumerate(small_shapes):
+                shape_cells[t, : len(cells)] = cells
+            shape_sizes = np.array([len(cells) for cells, _ in small_shapes], dtype=np.int64)
+            shape_limits = np.array([tile.bit_length() - 1 for _, tile in small_shapes], dtype=np.int64)
+            weights = (shape_limits + 1) ** shape_sizes
+            # the shapes' tables follow the strips' and the 9-cell table
+            shape_offsets = small_weights(small_overflow, small_limit, small_contexts, small_ninth) + np.cumsum(weights) - weights
+            table_start += int(weights.sum())
+        table_start += small_weights(small_overflow, small_limit, small_contexts, small_ninth) if small_tables else 0
         stage_size = table_start if stage_tile is not None else 0
         table_start += stage_size
         sharing = None
@@ -162,6 +194,15 @@ class TupleLayout(NamedTuple):
                 scale_by_state=scale_by_state,
                 downgrade_repeat=downgrade_repeat,
                 small_offset=small_offset,
+                small_overflow=small_overflow,
+                small_limit=small_limit,
+                small_contexts=small_contexts,
+                small_ninth=small_ninth,
+                small_overflow_rate=small_overflow_rate,
+                shape_cells=shape_cells,
+                shape_sizes=shape_sizes,
+                shape_limits=shape_limits,
+                shape_offsets=shape_offsets,
             )
         return cls(
             offsets=offsets,
@@ -172,6 +213,11 @@ class TupleLayout(NamedTuple):
             n_weights=n_weights,
             sharing=sharing,
         )
+
+
+# A layout without small-tile shapes
+_NO_CELLS = np.zeros((0, 1), dtype=np.int64)
+_NO_SHAPES = np.zeros(0, dtype=np.int64)
 
 
 class ScaleSharing(NamedTuple):
@@ -222,6 +268,24 @@ class ScaleSharing(NamedTuple):
     # qualify. A 6-cell tuple sees only part of the half of the board where the small tiles are worked. Each stage has
     # its own copy, at the same place within the stage.
     small_offset: int = -1
+    # How many of a strip's 8 cells may hold a tile above 128 and still be read (0, 1 or 2): see small_index()
+    small_overflow: int = 0
+    # The largest tile a strip's cell may hold and still be read exactly, as an exponent (7, 8 or 9: 128, 256 or 512)
+    small_limit: int = 7
+    # Above 1, each strip table has this many copies, chosen by the smallest tile of the board's chain (the largest
+    # tile, half of it, and so on while present): 128 or less, 256, 512, ... with the last copy taking everything larger
+    small_contexts: int = 1
+    # A third table of 9 cells holding nothing above 128: the top two rows and the first cell of the third
+    small_ninth: bool = False
+    # The step of the entries small_overflow adds (strips holding a large tile), as a share of the other weights' rate
+    small_overflow_rate: float = 1.0
+    # More small-tile tables, each over any cells: shape t reads cells shape_cells[t, :shape_sizes[t]] of each symmetry
+    # exactly when none holds a tile above 2**shape_limits[t], in base shape_limits[t] + 1 from its first cell, in a
+    # table shape_offsets[t] weights past small_offset
+    shape_cells: np.ndarray = _NO_CELLS
+    shape_sizes: np.ndarray = _NO_SHAPES
+    shape_limits: np.ndarray = _NO_SHAPES
+    shape_offsets: np.ndarray = _NO_SHAPES
 
 
 @njit
@@ -394,6 +458,11 @@ class AreaLayout(NamedTuple):
     area2_offset: int = -1
 
 
+def parse_shapes(text: str) -> tuple[tuple[tuple[int, ...], int], ...]:
+    """Small-tile shapes from text such as "0-1-2-3-4-5-6-7-9@128,0-1-2-4-5-6-8-9@64": cells, then the largest tile read."""
+    return tuple((tuple(int(c) for c in cells.split("-")), int(tile)) for cells, tile in (shape.split("@") for shape in text.split(",") if shape))
+
+
 def with_repeated_halving(layout: "TupleLayout | AreaLayout") -> "TupleLayout | AreaLayout":
     """The layout with downgrade_repeat on, to play a network or finisher trained without it: the tables are the same."""
     if isinstance(layout, AreaLayout):
@@ -418,6 +487,70 @@ def area_index(board: np.uint64) -> int:
 # The small-tile tables: the top two rows, then the middle two
 SMALL_TABLES = 2
 _MIDDLE_SHIFT = np.uint64(16)
+# Weights in one small-tile table by how many large tiles a strip may hold: the strips with none; then those with one
+# (8 places for it, 7 small cells); then those with two (28 pairs of places, whether the two are equal, 6 small cells)
+_ONE_LARGE = 8 << 21
+_TWO_LARGE = 28 * 2 << 18
+SMALL_BLOCKS = (AREA_WEIGHTS, AREA_WEIGHTS + _ONE_LARGE, AREA_WEIGHTS + _ONE_LARGE + _TWO_LARGE)
+# Weights in the 9-cell table: the top two rows' index, for each of the ninth cell's 8 values
+NINTH_WEIGHTS = AREA_WEIGHTS << 3
+_NINTH_SHIFT = np.uint64(32)
+
+
+@njit
+def _small_block(overflow: int, limit: int) -> int:
+    """Weights in one strip table for one chain context."""
+    return SMALL_BLOCKS[overflow] if limit == 7 else (limit + 1) ** 8
+
+
+def small_weights(overflow: int, limit: int, contexts: int, ninth: bool) -> int:
+    """Weights in all of a stage's small-tile tables."""
+    return SMALL_TABLES * contexts * int(_small_block(overflow, limit)) + (NINTH_WEIGHTS if ninth else 0)
+
+
+@njit
+def _drop_cell(half: np.uint64, cell: int) -> np.uint64:
+    """The cells with one taken out and those above it moved down a place."""
+    shift = np.uint64(4 * cell)
+    return (half & ((np.uint64(1) << shift) - np.uint64(1))) | ((half >> (shift + np.uint64(4))) << shift)
+
+
+@njit
+def small_index(board: np.uint64, overflow: int, limit: int = 7) -> int:
+    """The board's top two rows as an index into one small-tile table, or -1 if more than `overflow` of the 8 cells hold
+    a tile above 128. With `limit` above 7 the cells are read exactly up to 2**limit instead, in base limit + 1.
+
+    With none it is area_index(). A large tile is read only as where it sits, not what it is: the strip's other cells
+    keep their exact values, 3 bits each. Two large tiles also say whether they are equal, since equal ones can merge.
+    """
+    if limit > 7:
+        index = 0
+        for cell in range(8):
+            exponent = np.int64((board >> np.uint64(4 * cell)) & np.uint64(0xF))
+            if exponent > limit:
+                return -1
+            index = index * (limit + 1) + exponent
+        return index
+    index = area_index(board)
+    if index >= 0 or overflow == 0:
+        return index
+    half = board & np.uint64(0xFFFFFFFF)
+    first = second = -1
+    for cell in range(8):
+        if half & (np.uint64(8) << np.uint64(4 * cell)):
+            if first < 0:
+                first = cell
+            elif second < 0:
+                second = cell
+            else:
+                return -1
+    if second < 0:
+        return AREA_WEIGHTS + (first << 21) + area_index(_drop_cell(half, first))
+    if overflow < 2:
+        return -1
+    equal = ((half >> np.uint64(4 * first)) & np.uint64(0xF)) == ((half >> np.uint64(4 * second)) & np.uint64(0xF))
+    pair = first * (15 - first) // 2 + second - first - 1
+    return AREA_WEIGHTS + _ONE_LARGE + ((2 * pair + equal) << 18) + area_index(_drop_cell(_drop_cell(half, second), first))
 
 
 def _small_offset(layout: TupleLayout) -> int:
@@ -432,34 +565,113 @@ def _small_offset_overload(layout):  # type: ignore[no-untyped-def]
     return lambda layout: layout.sharing.small_offset
 
 
+def _small_spec(layout: TupleLayout) -> tuple[int, int, int, bool, float]:
+    """The layout's small-tile options: (overflow, limit, contexts, ninth, overflow rate). Numba only."""
+    raise NotImplementedError
+
+
+@overload(_small_spec, inline="always")
+def _small_spec_overload(layout):  # type: ignore[no-untyped-def]
+    if not _has_sharing(layout):
+        return lambda layout: (0, 7, 1, False, 1.0)
+    return lambda layout: (layout.sharing.small_overflow, layout.sharing.small_limit, layout.sharing.small_contexts, layout.sharing.small_ninth, layout.sharing.small_overflow_rate)
+
+
+def _small_shapes(layout: TupleLayout) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """The layout's small-tile shapes: (cells, sizes, limits, offsets). Numba only."""
+    raise NotImplementedError
+
+
+@overload(_small_shapes, inline="always")
+def _small_shapes_overload(layout):  # type: ignore[no-untyped-def]
+    if not _has_sharing(layout):
+        return lambda layout: (_NO_CELLS, _NO_SHAPES, _NO_SHAPES, _NO_SHAPES)
+    return lambda layout: (layout.sharing.shape_cells, layout.sharing.shape_sizes, layout.sharing.shape_limits, layout.sharing.shape_offsets)
+
+
+@njit(inline="always")
+def _shape_index(symmetric_board: np.uint64, cells: np.ndarray, size: int, limit: int) -> int:
+    """The shape's cells as an index into its table, or -1 if one holds a tile above 2**limit."""
+    index = 0
+    for k in range(size):
+        exponent = np.int64((symmetric_board >> np.uint64(4 * cells[k])) & np.uint64(0xF))
+        if exponent > limit:
+            return -1
+        index = index * (limit + 1) + exponent
+    return index
+
+
 @njit
-def fill_small_indices(offset: int, board: np.uint64, indices: np.ndarray, k: int) -> int:
-    """Write the small-tile weights the real board reads into indices[k:] (room for 2 a symmetry) and return the new count."""
+def _chain_context(board: np.uint64, contexts: int) -> int:
+    """Which copy of the strip tables the board reads: 0 while its chain's smallest tile is 128 or less, 1 for 256, and
+    so on, the last copy taking everything larger. The chain is the largest tile, half of it, and so on while present."""
+    if contexts == 1:
+        return 0
+    present = 0
+    for i in range(bb.NUM_CELLS):
+        present |= 1 << bb.get_cell(board, i)
+    smallest = bb.max_exponent(board)
+    while smallest > 1 and present & (1 << (smallest - 1)):
+        smallest -= 1
+    return min(max(smallest - 7, 0), contexts - 1)
+
+
+@njit(inline="always")
+def _small_reads(symmetric_board: np.uint64, context: int, spec: tuple[int, int, int, bool, float]) -> tuple[int, int, int]:
+    """Where one symmetry's three small-tile reads sit within the stage's small-tile tables (-1: not read): the top two
+    rows, the middle two, and the 9 cells."""
+    overflow, limit, contexts, ninth, _ = spec
+    block = _small_block(overflow, limit)
+    top = small_index(symmetric_board, overflow, limit)
+    if top >= 0:
+        top += context * block
+    middle = small_index(symmetric_board >> _MIDDLE_SHIFT, overflow, limit)
+    if middle >= 0:
+        middle += (contexts + context) * block
+    nine = -1
+    if ninth:
+        cell = np.int64((symmetric_board >> _NINTH_SHIFT) & np.uint64(0xF))
+        area = area_index(symmetric_board)
+        if area >= 0 and cell < 8:
+            nine = SMALL_TABLES * contexts * block + (cell << 24) + area
+    return top, middle, nine
+
+
+@njit
+def fill_small_indices(offset: int, board: np.uint64, indices: np.ndarray, k: int, spec: tuple[int, int, int, bool, float], shapes: tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]) -> int:
+    """Write the small-tile weights the real board reads into indices[k:] (room for 3 and one a shape, a symmetry) and
+    return the new count."""
+    context = _chain_context(board, spec[2])
+    cells, sizes, limits, offsets = shapes
     for symmetric_board in bb.symmetries(board):
-        index = area_index(symmetric_board)
-        if index >= 0:
-            indices[k] = offset + index
-            k += 1
-        index = area_index(symmetric_board >> _MIDDLE_SHIFT)
-        if index >= 0:
-            indices[k] = offset + AREA_WEIGHTS + index
-            k += 1
+        for index in _small_reads(symmetric_board, context, spec):
+            if index >= 0:
+                indices[k] = offset + index
+                k += 1
+        for t in range(len(sizes)):
+            index = _shape_index(symmetric_board, cells[t], sizes[t], limits[t])
+            if index >= 0:
+                indices[k] = offset + offsets[t] + index
+                k += 1
     return k
 
 
 @njit
-def _small_value(weights: np.ndarray, offset: int, board: np.uint64) -> float:
+def _small_value(weights: np.ndarray, offset: int, board: np.uint64, spec: tuple[int, int, int, bool, float], shapes: tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]) -> float:
     """The sum of the small-tile weights the real board reads. A call rather than inlined, as _area_value is."""
     # ponytail: the real board's symmetries are worked out again here, which costs about 18% of training speed; reuse
     # the tuples' when the board wasn't downgraded if that matters
     total = 0.0
+    context = _chain_context(board, spec[2])
+    cells, sizes, limits, offsets = shapes
     for symmetric_board in bb.symmetries(board):
-        index = area_index(symmetric_board)
-        if index >= 0:
-            total += weights[offset + index]
-        index = area_index(symmetric_board >> _MIDDLE_SHIFT)
-        if index >= 0:
-            total += weights[offset + AREA_WEIGHTS + index]
+        for index in _small_reads(symmetric_board, context, spec):
+            if index >= 0:
+                total += weights[offset + index]
+        for t in range(len(sizes)):
+            index = _shape_index(symmetric_board, cells[t], sizes[t], limits[t])
+            if index >= 0:
+                total += weights[offset + offsets[t] + index]
     return total
 
 
@@ -526,7 +738,7 @@ def _fill_with_small(layout: TupleLayout, board: np.uint64, state: np.uint64, in
     k = fill_weight_indices(layout, board, state, indices)
     small = _small_offset(layout)
     if small >= 0:
-        k = fill_small_indices(_stage_offset(layout, state) + small, board, indices, k)
+        k = fill_small_indices(_stage_offset(layout, state) + small, board, indices, k, _small_spec(layout), _small_shapes(layout))
     return k
 
 
@@ -587,18 +799,18 @@ def _tuple_value(weights: np.ndarray, layout: TupleLayout, board: np.uint64, sta
         total += weights[scale]
     small = _small_offset(layout)
     if small >= 0:
-        total += _small_value(weights, stage + small, board)
+        total += _small_value(weights, stage + small, board, _small_spec(layout), _small_shapes(layout))
     return total
 
 
 @njit
 def weight_indices(layout: TupleLayout, board: np.uint64, state: np.uint64) -> np.ndarray:
     """Return the index of every weight evaluate() reads for this board, repeats included, as an update touches them."""
-    indices = np.empty((len(layout.offsets) + SMALL_TABLES) * bb.NUM_SYMMETRIES + 1, dtype=np.int64)
+    indices = np.empty((len(layout.offsets) + SMALL_TABLES + 1 + len(_small_shapes(layout)[1])) * bb.NUM_SYMMETRIES + 1, dtype=np.int64)
     k = fill_weight_indices(layout, board, state, indices)
     small = _small_offset(layout)
     if small >= 0:
-        k = fill_small_indices(_stage_offset(layout, state) + small, board, indices, k)
+        k = fill_small_indices(_stage_offset(layout, state) + small, board, indices, k, _small_spec(layout), _small_shapes(layout))
     return indices[:k]
 
 
@@ -635,19 +847,28 @@ def update(weights: np.ndarray, layout: TupleLayout, board: np.uint64, state: np
         weights[scale] += delta * _scale_rate(layout)
     small = _small_offset(layout)
     if small >= 0:
-        _small_update(weights, stage + small, board, delta)
+        _small_update(weights, stage + small, board, delta, _small_spec(layout), _small_shapes(layout))
+
+
+@njit(inline="always")
+def _small_rate(index: int, spec: tuple[int, int, int, bool, float]) -> float:
+    """The share of the rate a small-tile weight learns at: small_overflow_rate for the entries small_overflow adds."""
+    return spec[4] if spec[4] != 1.0 and index % SMALL_BLOCKS[spec[0]] >= AREA_WEIGHTS else 1.0
 
 
 @njit
-def _small_update(weights: np.ndarray, offset: int, board: np.uint64, delta: float) -> None:
+def _small_update(weights: np.ndarray, offset: int, board: np.uint64, delta: float, spec: tuple[int, int, int, bool, float], shapes: tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]) -> None:
     """Add delta to every small-tile weight the real board reads."""
+    context = _chain_context(board, spec[2])
+    cells, sizes, limits, offsets = shapes
     for symmetric_board in bb.symmetries(board):
-        index = area_index(symmetric_board)
-        if index >= 0:
-            weights[offset + index] += delta
-        index = area_index(symmetric_board >> _MIDDLE_SHIFT)
-        if index >= 0:
-            weights[offset + AREA_WEIGHTS + index] += delta
+        for index in _small_reads(symmetric_board, context, spec):
+            if index >= 0:
+                weights[offset + index] += delta * _small_rate(index, spec)
+        for t in range(len(sizes)):
+            index = _shape_index(symmetric_board, cells[t], sizes[t], limits[t])
+            if index >= 0:
+                weights[offset + offsets[t] + index] += delta
 
 
 class CoherenceTraces(NamedTuple):
@@ -695,7 +916,7 @@ def update_coherent(weights: np.ndarray, traces: CoherenceTraces, layout: TupleL
         _update_coherent_weight(weights, traces, scale, learning_rate * _scale_rate(layout), error)
     small = _small_offset(layout)
     if small >= 0:
-        _small_update_coherent(weights, traces, stage + small, board, learning_rate, error)
+        _small_update_coherent(weights, traces, stage + small, board, learning_rate, error, _small_spec(layout), _small_shapes(layout))
 
 
 @njit(inline="always")
@@ -707,15 +928,19 @@ def _update_coherent_weight(weights: np.ndarray, traces: CoherenceTraces, i: int
 
 
 @njit
-def _small_update_coherent(weights: np.ndarray, traces: CoherenceTraces, offset: int, board: np.uint64, learning_rate: float, error: float) -> None:
+def _small_update_coherent(weights: np.ndarray, traces: CoherenceTraces, offset: int, board: np.uint64, learning_rate: float, error: float, spec: tuple[int, int, int, bool, float],
+                           shapes: tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]) -> None:
     """update_coherent() for every small-tile weight the real board reads."""
+    context = _chain_context(board, spec[2])
+    cells, sizes, limits, offsets = shapes
     for symmetric_board in bb.symmetries(board):
-        index = area_index(symmetric_board)
-        if index >= 0:
-            _update_coherent_weight(weights, traces, offset + index, learning_rate, error)
-        index = area_index(symmetric_board >> _MIDDLE_SHIFT)
-        if index >= 0:
-            _update_coherent_weight(weights, traces, offset + AREA_WEIGHTS + index, learning_rate, error)
+        for index in _small_reads(symmetric_board, context, spec):
+            if index >= 0:
+                _update_coherent_weight(weights, traces, offset + index, learning_rate * _small_rate(index, spec), error)
+        for t in range(len(sizes)):
+            index = _shape_index(symmetric_board, cells[t], sizes[t], limits[t])
+            if index >= 0:
+                _update_coherent_weight(weights, traces, offset + offsets[t] + index, learning_rate, error)
 
 
 class NTupleNetwork:
@@ -734,6 +959,12 @@ class NTupleNetwork:
         scale_by_state: bool = False,
         downgrade_repeat: bool = False,
         small_tables: bool = False,
+        small_overflow: int = 0,
+        small_limit_tile: int = 128,
+        small_contexts: int = 1,
+        small_ninth: bool = False,
+        small_overflow_rate: float = 1.0,
+        small_shapes: tuple[tuple[tuple[int, ...], int], ...] = (),
     ) -> None:
         self.tuples = tuples
         self.downgrade_tile = downgrade_tile
@@ -747,8 +978,14 @@ class NTupleNetwork:
         self.scale_by_state = scale_by_state
         self.downgrade_repeat = downgrade_repeat
         self.small_tables = small_tables
+        self.small_overflow = small_overflow
+        self.small_limit_tile = small_limit_tile
+        self.small_contexts = small_contexts
+        self.small_ninth = small_ninth
+        self.small_overflow_rate = small_overflow_rate
+        self.small_shapes = tuple((tuple(cells), int(tile)) for cells, tile in small_shapes)  # lists, from a checkpoint
         self.layout = TupleLayout.build(tuples, downgrade_tile, scale_feature, scale_when_downgraded, stage_tile, stage_downgrade_tile, scale_rate, scale_skip_empty,
-                                        scale_below_tile, scale_by_state, downgrade_repeat, small_tables)
+                                        scale_below_tile, scale_by_state, downgrade_repeat, small_tables, small_overflow, small_limit_tile, small_contexts, small_ninth, small_overflow_rate, self.small_shapes)
         self.weights = np.zeros(self.layout.n_weights, dtype=np.float32) if weights is None else weights
 
     @property
@@ -762,7 +999,11 @@ class NTupleNetwork:
         } | ({} if self.stage_downgrade_tile is None else {"stage_downgrade_tile": self.stage_downgrade_tile}) \
           | ({} if self.scale_rate == 1.0 else {"scale_rate": self.scale_rate}) | ({"scale_skip_empty": True} if self.scale_skip_empty else {}) \
           | ({} if self.scale_below_tile is None else {"scale_below_tile": self.scale_below_tile}) | ({"scale_by_state": True} if self.scale_by_state else {}) \
-          | ({"downgrade_repeat": True} if self.downgrade_repeat else {}) | ({"small_tables": True} if self.small_tables else {})
+          | ({"downgrade_repeat": True} if self.downgrade_repeat else {}) | ({"small_tables": True} if self.small_tables else {}) \
+          | ({"small_overflow": self.small_overflow} if self.small_overflow else {}) | ({} if self.small_limit_tile == 128 else {"small_limit_tile": self.small_limit_tile}) \
+          | ({} if self.small_contexts == 1 else {"small_contexts": self.small_contexts}) | ({"small_ninth": True} if self.small_ninth else {}) \
+          | ({} if self.small_overflow_rate == 1.0 else {"small_overflow_rate": self.small_overflow_rate}) \
+          | ({"small_shapes": [[list(cells), tile] for cells, tile in self.small_shapes]} if self.small_shapes else {})
 
     @property
     def n_features(self) -> int:

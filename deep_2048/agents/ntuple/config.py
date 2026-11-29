@@ -57,6 +57,21 @@ class NTupleSettings(Settings):
     # Two more tables of 8 cells each, for cells holding nothing above 128: the top two rows and the middle two, read
     # from the real board for every symmetry that qualifies (a single stage; not with autotidbd or search guidance)
     SMALL_TABLES: bool = False
+    # How many of a strip's 8 cells may hold a tile above 128 and still be read, by where it sits and not what it is
+    # (0, 1 or 2; two also read whether they are equal). Each count has its own part of the table
+    SMALL_OVERFLOW: int = 0
+    # The step of the entries SMALL_OVERFLOW adds, as a share of the other weights' rate
+    SMALL_OVERFLOW_RATE: float = 1.0
+    # The largest tile a strip's cell may hold and still be read exactly (128, 256 or 512): larger makes larger tables
+    SMALL_LIMIT_TILE: int = 128
+    # Above 1, this many copies of each strip table, chosen by the smallest tile of the board's chain (128 or less,
+    # 256, 512, ..., the last copy taking everything larger)
+    SMALL_CONTEXTS: int = 1
+    # A third table of 9 cells holding nothing above 128: the top two rows and the first cell of the third
+    SMALL_NINTH: bool = False
+    # More small-tile tables over any cells, e.g. "0-1-2-3-4-5-6-7-9@128,0-1-2-4-5-6-8-9@64": each lists its cells (4 * row
+    # + column) and the largest tile it reads, and is read for every symmetry whose cells hold nothing larger
+    SMALL_SHAPES: str = ""
     SCALE_FEATURE: bool = False
     SCALE_WHEN_DOWNGRADED: bool = False
     # The scale weight's step as a share of the tuples' rate, and whether boards with no tile of 2048 or more skip it

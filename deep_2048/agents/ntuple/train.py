@@ -42,7 +42,7 @@ from deep_2048.agents.ntuple.config import NTupleSettings, get_ntuple_settings
 from deep_2048.agents.ntuple.guidance import guided_move
 from deep_2048.agents.ntuple.models import CheckpointMetadata, GameResults, Goal, LambdaReturn, LateStarts, SearchGuide, TrainingHistoryRow, TrainingSummary
 from deep_2048.agents.ntuple.search import new_transpositions
-from deep_2048.agents.ntuple.network import NETWORKS, CoherenceTraces, NTupleNetwork, TupleLayout, evaluate, load_traces, network_name, update, update_coherent
+from deep_2048.agents.ntuple.network import NETWORKS, CoherenceTraces, NTupleNetwork, TupleLayout, evaluate, load_traces, network_name, parse_shapes, update, update_coherent
 from deep_2048.bench import file_sha256
 from deep_2048.experiments import Environment, RunManifest, TrainingSession, command_line, now, run_lock
 from deep_2048.game import bitboard as bb
@@ -596,7 +596,11 @@ def _load_or_create(resume_from: str | Path | None, settings: NTupleSettings) ->
     } | ({} if settings.STAGE_DOWNGRADE_TILE is None else {"stage_downgrade_tile": settings.STAGE_DOWNGRADE_TILE}) \
       | ({} if settings.SCALE_RATE == 1.0 else {"scale_rate": settings.SCALE_RATE}) | ({"scale_skip_empty": True} if settings.SCALE_SKIP_EMPTY else {}) \
       | ({} if settings.SCALE_BELOW_TILE is None else {"scale_below_tile": settings.SCALE_BELOW_TILE}) | ({"scale_by_state": True} if settings.SCALE_BY_STATE else {}) \
-      | ({"downgrade_repeat": True} if settings.DOWNGRADE_REPEAT else {}) | ({"small_tables": True} if settings.SMALL_TABLES else {})
+      | ({"downgrade_repeat": True} if settings.DOWNGRADE_REPEAT else {}) | ({"small_tables": True} if settings.SMALL_TABLES else {}) \
+      | ({"small_overflow": settings.SMALL_OVERFLOW} if settings.SMALL_OVERFLOW else {}) | ({} if settings.SMALL_LIMIT_TILE == 128 else {"small_limit_tile": settings.SMALL_LIMIT_TILE}) \
+      | ({} if settings.SMALL_CONTEXTS == 1 else {"small_contexts": settings.SMALL_CONTEXTS}) | ({"small_ninth": True} if settings.SMALL_NINTH else {}) \
+      | ({} if settings.SMALL_OVERFLOW_RATE == 1.0 else {"small_overflow_rate": settings.SMALL_OVERFLOW_RATE}) \
+      | ({"small_shapes": [[list(cells), tile] for cells, tile in parse_shapes(settings.SMALL_SHAPES)]} if settings.SMALL_SHAPES else {})
     if resume_from is None:
         network = NTupleNetwork(
             NETWORKS[settings.NETWORK],
@@ -611,6 +615,12 @@ def _load_or_create(resume_from: str | Path | None, settings: NTupleSettings) ->
             scale_by_state=settings.SCALE_BY_STATE,
             downgrade_repeat=settings.DOWNGRADE_REPEAT,
             small_tables=settings.SMALL_TABLES,
+            small_overflow=settings.SMALL_OVERFLOW,
+            small_limit_tile=settings.SMALL_LIMIT_TILE,
+            small_contexts=settings.SMALL_CONTEXTS,
+            small_ninth=settings.SMALL_NINTH,
+            small_overflow_rate=settings.SMALL_OVERFLOW_RATE,
+            small_shapes=parse_shapes(settings.SMALL_SHAPES),
         )
         return network, CheckpointMetadata(games_played=0, moves_played=0, **learning)
 

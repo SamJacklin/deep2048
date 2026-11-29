@@ -35,7 +35,7 @@ class NTupleAgent(Agent):
         if self.network.downgrade_tile is not None:
             details.append(f"downgraded from {self.network.downgrade_tile}" + (", repeatedly" if getattr(self.network, "downgrade_repeat", False) else ""))
         if getattr(self.network, "small_tables", False):
-            details.append("small-tile tables")
+            details.append("small-tile tables" + (f" with up to {self.network.small_overflow} large" if getattr(self.network, "small_overflow", 0) else ""))
         if self.network.stage_tile is not None:
             details.append(f"second stage from {self.network.stage_tile}")
             if self.network.stage_downgrade_tile is not None:
