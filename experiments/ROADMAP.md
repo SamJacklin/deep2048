@@ -245,6 +245,114 @@ A4 goes into the final base's last phase, with expected backups. A3 and A5 don't
 - **Neither reaches the last two steps**, where 32 of the 57 failures happen: with seven or more large tiles only the free half of the board has fewer than three, and it is already read (about 71% of positions; in the rest it holds a large tile of its own, and a single-overflow read covers about 4 in 10 of those).
 - The count says where the reads would be, not that they would help. Nothing here was trained.
 
+**Expected backups on B2 (27 November): no gain at 5.5M, paused at 5.59M.** The 0.005 phase was replayed from the second stall (4.8M) with expected backups at 8 empty cells and every other setting the same (`small-4.8m-e8`), so the original run's 5.5M checkpoint is the control over the same games. 50,000 paired games each.
+
+| Player at 5.5M | Avg score | ≥16384 | ≥32768 | 16384→32768 | Minus the original run played the same way (± 1 se) |
+|---|---|---|---|---|---|
+| Original run | 371,587 | 84.2% | 23.1% | 27.4% | — |
+| Expected backups | 372,338 | 84.5% | 22.8% | 27.0% | +751 ± 880 |
+| Original run, repeated halving | 388,050 | 84.2% | 23.1% | 27.4% | — |
+| Expected backups, repeated halving | 387,970 | 84.5% | 22.8% | 27.0% | −80 ± 1,051 |
+
+- Training games over 4.8M to 5.46M averaged +2,467 ± 275 over the original run's, but the paired games don't show it: 16384 is reached slightly more often (+0.3 ± 0.2 points) and 32768 slightly less (−0.3 ± 0.3).
+- It trains at about 45 games/s against 159. The arm was stopped at 5.59M with one snapshot measured, so this is one point, not a closed question; `checkpoints/ntuple/small-4.8m-e8/latest.npz` resumes it.
+
+**No late starts on B2 (27 November): passes, about +2.9k.** The 0.005 phase was replayed from the second stall (4.8M) to 5.8M with no late starts and every other setting the same (`small-4.8m-nolate`), so the original run's checkpoints at 5.5M and 5.8M are the controls over the same games. 50,000 paired games each.
+
+| Player | Avg score | ≥16384 | ≥32768 | 16384→32768 | Minus the original run at the same games, played the same way (± 1 se) |
+|---|---|---|---|---|---|
+| Original run, 5.5M | 371,587 | 84.2% | 23.1% | 27.4% | — |
+| No late starts, 5.5M | 374,503 | 84.8% | 23.4% | 27.5% | +2,917 ± 878 |
+| Original run, 5.8M | 370,992 | 84.5% | 22.3% | 26.5% | — |
+| **No late starts, 5.8M** | **373,935** | 84.9% | 23.1% | 27.3% | +2,943 ± 870 |
+| Original run, 5.5M, repeated halving | 388,050 | 84.2% | 23.1% | 27.4% | — |
+| No late starts, 5.5M, repeated halving | 390,303 | 84.8% | 23.4% | 27.5% | +2,253 ± 1,050 |
+| Original run, 5.8M, repeated halving | 386,505 | 84.5% | 22.3% | 26.5% | — |
+| **No late starts, 5.8M, repeated halving** | **389,991** | 84.9% | 23.1% | 27.3% | +3,485 ± 1,040 |
+
+- Both snapshots agree, so this isn't one lucky checkpoint: the two differences average +2,930 ± 619 played plainly and +2,869 ± 739 with repeated halving. It is the size the 8 tuples showed (+2.9k).
+- Against the finished 7.0M network the 5.8M one is +3,187 ± 877, and +3,339 ± 1,048 with repeated halving. 5.8M to 5.5M is flat (−568 ± 877), as the original run's last phase was.
+- Training games over the phase averaged +2.4k over the original run's, and here the paired games agree (expected backups' did not).
+- The run was stopped at 5.8M; `nolate-small.sh` in the session's scratchpad would carry it through the 0.00125 phase to 7.0M.
+
+**Finishers on the no-late-starts 5.8M network (27 November): 394,400, the best greedy player so far.** Both finishers were fitted on `small-4.8m-nolate/games_5800000.npz` exactly as on the 7.0M network (40,000 attempts each). From the 32768 window's edge the base makes the tile in 63.5%, its depth-8 search in 72.4% and the finisher in 67.5% (+4.0); from the 16384 window's edge the base makes it in 91.1% and the finisher in 92.2% (+1.0). 50,000 paired games each.
+
+| Player | Avg score | ≥16384 | ≥32768 | 16384→32768 | Minus the base played the same way (± 1 se) |
+|---|---|---|---|---|---|
+| No late starts 5.8M | 373,935 | 84.9% | 23.1% | 27.3% | — |
+| + 32768 finisher | 376,530 | 84.9% | 24.5% | 28.9% | +2,594 ± 291 |
+| + 16384 finisher | 374,780 | 85.3% | 22.9% | 26.9% | +845 ± 690 |
+| + both | 377,323 | 85.3% | 24.3% | 28.5% | +3,387 ± 699 |
+| No late starts 5.8M, repeated halving | 389,991 | 84.9% | 23.1% | 27.3% | — |
+| + 32768 finisher, repeated halving | 393,925 | 84.9% | 24.6% | 28.9% | +3,934 ± 441 |
+| **+ both, repeated halving** | **394,400** | 85.3% | 24.3% | 28.5% | +4,409 ± 886 |
+
+- **+2,035 ± 1,069 over the 7.0M network with both finishers (392,364)**, and +7,747 ± 1,056 over the 7.0M network alone, both with repeated halving. No late starts and the finishers stack.
+- **The 16384 finisher adds +475 ± 892 to the 32768 finisher** with repeated halving: nothing measurable. It was +1,486 ± 897 on the 7.0M network.
+- Strata of the best player: below 8192 3.5% (54,995); 8192 11.2% (164,281); 16384 61.0% (356,799); 32768 24.3% (642,754). It is 5.6k short of 400k.
+- Patches: `checkpoints/ntuple/finisher-small-nolate-5.8m/m64-d8-r0.01-natural-mistakes.npz` and `checkpoints/ntuple/finisher-small-nolate-5.8m-16384/m1024-d3-r0.01-natural-mistakes-rollout10.npz`.
+
+**C2, a rollout teacher in the middle of the chain (27 November): about +2.4 points, under the +3 mark.** From the no-late-starts 5.8M network's 2,000 arrival boards, each game was played on to the edge of the 32768 finisher's window (tiles within 64 of 32768) by greedy play and by the rollout teacher at three rollout lengths (32 rollouts a move, overriding greedy above 2 standard errors), on the same spawns ([middle-chain-nolate-5.8m/report.md](middle-chain-nolate-5.8m/report.md), `paired-games/middle.py`).
+
+| Player | Enters the window | Minus greedy (± 1 se) | Chain ran to 1024 | 512 | 256 | 128 | Moves differing from greedy |
+|---|---|---|---|---|---|---|---|
+| Greedy | 61.1% | — | 85.9% | 75.4% | 68.4% | 58.8% | — |
+| Teacher, 10-move rollouts | 63.3% | +2.3 ± 1.4 | 87.8% | 77.8% | 70.3% | 59.6% | 3.2% |
+| Teacher, 30-move rollouts | 63.7% | +2.6 ± 1.4 | 89.0% | 79.0% | 71.2% | 59.0% | 1.7% |
+| Teacher, 100-move rollouts | 63.2% | +2.2 ± 1.4 | 87.6% | 77.8% | 70.0% | 60.0% | 1.1% |
+
+- Longer rollouts don't help: all three sit at the same gain, so the teacher isn't limited by how far it looks.
+- The gain is 2 to 3 points through the chain reaching 256 and mostly gone by 128. A finisher has kept a quarter to a half of its teacher's gain, so one fitted here would be worth about 1k of score at best. Not fitted.
+
+**No late starts from the first stall, 3.6M (28 November): no gain over dropping them at 4.8M.** The small-tile run was branched at its first stall (`stall_3600000.npz`) and its reset 0.02 phase to 4.8M and 0.005 phase to 5.8M replayed with `NTUPLE_LATE_START_FRACTION=0`, every other setting the run's (`checkpoints/ntuple/small-3.6m-nolate/`). 50,000 paired games each.
+
+| Player | Avg score | ≥16384 | ≥32768 | Minus the original run at the same games (± 1 se) | Minus no late starts from 4.8M (± 1 se) |
+|---|---|---|---|---|---|
+| From 3.6M, at 4.8M | 365,674 | 83.5% | 21.8% | +2,945 ± 871 | — |
+| From 3.6M, at 5.5M | 373,495 | 84.9% | 23.3% | +1,908 ± 875 | −1,009 ± 873 |
+| From 3.6M, at 5.8M | 372,243 | 84.4% | 23.3% | +1,250 ± 874 | −1,693 ± 874 |
+| From 3.6M, at 4.8M, repeated halving | 381,706 | 83.5% | 21.8% | +4,454 ± 1,038 | — |
+| From 3.6M, at 5.5M, repeated halving | 390,572 | 84.9% | 23.3% | +2,522 ± 1,053 | +269 ± 1,048 |
+| From 3.6M, at 5.8M, repeated halving | 389,471 | 84.4% | 23.3% | +2,966 ± 1,050 | −520 ± 1,052 |
+
+- Dropping late starts earlier gives a head start at 4.8M (+2.9k, +4.5k with repeated halving) that is gone by 5.5M: the two no-late-starts runs end level. The bar was +2k over the current base; it is not met.
+- The base stays `small-4.8m-nolate/games_5800000.npz` and the best greedy player stays 394,400. No finisher was fitted here.
+- With the first no-late-starts run this makes the effect of late starts in the late phases about +3k whenever they are dropped, and no more for dropping them sooner.
+
+**A 9-cell small-tile table (28 to 29 November): +34k plain, +43k with repeated halving, the first greedy player above 400k.** Code on branch `feat/overflow-tables` (worktree `deep2048-overflow`): `NTUPLE_SMALL_NINTH` adds a third small-tile table to B2's two strips, the far two rows and the end cell of the third row (9 cells, read when all are 128 or less, 8^9 = 134M entries; 302M weights in all, 6.0 GB while training). `NTUPLE_SMALL_SHAPES` reads any cells up to any tile the same way.
+
+One-hour screens first (`experiments/table-screen/`): each design from zero to 500k games on scratch-stall's first phase, read on training games 400k to 500k. Two seeds of B2 differ by 3.4k of score and 0.8 points of conversion.
+
+| Design (training games 400k to 500k) | Entries added to B2 | Avg score | ≥16384 | 16384→32768 | Minus B2's two-seed average |
+|---|---|---|---|---|---|
+| B2 (two seeds) | — | 294,723 | 67.9% | 14.5% | — |
+| Strips exact to 256 | 152M | 298,095 | 69.0% | 13.9% | +3.4k |
+| A copy of the strips per chain end (4) | 101M | 296,196 | 68.4% | 14.0% | +1.5k |
+| Strips with up to two large tiles, new entries at 0.1 of the rate | — | 302,819 | 69.9% | 15.0% | +8.1k |
+| The same at 0.05 | — | 302,811 | — | — | +8.1k |
+| Three more 8-cell shapes | 50M | 301,146 | 72.7% | 11.1% | +6.4k |
+| 9 cells, end cell, up to 128 | 134M | 327,460 | 75.1% | 19.9% | +32.7k |
+| 9 cells, end cell, up to 64 | 40M | 324,144 | 74.5% | 19.0% | +29.4k |
+| 9 cells, end cell, up to 32 | 10M | 321,804 | 74.0% | 18.1% | +27.1k |
+| 9 cells, middle cell of the third row, up to 128 | 134M | 316,041 | 73.1% | 17.1% | +21.3k |
+| 10 cells up to 32 | 60M | 318,757 | 73.8% | 16.6% | +24.0k |
+
+- The gain is the shape, not the size: 10M entries get +27k. The end cell of the third row is worth about 11k over the middle cell, a tenth cell nothing, and each halving of the tile limit costs about 3k.
+- The two-large-tile strips, which took the network over at the full rate (0.9% conversion), are worth +8k with their new entries slowed.
+
+The full run of the 9-cell design up to 128 followed the base's path: scratch-stall from zero (stalls at 3.0M and 4.4M games; B2's were 3.6M and 4.8M), then 1M games at 0.005 with no late starts from the second stall (`checkpoints/ntuple/small-ninth-nolate/latest.npz`, 5.4M games). In training it led B2 by 31k at 500k games and 35k to 39k from 1.4M on. 50,000 paired games against the base (`small-4.8m-nolate/games_5800000.npz`):
+
+| Player | Avg score | ≥8192 | ≥16384 | ≥32768 | 16384→32768 | Minus the base, same play (± 1 se) |
+|---|---|---|---|---|---|---|
+| Base, greedy | 373,935 | 96.5% | 84.9% | 23.1% | 27.3% | — |
+| Base, repeated halving | 389,991 | 96.5% | 84.9% | 23.1% | 27.3% | — |
+| 9-cell at 5.4M, greedy | 408,157 | 97.5% | 88.9% | 32.1% | 36.1% | +34,221 ± 888 |
+| 9-cell at 5.4M, repeated halving | 433,454 | 97.5% | 88.9% | 32.1% | 36.1% | +43,463 ± 1,090 |
+
+- The early lead lasted through the whole schedule, and repeated halving adds more on this network (+25,297 ± 282) than on the base (+16k).
+- 433,454 is 39k above the best player before it (394,400, the base with both finishers) with no finisher fitted, and above the best published greedy scores (Guei: 412,785 after 200M games in two stages with downgrading; 415,945 after 400M with weight averaging), after 5.4M games.
+- The new base is `small-ninth-nolate/latest.npz`. Not yet done: finishers on it; combinations of the 9-cell table with a second 9-cell shape, the slowed two-large-tile strips and a 4×6 in place of the 8×6 (screens running 29 November).
+
 B2 and B3 run whether or not B1 passes: tuple count, tuple size and small-tile tables are separate questions. If B1 to B4 all fail, the base is at its ceiling for this design.
 
 ### Track C: the late game on the final base
