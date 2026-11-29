@@ -394,12 +394,41 @@ Guei's reset-and-average result used 400 cycles. We can afford perhaps seven, so
 
 Only the first row is measured. About 375k looks reachable with what we know. The last 25k needs the conversion to rise by half, and nothing we have tested does that. B2 is the experiment aimed at it; B1 may contribute.
 
+## Search at play time (29 November)
+
+Greedy play stays the headline, but other authors report depth 3 and depth 6, so the 9-cell network (`small-ninth-nolate/latest.npz`, 5.4M games, repeated halving) was measured with search. The full account, with the scripts and games, is `experiments/search/README.md` on the `feat/overflow-tables` branch.
+
+| Player | Games | Score | ≥16384 | 16384→32768 | Minus greedy, same seeds (± 1 se) |
+|---|---:|---:|---:|---:|---:|
+| Greedy | 50,000 | 433,454 | 88.9% | 36.1% | — |
+| Greedy, seeds 0 to 999 | 1,000 | 438,425 | 89.7% | 36.7% | — |
+| Depth 3 | 1,000 | 469,960 | 95.9% | 36.9% | +31,535 ± 7,678 |
+| Depth 3 with the link correction | 1,000 | 485,685 | 95.9% | 43.4% | +47,260 ± 7,809 |
+| Guei, depth 3, one stage, 100M games | — | 475,126 | — | — | — |
+| Guei, depth 3, two stages and downgrading, 200M games | 10,000 | 563,316 | — | — | — |
+
+- **Search gains by reaching 16384, not by converting it.** The same holds on four checkpoints of the strips network, with no trend from 3.6M to 7.0M games.
+- **The link correction is worth +15,725 ± 6,298 over plain depth 3.** When a small tile joins the chain after 16384 it is halved, and the value falls by 13k to 34k. Adding the measured fall back at the end of the search repairs it. It costs greedy play about 3k, so it is a search setting only.
+- **The whole shortfall is the last stretch of the 16384 stage.** Share of the games entering each stretch that die in it:
+
+| Stretch after 16384 | Greedy (10,000) | Depth 3 (1,000) | Depth 3, link correction (1,000) | Depth 4 (200) |
+|---|---:|---:|---:|---:|
+| 16384 alone | 8.1% | 3.3% | 3.3% | 4.7% |
+| 8192 built | 8.4% | 3.5% | 3.2% | 3.3% |
+| 4096 built | 12.8% | 12.7% | 7.7% | 15.8% |
+| 2048 built, to the 32768 | 50.9% | 54.7% | 49.8% | 62.4% |
+
+- **Deaths on a long chain build over tens of moves,** and the network marks those boards down late (145k at 16 moves before a death, against a stage average of 288k). Three or four moves of search add little there. Depth 3's moves are not worse than greedy's, it does not stall, and the network's error does not depend on how crowded the board is.
+- **The small-tile tables are what moves the last stretch.** At greedy it loses 71.6% on the plain 8×6, 58.5% with the strips and 50.9% with the 9-cell table.
+- **Next:** the three 9-cell tables read up to 64 are training from zero on the same schedule (`full-three.sh`, started 29 November, about 11 hours). They will be measured at greedy, at depth 3 with the link correction, and stretch by stretch.
+
 ## Closed: don't revisit
 
 Each of these has been tested and lost. The README has the numbers.
 
 - **Learning rules:** plain TD from scratch, TD then a TC finish, TC forgetting, AutoStep TIDBD, a constant rate after TC, optimistic weights in every form.
-- **Second stages trained by TD:** about a dozen designs, on the 1.5M, 2M and 10M networks. All matched their base or lost. Guei's own second stage needs 9–15M of its own games before it first makes a 32768, and 100M in all.
+- **Second stages trained by TD:** about a dozen designs, on the 1.5M, 2M and 10M networks. All matched their base or lost. Guei's own second stage needs 9–15M of its own games before it first makes a 32768, and 100M in all. Tried once more on the 9-cell network for the sake of search (29 November): an exact copy trained on whole games lost 49,623 ± 3,458 at greedy and 44,881 ± 10,544 at depth 3 within 500k games.
+- **Search-side fixes for the last stretch of the 16384 stage:** depth 4, reading every board by the first board's halving, and further tuning of the link correction.
 - **Real tiles after 16384:** never learn to make a 32768.
 - **Search as a teacher outside the last 64 moves:** stage 5, the offline fit, teaching depth 3 into the base's weights.
 - **Averaging:** two independent runs, one lineage's snapshots, a constant-rate tail.
