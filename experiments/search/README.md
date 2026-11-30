@@ -93,6 +93,18 @@ The values after 16384 are about 117k above what the games go on to earn. The se
 
 Depth 4 on 200 seeds converts 29.2% after 16384, against 37.0% for depth 3 and 41.0% for greedy on the same seeds. The fall is about 1.6 standard errors, so it is not established as a real loss, but a clear gain is ruled out. In the last stretch depth 4 loses 62.4% ± 4.0, above greedy's 50.9%.
 
+The link correction helps depth 4 about as much as it helps depth 3, and leaves it no better than depth 3. Seeds 0 to 199:
+
+| Player | Score | 16384→32768 | Lost in the last stretch |
+|---|---:|---:|---:|
+| Greedy | 464,014 | 41.0% | 46.5% |
+| Depth 3 | 462,510 | 37.0% | 54.2% |
+| Depth 3 with the link correction | 480,585 | 44.4% | 46.2% |
+| Depth 4 | 449,481 | 29.2% | 62.4% |
+| Depth 4 with the link correction | 470,710 | 38.0% | 55.5% |
+
+Depth 4 with the correction is +21,229 ± 13,767 over plain depth 4 and −9,875 ± 16,855 against depth 3 with the correction. With or without it, a deeper search does not convert better.
+
 ## What the failure is not
 
 - **Depth 3 is not choosing worse moves than greedy.** Where the two differ in the last 64 moves before a greedy death, each move was played out 32 times (`disagree.py`, 2,000 games). In the last four moves, depth 3's move is worth +1,790 ± 374 in rewards with a 16384 on top and +1,702 ± 605 with an 8192 on top. A rescued game then makes the next tile 7.6% of the time after 16384 and 18.6% before it.
@@ -124,7 +136,7 @@ Each step up in the small-tile tables lowers every stretch, the last one include
 
 The three 9-cell tables read up to 64 are training from zero on the 9-cell network's schedule (`experiments/table-screen/full-three.sh`, started 29 November). When it ends it will be measured at greedy, at depth 3 with the link correction, and stretch by stretch against the table above.
 
-Still open: depth 4 with the link correction (running), and depth 6, which other authors report. Depth 6 costs about 5 hours for 100 games with pruning, and nothing above suggests it will convert better.
+Still open: depth 6, which other authors report. It costs about 5 hours for 100 games with pruning, and nothing above suggests it will convert better.
 
 ## Files
 
@@ -149,6 +161,7 @@ Games are in `experiments/paired-games/games/`, one row a game (score, largest t
 | `ninth-nolate-repeat.npy` | Greedy |
 | `ninth-nolate-repeat-d3-1000.npy`, `-d4-200.npy` | Depth 3 and depth 4 |
 | `ninth-fix3x2-d3-400.npy`, `ninth-fix3x2-d3-600-from400.npy` | Depth 3, one correction for each position, doubled (seeds 0 to 399 and 400 to 999) |
+| `ninth-fix3x2-d4-200.npy` | Depth 4 with the same correction |
 | `ninth-fix2-d3-400.npy`, `ninth-fix2-d3-600-from400.npy` | Depth 3, one number for all positions |
 | `ninth-stage-5600000-*`, `ninth-stage-5900000-*` | The second stage at greedy (5,000 games) and depth 3 (400) |
 | `disagree-*`, `stretch-*` | The saved counts from `disagree.py` and `stretch.py` |
