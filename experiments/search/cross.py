@@ -16,7 +16,7 @@ from deep_2048.agents.ntuple.network import with_repeated_halving
 from deep_2048.agents.ntuple.search import _search, new_transpositions
 from deep_2048.game import bitboard as bb
 
-TOP = int(sys.argv[4]) if len(sys.argv) > 4 else 14  # the top tile's exponent on the boards
+TOP = int(sys.argv[4]) if __name__ == "__main__" and len(sys.argv) > 4 else 14  # the top tile's exponent on the boards
 search_fix.SCALE = 2.0  # the link correction as adopted (mode 3, doubled); read when numba first compiles after_value
 from search_fix import after_value, pattern
 

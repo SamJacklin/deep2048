@@ -2,7 +2,7 @@
 
 Written 2026-11-29, extended 2026-11-30. Greedy play is the project's headline. This file records how the best greedy network behaves when it is allowed to search, why the gain is smaller than published ones, and what was tried to raise it.
 
-**Search adds about 32k at depth 3, or 47k with a correction to the values at the end of the search. All of that gain is made before the last stretch of the 16384 stage, where half the games die whether our player is greedy, depth 3 or depth 4. Guei's released network is 61k behind ours at greedy, and from the same last-stretch boards its depth 3 lifts the share making the 32768 from 40.5% to 58.3%. So the positions and the search code are sound, and the fault is in our network's values after 16384.**
+**Search adds about 32k at depth 3, or 47k with a correction to the values at the end of the search. All of that gain is made before the last stretch of the 16384 stage, where half the games die whether our player is greedy, depth 3 or depth 4. Guei's released network is 61k behind ours at greedy, and from the same last-stretch boards its depth 3 lifts the share making the 32768 from 40.5% to 58.3%. So the positions and the search code are sound, and the fault is in our network's values after 16384. A second set of weights that reads the real tiles there, learned from the greedy player's own games and read only by the search in the last stretch, lifts depth 3 to 508,194 (+22,509 ± 6,077 over the link correction) on the seeds its use was chosen on.**
 
 The network throughout is `checkpoints/ntuple/small-ninth-nolate/latest.npz` (5.4M training games), played with repeated halving. Depth 3 means the move, the tile that appears, and two more moves with their tiles, which is the published 3-ply.
 
@@ -14,6 +14,7 @@ The network throughout is `checkpoints/ntuple/small-ninth-nolate/latest.npz` (5.
 | Greedy, seeds 0 to 999 | 1,000 | 438,425 | 89.7% | 32.9% | 36.7% | — |
 | Depth 3 | 1,000 | 469,960 | 95.9% | 35.4% | 36.9% | +31,535 ± 7,678 |
 | Depth 3 with the link correction | 1,000 | 485,685 | 95.9% | 41.6% | 43.4% | +47,260 ± 7,809 |
+| Depth 3 with the link correction, and the search weights in the last stretch | 1,000 | 508,194 | 95.9% | 47.8% | 49.8% | +69,769 ± 8,022 |
 | Depth 4, seeds 0 to 199 | 200 | 449,481 | 96.0% | 28.0% | 29.2% | −14,533 ± 16,270 |
 
 Greedy scores 464,014 on seeds 0 to 199, well above its 50,000-game average, so the depth 4 row is not evidence that depth 4 loses to greedy. It is evidence that one more move of search does not raise the conversion.
@@ -215,7 +216,7 @@ Its depth 3 gains +4.8 ± 1.7 points on its own boards and +1.3 ± 1.5 on ours.
 
 Our network's values after 16384 rank moves well enough for greedy play and are not accurate enough to search with. The same network searches as well as Guei's one stage earlier, where it reads the real tiles. After 16384 it reads every board halved, with weights it shares with the stage before, so a board with a 16384 on top is valued as the matching board with an 8192 on top, where a death is 4 to 9 times less likely at the same chain length.
 
-Established: the fault is in the values after 16384, and separate weights that still read halved boards do not repair it. Not yet tested: weights for that stage that read the real tiles. Not ruled out: that Guei's values there are better only because of his far longer training.
+Established: the fault is in the values after 16384, and separate weights that still read halved boards do not repair it. Weights for that stage that read the real tiles were tested next and do help the search, in the last stretch only (below). Not ruled out: that Guei's values there are better only because of his far longer training.
 
 ## What moves the last stretch
 
@@ -229,13 +230,73 @@ Greedy play, 10,000 games each, share of the games entering each stretch that di
 
 Each step up in the small-tile tables lowers every stretch, the last one included. No change to the search has done that.
 
+## Search weights that read the real tiles (`leaf.py`)
+
+The network is frozen. On every board with a 16384 or more, a correction is added to its value: a constant, plus a plain 8×6 network that reads the real tiles (134,217,728 weights, 537 MB, `deep_2048/agents/ntuple/residual.py`). Greedy play never reads it, so the greedy score is untouched.
+
+- **Games:** the frozen network's greedy games (repeated halving), played on from a greedy game's first board with a 16384, to its end or a second 32768. 8,884 starting boards from seeds 1,000,000 up.
+- **Learning:** each game is learned from its end backwards, TD(0) with temporal coherence, 0.1 a board, from zero. The constant is fitted first as the mean of what the games earned minus the network's value: −117,066.
+- **Run:** `leaf-ninth`, 10 rounds of 100,000 games on the 9-cell network, about 135 games a second, 2.5 hours with its tests. Only the last round's weights were kept.
+
+### From the last-stretch boards: +5.8 points over the link correction
+
+`cross.py`'s 1,363 boards (the start of the last stretch) carried on to a 32768 or the game's end, on its tile streams. Share making the 32768 (± 1.3 to 1.4):
+
+| Games learned from | Depth 2 | Depth 3 |
+|---:|---:|---:|
+| 0, no correction | — | 40.2% |
+| 0, the constant alone | 38.5% | 36.7% |
+| 100,000 | 22.7% | 26.9% |
+| 200,000 | 33.4% | 38.4% |
+| 300,000 | 34.6% | 39.7% |
+| 400,000 | 41.4% | 44.9% |
+| 500,000 | 45.6% | 49.9% |
+| 600,000 | 48.3% | 54.4% |
+| 700,000 | 49.6% | 53.6% |
+| 800,000 | 48.8% | 52.3% |
+| 900,000 | 49.6% | 53.3% |
+| 1,000,000 | 47.8% | 51.9% |
+
+On the same boards greedy makes it 44.8%, depth 3 with the link correction 46.1% and Guei's network at depth 3 58.3%. At 1M games the weights are +5.8 ± 1.8 on the link correction and −6.4 ± 1.8 on Guei's. The best round was the sixth; from there the mean of earned minus value before each update drifted from +81 to −2,276, so the values were still moving at a fixed rate.
+
+### Whole games: a loss everywhere after 16384, a gain in the last stretch only
+
+Depth 3, seeds 0 to 999 (`leaf_games.py`). The game is the link-corrected player's up to the point where the weights are switched on.
+
+| The search reads the weights | Score | ≥16384 | ≥32768 | Average of a 32768 game | Minus the link correction (± 1 se) |
+|---|---:|---:|---:|---:|---:|
+| Never (link correction) | 485,685 | 95.9% | 41.6% | 662,627 | — |
+| From the first 16384 on | 369,254 | 95.9% | 15.0% | — | −116,431 ± 5,563 |
+| The same, constant 0 | 378,940 | 95.9% | 17.1% | — | −106,745 ± 5,711 |
+| The same at depth 2 | 344,202 | 92.8% | 9.4% | — | −141,484 ± 6,056 |
+| **In the last stretch only** | **508,194** | 95.9% | 47.8% | 675,692 | **+22,509 ± 6,077** |
+| In the last stretch and after a 32768 | 473,580 | 95.9% | 47.8% | 603,278 | −12,105 ± 5,283 |
+
+- **On for the whole stage, the games die early in it.** Deaths with 16384 on top, by score (230k to 330k, 330k to 376k, above 376k): plain depth 3 33, 145 and 427; with the weights 257, 433 and 115.
+- **`leaf_disagree.py` does not find the harm move by move.** Over 600 greedy games the weights' depth 3 move differs from the base's in 26% to 48% of positions, and played out by greedy 32 times each the difference in making the 32768 is −0.10 ± 0.23, −0.14 ± 0.26 and −0.14 ± 0.26 points in the first three stretches and +0.43 ± 0.25 in the last. A tenth of a point lost on each of a thousand differing moves would be enough for the collapse.
+- **In the last stretch alone it is the best depth 3 player so far:** +6.2 ± 2.0 points making the 32768.
+- **After a 32768 it costs 34,614 ± 2,309** against the last-stretch player: as many games make the 32768 and each then scores 72k less.
+- **Caveat:** where to switch the weights on was chosen on these 1,000 seeds. Seeds 1,000 to 1,999 are being played for both players.
+
+## The three-table network under search
+
+`checkpoints/ntuple/small-three-nolate/latest.npz`: three 9-cell tables read up to 64 (288,832,981 weights), the 9-cell network's schedule from zero (stalls at 2.0M and 3.8M games, then 1M at 0.005 with no late starts; 4.8M games).
+
+| Network | Greedy, 50,000 games | ≥16384 | ≥32768 | Depth 3 with the link correction, seeds 0 to 999 | ≥16384 | ≥32768 | Average of a 32768 game |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 9-cell, 5.4M | 433,454 | 88.9% | 32.1% | 485,685 | 95.9% | 41.6% | 662,627 |
+| Three tables, 4.8M | 443,256 | 90.3% | 33.5% | 486,207 | 95.8% | 41.0% | 670,697 |
+| Three tables minus 9-cell (± 1 se) | +9,802 ± 1,131 | +1.4 | +1.4 | +522 ± 7,473 | | | |
+
+Its greedy gain is not seen at depth 3, though 1,000 games could hide a gain of that size. One run of each network.
+
 ## Next
 
-The three 9-cell tables read up to 64 are training from zero on the 9-cell network's schedule (`experiments/table-screen/full-three.sh`, started 29 November). When it ends it will be measured at greedy, at depth 3 with the link correction, and stretch by stretch against the table above.
+- The search weights again on the three-table network, which is the project's main network: `leaf-three`, 1M games, the rate a quarter after 600,000, a copy kept after every round (started 30 November).
+- The last-stretch player on seeds 1,000 to 1,999, against the link correction on the same seeds.
+- Not yet tried: small-tile tables inside the search weights (they are a plain 8×6; the search already reads the base's small-tile tables through its value); the constant, which sets how much the search fears a death; learning from the search player's own positions.
 
-Next for search: weights that read the real tiles after 16384, trained on the fixed greedy player's games and used only at the end of a search, so greedy play is untouched.
-
-Still open: depth 6, which other authors report. It costs about 5 hours for 100 games with pruning, and nothing above suggests it will convert better.
+Still open: depth 6, which other authors report. It costs about 5 hours for 100 games with pruning.
 
 ## Files
 
@@ -254,6 +315,9 @@ Scripts, run from the repository root:
 | `stretch.py` | Moves and deaths by chain length |
 | `doom.py` | The network's value in the moves before a death, and by empty cells |
 | `stage-ninth.sh` | The second stage on the 9-cell network |
+| `leaf.py` | Learns the search weights and tests them from `cross.py`'s boards after every round |
+| `leaf_games.py` | Whole seeded games with the search weights, on for the whole stage or in the last stretch only |
+| `leaf_disagree.py` | Where depth 3 with and without the search weights differ, both moves played out |
 
 Games are in `experiments/paired-games/games/`, one row a game (score, largest tile), row i played on seed i:
 
@@ -271,3 +335,9 @@ Games are in `experiments/paired-games/games/`, one row a game (score, largest t
 | `ninth-fix2-d3-400.npy`, `ninth-fix2-d3-600-from400.npy` | Depth 3, one number for all positions |
 | `ninth-stage-5600000-*`, `ninth-stage-5900000-*` | The second stage at greedy (5,000 games) and depth 3 (400) |
 | `disagree-*`, `stretch-*` | The saved counts from `disagree.py` and `stretch.py` |
+| `leaf-leaf-ninth-GAMES-dN.npy` | `leaf.py`'s test after GAMES learned from: one row a board (made the 32768, rewards, moves) |
+| `leaf-ninth-1M-d3-1000.npy`, `-c0-d3-1000.npy`, `-d2-1000.npy` | Whole games with the search weights from the first 16384 on: depth 3, depth 3 with constant 0, depth 2 |
+| `leaf-ninth-1M-last-d3-1000.npy`, `-last32-d3-1000.npy` | The same in the last stretch only, and in the last stretch and after a 32768 |
+| `leaf-disagree-leaf-ninth-600.npy` | The saved rows from `leaf_disagree.py` |
+| `three-nolate.npy`, `three-nolate-repeat.npy` and their `-30000-70000` files | The three-table network at greedy, 50,000 games |
+| `three-fix3x2-d3-1000.npy` | The three-table network at depth 3 with the link correction |
