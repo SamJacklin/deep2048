@@ -353,6 +353,18 @@ The full run of the 9-cell design up to 128 followed the base's path: scratch-st
 - 433,454 is 39k above the best player before it (394,400, the base with both finishers) with no finisher fitted, and above the best published greedy scores (Guei: 412,785 after 200M games in two stages with downgrading; 415,945 after 400M with weight averaging), after 5.4M games.
 - The new base is `small-ninth-nolate/latest.npz`. Not yet done: finishers on it; combinations of the 9-cell table with a second 9-cell shape, the slowed two-large-tile strips and a 4×6 in place of the 8×6 (screens running 29 November).
 
+**Three 9-cell tables read up to 64 (29 to 30 November): +9.8k more, 443,256, the best greedy player.** The design chosen from the screens: the end-cell, middle-cell and 3×3-corner 9-cell tables beside the 8×6, each read when its cells are 64 or less (`NTUPLE_SMALL_SHAPES=0-1-2-3-4-5-6-7-8@64,0-1-2-3-4-5-6-7-9@64,0-1-2-4-5-6-8-9-10@64`, 288,832,981 weights). Same schedule from zero: stalls at 2.0M and 3.8M games, then 1M at 0.005 with no late starts (`checkpoints/ntuple/small-three-nolate/latest.npz`, 4.8M games). 50,000 paired games against the 9-cell network:
+
+| Player | Avg score | ≥8192 | ≥16384 | ≥32768 | 16384→32768 | Minus the 9-cell network, same play (± 1 se) |
+|---|---|---|---|---|---|---|
+| 9-cell at 5.4M, greedy | 408,157 | 97.5% | 88.9% | 32.1% | 36.1% | — |
+| 9-cell at 5.4M, repeated halving | 433,454 | 97.5% | 88.9% | 32.1% | 36.1% | — |
+| Three tables at 4.8M, greedy | 416,913 | 97.8% | 90.3% | 33.5% | 37.1% | +8,757 ± 893 |
+| **Three tables at 4.8M, repeated halving** | **443,256** | 97.8% | 90.3% | 33.5% | 37.1% | **+9,802 ± 1,131** |
+
+- 0.6M fewer training games than the 9-cell network, and 13M fewer weights. One run of each.
+- This is the project's main network from here on. Not yet done: finishers on it, a second seed, the plain 8×6 on the identical schedule.
+
 B2 and B3 run whether or not B1 passes: tuple count, tuple size and small-tile tables are separate questions. If B1 to B4 all fail, the base is at its ceiling for this design.
 
 ### Track C: the late game on the final base
@@ -420,7 +432,22 @@ Greedy play stays the headline, but other authors report depth 3 and depth 6, so
 
 - **Deaths on a long chain build over tens of moves,** and the network marks those boards down late (145k at 16 moves before a death, against a stage average of 288k). Three or four moves of search add little there. Depth 3's moves are not worse than greedy's, it does not stall, and the network's error does not depend on how crowded the board is.
 - **The small-tile tables are what moves the last stretch.** At greedy it loses 71.6% on the plain 8×6, 58.5% with the strips and 50.9% with the 9-cell table.
-- **Next:** the three 9-cell tables read up to 64 are training from zero on the same schedule (`full-three.sh`, started 29 November, about 11 hours). They will be measured at greedy, at depth 3 with the link correction, and stretch by stretch.
+
+**30 November: the fault is the values after 16384, and weights that read the real tiles there help the search.**
+
+- **Guei's released 8×6 network** (a 2019 baseline, 372,714 at greedy in our code; a measuring tool, never a teacher) carried on from our last-stretch boards makes the 32768 in 58.3% at depth 3. Ours makes it in 44.8% at greedy and 46.1% at depth 3 with the link correction. One stage earlier the two networks search alike. So the positions and the search are sound and our halved values after 16384 are what the search cannot use.
+- **Search weights** (`experiments/search/leaf.py`): the network is frozen, and a plain 8×6 that reads the real tiles (134M weights) learns a correction to its value on boards with a 16384, from 1M of the greedy player's own games. Only the search reads it, so greedy play is unchanged.
+
+| Depth 3 on the 9-cell network, seeds 0 to 999 | Score | ≥16384 | ≥32768 | Minus the link correction (± 1 se) |
+|---|---:|---:|---:|---:|
+| Link correction | 485,685 | 95.9% | 41.6% | — |
+| Search weights from the first 16384 on | 369,254 | 95.9% | 15.0% | −116,431 ± 5,563 |
+| **Search weights in the last stretch only** | **508,194** | 95.9% | 47.8% | **+22,509 ± 6,077** |
+| Search weights in the last stretch and after a 32768 | 473,580 | 95.9% | 47.8% | −12,105 ± 5,283 |
+
+- Where to switch the weights on was chosen on these seeds; seeds 1,000 to 1,999 are being played.
+- **The three-table network is level with the 9-cell network at depth 3:** 486,207 against 485,685 with the link correction (+522 ± 7,473, seeds 0 to 999), though it is 9.8k ahead at greedy.
+- **Next:** the search weights on the three-table network (`leaf-three`, 1M games, the rate a quarter after 600,000, a copy kept every round; started 30 November). Then small-tile tables inside the search weights, and depth 6.
 
 ## Closed: don't revisit
 
