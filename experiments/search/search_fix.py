@@ -1,5 +1,5 @@
 """Search with the end boards' values put on one scale across a change of halving pattern. From the repository root:
-    uv run python search_fix.py CHECKPOINT NAME MODE DEPTH GAMES
+    uv run python search_fix.py CHECKPOINT NAME MODE DEPTH GAMES [SCALE] [FIRST SEED] [DEATH]
 MODE 0: each end board read with its own halving (search.py's, here to check this file against it).
 MODE 1: end boards in the root's stage read with the ROOT's halving pattern; rewards inside the search stay real.
 MODE 2: own halving, plus the average jump calib.py measured for each link the chain gained or lost since the root
@@ -17,6 +17,9 @@ from deep_2048.game import bitboard as bb
 SPAWNS = ((np.uint64(1), 0.9), (np.uint64(2), 0.1))
 SCALE = float(sys.argv[6]) if len(sys.argv) > 6 else 1.0
 START = int(sys.argv[7]) if len(sys.argv) > 7 else 0  # first seed  # multiplies mode 2's and mode 3's offsets
+# What a finished game counts for inside the search while a 16384 is the top tile. The network values live boards there
+# about 93k above what they go on to earn (doom.py), so 93000 puts a death on the same scale; 0 is the true value.
+DEATH = float(sys.argv[8]) if len(sys.argv) > 8 else 0.0
 # MODE 3: the mean r + V' - V calib.py measured (400 greedy games) for the first gap moving from g to g - 1 (DOWN) and
 # from g to g + 1 (UP) with a 16384 on the board, by g; an end board gets minus the sum over the steps since the root.
 DOWN = np.zeros(16)
@@ -93,7 +96,7 @@ def state_value(w, lay, board, depth, mode, top, k, g1, g2):
         after, reward = bb.move(board, action)
         if after != board:
             best = max(best, reward + after_value(w, lay, after, depth - 1, mode, top, k, g1, g2))
-    return best if best > -np.inf else 0.0
+    return best if best > -np.inf else (DEATH if top == 14 and bb.max_exponent(board) == 14 else 0.0)
 
 
 @njit(inline="always")
@@ -132,17 +135,18 @@ def play(w, lay, depth, mode, rng):
             return score, 1 << (bb.MAX_EXPONENT + 1)
 
 
-path, name, mode, depth, games = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
-net = NTupleNetwork.load(path)[0]
-w, lay = net.weights, with_repeated_halving(net.layout)
-assert lay.sharing.stage_exponent == 0
-out, t = [], time.perf_counter()
-with ThreadPoolExecutor(os.cpu_count()) as pool:
-    for r in pool.map(lambda s: play(w, lay, depth, mode, np.random.default_rng(s)), range(START, START + games)):
-        out.append(r)
-        if r[1] >= 65536:
-            print(f"!!! TILE CAP HIT: seed {len(out) - 1} made two 32768 tiles and was cut short at {r[0]:,} ({sum(x[1] >= 65536 for x in out)} of {len(out)} games so far) !!!", flush=True)
-        if len(out) % 100 == 0 or len(out) == games:
-            a = np.array(out, float)
-            print(f"{name} mode {mode} x{SCALE:g} depth {depth}: {len(out):,} games, avg {a[:, 0].mean():,.0f} ± {a[:, 0].std(ddof=1) / len(a) ** .5:,.0f}, >=16384 {(a[:, 1] >= 16384).mean():.1%}, >=32768 {(a[:, 1] >= 32768).mean():.1%}, conv {(a[:, 1] >= 32768).sum() / max((a[:, 1] >= 16384).sum(), 1):.1%}, {(time.perf_counter() - t) / 60:.0f} min", flush=True)
-np.save(f"experiments/paired-games/games/{name}-fix{mode}{'' if SCALE == 1 else f'x{SCALE:g}'}-d{depth}-{games}{'' if START == 0 else f'-from{START}'}.npy", np.array(out, float))
+if __name__ == "__main__":
+    path, name, mode, depth, games = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
+    net = NTupleNetwork.load(path)[0]
+    w, lay = net.weights, with_repeated_halving(net.layout)
+    assert lay.sharing.stage_exponent == 0
+    out, t = [], time.perf_counter()
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        for r in pool.map(lambda s: play(w, lay, depth, mode, np.random.default_rng(s)), range(START, START + games)):
+            out.append(r)
+            if r[1] >= 65536:
+                print(f"!!! TILE CAP HIT: seed {len(out) - 1} made two 32768 tiles and was cut short at {r[0]:,} ({sum(x[1] >= 65536 for x in out)} of {len(out)} games so far) !!!", flush=True)
+            if len(out) % 100 == 0 or len(out) == games:
+                a = np.array(out, float)
+                print(f"{name} mode {mode} x{SCALE:g} depth {depth}: {len(out):,} games, avg {a[:, 0].mean():,.0f} ± {a[:, 0].std(ddof=1) / len(a) ** .5:,.0f}, >=16384 {(a[:, 1] >= 16384).mean():.1%}, >=32768 {(a[:, 1] >= 32768).mean():.1%}, conv {(a[:, 1] >= 32768).sum() / max((a[:, 1] >= 16384).sum(), 1):.1%}, {(time.perf_counter() - t) / 60:.0f} min", flush=True)
+    np.save(f"experiments/paired-games/games/{name}-fix{mode}{'' if SCALE == 1 else f'x{SCALE:g}'}-d{depth}-{games}{'' if START == 0 else f'-from{START}'}.npy", np.array(out, float))

@@ -1,8 +1,8 @@
 # Search at play time on the 9-cell network
 
-Written 2026-11-29. Greedy play is the project's headline. This file records how the best greedy network behaves when it is allowed to search, why the gain is smaller than published ones, and what was tried to raise it.
+Written 2026-11-29, extended 2026-11-30. Greedy play is the project's headline. This file records how the best greedy network behaves when it is allowed to search, why the gain is smaller than published ones, and what was tried to raise it.
 
-**Search adds about 32k at depth 3, or 47k with a correction to the values at the end of the search. All of that gain is made before the last stretch of the 16384 stage. In that stretch half the games die whether the player is greedy, depth 3 or depth 4, and the only thing that has moved it is a better network.**
+**Search adds about 32k at depth 3, or 47k with a correction to the values at the end of the search. All of that gain is made before the last stretch of the 16384 stage, where half the games die whether our player is greedy, depth 3 or depth 4. Guei's released network is 61k behind ours at greedy, and from the same last-stretch boards its depth 3 lifts the share making the 32768 from 40.5% to 58.3%. So the positions and the search code are sound, and the fault is in our network's values after 16384.**
 
 The network throughout is `checkpoints/ntuple/small-ninth-nolate/latest.npz` (5.4M training games), played with repeated halving. Depth 3 means the move, the tile that appears, and two more moves with their tiles, which is the published 3-ply.
 
@@ -47,7 +47,7 @@ The stage is cut into four stretches by score, which tracks how far the chain of
 
 - **Search works early in the stage.** Deaths fall by more than half in the first two stretches, as they do before 16384.
 - **The link correction repairs the third stretch.** That is where its gain comes from.
-- **Nothing reaches the last stretch.** It holds 58% of greedy's deaths after 16384 and 71% of depth 3's.
+- **Nothing in our search reaches the last stretch.** It holds 58% of greedy's deaths after 16384 and 71% of depth 3's.
 - **The matching stretch before 16384 is mild.** With 8192, 4096 and 2048 built, greedy loses 6.4% and depth 3 loses 3.3%.
 
 Counted by moves, greedy's risk of dying rises with every tile added to the chain, and is 4 to 9 times higher with a 16384 on top than with an 8192 on top at the same chain length (`stretch.py`, 3,000 games):
@@ -105,6 +105,101 @@ The link correction helps depth 4 about as much as it helps depth 3, and leaves 
 
 Depth 4 with the correction is +21,229 ± 13,767 over plain depth 4 and −9,875 ± 16,855 against depth 3 with the correction. With or without it, a deeper search does not convert better.
 
+### Depth 2: the correction matters more than the extra move
+
+Seeds 0 to 999:
+
+| Player | Score | ≥16384 | ≥32768 | 16384→32768 | Minus greedy (± 1 se) |
+|---|---:|---:|---:|---:|---:|
+| Greedy | 438,425 | 89.7% | 32.9% | 36.7% | — |
+| Depth 2 | 430,789 | 92.8% | 26.6% | 28.7% | −7,636 ± 7,605 |
+| Depth 2 with the link correction | 464,284 | 92.8% | 38.5% | 41.5% | +25,859 ± 7,760 |
+| Depth 3 | 469,960 | 95.9% | 35.4% | 36.9% | +31,535 ± 7,678 |
+| Depth 3 with the link correction | 485,685 | 95.9% | 41.6% | 43.4% | +47,260 ± 7,809 |
+
+The correction is worth +33,494 ± 5,661 at depth 2 and +15,725 ± 6,298 at depth 3. With it, depth 3 is +21,402 ± 7,451 over depth 2. Share of the games entering each stretch that die in it:
+
+| Stretch | Greedy | Depth 2 | Depth 2, corrected | Depth 3 | Depth 3, corrected |
+|---|---:|---:|---:|---:|---:|
+| 16384 alone | 7.8% | 4.8% | 4.8% | 3.3% | 3.3% |
+| 8192 built | 8.0% | 6.1% | 4.6% | 3.5% | 3.2% |
+| 4096 built | 14.5% | 24.2% | 7.7% | 12.7% | 7.7% |
+| 2048 built, to the 32768 | 49.5% | 57.6% | 50.5% | 54.7% | 49.8% |
+
+### Training with expected backups: no help to search
+
+A plain 8×6 pair at 6.65M games, one trained with the expected value over the next tile as its target, 400 seeds with repeated halving:
+
+| Network | Greedy | Depth 3 | 16384→32768 at depth 3 | Depth 3 minus greedy (± 1 se) |
+|---|---:|---:|---:|---:|
+| Control | 339,700 | 404,333 | 15.1% | +64,633 ± 8,490 |
+| Expected backups | 341,138 | 404,561 | 16.1% | +63,422 ± 9,464 |
+
+The two depth 3 players differ by +228 ± 7,988.
+
+### What a death counts for inside the search: no help
+
+The values after 16384 are about 93k too high, so a death (worth 0) looks worse to the search than it is. Depth 3 with the link correction, 400 seeds:
+
+| A death with 16384 on top counts for | Score | 16384→32768 | Lost in the last stretch | Minus 0 (± 1 se) |
+|---|---:|---:|---:|---:|
+| 0 | 485,814 | 44.4% | 47.8% | — |
+| +93,000 | 468,660 | 38.3% | 52.6% | −17,154 ± 6,834 |
+| −93,000 | 485,142 | 43.0% | 49.7% | −672 ± 3,614 |
+
+## Against Guei's released network
+
+`guei_weights.py` converts the weights released with TDL2048+ (`8x6patt.w`, a 2019 baseline, not his record network) into one of our checkpoints, to measure against only. His eight patterns are our `8x6` in the same order, and the network reads the real tiles at every stage. Our code reproduces his program on it: 372,714 ± 1,369 at greedy over 10,000 games against his 371,920, and 445,172 at depth 2 over 2,000 against his 449,583.
+
+| Guei's released network | Games | Score | ≥16384 | ≥32768 | 16384→32768 |
+|---|---:|---:|---:|---:|---:|
+| Greedy (our code) | 10,000 | 372,714 | 85.6% | 22.5% | 26.3% |
+| Depth 2 (our code) | 2,000 | 445,172 | 94.2% | 41.9% | 44.5% |
+| Depth 3 (his program) | 1,000 | 484,330 | 97.2% | 53.6% | 55.1% |
+
+It is 61k behind our network at greedy and level with our corrected depth 3 (485,685) at depth 3.
+
+### The same boards, both networks (`cross.py`)
+
+A board is the first one in a greedy game with the stage's tile on top and every tile down to 2048 in the chain, which is where the last stretch begins. Every player carries every board on to the next top tile or the game's end, on the same tiles. Share making the 32768 from a 16384 (2,000 games a network; ± 1 se about 1.4 points):
+
+| Carried on by | From our boards (1,363) | From Guei's boards (1,077) |
+|---|---:|---:|
+| Ours, greedy | 44.8% | 47.9% |
+| Ours, depth 2 with the link correction | 47.9% | 45.1% |
+| Ours, depth 3 | 40.2% | 42.2% |
+| Ours, depth 3 with the link correction | 46.1% | 47.4% |
+| Guei's, greedy | 40.5% | 42.6% |
+| Guei's, depth 2 | 55.2% | 55.2% |
+| Guei's, depth 3 | 58.3% | 59.2% |
+
+Our greedy player is the better of the two from either set of boards, and Guei's search gains 17 points from either set while ours gains none. One stage earlier the two networks search alike. Share making the 16384 from an 8192 with the chain built to 2048:
+
+| Carried on by | From our boards (1,904) | From Guei's boards (1,867) |
+|---|---:|---:|
+| Ours, greedy | 93.0% | 93.8% |
+| Ours, depth 2 | 96.1% | 95.4% |
+| Ours, depth 3 | 97.0% | 96.3% |
+| Guei's, greedy | 90.7% | 90.7% |
+| Guei's, depth 2 | 96.3% | 96.0% |
+| Guei's, depth 3 | 97.4% | 97.6% |
+
+Our network reads the real tiles before 16384 and halved ones after it.
+
+### Separate weights after 16384 are not enough
+
+The older two-stage network (`final-long-stage2-tc0.005`, 8.2M games) has its own weights after 16384, which still read halved boards. Share making the 32768:
+
+| Carried on by | From our boards (1,363) | From its own boards (928) |
+|---|---:|---:|
+| Two-stage, greedy | 17.8% | 14.9% |
+| Two-stage, depth 2 | 19.4% | 18.2% |
+| Two-stage, depth 3 | 19.1% | 19.7% |
+| Ours, greedy | 44.8% | 42.2% |
+| Ours, depth 3 with the link correction | 46.1% | 43.5% |
+
+Its depth 3 gains +4.8 ± 1.7 points on its own boards and +1.3 ± 1.5 on ours.
+
 ## What the failure is not
 
 - **Depth 3 is not choosing worse moves than greedy.** Where the two differ in the last 64 moves before a greedy death, each move was played out 32 times (`disagree.py`, 2,000 games). In the last four moves, depth 3's move is worth +1,790 ± 374 in rewards with a 16384 on top and +1,702 ± 605 with an 8192 on top. A rescued game then makes the next tile 7.6% of the time after 16384 and 18.6% before it.
@@ -112,13 +207,15 @@ Depth 4 with the correction is +21,229 ± 13,767 over plain depth 4 and −9,875
 - **The network is not blind to crowding.** Its error is the same, within about 12k, at every count of empty cells and of equal neighbours (`doom.py`).
 - **A constant error is not the cause.** Values after 16384 are about 93k too high everywhere (288k against 194k earned), and before 16384 about 12k too low. A shift that is the same for every move does not change which move is best.
 
+- **The positions are not the cause.** Guei's search gains as much from our boards as from its own.
+- **The search code is not the cause.** It reproduces his program's scores on his network.
+- **The last stretch is not beyond a search of three moves.** This file said so until 30 November: deaths on a long chain build over tens of moves, and the network marks a doomed board down late (199k at 64 moves before a death, 112k at 4, against a stage average of 288k). That is true of our network and it is not a limit on search, because Guei's depth 3 saves 17 points of those games.
+
 ## What the failure is
 
-Deaths on a long chain build over tens of moves. The network marks a doomed board down, but late: 64 moves before a death with a 16384 on top its value is 199k against a stage average of 288k, at 16 moves 145k, and at 4 moves 112k. Boards 17 to 64 moves before a death go on to make a 32768 about 24% of the time, and boards 1 to 4 moves before it about 6%. Three or four moves of search add little to what the network already half sees.
+Our network's values after 16384 rank moves well enough for greedy play and are not accurate enough to search with. The same network searches as well as Guei's one stage earlier, where it reads the real tiles. After 16384 it reads every board halved, with weights it shares with the stage before, so a board with a 16384 on top is valued as the matching board with an 8192 on top, where a death is 4 to 9 times less likely at the same chain length.
 
-Short chains are different: the deaths there are sudden, and a search of three moves prevents most of them.
-
-So the last stretch is lost by the network's values, and both greedy play and search are capped by it. This is the wall the roadmap already records from the finisher work, where depth 3 was no better than greedy at the edge of the last 64 moves.
+Established: the fault is in the values after 16384, and separate weights that still read halved boards do not repair it. Not yet tested: weights for that stage that read the real tiles. Not ruled out: that Guei's values there are better only because of his far longer training.
 
 ## What moves the last stretch
 
@@ -136,6 +233,8 @@ Each step up in the small-tile tables lowers every stretch, the last one include
 
 The three 9-cell tables read up to 64 are training from zero on the 9-cell network's schedule (`experiments/table-screen/full-three.sh`, started 29 November). When it ends it will be measured at greedy, at depth 3 with the link correction, and stretch by stretch against the table above.
 
+Next for search: weights that read the real tiles after 16384, trained on the fixed greedy player's games and used only at the end of a search, so greedy play is untouched.
+
 Still open: depth 6, which other authors report. It costs about 5 hours for 100 games with pruning, and nothing above suggests it will convert better.
 
 ## Files
@@ -145,7 +244,9 @@ Scripts, run from the repository root:
 | Script | What it does |
 |---|---|
 | `search_games.py` | Seeded games at a depth, saved beside the paired games |
-| `search_fix.py` | The same with the values at the end of the search corrected (mode 2: one number; mode 3: one for each position) |
+| `search_fix.py` | The same with the values at the end of the search corrected (mode 2: one number; mode 3: one for each position), and an optional value for a death with 16384 on top |
+| `guei_weights.py` | Guei's released weights as one of our checkpoints |
+| `cross.py` | Two networks carrying on from the same boards at the start of the last stretch |
 | `calib.py` | The network's value against what the game went on to earn, and the jump when the chain gains a tile |
 | `search_root.py` | Search with every board read by the first board's halving |
 | `bench_search.py` | Milliseconds a move by depth |
@@ -159,7 +260,12 @@ Games are in `experiments/paired-games/games/`, one row a game (score, largest t
 | Files | Player |
 |---|---|
 | `ninth-nolate-repeat.npy` | Greedy |
-| `ninth-nolate-repeat-d3-1000.npy`, `-d4-200.npy` | Depth 3 and depth 4 |
+| `ninth-nolate-repeat-d2-1000.npy`, `-d3-1000.npy`, `-d4-200.npy` | Depth 2, depth 3 and depth 4 |
+| `ninth-fix3x2-d2-1000.npy` | Depth 2 with the link correction |
+| `ninth-death93k-fix3x2-d3-400.npy`, `ninth-deathm93k-fix3x2-d3-400.npy` | Depth 3 with the link correction, a death counted as +93,000 and −93,000 |
+| `e0-6.65M-repeat-d3-400.npy`, `e8-6.65M-repeat-d1-400.npy`, `e8-6.65M-repeat-d3-400.npy` | The expected-backup pair: control at depth 3, expected backups at greedy and depth 3 |
+| `guei-8x6patt-d1-2000.npy`, `-d1-10000.npy`, `-d2-2000.npy` | Guei's released network in our code |
+| `cross-guei-8x6patt-2000.npy`, `-2000-top13.npy`, `cross-final-long-stage2-tc0.005-2000.npy` | `cross.py`: one row a board and player (boards from the other network, carried on by the other network, depth, corrected, board, made the next tile, rewards, moves), against Guei's network from 16384 and from 8192, and against the two-stage network |
 | `ninth-fix3x2-d3-400.npy`, `ninth-fix3x2-d3-600-from400.npy` | Depth 3, one correction for each position, doubled (seeds 0 to 399 and 400 to 999) |
 | `ninth-fix3x2-d4-200.npy` | Depth 4 with the same correction |
 | `ninth-fix2-d3-400.npy`, `ninth-fix2-d3-600-from400.npy` | Depth 3, one number for all positions |
