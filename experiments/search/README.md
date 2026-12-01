@@ -276,7 +276,16 @@ Depth 3, seeds 0 to 999 (`leaf_games.py`). The game is the link-corrected player
 - **`leaf_disagree.py` does not find the harm move by move.** Over 600 greedy games the weights' depth 3 move differs from the base's in 26% to 48% of positions, and played out by greedy 32 times each the difference in making the 32768 is −0.10 ± 0.23, −0.14 ± 0.26 and −0.14 ± 0.26 points in the first three stretches and +0.43 ± 0.25 in the last. A tenth of a point lost on each of a thousand differing moves would be enough for the collapse.
 - **In the last stretch alone it is the best depth 3 player so far:** +6.2 ± 2.0 points making the 32768.
 - **After a 32768 it costs 34,614 ± 2,309** against the last-stretch player: as many games make the 32768 and each then scores 72k less.
-- **Caveat:** where to switch the weights on was chosen on these 1,000 seeds. Seeds 1,000 to 1,999 are being played for both players.
+- **It holds on fresh seeds.** Where to switch the weights on was chosen on seeds 0 to 999, so both players were played on seeds 1,000 to 1,999:
+
+| Depth 3, 9-cell network | Seeds 0 to 999 | Seeds 1,000 to 1,999 | All 2,000 |
+|---|---:|---:|---:|
+| Link correction | 485,685 | 479,024 | 482,355 |
+| Search weights in the last stretch only | 508,194 | 504,399 | 506,297 |
+| Difference (± 1 se) | +22,509 ± 6,077 | +25,375 ± 6,128 | +23,942 ± 4,315 |
+| ≥32768 | 41.6% → 47.8% | 39.1% → 48.0% | 40.4% → 47.9% |
+
+- **A fault found on the way:** from the commit that added the after-32768 setting until 1 December, `leaf_games.py` kept that setting on whatever was asked (an afterstate was stored under its name). The 508,194 games were played before it. The first fresh-seed file was therefore the after-32768 player's and is named so (`leaf-ninth-1M-last32-d3-1000-from1000.npy`: 474,068, −4,957 ± 5,460 on the link correction).
 
 ## The three-table network under search
 
@@ -290,10 +299,26 @@ Depth 3, seeds 0 to 999 (`leaf_games.py`). The game is the link-corrected player
 
 Its greedy gain is not seen at depth 3, though 1,000 games could hide a gain of that size. One run of each network.
 
+### Search weights on the three-table network: +9,956 ± 4,202, under half the 9-cell network's gain
+
+`leaf-three`: the same learning on the three-table network, 1M games, the rate a quarter (0.025 a board) after 600,000, a copy kept after every round (`checkpoints/ntuple/leaf-three/games_N.npz`). Constant −124,234. From its own 1,454 last-stretch boards, share making the 32768 at depth 3 (± 1.3): no weights 44.6% (greedy 48.5%), 500,000 games 51.7%, 600,000 56.4%, then 54.3%, 54.3%, 55.3% and 55.3% at 1M. The lower rate stopped the first run's slide and did not pass its peak.
+
+Whole games at depth 3, weights in the last stretch only:
+
+| Three-table network | Seeds 0 to 999 | Seeds 1,000 to 1,999 | All 2,000 |
+|---|---:|---:|---:|
+| Link correction | 486,207 | 484,025 | 485,116 |
+| Search weights after 1M games | 491,694 | 498,450 | 495,072 |
+| Difference (± 1 se) | +5,487 ± 6,060 | +14,424 ± 5,824 | +9,956 ± 4,202 |
+| ≥32768 | 41.0% → 43.9% | 40.9% → 45.3% | 40.9% → 44.6% |
+| Search weights after 600,000 games | 495,379 (+9,172 ± 6,183) | — | — |
+
+- The gain is real and 14k smaller than on the 9-cell network (+23,942 ± 4,315), a difference of about 2.3 standard errors.
+- With the search weights the 9-cell network is the better depth 3 player, 506,297 against 495,072, though it is 9.8k behind at greedy.
+- The board test compares with plain depth 3, and in whole games the weights replace the link-corrected player, so the board test overstates what whole games gain. The link-corrected player was not played from the three-table network's boards.
+
 ## Next
 
-- The search weights again on the three-table network, which is the project's main network: `leaf-three`, 1M games, the rate a quarter after 600,000, a copy kept after every round (started 30 November).
-- The last-stretch player on seeds 1,000 to 1,999, against the link correction on the same seeds.
 - Not yet tried: small-tile tables inside the search weights (they are a plain 8×6; the search already reads the base's small-tile tables through its value); the constant, which sets how much the search fears a death; learning from the search player's own positions.
 
 Still open: depth 6, which other authors report. It costs about 5 hours for 100 games with pruning.
@@ -338,6 +363,9 @@ Games are in `experiments/paired-games/games/`, one row a game (score, largest t
 | `leaf-leaf-ninth-GAMES-dN.npy` | `leaf.py`'s test after GAMES learned from: one row a board (made the 32768, rewards, moves) |
 | `leaf-ninth-1M-d3-1000.npy`, `-c0-d3-1000.npy`, `-d2-1000.npy` | Whole games with the search weights from the first 16384 on: depth 3, depth 3 with constant 0, depth 2 |
 | `leaf-ninth-1M-last-d3-1000.npy`, `-last32-d3-1000.npy` | The same in the last stretch only, and in the last stretch and after a 32768 |
+| `leaf-ninth-1M-last-d3-1000-from1000.npy`, `leaf-ninth-1M-last32-d3-1000-from1000.npy`, `ninth-fix3x2-d3-1000-from1000.npy` | Seeds 1,000 to 1,999: last stretch only, last stretch and after a 32768, link correction |
+| `leaf-leaf-three-GAMES-dN.npy` | `leaf.py`'s test on the three-table network |
+| `leaf-three-1M-last-d3-1000.npy`, `-from1000.npy`, `leaf-three-600k-last-d3-1000.npy`, `three-fix3x2-d3-1000-from1000.npy` | The three-table network with its search weights in the last stretch (1M and 600,000 games), and its link correction on seeds 1,000 to 1,999 |
 | `leaf-disagree-leaf-ninth-600.npy` | The saved rows from `leaf_disagree.py` |
 | `three-nolate.npy`, `three-nolate-repeat.npy` and their `-30000-70000` files | The three-table network at greedy, 50,000 games |
 | `three-fix3x2-d3-1000.npy` | The three-table network at depth 3 with the link correction |

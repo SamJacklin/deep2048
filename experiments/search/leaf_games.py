@@ -64,9 +64,9 @@ def last_only(w, play, lay, depth, after, rng):
         else:
             k, g1, g2 = pattern(board)
             for a in range(4):
-                after, reward = bb.move(board, a)
-                if after != board:
-                    value = reward + after_value(w, play, after, depth - 1, 3, top, k, g1, g2)
+                moved, reward = bb.move(board, a)  # not `after`: that name is the setting above, and an afterstate in it reads as true
+                if moved != board:
+                    value = reward + after_value(w, play, moved, depth - 1, 3, top, k, g1, g2)
                     if best < 0 or value > best_value:
                         best, best_value = a, value
         if best < 0:
