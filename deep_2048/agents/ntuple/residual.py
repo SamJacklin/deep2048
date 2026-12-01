@@ -36,6 +36,10 @@ class CorrectionMetadata(BaseModel):
     gate_tile: int = GATE_TILE
     constant: float = 0.0
     residual_tuples: list[list[int]] | None = None
+    # With a list (empty or not), the residual also has its own small-tile tables: the two strips and these shapes, as
+    # [cells, largest tile], read from the real board as the base's are. experiments/search/leaf.py trains them;
+    # train_residual below does not.
+    residual_small_shapes: list[tuple[list[int], int]] | None = None
     residual_rate: float | None = None
     residual_games: int = 0
     residual_moves: int = 0
@@ -50,7 +54,10 @@ class CorrectedNetwork:
         self.base_metadata = base_metadata
         self.correction = metadata
         tuples = tuple(tuple(t) for t in (metadata.residual_tuples or RESIDUAL_TUPLES))
-        residual = TupleLayout.build(tuples)
+        shapes = metadata.residual_small_shapes
+        residual = TupleLayout.build(tuples) if shapes is None else TupleLayout.build(tuples, small_tables=True, small_shapes=tuple((tuple(cells), tile) for cells, tile in shapes))
+        if residual.sharing is not None:
+            residual = residual._replace(sharing=residual.sharing._replace(small_offset=residual.sharing.small_offset + base.weights.size))
         residual = residual._replace(offsets=residual.offsets + base.weights.size)
         n_residual = residual.n_weights
         self.weights = np.zeros(base.weights.size + n_residual + 1, dtype=np.float32)

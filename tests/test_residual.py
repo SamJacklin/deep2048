@@ -3,8 +3,8 @@ import pytest
 
 from deep_2048.agents.ntuple import NTupleAgent, NTupleNetwork
 from deep_2048.agents.ntuple.models import CheckpointMetadata
-from deep_2048.agents.ntuple.network import evaluate, weight_indices
-from deep_2048.agents.ntuple.residual import CorrectedNetwork, train_residual
+from deep_2048.agents.ntuple.network import evaluate, fill_small_indices, weight_indices
+from deep_2048.agents.ntuple.residual import CorrectedNetwork, CorrectionMetadata, train_residual
 from deep_2048.agents.ntuple.search import action_values, play_seeded
 from deep_2048.bench import file_sha256
 from deep_2048.game import bitboard as bb
@@ -56,6 +56,25 @@ def test_the_residual_reads_real_tiles(base_path) -> None:
     corrected.weights[first + (14 | 11 << 4 | 1 << 8)] = 1000.0  # cells 0, 1, 2 hold 16384, 2048, 2 in tuple (0, 1, 2, 3, 4)
     after = [evaluate(corrected.weights, corrected.layout, b, b) for b in (late, doubled)]
     assert after[0] - before[0] >= 1000.0 and after[1] == before[1]
+
+
+def test_the_residual_reads_its_own_small_tile_tables(base_path) -> None:
+    base, meta = NTupleNetwork.load(base_path)
+    made = CorrectionMetadata(base_checkpoint=str(base_path), base_sha256=file_sha256(base_path), base_games_played=1000, residual_small_shapes=[([0, 1, 4], 64)])
+    corrected = CorrectedNetwork(base, meta, made)
+    residual = corrected.layout.residual
+    small = residual.sharing.small_offset
+    assert base.weights.size < small < corrected.weights.size - 1
+    corrected.weights[small:-1] = 1.0  # every small-tile weight of the residual, and nothing else
+    late = board_of([16384, 2048, 2, 0], [4, 2, 0, 0], [0] * 4, [0] * 4)
+    early = board_of([8192, 2048, 2, 0], [4, 2, 0, 0], [0] * 4, [0] * 4)
+    indices = np.empty(64, dtype=np.int64)
+    sharing = residual.sharing
+    spec = (sharing.small_overflow, sharing.small_limit, sharing.small_contexts, sharing.small_ninth, sharing.small_overflow_rate)
+    reads = fill_small_indices(small, late, indices, 0, spec, (sharing.shape_cells, sharing.shape_sizes, sharing.shape_limits, sharing.shape_offsets))
+    assert reads > 0 and small <= indices[:reads].min() and indices[:reads].max() < corrected.weights.size - 1
+    for board, shift in ((late, reads), (early, 0)):
+        assert evaluate(corrected.weights, corrected.layout, board, board) == pytest.approx(evaluate(base.weights, base.layout, board, board) + shift)
 
 
 def test_search_values_moves_with_the_correction(base_path) -> None:

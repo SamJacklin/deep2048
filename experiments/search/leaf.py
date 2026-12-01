@@ -11,8 +11,9 @@ After each round, the players of cross.py's test: its boards (start of the last 
 32768 or the game's end at depths 2 and 3 on its tile streams. With cross.py's saved file for the same base and games,
 the differences from its players are paired board by board. From the repository root:
     uv run python experiments/search/leaf.py BASE.npz NAME ROUNDS GAMES_A_ROUND [TEST GAMES, default 2000] [CROSS FILE]
-In the environment: RATE (a board, default 0.1), FALL_AT (games after which the rate is a quarter), POOL (greedy games
-searched for boards to learn from, default 10,000). A copy of the weights is kept after every round."""
+In the environment: RATE (a board, default 0.1), FALL_AT (games after which the rate is a quarter; a copy of the weights
+is kept at that point), POOL (greedy games searched for boards to learn from, default 10,000), and SMALL=1 to give a new
+set of weights its own small-tile tables beside the 8x6: the base's strips and shapes, read after 16384 only."""
 import os, shutil, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -23,7 +24,7 @@ argv, sys.argv = sys.argv, sys.argv[:1]  # search_fix.py, which cross.py imports
 from cross import entry
 sys.argv = argv
 from deep_2048.agents.ntuple import NTupleNetwork
-from deep_2048.agents.ntuple.network import NETWORKS, _weight_index, evaluate, with_repeated_halving
+from deep_2048.agents.ntuple.network import NETWORKS, _small_offset, _small_shapes, _small_spec, _weight_index, evaluate, fill_small_indices, with_repeated_halving
 from deep_2048.agents.ntuple.residual import CorrectedNetwork, CorrectionMetadata
 from deep_2048.agents.ntuple.search import _search, has_two_top_tiles, new_transpositions
 from deep_2048.bench import file_sha256
@@ -83,6 +84,15 @@ def carry_on(w, lay, board, depth, rng):
     return 1.0, total, moves
 
 
+@njit(inline="always")
+def step(w, sums, i, first, rate, error):
+    """One weight's move towards the error, scaled by its coherence: |sum of its errors| over the sum of their sizes."""
+    j = i - first
+    w[i] += rate * error * (abs(sums[j, 0]) / sums[j, 1] if sums[j, 1] > 0 else 1.0)
+    sums[j, 0] += error
+    sums[j, 1] += abs(error)
+
+
 @njit(nogil=True)
 def game(w, sums, lay, first, board, rate, rng, afters, states, rewards):
     """One game on from the board by the base's greedy moves, then one pass back from its end: each afterstate's
@@ -90,6 +100,7 @@ def game(w, sums, lay, first, board, rate, rng, afters, states, rewards):
     end), by changing the real-tile weights it reads (those from weights[first] on). Returns (moves, the sum over its
     afterstates of what was earned from there on minus the value before the pass, whether it made a 32768)."""
     n, over = 0, False
+    small, reads = _small_offset(lay.residual), np.empty(8 * (3 + len(_small_shapes(lay.residual)[1])), np.int64)
     while n < len(afters) and not has_two_top_tiles(board):
         after, reward, moved = greedy(w, lay.base, board)
         if not moved:
@@ -110,11 +121,10 @@ def game(w, sums, lay, first, board, rate, rng, afters, states, rewards):
         if rate > 0:
             for symmetric in bb.symmetries(afters[k]):
                 for t in range(len(lay.residual.offsets)):
-                    i = _weight_index(lay.residual, t, symmetric)
-                    j = i - first
-                    w[i] += rate * error * (abs(sums[j, 0]) / sums[j, 1] if sums[j, 1] > 0 else 1.0)
-                    sums[j, 0] += error
-                    sums[j, 1] += abs(error)
+                    step(w, sums, _weight_index(lay.residual, t, symmetric), first, rate, error)
+            if small >= 0:  # the residual's own small-tile tables
+                for q in range(fill_small_indices(small, afters[k], reads, 0, _small_spec(lay.residual), _small_shapes(lay.residual))):
+                    step(w, sums, reads[q], first, rate, error)
             value = evaluate(w, lay, afters[k], states[k])
         follows = rewards[k] + value
         earned += rewards[k]
@@ -131,11 +141,12 @@ if __name__ == "__main__":
     else:
         base, meta = NTupleNetwork.load(path)
         net = CorrectedNetwork(base, meta, CorrectionMetadata(base_checkpoint=path, base_sha256=file_sha256(Path(path)), base_games_played=meta.games_played,
-                                                              residual_tuples=[list(t) for t in NETWORKS["8x6"]], residual_rate=RATE, notes="experiments/search/leaf.py"))
+                                                              residual_tuples=[list(t) for t in NETWORKS["8x6"]], residual_rate=RATE,
+                                                              residual_small_shapes=[(list(cells), tile) for cells, tile in base.small_shapes] if os.environ.get("SMALL") else None, notes="experiments/search/leaf.py"))
     w, first, done = net.weights, net.base.weights.size, net.correction
     play = with_repeated_halving(net.base.layout)
     lay = net.layout._replace(base=play)
-    sums = np.zeros((w.size - first, 2))
+    sums = np.zeros((w.size - first, 2), np.float32)  # as the trainer keeps them; with small-tile tables there are 289M weights
     pool, t = ThreadPoolExecutor(THREADS), time.perf_counter()
     se = lambda v: v.std(ddof=1) / len(v) ** .5
 
@@ -187,6 +198,7 @@ if __name__ == "__main__":
         done.residual_games += games
         done.residual_moves += moves
         net.save(out)
-        shutil.copy(out, f"checkpoints/ntuple/{name}/games_{done.residual_games}.npz")  # the first run's best round was its sixth of ten, and only the last was kept
+        if done.residual_games == FALL_AT:  # the last round at the full rate, which has tested best; with small-tile tables a copy is 1.2 GB
+            shutil.copy(out, f"checkpoints/ntuple/{name}/games_{done.residual_games}.npz")
         print(f"  learned from {games:,} games at rate {rate * 64:g} a board, {games / (time.perf_counter() - t0):,.0f} a second ({moves / games:,.0f} moves a game, {made:.1%} made a 32768): earned minus value before each update {gap:+,.0f}", flush=True)
         test()

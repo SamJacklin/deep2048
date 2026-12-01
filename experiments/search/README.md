@@ -317,9 +317,72 @@ Whole games at depth 3, weights in the last stretch only:
 - With the search weights the 9-cell network is the better depth 3 player, 506,297 against 495,072, though it is 9.8k behind at greedy.
 - The board test compares with plain depth 3, and in whole games the weights replace the link-corrected player, so the board test overstates what whole games gain. The link-corrected player was not played from the three-table network's boards.
 
+## Where in the last stretch the search fails (1 December)
+
+### Not foresight: every set of values sees a death equally late (`see.py`)
+
+6,000 greedy games of the player; from each that dies in the last stretch, the afterstate 4, 16, 64 and 256 moves before the death; from each that makes the 32768, one last-stretch afterstate at random. The figure is the share of (safe, doomed) pairs, tiles summing to within the same 128, in which the values put the safe board higher. 50% is blind. Standard errors are 0.7 to 1.5 points.
+
+| Games played by | Values | 4 moves before the death | 16 | 64 | 256 |
+|---|---|---:|---:|---:|---:|
+| Three-table network | Its own | 91.0% | 87.5% | 64.6% | 53.7% |
+| | Its search weights (`leaf-three`) | 86.9% | 80.8% | 66.3% | 54.3% |
+| | Guei's | 86.6% | 80.0% | 65.2% | 52.3% |
+| Guei's network | Three-table network's | 91.2% | 85.1% | 63.1% | 52.7% |
+| | Its search weights | 86.5% | 79.6% | 65.5% | 53.6% |
+| | Guei's own | 89.8% | 80.5% | 64.0% | 54.8% |
+
+- No set of values sees a death more than about 64 moves ahead, and ours is the best of the three inside 16 moves. Guei's search does not gain from better foresight.
+- Without the matching on tile sum the figures mislead (ours 44.1% and Guei's 74.2% at 256 moves): a doomed board sits later in the stretch than a safe one drawn at random, and each set of values trends with progress in its own way.
+- Deaths cluster at the very end: 4 moves before a death the tiles sum to a median of 32,632 in our games and 32,369 in Guei's, and the stretch ends at 32,768.
+
+### The whole gap to Guei's depth 3 is the final quarter
+
+The last stretch takes about 935 moves. From `cross.py`'s 1,363 boards of the 9-cell network, share of all boards dying 0 to 250, 250 to 500, 500 to 750 and more than 750 moves on (from the saved games' move counts):
+
+| Player | First quarter | Second | Third | Final | Makes the 32768 | Of those reaching the final quarter, die |
+|---|---:|---:|---:|---:|---:|---:|
+| Our greedy | 5.4% | 7.0% | 10.5% | 32.2% | 44.8% | 41.9% |
+| Our depth 3 | 3.4% | 7.0% | 12.5% | 36.8% | 40.2% | |
+| Our depth 3 with the link correction | 3.4% | 6.2% | 12.0% | 32.2% | 46.1% | 41.2% |
+| Guei's greedy | 6.0% | 12.4% | 13.6% | 27.5% | 40.5% | 40.4% |
+| Guei's depth 3 | 4.5% | 6.4% | 9.5% | 21.3% | 58.3% | 26.8% |
+| Our depth 3 with the search weights, 600,000 games | 9.7% | 8.1% | 6.4% | 21.4% | 54.4% | 28.3% |
+| The same, 1M games | 10.4% | 8.5% | 6.7% | 22.5% | 51.9% | 30.2% |
+
+The same from the three-table network's 1,454 boards: greedy 3.5%, 6.5%, 8.2%, 33.3% (final-quarter death rate 40.7%); search weights after 600,000 games 7.2%, 7.2%, 8.4%, 20.8% (27.0%); after 1M 7.7%, 6.9%, 8.0%, 22.1% (28.5%).
+
+- Three players lose about 41% of the games that reach the final quarter: our greedy, our link-corrected depth 3 and Guei's greedy. Only Guei's depth 3 does better. His network does not know the end of the stage better than ours; his values gain from search there and ours do not.
+- The search weights already match his search in the final quarter (27% to 30% against 26.8%). They lose it in the first quarter, where 7% to 10% of boards die against 3.4% for the link-corrected player.
+- Why the halved values gain nothing from search in the final quarter is not established.
+
+### Switching the search weights on later: +14,753 ± 5,699 on the three-table network
+
+`GAP` in `leaf_games.py` sets how long the chain must be before the search weights are read: 11 is the whole last stretch, 10 once the 1024 is built (about half way), 9 once the 512 is (about the final quarter). Three-table network, `leaf-three` after 1M games, depth 3, seeds 0 to 999:
+
+| Search weights read | Score | Minus the link correction (± 1 se) | ≥32768 | Average of a 32768 game |
+|---|---:|---:|---:|---:|
+| Never (link correction) | 486,207 | — | 41.0% | 670,697 |
+| Whole last stretch | 491,694 | +5,487 ± 6,060 | 43.9% | 666,479 |
+| Once the 1024 is built | 500,960 | +14,753 ± 5,699 | 47.1% | 665,663 |
+| Once the 512 is built | 498,970 | +12,763 ± 5,379 | 44.8% | 675,352 |
+
+The setting was chosen on these seeds; the two later settings are not told apart.
+
+### Small-tile tables inside the search weights: no gain
+
+`SMALL=1` in `leaf.py` gives the search weights the base's own small-tile tables beside their 8×6 (288.8M weights in place of 134.2M), learned the same way. Three-table network, 1M games, the rate a quarter after 600,000. Share of the 1,454 boards making the 32768 at depth 3 (± 1.3):
+
+| Games | 200,000 | 400,000 | 600,000 | 800,000 | 1M |
+|---|---:|---:|---:|---:|---:|
+| 8×6 only (`leaf-three`) | 40.6% | 48.3% | 56.4% | 54.3% | 55.3% |
+| With small-tile tables | 42.4% | 45.5% | 55.9% | 52.9% | 55.9% |
+
+Level, so whole games were not played and the weights were not kept.
+
 ## Next
 
-- Not yet tried: small-tile tables inside the search weights (they are a plain 8×6; the search already reads the base's small-tile tables through its value); the constant, which sets how much the search fears a death; learning from the search player's own positions.
+- Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
 
 Still open: depth 6, which other authors report. It costs about 5 hours for 100 games with pruning.
 
@@ -341,7 +404,8 @@ Scripts, run from the repository root:
 | `doom.py` | The network's value in the moves before a death, and by empty cells |
 | `stage-ninth.sh` | The second stage on the 9-cell network |
 | `leaf.py` | Learns the search weights and tests them from `cross.py`'s boards after every round |
-| `leaf_games.py` | Whole seeded games with the search weights, on for the whole stage or in the last stretch only |
+| `leaf_games.py` | Whole seeded games with the search weights, on for the whole stage, in the last stretch only, or from a chain length (`GAP`) |
+| `see.py` | Which values rank a safe last-stretch board above a doomed one, by moves before the death |
 | `leaf_disagree.py` | Where depth 3 with and without the search weights differ, both moves played out |
 
 Games are in `experiments/paired-games/games/`, one row a game (score, largest tile), row i played on seed i:
@@ -366,6 +430,9 @@ Games are in `experiments/paired-games/games/`, one row a game (score, largest t
 | `leaf-ninth-1M-last-d3-1000-from1000.npy`, `leaf-ninth-1M-last32-d3-1000-from1000.npy`, `ninth-fix3x2-d3-1000-from1000.npy` | Seeds 1,000 to 1,999: last stretch only, last stretch and after a 32768, link correction |
 | `leaf-leaf-three-GAMES-dN.npy` | `leaf.py`'s test on the three-table network |
 | `leaf-three-1M-last-d3-1000.npy`, `-from1000.npy`, `leaf-three-600k-last-d3-1000.npy`, `three-fix3x2-d3-1000-from1000.npy` | The three-table network with its search weights in the last stretch (1M and 600,000 games), and its link correction on seeds 1,000 to 1,999 |
+| `leaf-three-1M-gap10-d3-1000.npy`, `leaf-three-1M-gap9-d3-1000.npy` | The same with the search weights read once the 1024 is built, and once the 512 is |
+| `leaf-leaf-three-small-GAMES-dN.npy` | `leaf.py`'s test of the search weights with small-tile tables |
+| `see-small-three-nolate-6000.npz`, `see-guei-8x6patt-6000.npz` | `see.py`'s boards and every set of values on them |
 | `leaf-disagree-leaf-ninth-600.npy` | The saved rows from `leaf_disagree.py` |
 | `three-nolate.npy`, `three-nolate-repeat.npy` and their `-30000-70000` files | The three-table network at greedy, 50,000 games |
 | `three-fix3x2-d3-1000.npy` | The three-table network at depth 3 with the link correction |

@@ -7,7 +7,8 @@ the scale of what is earned, and 0 leaves them about that much too high, which m
 correction as adopted, so it is identical to that player's game until the last stretch. With `last32`, they are used after a 32768 as well.
 From the repository root:
     uv run python experiments/search/leaf_games.py CORRECTED.npz NAME DEPTH GAMES [CONSTANT] [last | last32]
-START in the environment is the first seed (default 0)."""
+START in the environment is the first seed (default 0). GAP (default 11) moves where `last` switches the corrected values
+on: 11 is the whole last stretch, 10 once the 1024 is built as well (about half way through it), 9 once the 512 is."""
 import os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -47,7 +48,7 @@ def whole(w, play, lay, depth, rng):
 
 
 @njit(nogil=True)
-def last_only(w, play, lay, depth, after, rng):
+def last_only(w, play, lay, depth, after, gap, rng):
     """search_fix.py's play() with mode 3, but for a board in the last stretch, where the corrected values choose, and with `after` for every board with a 32768 too."""
     bb.spawn_tile_seeded(bb.spawn_tile_seeded(np.uint64(0), rng), rng)
     board = bb.spawn_tile_seeded(bb.spawn_tile_seeded(np.uint64(0), rng), rng)
@@ -56,7 +57,7 @@ def last_only(w, play, lay, depth, after, rng):
     while True:
         top = bb.max_exponent(board)
         best, best_value = -1, -np.inf
-        if (top == 14 and bb.largest_gap(board) < 11) or (after and top > 14):
+        if (top == 14 and bb.largest_gap(board) < gap) or (after and top > 14):
             values = _search(w, lay, board, depth, 0.0, table)
             for a in range(4):
                 if not np.isnan(values[a]) and (best < 0 or values[a] > best_value):
@@ -86,10 +87,10 @@ if __name__ == "__main__":
     if len(sys.argv) > 5:
         w[-1] = float(sys.argv[5])
     where = sys.argv[6] if len(sys.argv) > 6 else ""  # last, or last32 for the last stretch and everything after a 32768
-    first = int(os.environ.get("START", 0))
+    first, gap = int(os.environ.get("START", 0)), int(os.environ.get("GAP", 11))
     t = time.perf_counter()
     with ThreadPoolExecutor(8) as pool:
-        a = np.array(list(pool.map(lambda s: last_only(w, play, lay, depth, where == "last32", np.random.default_rng(s)) if where else whole(w, play, lay, depth, np.random.default_rng(s)), range(first, first + games))), float)
+        a = np.array(list(pool.map(lambda s: last_only(w, play, lay, depth, where == "last32", gap, np.random.default_rng(s)) if where else whole(w, play, lay, depth, np.random.default_rng(s)), range(first, first + games))), float)
     np.save(f"experiments/paired-games/games/{name}-d{depth}-{games}{f'-from{first}' if first else ''}.npy", a)
     print(f"{name} depth {depth}, constant {w[-1]:+,.0f}: {games:,} games, {a[:, 0].mean():,.0f} ± {a[:, 0].std(ddof=1) / games ** .5:,.0f}, >=16384 {(a[:, 1] >= 16384).mean():.1%}, >=32768 {(a[:, 1] >= 32768).mean():.1%}, "
           f"cut short at two 32768s {(a[:, 1] >= 65536).mean():.1%}, {time.perf_counter() - t:.0f} s", flush=True)

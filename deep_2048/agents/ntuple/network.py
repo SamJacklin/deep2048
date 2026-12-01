@@ -781,6 +781,9 @@ def _residual_value(weights: np.ndarray, layout: TupleLayout, board: np.uint64) 
     for symmetric_board in bb.symmetries(board):
         for t in range(len(layout.offsets)):
             total += weights[_weight_index(layout, t, symmetric_board)]
+    small = _small_offset(layout)
+    if small >= 0:  # the residual's own small-tile tables
+        total += _small_value(weights, small, board, _small_spec(layout), _small_shapes(layout))
     return total
 
 
