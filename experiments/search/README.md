@@ -367,7 +367,30 @@ The same from the three-table network's 1,454 boards: greedy 3.5%, 6.5%, 8.2%, 3
 | Once the 1024 is built | 500,960 | +14,753 ± 5,699 | 47.1% | 665,663 |
 | Once the 512 is built | 498,970 | +12,763 ± 5,379 | 44.8% | 675,352 |
 
-The setting was chosen on these seeds; the two later settings are not told apart.
+The setting was chosen on these seeds; the two later settings are not told apart. On seeds 1,000 to 1,999 the 1024 setting scores 499,375 (+15,350 ± 5,415 on the link correction's 484,025) and is level with the whole last stretch (+925 ± 5,910). Over all 2,000 seeds it scores 500,168, +15,051 ± 3,929 on the link correction and +5,096 ± 4,180 on the whole last stretch, so later is no worse and is not shown to be better.
+
+### After the 32768: tile-downgrading at the root, +8,451 ± 1,370
+
+Guei's 3-ply table gives 563,316 with 57.90% reaching the 32768, and the same network without tile-downgrading 538,582 with 57.58% (his Tables X and VIII). Ours with the 1024 setting is 500,168 with 46.3%, a 32768 game averaging 668,671 and every other game 354,884. At his rate with our averages we would score 536,567, so of the 63k between us about 36k is the 32768 rate and about 27k is play after the 32768, which is what his downgrading buys him (+24,734 at an unchanged rate).
+
+Of our 32768 games, 35% build another 16384. Most of the rest die near 625,000 with the 32768 and a full chain from the 8192 down, the same kind of board as the last stretch, where the search weights were off (read from the real board with a 32768 on it they cost 34,614).
+
+`DOWN=1` in `leaf_games.py`: with a 32768 on top, every tile above the largest missing one is halved before the search (Guei's rule, applied once at the root), which turns the board into one of the 16384 stage, and where that board is in the last stretch the search weights choose the move from it. Three-table network, `leaf-three` after 1M games, depth 3, the 1024 setting:
+
+| | Seeds 0 to 999 | Seeds 1,000 to 1,999 | All 2,000 |
+|---|---:|---:|---:|
+| Link correction | 486,207 | 484,025 | 485,116 |
+| Search weights from the 1024 | 500,960 | 499,375 | 500,168 |
+| The same with tile-downgrading after the 32768 | 509,317 | 507,921 | 508,619 |
+| Downgrading minus none (± 1 se) | +8,357 ± 1,892 | +8,546 ± 1,984 | +8,451 ± 1,370 |
+| Minus the link correction | +23,110 | +23,896 ± 5,547 | +23,503 ± 4,023 |
+| ≥32768 | 47.1% | 45.5% | 46.3% |
+| Average of a 32768 game, without → with | 665,663 → 683,406 | 671,786 → 690,568 | 668,671 → 686,925 |
+| 32768 games building another 16384 | 33.1% → 44.6% | 37.6% → 48.6% | 35.3% → 46.5% |
+
+The games are identical until the first 32768, which is why the difference is measured so closely. The 9-cell network the same way (`leaf-ninth`, seeds 0 to 999): 512,178 with 46.8% reaching the 32768, against 508,194 with its weights on for the whole last stretch and no downgrading (+3,984 ± 6,225); a 32768 game averages 689,251 against 675,692.
+
+Where depth 3 games die after the 16384, read from final scores (three-table network, all 2,000 seeds, share of the games with a 16384): 3.8% before the 8192 is built, 3.9% before the 4096, 3.8% before the 2048, and 40.2% in the last stretch with the search weights and downgrading (45.8% with the link correction alone). The 11.5% before the last stretch are played by the link correction alone.
 
 ### Small-tile tables inside the search weights: no gain
 
@@ -379,6 +402,133 @@ The setting was chosen on these seeds; the two later settings are not told apart
 | With small-tile tables | 42.4% | 45.5% | 55.9% | 52.9% | 55.9% |
 
 Level, so whole games were not played and the weights were not kept.
+
+## Changing how the network reads boards after 16384 (1 December)
+
+The network halves the tiles above the largest missing one (Guei's rule). Each time a small tile fills that hole, every tile between the old hole and the new one is read differently, and a board one tile short of extending the chain reads as a board one merge from finishing the stage before. Search works early in the 16384 stage, where the hole is at a large tile and rarely fills, and fails in the last stretch, where it sits among the small tiles and fills every few moves. That the re-reading is the cause is inferred from those measurements. The two arms below test it in the base network: the three-table network and its schedule from zero, to 2M games, with one change to the reading. Boards below 16384 are read as before.
+
+### Large tiles by their place below the largest: never makes a 32768, stopped at 1M
+
+`NTUPLE_DOWNGRADE_RULE=anchored` (`bb.anchored`): with a 16384 or larger on the board, tiles from 4096 up are named by their place below the largest. The largest and the next size down read as the 8192 and 4096 of the stage before, the third size down has entries of its own, and 2048 and below are real. No hole is filled.
+
+| Games | Greedy, 1,000 games | ≥16384 | Three-table network, same point | ≥16384 |
+|---:|---:|---:|---:|---:|
+| 500,000 | 298,937 | 77.3% | 350,652 | 80.6% |
+| 1,000,000 | 319,178 | 84.7% | 372,827 | 85.6% |
+
+In training games it made a 32768 in 0.0% to 0.3% of each 1,000 from 300,000 games to the end, where the three-table network was at 18.5% by 650,000.
+
+`trap.py`, 400 greedy games: boards with the top tile, one tile of the next size down and none of the size below, where a move would make that third size.
+
+| Checkpoint | Top tile | Boards | Greedy makes it | Value of the best other move, minus making it |
+|---|---|---:|---:|---:|
+| 650,000 games | 8192 (control, real tiles) | 479 | 75.2% | −36,007 |
+| | 16384 | 695 | 32.5% | +9,782 |
+| 1M games | 8192 (control) | 504 | 72.8% | −33,763 |
+| | 16384 | 558 | 43.7% | +1,019 |
+
+Of the deaths with a 16384 on top, 70.6% (650,000 games) and 75.3% (1M) are on boards holding 16384, 8192 and 4096.
+
+- A board with 16384 and 8192 and no 4096 reads exactly as a real board with 8192 and 4096, so it borrows that board's value. With the 4096 made, the lookups that cover its cell (three in eight on average, each covering 6 of the 16 cells) are entries learned from zero after 16384. The player puts the 4096 off, and dies soon after making it.
+- That the mix of borrowed and new entries is the cause is inferred from the table, not tested. The checkpoint was not kept.
+
+### Every tile halved, a 2 staying a 2: search helps in the last stretch, greedy is 59k behind at 2M
+
+`NTUPLE_DOWNGRADE_RULE=whole` (`bb.halved`): with a 16384 or larger on the board, every tile reads as half its size. No hole is filled, making a tile never changes how another is read, and every lookup is shared with the stage before, as under Guei's rule. The price is that a 2 and a 4 read alike in the 8×6 tables (the small-tile tables read the real board). Run `methods-8x6-scratch-stall-small-three-whole`, started 1 December 21:36. To compare: the three-table network's 350,652, 372,827, 397,671 and 388,060 at 500,000, 1M, 1.5M and 2M games, and at 2M greedy against plain depth 3 from its own last-stretch boards (three-table network at 4.8M: 48.5% greedy, 44.6% depth 3).
+
+Greedy evaluations (1,000 games) against the current three-table network at the same age:
+
+| Games | Every tile halved | ≥16384 | Current rule | ≥16384 | Difference |
+|---|---|---|---|---|---|
+| 500k | 277,984 | 66.0% | 350,652 | 80.6% | −72,668 |
+| 1M | 307,488 | 73.1% | 372,827 | 85.6% | −65,339 |
+| 1.5M | 321,036 | 75.4% | 397,671 | | −76,635 |
+| 2M | 329,380 | 76.5% | 388,060 | | −58,680 |
+
+`own.py`: from a network's own greedy boards at the start of the last stretch, each depth carries on to a 32768 or the game's end, with no correction to the values. Share making the 32768 (± 1 se):
+
+| Network | Boards | Greedy | Depth 2 | Depth 3 | Depth 3 minus greedy |
+|---|---|---|---|---|---|
+| Every tile halved, 510k games | 294 | 21.4% ± 2.4 | 25.5% | 28.9% | +7.5 ± 3.4 points |
+| Every tile halved, 1M | 699 | 21.5% ± 1.6 | 26.6% | 30.3% | +8.9 ± 2.2 |
+| Every tile halved, 2M | 917 | 30.1% ± 1.5 | 37.1% | 40.1% | +10.0 ± 2.1 |
+| Plain 8×6 under the current rule, 2.4M (`methods-8x6-scratch-stall/stall_2400000.npz`) | 758 | 20.2% ± 1.5 | 16.9% | 12.0% | −8.2 ± 1.8 |
+
+The plain 8×6 network was picked for a greedy rate like the new network's at 510k; it has no small-tile tables and is older. The current three-table network at 4.8M: greedy 48.5%, depth 3 44.6% (`cross.py`).
+
+Whole games at 2M, seeds 0 to 999, played without repeated halving (with it greedy scores 315,326: the network was trained without, and halving twice reads 2, 4 and 8 alike):
+
+| Player | Score | ≥16384 | 16384→32768 |
+|---|---|---|---|
+| Greedy | 329,380 | 76.5% | 17.6% |
+| Depth 3 | 419,318 | 92.1% | 31.5% |
+
+Depth 3 minus greedy: +89,938 ± 5,842. Search lifts the share of 16384 games that make a 32768 by 14 points. Under the current rule plain depth 3 leaves that share about where greedy has it, and on the three-table network the link correction lifts it 5.5 points (37.3% to 42.8%, same seeds). The network is too weak at greedy for this to be a better depth 3 player than the current one (508,619 with the search weights).
+
+### Tiles from 64 up halved, 32 and smaller left alone: depth 3 at 447,832 after 2M games, greedy 36k behind
+
+`NTUPLE_DOWNGRADE_RULE=from64` (`bb.halved` with a floor): as above, but small tiles are read as they are, so the only two sizes read alike are 32 and 64, both within the small-tile tables' reach. Run `methods-8x6-scratch-stall-small-three-from64`, same schedule; 2M games reached on 2 December and carried on towards 4.8M.
+
+Greedy evaluations (1,000 games):
+
+| Games | From 64 up | ≥16384 | Every tile | Current rule | ≥16384 | From 64 up minus current |
+|---|---|---|---|---|---|---|
+| 500k | 288,364 | 68.8% | 277,984 | 350,652 | 80.6% | −62,288 |
+| 1M | 315,433 | 74.5% | 307,488 | 372,827 | 85.6% | −57,394 |
+| 1.5M | 340,184 | 76.4% | 321,036 | 397,671 | 87.0% | −57,487 |
+| 2M | 352,189 | 77.6% | 329,380 | 388,060 | 87.1% | −35,871 |
+
+The current network's later evaluations: 407,789 at 2.5M, 400,940 at 3M, 405,948 at 3.5M.
+
+`own.py`, share of its own last-stretch boards carried on to a 32768 (± 1 se):
+
+| Games | Boards | Greedy | Depth 2 | Depth 3 | Depth 3 minus greedy |
+|---|---|---|---|---|---|
+| 510k | 506 | 24.5% ± 1.9 | 32.8% | 39.7% | +15.2 ± 2.8 points |
+| 1M | 751 | 32.9% ± 1.7 | 34.0% | 46.6% | +13.7 ± 2.4 |
+| 2M | 957 | 37.3% ± 1.6 | 38.1% | 50.7% | +13.4 ± 2.1 |
+
+The current network at 4.8M makes it 44.6% at plain depth 3 and 46.1% with the link correction, from its own boards. Depth 2 gains nothing from 1M on, which is not explained.
+
+Whole games at 2M, seeds 0 to 999, without repeated halving (with it greedy scores 333,062):
+
+| Player | Score | ≥16384 | ≥32768 | 16384→32768 |
+|---|---|---|---|---|
+| Greedy | 352,189 | 77.6% | 20.7% | 26.7% |
+| Depth 3, no correction | 447,832 | 92.0% | 41.8% | 45.4% |
+| Every tile halved at 2M, depth 3 | 419,318 | 92.1% | 29.0% | 31.5% |
+| Current network at 4.8M, depth 3 with the link correction | 486,207 | 95.8% | 41.0% | 42.8% |
+| Current network at 4.8M, depth 3 with the search weights (`GAP=10 DOWN=1`) | 509,317 | 95.8% | 47.1% | 49.2% |
+
+Depth 3 minus greedy is +95,643 ± 6,481; minus every tile halved at depth 3, +28,514 ± 6,165; minus the current network's link-corrected depth 3, −38,375 ± 6,800. It makes a 32768 as often as the link-corrected player and scores 38k less: fewer games reach 16384 (92.0% against 95.8%), and the rest comes after the 32768: games that make one end at 596,282 against 670,697, and deaths at 16384 score the same (about 371k).
+
+`root_down.py` plays the board after a 32768 as the 16384-stage board it mirrors: at the root of each search every tile above the largest missing one is halved (Guei's tile-downgrading), and the network reads that. Each seed is played both ways by the same weights, the live checkpoint at about 2.1M games:
+
+| Player | Seeds | Plain | Halved at the root after 32768 | Difference (± 1 se) | Games with a 32768 end at |
+|---|---|---|---|---|---|
+| Greedy | 2,000 | 347,338 | 357,841 | +10,503 ± 1,005 | 575,737 → 633,132 |
+| Depth 3 | 500 | 446,845 | 487,145 | +40,300 ± 3,346 | 597,082 → 691,683 |
+
+On the same 500 seeds the current network at 4.8M scores 491,080 with the link correction (−3,935 ± 11,351 for this player against it) and 512,503 with the search weights (−25,358 ± 11,617). Both make 16384 in 96.4% of games against 90.4% here.
+
+At 3M games greedy scores 358,993 (361,762 at 2.5M; the current network 400,940 and 407,789), and `own.py` gives greedy 38.9%, depth 2 47.6%, depth 3 55.9% (+17.0 ± 2.1 points, 1,039 boards). Depth 3 on seeds 0 to 999 with the halving at the root after a 32768: 498,001 ± 6,160 (≥16384 91.0%, 16384→32768 50.4%), +40,793 ± 2,488 over the same weights played plainly, +11,794 ± 8,102 over the current network's link-corrected player and −11,316 ± 8,194 against its search weights. It dies before 16384 in 9.0% of games against 4.2%, and that is the whole deficit.
+
+`two_nets.py` plays the current network (4.8M games) until the board holds a 16384 and this one (3.2M games) from there on, seeds 0 to 999:
+
+| Player | Score | ≥16384 | ≥32768 | 16384→32768 |
+|---|---|---|---|---|
+| Two networks, greedy (2,000 seeds) | 409,419 | 90.5% | 27.2% | 30.0% |
+| Two networks, depth 3 | 514,530 ± 5,844 | 95.8% | 48.3% | 50.4% |
+| Two networks, depth 3, this one at 4M games | 520,084 ± 5,871 | 95.8% | 49.7% | 51.9% |
+| Current network, depth 3 with the search weights | 509,317 | 95.8% | 47.1% | 49.2% |
+
+Two networks minus the search weights at depth 3: +5,213 ± 7,399 with this network at 3.2M games and +10,767 ± 7,301 at 4M (4M minus 3.2M: +5,554 ± 7,455), so level to slightly ahead, and not yet a clear gain. No value is corrected in the two-network player. At greedy the current network alone is better (445,172).
+
+At 4M games (the run's first stall; greedy 366,615): `own.py` gives greedy 42.1%, depth 2 41.9%, depth 3 56.4% (+14.3 ± 2.0 points, 2,000 boards). This network alone at depth 3 with the halving at the root, seeds 0 to 999: 509,275 ± 6,145 (≥16384 92.6%, 16384→32768 50.9%), +44,492 ± 2,509 over the same weights played plainly (464,783), and level with the current network's search weights (509,317). The two-network player at greedy, 2,000 seeds: 407,511 ± 3,570 (16384→32768 28.7%), so 38k under the current network alone.
+
+The reset phase (4M to 5.3M, greedy 379,297 at 5M) changed the last stretch and not the whole game: at 5.3M `own.py` gives greedy 44.6%, depth 2 52.6%, depth 3 59.9% (+15.3 ± 2.0 points, 2,000 boards), and the two-network player at depth 3 scores 515,552 ± 5,881 (≥16384 95.8%, 16384→32768 49.9%), −4,532 ± 7,577 against the 4M pairing and +6,235 ± 7,460 over the search weights. Three pairings (3.2M, 4M, 5.3M) at 514,530, 520,084 and 515,552: flat.
+
+`td.py` (400 greedy games) looked for one cause of the slow greedy learning and did not find it: if halved tiles paid twice what the shared entries allow for, the one-step error r' + V' − V on moves with a large reward would be well above zero with 16384 on top and below it with 8192. It is within about a tenth of the reward in both stages on the network with every tile halved (2M games), and no larger than on the current network. Why these rules learn greedy play more slowly is not known.
 
 ## Next
 
@@ -407,6 +557,11 @@ Scripts, run from the repository root:
 | `leaf_games.py` | Whole seeded games with the search weights, on for the whole stage, in the last stretch only, or from a chain length (`GAP`) |
 | `see.py` | Which values rank a safe last-stretch board above a doomed one, by moves before the death |
 | `leaf_disagree.py` | Where depth 3 with and without the search weights differ, both moves played out |
+| `trap.py` | Whether greedy makes the third-largest tile when it can, under 8192 and under 16384 |
+| `own.py` | Greedy, depth 2 and depth 3 carrying on from a network's own boards at the start of the last stretch |
+| `td.py` | The one-step error between afterstates by stage and by the size of the reward |
+| `root_down.py` | Seeded games with the board halved above its missing tile at the search root once it holds a 32768, each seed also played plainly |
+| `two_nets.py` | Seeded games with one network until a 16384 and another after, halved at the root after a 32768 |
 
 Games are in `experiments/paired-games/games/`, one row a game (score, largest tile), row i played on seed i:
 
@@ -430,7 +585,8 @@ Games are in `experiments/paired-games/games/`, one row a game (score, largest t
 | `leaf-ninth-1M-last-d3-1000-from1000.npy`, `leaf-ninth-1M-last32-d3-1000-from1000.npy`, `ninth-fix3x2-d3-1000-from1000.npy` | Seeds 1,000 to 1,999: last stretch only, last stretch and after a 32768, link correction |
 | `leaf-leaf-three-GAMES-dN.npy` | `leaf.py`'s test on the three-table network |
 | `leaf-three-1M-last-d3-1000.npy`, `-from1000.npy`, `leaf-three-600k-last-d3-1000.npy`, `three-fix3x2-d3-1000-from1000.npy` | The three-table network with its search weights in the last stretch (1M and 600,000 games), and its link correction on seeds 1,000 to 1,999 |
-| `leaf-three-1M-gap10-d3-1000.npy`, `leaf-three-1M-gap9-d3-1000.npy` | The same with the search weights read once the 1024 is built, and once the 512 is |
+| `leaf-three-1M-gap10-d3-1000.npy`, `-from1000.npy`, `leaf-three-1M-gap9-d3-1000.npy` | The same with the search weights read once the 1024 is built, and once the 512 is |
+| `leaf-three-1M-gap10-down-d3-1000.npy`, `-from1000.npy`, `leaf-ninth-1M-gap10-down-d3-1000.npy` | The 1024 setting with tile-downgrading after the 32768, on the three-table and 9-cell networks |
 | `leaf-leaf-three-small-GAMES-dN.npy` | `leaf.py`'s test of the search weights with small-tile tables |
 | `see-small-three-nolate-6000.npz`, `see-guei-8x6patt-6000.npz` | `see.py`'s boards and every set of values on them |
 | `leaf-disagree-leaf-ninth-600.npy` | The saved rows from `leaf_disagree.py` |
