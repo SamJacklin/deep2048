@@ -139,3 +139,49 @@ def test_with_repeated_halving_a_32768_board_chooses_its_window_halved_once() ->
     # short of the window's sum it stays in the first stage
     early = board([[32768, 0, 0, 0], row, [0] * 4, [0] * 4])
     assert weight_indices(repeated, early, early)[0] < size
+
+
+def test_an_anchored_network_reads_large_tiles_by_their_place_below_the_largest_and_round_trips(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    # the largest and the next size down read as the stage before's 8192 and 4096, the third size has a name of its own
+    chain = board([[16384, 8192, 4096, 2048], [512, 256, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
+    assert [bb.get_cell(bb.anchored(chain, 14), i) for i in range(6)] == [13, 12, 14, 11, 9, 8]
+    # a missing tile stays missing: this board is not read as the one before it with its chain complete
+    assert bb.anchored(board([[16384, 4096, 2048, 0]] + [[0] * 4] * 3), 14) != board([[8192, 4096, 2048, 0]] + [[0] * 4] * 3)
+    after = board([[32768, 16384, 8192, 4096], [2048, 4, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
+    assert [bb.get_cell(bb.anchored(after, 14), i) for i in range(6)] == [13, 12, 14, 15, 11, 2]
+    below = board([[8192, 4096, 2048, 0]] + [[0] * 4] * 3)
+    assert bb.anchored(below, 14) == below and bb.downgrade(chain, 14, False, 1) == bb.anchored(chain, 14)
+    for b in (chain, after):  # the same moves stay legal: equal tiles stay equal and unequal ones unequal
+        assert len({bb.get_cell(bb.anchored(b, 14), i) for i in range(16)}) == len({bb.get_cell(b, i) for i in range(16)})
+    plain, halved, anchored = TupleLayout.build(SMALL_TUPLES), NTupleNetwork(SMALL_TUPLES, downgrade_tile=16384), NTupleNetwork(SMALL_TUPLES, downgrade_tile=16384, downgrade_rule="anchored")
+    assert list(weight_indices(anchored.layout, chain, chain)) == list(weight_indices(plain, np.uint64(bb.anchored(chain, 14)), chain))
+    assert list(weight_indices(anchored.layout, below, below)) == list(weight_indices(halved.layout, below, below))
+    assert "downgrade_rule" not in halved.features
+    anchored.save(tmp_path / "n.npz", CheckpointMetadata(games_played=0, moves_played=0, learning_rate=0.1, temporal_coherence=False, optimizer="td"))
+    assert NTupleNetwork.load(tmp_path / "n.npz")[0].downgrade_rule == "anchored"
+    with pytest.raises(ValueError, match="needs downgrade_tile"):
+        NTupleNetwork(SMALL_TUPLES, downgrade_rule="anchored")
+
+
+def test_the_whole_rule_halves_every_tile_and_fills_in_no_missing_one(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from deep_2048.agents.ntuple.network import with_repeated_halving
+
+    # the 4096 and 1024 are missing and stay missing; the 2 and the 4 read alike
+    chain = board([[16384, 8192, 2048, 512], [8, 4, 2, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
+    assert [bb.get_cell(bb.halved(chain, 14), i) for i in range(8)] == [13, 12, 10, 8, 2, 1, 1, 0]
+    # from64 leaves 32 and smaller alone, so a 64 and a 32 read alike
+    small = board([[16384, 8192, 128, 64], [32, 8, 4, 2], [0, 0, 0, 0], [0, 0, 0, 0]])
+    assert [bb.get_cell(bb.downgrade(small, 14, False, 3), i) for i in range(9)] == [13, 12, 6, 5, 5, 3, 2, 1, 0]
+    after = board([[32768, 16384, 8192, 16], [8, 4, 2, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
+    assert [bb.get_cell(bb.halved(after, 14), i) for i in range(7)] == [14, 13, 12, 3, 2, 1, 1]
+    assert [bb.get_cell(bb.halved(after, 14, True), i) for i in range(7)] == [13, 12, 11, 2, 1, 1, 1]
+    below = board([[8192, 4096, 2048, 0]] + [[0] * 4] * 3)
+    assert bb.halved(below, 14) == below and bb.downgrade(chain, 14, False, 2) == bb.halved(chain, 14)
+    assert bb.downgrade(after, 14, True, 2) == bb.halved(after, 14, True)
+    plain, whole = TupleLayout.build(SMALL_TUPLES), NTupleNetwork(SMALL_TUPLES, downgrade_tile=16384, downgrade_rule="whole")
+    assert list(weight_indices(whole.layout, chain, chain)) == list(weight_indices(plain, np.uint64(bb.halved(chain, 14)), chain))
+    assert list(weight_indices(with_repeated_halving(whole.layout), after, after)) == list(weight_indices(plain, np.uint64(bb.halved(after, 14, True)), after))
+    whole.save(tmp_path / "n.npz", CheckpointMetadata(games_played=0, moves_played=0, learning_rate=0.1, temporal_coherence=False, optimizer="td"))
+    assert NTupleNetwork.load(tmp_path / "n.npz")[0].downgrade_rule == "whole"
+    with pytest.raises(ValueError, match="needs downgrade_tile"):
+        NTupleNetwork(SMALL_TUPLES, downgrade_rule="whole")

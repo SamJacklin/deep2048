@@ -33,7 +33,7 @@ class NTupleAgent(Agent):
         name = network_name(self.network.tuples)
         details = [f"{name} network"] if name not in (None, DEFAULT_NETWORK) else []
         if self.network.downgrade_tile is not None:
-            details.append(f"downgraded from {self.network.downgrade_tile}" + (", repeatedly" if getattr(self.network, "downgrade_repeat", False) else ""))
+            details.append(f"downgraded from {self.network.downgrade_tile}" + (", repeatedly" if getattr(self.network, "downgrade_repeat", False) else "") + ("" if getattr(self.network, "downgrade_rule", "gap") == "gap" else f", {self.network.downgrade_rule} rule"))
         if getattr(self.network, "small_tables", False):
             details.append("small-tile tables" + (f" with up to {self.network.small_overflow} large" if getattr(self.network, "small_overflow", 0) else ""))
         if self.network.stage_tile is not None:

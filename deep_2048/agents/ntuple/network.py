@@ -116,6 +116,7 @@ class TupleLayout(NamedTuple):
         small_ninth: bool = False,
         small_overflow_rate: float = 1.0,
         small_shapes: tuple[tuple[tuple[int, ...], int], ...] = (),
+        downgrade_rule: str = "gap",
     ) -> "TupleLayout":
         max_runs = max(len(t) for t in tuples)
         offsets = np.zeros(len(tuples), dtype=np.int64)
@@ -175,6 +176,8 @@ class TupleLayout(NamedTuple):
             raise ValueError(f"scale_below_tile must be a power of two, not {scale_below_tile}")
         if downgrade_repeat and downgrade_tile is None:
             raise ValueError("downgrade_repeat needs downgrade_tile")
+        if downgrade_rule not in bb.DOWNGRADE_RULES or (downgrade_rule != "gap" and downgrade_tile is None):
+            raise ValueError(f"downgrade_rule is one of {bb.DOWNGRADE_RULES} and any but the first needs downgrade_tile, not {downgrade_rule}")
         if small_tables and scale_feature:
             raise ValueError("small_tables can't be combined with the scale feature")
         n_weights = table_start + (SCALE_WEIGHTS if scale_feature else 0)
@@ -203,6 +206,7 @@ class TupleLayout(NamedTuple):
                 shape_sizes=shape_sizes,
                 shape_limits=shape_limits,
                 shape_offsets=shape_offsets,
+                downgrade_rule=bb.DOWNGRADE_RULES.index(downgrade_rule),
             )
         return cls(
             offsets=offsets,
@@ -286,6 +290,9 @@ class ScaleSharing(NamedTuple):
     shape_sizes: np.ndarray = _NO_SHAPES
     shape_limits: np.ndarray = _NO_SHAPES
     shape_offsets: np.ndarray = _NO_SHAPES
+    # How boards with a 2**downgrade_exponent tile or larger are read, as a place in bb.DOWNGRADE_RULES: halved above
+    # the largest gap (0), by bb.anchored() (1) or by bb.halved() (2). The last two leave a missing tile missing
+    downgrade_rule: int = 0
 
 
 @njit
@@ -341,15 +348,15 @@ def _tuple_board_overload(layout, board):  # type: ignore[no-untyped-def]
     def downgraded(layout, board):  # type: ignore[no-untyped-def]
         if layout.sharing.downgrade_exponent == 0:
             return board
-        return bb.downgrade(board, layout.sharing.downgrade_exponent, layout.sharing.downgrade_repeat)
+        return bb.downgrade(board, layout.sharing.downgrade_exponent, layout.sharing.downgrade_repeat, layout.sharing.downgrade_rule)
 
     return downgraded
 
 
 @njit(inline="always")
-def _downgrade_from(board: np.uint64, exponent: int, repeat: bool = False) -> np.uint64:
+def _downgrade_from(board: np.uint64, exponent: int, repeat: bool = False, rule: int = 0) -> np.uint64:
     """The board downgraded from 2**exponent, or unchanged for 0."""
-    return board if exponent == 0 else bb.downgrade(board, exponent, repeat)
+    return board if exponent == 0 else bb.downgrade(board, exponent, repeat, rule)
 
 
 @overload(_stage_tuple_board, inline="always")
@@ -360,7 +367,7 @@ def _stage_tuple_board_overload(layout, board, stage):  # type: ignore[no-untype
     def downgraded(layout, board, stage):  # type: ignore[no-untyped-def]
         # Chosen without a branch: an if here trips a pedantic numba warning once inlined into the training loop
         own = int(stage != 0) * int(layout.sharing.stage_downgrade_exponent >= 0)
-        return _downgrade_from(board, own * layout.sharing.stage_downgrade_exponent + (1 - own) * layout.sharing.downgrade_exponent, layout.sharing.downgrade_repeat)
+        return _downgrade_from(board, own * layout.sharing.stage_downgrade_exponent + (1 - own) * layout.sharing.downgrade_exponent, layout.sharing.downgrade_repeat, layout.sharing.downgrade_rule)
 
     return downgraded
 
@@ -968,6 +975,7 @@ class NTupleNetwork:
         small_ninth: bool = False,
         small_overflow_rate: float = 1.0,
         small_shapes: tuple[tuple[tuple[int, ...], int], ...] = (),
+        downgrade_rule: str = "gap",
     ) -> None:
         self.tuples = tuples
         self.downgrade_tile = downgrade_tile
@@ -987,8 +995,9 @@ class NTupleNetwork:
         self.small_ninth = small_ninth
         self.small_overflow_rate = small_overflow_rate
         self.small_shapes = tuple((tuple(cells), int(tile)) for cells, tile in small_shapes)  # lists, from a checkpoint
+        self.downgrade_rule = downgrade_rule
         self.layout = TupleLayout.build(tuples, downgrade_tile, scale_feature, scale_when_downgraded, stage_tile, stage_downgrade_tile, scale_rate, scale_skip_empty,
-                                        scale_below_tile, scale_by_state, downgrade_repeat, small_tables, small_overflow, small_limit_tile, small_contexts, small_ninth, small_overflow_rate, self.small_shapes)
+                                        scale_below_tile, scale_by_state, downgrade_repeat, small_tables, small_overflow, small_limit_tile, small_contexts, small_ninth, small_overflow_rate, self.small_shapes, downgrade_rule)
         self.weights = np.zeros(self.layout.n_weights, dtype=np.float32) if weights is None else weights
 
     @property
@@ -1006,7 +1015,8 @@ class NTupleNetwork:
           | ({"small_overflow": self.small_overflow} if self.small_overflow else {}) | ({} if self.small_limit_tile == 128 else {"small_limit_tile": self.small_limit_tile}) \
           | ({} if self.small_contexts == 1 else {"small_contexts": self.small_contexts}) | ({"small_ninth": True} if self.small_ninth else {}) \
           | ({} if self.small_overflow_rate == 1.0 else {"small_overflow_rate": self.small_overflow_rate}) \
-          | ({"small_shapes": [[list(cells), tile] for cells, tile in self.small_shapes]} if self.small_shapes else {})
+          | ({"small_shapes": [[list(cells), tile] for cells, tile in self.small_shapes]} if self.small_shapes else {}) \
+          | ({} if self.downgrade_rule == "gap" else {"downgrade_rule": self.downgrade_rule})
 
     @property
     def n_features(self) -> int:

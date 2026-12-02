@@ -54,6 +54,10 @@ class NTupleSettings(Settings):
     # Halve again until no DOWNGRADE_TILE or larger is left, so boards with a 32768 read what the stage before learned.
     # A checkpoint trained without it can be resumed with it: the tables are the same.
     DOWNGRADE_REPEAT: bool = False
+    # How boards with DOWNGRADE_TILE or larger are read (bb.downgrade): "gap" halves the tiles above the largest missing
+    # one, "whole" halves every tile (a 2 stays a 2), "from64" every tile from 64 up (a 64 reads as a 32), "anchored" renames the large tiles by their place below the
+    # largest. A network reads other entries under each, so not something to change on resuming.
+    DOWNGRADE_RULE: Literal["gap", "anchored", "whole", "from64"] = "gap"
     # Two more tables of 8 cells each, for cells holding nothing above 128: the top two rows and the middle two, read
     # from the real board for every symmetry that qualifies (a single stage; not with autotidbd or search guidance)
     SMALL_TABLES: bool = False
