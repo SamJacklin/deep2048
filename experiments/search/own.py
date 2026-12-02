@@ -1,0 +1,31 @@
+"""Does search help a network in the last stretch of the 16384 stage? Its own greedy games, read as it was trained;
+from each the first board with 16384, 8192, 4096 and 2048 all on it (cross.py's boards); greedy, depth 2 and depth 3
+then carry every board on to a 32768 or the game's end, on the same tile stream for a board. No correction to the
+values. From the repository root:
+    uv run python experiments/search/own.py CHECKPOINT GAMES"""
+import os, sys, time
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+sys.path[:0] = [".", "experiments/search"]
+from cross import carry_on, entry
+from deep_2048.agents.ntuple import NTupleNetwork
+from deep_2048.agents.ntuple.network import with_repeated_halving
+
+if __name__ == "__main__":
+    (net, meta), games = NTupleNetwork.load(sys.argv[1]), int(sys.argv[2])
+    w, lay = net.weights, with_repeated_halving(net.layout)
+    pool, t = ThreadPoolExecutor(8), time.perf_counter()
+    se = lambda v: v.std(ddof=1) / len(v) ** .5
+    boards = np.array(list(pool.map(lambda s: entry(w, lay, np.random.default_rng(s)), range(games))), np.uint64)
+    boards = boards[boards != 0]
+    print(f"{sys.argv[1]} at {meta.games_played:,} games: {len(boards):,} boards from {games:,} greedy games ({len(boards) / games:.1%} get there)\n")
+    print("| Carried on by | Makes the 32768 (± 1 se) | Minus greedy | Rewards from the board on | Moves |\n|---|---|---|---|---|", flush=True)
+    saved = []
+    for depth in (1, 2, 3):
+        r = np.array(list(pool.map(lambda i: carry_on(w, lay, boards[i], depth, False, np.random.default_rng([7, i])), range(len(boards)))))
+        saved.append(r)
+        d = r[:, 0] - saved[0][:, 0]
+        print(f"| {'Greedy' if depth == 1 else f'Depth {depth}'} | {r[:, 0].mean():.1%} ± {se(r[:, 0]):.1%} | {'—' if depth == 1 else f'{100 * d.mean():+.1f} ± {100 * se(d):.1f} points'} | {r[:, 1].mean():,.0f} | {r[:, 2].mean():,.0f} |", flush=True)
+    # one row a board: (made it, rewards, moves) at greedy, depth 2 and depth 3
+    np.save(f"experiments/paired-games/games/own-{os.path.basename(os.path.dirname(sys.argv[1]))}-{meta.games_played}-{games}.npy", np.column_stack(saved))
+    print(f"\n{time.perf_counter() - t:.0f} s")
