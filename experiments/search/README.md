@@ -528,6 +528,95 @@ At 4M games (the run's first stall; greedy 366,615): `own.py` gives greedy 42.1%
 
 The reset phase (4M to 5.3M, greedy 379,297 at 5M) changed the last stretch and not the whole game: at 5.3M `own.py` gives greedy 44.6%, depth 2 52.6%, depth 3 59.9% (+15.3 ± 2.0 points, 2,000 boards), and the two-network player at depth 3 scores 515,552 ± 5,881 (≥16384 95.8%, 16384→32768 49.9%), −4,532 ± 7,577 against the 4M pairing and +6,235 ± 7,460 over the search weights. Three pairings (3.2M, 4M, 5.3M) at 514,530, 520,084 and 515,552: flat.
 
+The rate cut (0.005 from 5.3M) left greedy where it was (376,851 at 5.5M, 377,559 at 6M) and `own.py` too (6M: greedy 46.2%, depth 2 52.2%, depth 3 58.2%, +12.0 ± 2.0 points). The two-network player at depth 3 with this network at 6M, seeds 0 to 999: 528,270 ± 5,977 (≥16384 95.8%, ≥32768 51.2%, 16384→32768 53.4%), the highest of the four pairings. Seeds 1,000 to 1,999, used to choose nothing: 527,931 ± 5,910 (16384→32768 53.0%). Over all 2,000 seeds 528,100 ± 4,202, +19,481 ± 5,292 over the current network with the search weights (508,619) and about +43k over its link correction.
+
+`CHAIN=11` in `two_nets.py` hands over only once the 16384, 8192, 4096 and 2048 are all on the board (the current network plays plain depth 3 until then, on the halved root too after a 32768). It is worse at depth 3: 505,432 ± 5,828 (16384→32768 46.3%), −22,838 ± 7,422 against the handover at the first 16384. At greedy it is level with the current network alone (444,179 on 2,000 seeds against 445,172). Where the 958 games that reach a 16384 die, by how far the chain was built (from the saved last boards):
+
+| Handover | Before the 2048 is built | With the chain ending at 2048 | Later in the last stretch | Makes the 32768 |
+|---|---:|---:|---:|---:|
+| At the first 16384 | 11.7% | 5.3% | 29.6% | 53.4% |
+| At the full chain | 13.7% | 11.8% | 28.2% | 46.3% |
+
+So this network loses no more games than the current one before the last stretch (the guess that it did was wrong), and the late handover loses its games just after the switch, on boards the current network built.
+
+`AFTER=early` gives every board holding a 32768 back to the current network (plain depth 3 on the halved root). The same 512 of seeds 0 to 999 make the 32768 either way, and those games average 668,189 with the current network after it against 695,798 with this one: −27,609 ± 5,091 a game. So this network is the better of the two after the 32768 as well.
+
+#### Scoring the handed-over boards with both networks: a loss in every form tried
+
+After the handover, `ADV=b` scores each move as the current network's depth 1 value plus b times (this network's depth 3 value minus its depth 1 value), and `MIX=b` as (1 − b) of the current network's depth 1 value plus b of this network's depth 3 value. Seeds 0 to 999, depth 3 before the handover, against the plain two-network player (528,270):
+
+| Scoring after the handover | Score | 16384 → 32768 | Minus plain |
+|---|---|---|---|
+| Plain: this network's depth 3 | 528,270 | 53.4% | |
+| `MIX=0.5` | 495,287 | 45.7% | −32,983 ± 7,660 |
+| `ADV=0.5` | 397,528 | 21.0% | −130,742 ± 6,627 |
+| `ADV=1` | 267,723 | 0.1% | −260,547 ± 5,844 |
+| `ADV=2` | 210,861 | 0.0% | −317,409 ± 5,827 |
+
+The code is not at fault: with one network in both roles `ADV=1` is depth 3 itself, and plays 24 seeds move for move as plain depth 3 does. `spread.py` shows the cause on the first 400 handover boards of the plain games (G1: the current network at depth 1; S1 and S3: this network at depths 1 and 3):
+
+| Value | Standard deviation across a board's moves | Its best move is S3's |
+|---|---|---|
+| G1 | 8,642 | 54.2% |
+| S1 | 6,167 | 57.5% |
+| S3 | 691 | 100% |
+| S3 − S1 | 5,641 | 9.8% |
+| G1 − S1 | 3,445 | 40.2% |
+| G1 + S3 − S1 | 3,943 | 48.2% |
+
+Depth 3 tells a board's moves apart by about 700 points; either network at depth 1 by 6,000 to 9,000, since it marks down moves the next two can put right. So S3 − S1 is nearly −S1, and its best move is the one depth 1 likes least (9.8% agreement with depth 3, under the 25 to 50% of a random choice). Added to another network's depth 1 value it leaves G1 − S1, the two networks' disagreement, five times the size of everything depth 3 has to say. Any score that adds a depth 1 value to a depth 3 value will be decided by the depth 1 value.
+
+#### More moves of search in the last stretch: nothing at depth 4 or depth 5
+
+`DEPTHS=3,4` and `DEPTHS=3,5` in `own.py`, this network at 6M games, the same 1,197 last-stretch boards and tile streams:
+
+| Carried on by | Makes the 32768 | Rewards from the board on |
+|---|---|---|
+| Greedy | 46.2% ± 1.4% | 44,144 |
+| Depth 2 | 52.2% ± 1.4% | 48,534 |
+| Depth 3 | 58.2% ± 1.4% | 52,807 |
+| Depth 4 | 58.6% ± 1.4% | 53,159 |
+| Depth 5 | 57.9% ± 1.4% | 52,752 |
+
+Depth 4 minus depth 3 is +0.4 ± 1.9 points and depth 5 minus depth 3 is −0.3 ± 1.9, after +6.0 for each of the two moves before them. The gain from search stops at depth 3, so a pruned, deeper tree has nothing to reach for with these values.
+
+#### Carrying this network on in the 16384 stage alone: worse, with or without a fixed value for the 32768 (3 December)
+
+`prob_train.py` carries the 6M network on with every game started from a first board holding a 16384 (10,956 of them, from the two-network player's greedy and depth 3 games on seeds from 1,000,000) and ended on the move that makes the 32768, which is worth a fixed GOAL (`NTUPLE_GOAL_TILE`, `NTUPLE_START_POOL`; the search values such an afterstate at GOAL too, `two_nets.py`'s `PROB=`). On 2,000 of those boards the 6M network, greedy, makes the 32768 from 34.4%, collects 179,890 in rewards from the board on (242,848 when it gets there) and values the afterstate holding the new 32768 at 218,962 (sd 8,417). So the chance of the 32768 is under a third of what a start board is worth to it (258,152); the rest is rewards inside the stage.
+
+| Training from the 6M network | Greedy games making the 32768, in training | Depth 3 in the two-network player, seeds 0 to 999 |
+|---|---|---|
+| None | 34.4% | 528,270, conversion 53.4% |
+| GOAL 10,000,000, coherence sums reset, rate 0.02 (weights first multiplied by 11.6, or not) | about 1% at once, 0.1% after 200,000 games | not played |
+| GOAL 219,000, sums kept, rate 0.005, 200,000 games | 32.8% in the first 25,000, 27.9% by 100,000, 20.9% by 200,000 | 497,858, conversion 42.8%: −30,412 ± 7,567 |
+| No goal (games play to their end), otherwise the same, 150,000 games | 33.5%, 28.7% by 100,000, 22.7% by 150,000 | not played |
+
+The last row falls as the third does, so the fixed value is not the cause: 150,000 to 200,000 games on this stage alone take a third off the network's conversion. Not tested: why. One reading is that the entries a board with a 16384 shares with the board it mirrors a stage earlier held values that suit both, and move off them once only one of the two is trained. Raising GOAL in steps was not tried, since each step would start from a worse network.
+
+#### Predictions against played-out games (`calibrate.py`, 3 December): our values overstate differences, and that does not explain the play
+
+The 6M network's greedy games give 1,197 last-stretch boards; depth 3 carries each on and one decision of each game, drawn evenly, is a root. From every move of a root and every tile that could spawn after it (25,364 boards) the 6M network plays 200 greedy games on to the 32768 or the end; a game is worth its rewards plus 219,000 for the 32768. A second set of 1,145 roots is the first moved two random moves on (boards the search looks at and play does not reach; 19.1% of their played-out games make the 32768 against 37.2%). Slopes are of truth on prediction: 1 means a predicted point is a real point. The other networks predict their own play's value and the truth is the 6M network's, so their rows are a little unfair to them.
+
+Boards that differ in the spawned tile only, compared within a move:
+
+| Network | Spread predicted | True spread | Slope | Correlation | Off the game: spread predicted | true | slope | correlation |
+|---|---|---|---|---|---|---|---|---|
+| Current (gap rule) | 20,329 | 11,002 | 0.34 ± 0.02 | 0.63 | 17,399 | 9,293 | 0.33 ± 0.03 | 0.62 |
+| This one, 6M | 15,824 | 11,002 | 0.50 ± 0.02 | 0.72 | 14,412 | 9,293 | 0.44 ± 0.03 | 0.68 |
+| Guei's | 11,934 | 11,002 | 0.64 ± 0.04 | 0.69 | 11,561 | 9,293 | 0.51 ± 0.04 | 0.63 |
+
+A root's moves (their true spread is 68,678, most of it the plainly bad moves):
+
+| Network | Slope, no search | Slope, depth 3 | Chosen move's true worth above the root's average move, no search | Depth 3 minus no search | Off the game: depth 3 minus no search |
+|---|---|---|---|---|---|
+| Current (gap rule) | 0.62 | 0.70 | +46,191 ± 622 | +111 ± 128 | +209 ± 208 |
+| This one, 6M | 0.69 | 0.78 | +46,180 ± 618 | +55 ± 103 | +263 ± 143 |
+| Guei's | 0.94 | 1.22 | +46,072 ± 619 | +60 ± 122 | +103 ± 121 |
+
+- The current network sees nearly twice the difference there is between boards a spawn apart, this network 1.4 times, Guei's 1.1 times; this network ranks them as well as Guei's does. Two moves off the game every network is a little worse, none sharply.
+- One decision is too fine to measure: the move every network chooses, with or without search, is truly worth the same to within about 100 points. Depth 3 converts 58.2% from these boards and greedy 46.2% over some 850 moves, which is of the order of 40 points a decision.
+- The measure does not follow the play (`calibrate_score.py`, the same played-out games): the 5.3M network scores as the 6M one does (error unrelated to the truth 11,015 against 11,004 on spawned boards), and the network carried on in this stage alone, 30,412 worse at depth 3, scores better (9,366; move slope 0.87). So smaller errors of this kind are not what a better search player has, and this is no stand-in for playing games.
+
 `td.py` (400 greedy games) looked for one cause of the slow greedy learning and did not find it: if halved tiles paid twice what the shared entries allow for, the one-step error r' + V' − V on moves with a large reward would be well above zero with 16384 on top and below it with 8192. It is within about a tenth of the reward in both stages on the network with every tile halved (2M games), and no larger than on the current network. Why these rules learn greedy play more slowly is not known.
 
 ## Next
