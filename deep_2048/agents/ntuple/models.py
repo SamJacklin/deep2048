@@ -45,11 +45,14 @@ class Goal(NamedTuple):
     """A tile that ends a training game (a tailored first stage). A NamedTuple so numba can use it.
 
     The move that makes a 2**exponent tile ends the game, and its afterstate is worth `value` (a fixed bonus standing in
-    for whatever comes after): moves are chosen with that value exactly, and the afterstate learns towards it.
+    for whatever comes after): moves are chosen with that value exactly, and the afterstate learns towards it unless
+    `learned` is off, as it must be where downgrading reads a goal afterstate through entries that boards short of
+    the goal read too. A player then has to value the goal as training did (search.Transpositions.goal).
     """
 
     exponent: int
     value: float
+    learned: bool = True
 
 
 class SearchGuide(NamedTuple):

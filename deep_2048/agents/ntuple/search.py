@@ -35,13 +35,16 @@ class Transpositions(NamedTuple):
     # The search being run, then counts across searches: chance nodes expanded, and afterstates valued by the network
     current: np.ndarray
     reuse: bool
+    # (exponent, value): an afterstate holding a 2**exponent tile or larger is worth `value` and searched no further, as
+    # training towards a goal tile values it (models.Goal). Zeros, as new_transpositions leaves them: no goal.
+    goal: np.ndarray
 
 
 @njit
 def new_transpositions(reuse: bool = True, bits: int = _TABLE_BITS) -> Transpositions:
     """An empty table. A smaller `bits` only suits a table that's never searched with, such as unguided training's."""
     size = 1 << bits
-    return Transpositions(np.zeros(size, np.uint64), np.zeros(size, np.int64), np.zeros(size), np.zeros(size, np.int64), np.zeros(3, np.int64), reuse)
+    return Transpositions(np.zeros(size, np.uint64), np.zeros(size, np.int64), np.zeros(size), np.zeros(size, np.int64), np.zeros(3, np.int64), reuse, np.zeros(2))
 
 
 @njit
@@ -62,6 +65,8 @@ def _afterstate_value(weights: np.ndarray, layout: TupleLayout, afterstate: np.u
 
     `probability` is the chance of reaching this afterstate from the root, and below `cutoff` it counts as the horizon.
     """
+    if table.goal[0] > 0 and bb.max_exponent(afterstate) >= table.goal[0]:
+        return table.goal[1]
     if depth == 0 or probability < cutoff:
         # At the horizon the network values it in the stage of `state`, the board the move was made from
         table.current[2] += 1

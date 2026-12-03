@@ -93,8 +93,11 @@ class NTupleSettings(Settings):
     # scales from 16384 while the late game reads real 16384s and shares only from 32768
     STAGE_DOWNGRADE_TILE: int | None = None
     # A tailored first stage: every training game ends on the move that makes GOAL_TILE, whose afterstate is worth
-    # GOAL_VALUE (a fixed bonus for reaching it, standing in for the later stages). Plain TD(0) or TC only, no late starts,
-    # and no downgrading at or below GOAL_TILE, which would share the goal's afterstates with boards still short of it.
+    # GOAL_VALUE (a fixed bonus for reaching it, standing in for the later stages). Plain TD(0) or TC only, no synthetic
+    # late starts. With START_POOL the games start from its boards (a stage of its own: from the first 16384 to the
+    # 32768, say, and with a GOAL_VALUE far above the rewards on the way, the value is the chance of getting there).
+    # With downgrading at or below GOAL_TILE the goal's afterstates share entries with boards still short of it, so
+    # they are not learned: moves that make the goal are valued exactly, and a search must do the same.
     GOAL_TILE: int | None = None
     GOAL_VALUE: float = 0.0
     # Search during training (stage 5): with GUIDE_DEPTH > 0, decisions from boards holding GUIDE_TILE or more whose greedy
@@ -147,10 +150,8 @@ class NTupleSettings(Settings):
             raise ValueError(f"GOAL_TILE must be a power of two, not {self.GOAL_TILE}")
         if self.OPTIMIZER == "autotidbd" or self.LAMBDA > 0 or self.GUIDE_DEPTH > 0:
             raise ValueError("GOAL_TILE works with plain TD(0) or TC only: no autotidbd, LAMBDA or GUIDE_DEPTH")
-        if self.LATE_START_FRACTION > 0 or self.START_POOL is not None:
-            raise ValueError("GOAL_TILE trains whole games from an empty board: LATE_START_FRACTION must be 0 and START_POOL unset")
-        if self.DOWNGRADE_TILE is not None and self.DOWNGRADE_TILE <= self.GOAL_TILE:
-            raise ValueError(f"DOWNGRADE_TILE {self.DOWNGRADE_TILE} would read the goal's afterstates as boards short of {self.GOAL_TILE}: unset it")
+        if self.LATE_START_FRACTION > 0:
+            raise ValueError("GOAL_TILE works without synthetic late starts: LATE_START_FRACTION must be 0")
         if self.STAGE_TILE is not None:
             raise ValueError("GOAL_TILE trains a single-stage network: STAGE_TILE must be unset")
         return self

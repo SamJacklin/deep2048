@@ -175,7 +175,7 @@ def play_game(
             _learn(weights, traces, layout, previous_afterstate, previous_state, target, learning_rate)
 
         if goal is not None and not game_over and bb.max_exponent(best_afterstate) >= goal.exponent:
-            if learn:  # the goal's afterstates learn their fixed value, so play with the network alone values them the same way
+            if learn and goal.learned:  # the goal's afterstates learn their fixed value, so play with the network alone values them the same way
                 _learn(weights, traces, layout, best_afterstate, board, goal.value, learning_rate)
             return score + best_reward, bb.max_exponent(best_afterstate), moves + 1, harvested
 
@@ -502,9 +502,10 @@ def _train(
     if not 1 <= settings.THREADS <= (os.cpu_count() or 1):
         raise ValueError(f"THREADS must be between 1 and {os.cpu_count()}, not {settings.THREADS}")
     # Compile before timing starts, otherwise the first batch's games/s includes compilation
-    goal = None if settings.GOAL_TILE is None else Goal(settings.GOAL_TILE.bit_length() - 1, settings.GOAL_VALUE)
-    if goal is not None:
-        print(f"Every game ends on the move that makes {settings.GOAL_TILE}, worth {settings.GOAL_VALUE:,.0f} after its reward")
+    goal = None
+    if settings.GOAL_TILE is not None:
+        goal = Goal(settings.GOAL_TILE.bit_length() - 1, settings.GOAL_VALUE, settings.DOWNGRADE_TILE is None or settings.DOWNGRADE_TILE > settings.GOAL_TILE)
+        print(f"Every game ends on the move that makes {settings.GOAL_TILE}, worth {settings.GOAL_VALUE:,.0f} after its reward" + ("" if goal.learned else " (its afterstates are not learned)"))
     if settings.SMALL_TABLES and (tidbd is not None or guide is not None):
         raise ValueError("SMALL_TABLES works with plain TD(0), TD(λ) or TC only")
     expected = settings.EXPECTED_BACKUP_EMPTY

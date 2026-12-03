@@ -7,7 +7,7 @@ from deep_2048.agents.ntuple import NTupleNetwork
 from deep_2048.agents.ntuple.config import NTupleSettings
 from deep_2048.agents.ntuple.models import Goal
 from deep_2048.agents.ntuple.network import evaluate
-from deep_2048.agents.ntuple.train import _best_move_goal, play_games
+from deep_2048.agents.ntuple.train import _best_move_goal, play_game, play_games
 from deep_2048.game import bitboard as bb
 
 from tests.helpers import SMALL_TUPLES
@@ -63,7 +63,6 @@ def test_without_a_goal_games_play_on() -> None:
     [
         {"GOAL_TILE": 100},
         {"GOAL_TILE": 16384, "LATE_START_FRACTION": 0.2},
-        {"GOAL_TILE": 16384, "DOWNGRADE_TILE": 16384},
         {"GOAL_TILE": 16384, "LAMBDA": 0.5},
         {"GOAL_TILE": 16384, "STAGE_TILE": 16384},
     ],
@@ -75,3 +74,20 @@ def test_a_goal_rejects_what_it_cannot_work_with(settings: dict) -> None:
 
 def test_a_goal_allows_downgrading_above_it() -> None:
     assert NTupleSettings(GOAL_TILE=16384, DOWNGRADE_TILE=32768).GOAL_TILE == 16384
+
+
+def test_a_goal_that_is_not_learned_is_still_valued_exactly_in_training_and_in_search() -> None:
+    from deep_2048.agents.ntuple.search import _search, new_transpositions
+
+    assert NTupleSettings(GOAL_TILE=32768, DOWNGRADE_TILE=16384, START_POOL="pool.npy").GOAL_TILE == 32768
+    start = board([[64, 64, 4, 2], [16, 4, 2, 0], [2, 0, 0, 0], [0, 0, 0, 0]])
+    # the first move makes the goal and ends the game: only a learned goal leaves anything in the weights
+    for learned in (True, False):
+        network = NTupleNetwork(tuples=SMALL_TUPLES)
+        score, top, moves, _ = play_game(network.weights, None, network.layout, 0.01, True, start, 0, None, Goal(7, 5000.0, learned))
+        assert (score, top, moves) == (128, 7, 1) and bool(network.weights.any()) == learned
+    table = new_transpositions()
+    table.goal[:] = 7, 5000.0
+    for depth in (1, 2):
+        values = _search(network.weights, network.layout, start, depth, 0.0, table)
+        assert np.nanmax(values) == 128 + 5000.0
