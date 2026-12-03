@@ -1,0 +1,100 @@
+{
+  "name": "prob-three-from64",
+  "sessions": [
+    {
+      "command": [
+        "prob_train.py",
+        "200000",
+        "0.005",
+        "219000"
+      ],
+      "settings": {
+        "BOARD_SIZE": 4,
+        "NUM_TILE_LEVELS": 16,
+        "SEED": 42,
+        "NETWORK": "8x6",
+        "LEARNING_RATE": 0.005,
+        "LEARNING_RATE_END": null,
+        "TEMPORAL_COHERENCE": true,
+        "TC_DECAY": 1.0,
+        "OPTIMIZER": "tc",
+        "TIDBD_INITIAL_ALPHA": 0.004,
+        "TIDBD_META_RATE": 0.01,
+        "TIDBD_TAU": 10000.0,
+        "TIDBD_NORMALISATION": "global",
+        "TIDBD_NORMALISER_DECAY": 0.0,
+        "LAMBDA": 0.0,
+        "LAMBDA_HORIZON": 3,
+        "LAMBDA_END": null,
+        "LATE_START_FRACTION": 0.0,
+        "LATE_START_TILE": 8192,
+        "LATE_START_POOL": 10000,
+        "START_POOL": "experiments/prob-three-from64/start-pool.npy",
+        "DOWNGRADE_TILE": 16384,
+        "DOWNGRADE_REPEAT": false,
+        "DOWNGRADE_RULE": "from64",
+        "SMALL_TABLES": true,
+        "SMALL_OVERFLOW": 0,
+        "SMALL_OVERFLOW_RATE": 1.0,
+        "SMALL_LIMIT_TILE": 128,
+        "SMALL_CONTEXTS": 1,
+        "SMALL_NINTH": false,
+        "SMALL_SHAPES": "0-1-2-3-4-5-6-7-8@64,0-1-2-3-4-5-6-7-9@64,0-1-2-4-5-6-8-9-10@64",
+        "SCALE_FEATURE": false,
+        "SCALE_WHEN_DOWNGRADED": false,
+        "SCALE_RATE": 1.0,
+        "SCALE_SKIP_EMPTY": false,
+        "SCALE_BELOW_TILE": null,
+        "SCALE_BY_STATE": false,
+        "STAGE_TILE": null,
+        "STAGE_DOWNGRADE_TILE": null,
+        "GOAL_TILE": 32768,
+        "GOAL_VALUE": 219000.0,
+        "GUIDE_DEPTH": 0,
+        "GUIDE_TILE": 16384,
+        "GUIDE_MARGIN_LOW": 0.0,
+        "GUIDE_MARGIN_HIGH": null,
+        "RANK_STEP": 0.0,
+        "RANK_MARGIN": 1.0,
+        "RANK_MIN_GAP": 0.0,
+        "EXPECTED_BACKUP_EMPTY": 0,
+        "THREADS": 8,
+        "THREADS_AFTER": 10000,
+        "TRAINING_GAMES": 6200000,
+        "LOG_EVERY": 1000,
+        "CHECKPOINT_EVERY": 10000,
+        "SNAPSHOT_AT": [],
+        "CHECKPOINT_DIR": "checkpoints/ntuple/prob-three-from64",
+        "OUTPUT_DIR": "experiments/prob-three-from64"
+      },
+      "resumed_from": "checkpoints/ntuple/methods-8x6-scratch-stall-small-three-from64/latest.npz",
+      "resumed_from_sha256": "a39560e11b73a0630a172e54b8d21d9a8540133269f340c2d731b0b5287fae26",
+      "environment": {
+        "git_commit": "c48ad8852596695e7590bbf9f9b95a28d6d75280",
+        "git_dirty": true,
+        "python": "3.11.13",
+        "packages": {
+          "numpy": "2.4.3",
+          "numba": "0.68.1",
+          "torch": "2.10.0",
+          "pydantic": "2.12.5"
+        },
+        "machine": "Apple M4 (macOS-15.5-arm64-arm-64bit)",
+        "cpu_count": 10
+      },
+      "started_at": "2026-12-03T10:16:53.122923Z",
+      "started_with": {
+        "games_played": 6000000,
+        "moves_played": 70815082651
+      },
+      "finished_at": "2026-12-03T10:33:31.511700Z",
+      "finished_with": {
+        "games_played": 6200000,
+        "moves_played": 72132663863
+      },
+      "interrupted": false,
+      "cpu_seconds": 6606.575545,
+      "peak_memory_gb": 5.027938304
+    }
+  ]
+}

@@ -1,7 +1,14 @@
 """Seeded games by two networks: EARLY chooses the moves until the board holds a 16384, LATE from there on, with
 root_down.py's halving at the search root once it holds a 32768. Same seeds as search_games.py, so it is EARLY's game
 until the first 16384. From the repository root:
-    uv run python experiments/search/two_nets.py EARLY.npz LATE.npz NAME DEPTH GAMES"""
+    uv run python experiments/search/two_nets.py EARLY.npz LATE.npz NAME DEPTH GAMES
+CHAIN in the environment (default 15: from the first 16384) hands over later: LATE plays only once every tile from
+2**CHAIN up to the 16384 is on the board (11 is the last stretch), on the halved root too after a 32768; EARLY searches
+the same root until then. START is the first seed (default 0). AFTER=early gives every board holding a 32768 back to EARLY
+(on the halved root), to compare the two networks' play after it on the same games. ADV=b scores LATE's moves as EARLY's greedy values plus b times
+what LATE's search adds to LATE's own greedy values; MIX=b as (1 - b) of EARLY's greedy values plus b of LATE's searched ones.
+PROB=CHECKPOINT.npz gives LATE's boards without a 32768 to a third network trained towards a goal (NTUPLE_GOAL_TILE=32768):
+its search values every afterstate holding a 32768 at GOAL (default 10,000,000, the NTUPLE_GOAL_VALUE it was trained with)."""
 import os, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -13,25 +20,31 @@ from deep_2048.game import bitboard as bb
 
 
 @njit(nogil=True)
-def game(w0, lay0, w1, lay1, depth, rng):
+def game(w0, lay0, w1, lay1, w2, lay2, goal, depth, chain, after, mode, beta, rng):
     """(score, max tile) as play_seeded returns them, then the first board holding a 16384 (0 if none) and the last board."""
     bb.spawn_tile_seeded(bb.spawn_tile_seeded(np.uint64(0), rng), rng)  # play_seeded deals a board and throws it away
     board = bb.spawn_tile_seeded(bb.spawn_tile_seeded(np.uint64(0), rng), rng)
     early, late, score, handover = new_transpositions(), new_transpositions(), 0, np.uint64(0)
+    early1, late1 = new_transpositions(), new_transpositions()  # depth 1 searches keep their own tables
+    to_goal = new_transpositions()
+    to_goal.goal[0], to_goal.goal[1] = 15, goal
     while True:
-        top = bb.max_exponent(board)
-        if top < 14:
-            values = _search(w0, lay0, board, depth, 0.0, early)
-        else:
+        root = board
+        if bb.max_exponent(board) >= 15:  # no tile of the missing size is on the board, so the same moves are legal
+            missing = bb.largest_gap(board)
+            for i in range(16):
+                if missing > 0 and bb.get_cell(board, i) > missing:
+                    root -= np.uint64(1) << np.uint64(4 * i)
+        if bb.max_exponent(root) >= 14 and bb.largest_gap(root) < chain and not (after and bb.max_exponent(board) >= 15):
             if handover == 0:
                 handover = board
-            root = board
-            if top >= 15:  # no tile of the missing size is on the board, so the same moves are legal
-                missing = bb.largest_gap(board)
-                for i in range(16):
-                    if missing > 0 and bb.get_cell(board, i) > missing:
-                        root -= np.uint64(1) << np.uint64(4 * i)
-            values = _search(w1, lay1, root, depth, 0.0, late)
+            values = _search(w2, lay2, root, depth, 0.0, to_goal) if goal > 0 and bb.max_exponent(board) < 15 else _search(w1, lay1, root, depth, 0.0, late)
+            if mode == 1:
+                values = _search(w0, lay0, root, 1, 0.0, early1) + beta * (values - _search(w1, lay1, root, 1, 0.0, late1))
+            elif mode == 2:
+                values = (1 - beta) * _search(w0, lay0, root, 1, 0.0, early1) + beta * values
+        else:
+            values = _search(w0, lay0, root, depth, 0.0, early)
         best = -1
         for a in range(4):
             if not np.isnan(values[a]) and (best < 0 or values[a] > values[best]):
@@ -46,11 +59,18 @@ def game(w0, lay0, w1, lay1, depth, rng):
 
 
 name, depth, games = sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
+chain, start = int(os.environ.get("CHAIN", 15)), int(os.environ.get("START", 0))
+after = os.environ.get("AFTER") == "early"
+mode, beta = (1, float(os.environ["ADV"])) if "ADV" in os.environ else (2, float(os.environ["MIX"])) if "MIX" in os.environ else (0, 0.0)
+name += (f"-chain{chain}" if chain != 15 else "") + ("-afterearly" if after else "") + ("", f"-adv{beta:g}", f"-mix{beta:g}")[mode]
 e, l = NTupleNetwork.load(sys.argv[1])[0], NTupleNetwork.load(sys.argv[2])[0]
+p, goal = (NTupleNetwork.load(os.environ["PROB"])[0], float(os.environ.get("GOAL", 1e7))) if "PROB" in os.environ else (l, 0.0)
+name += "-prob" if goal else ""
 with ThreadPoolExecutor(os.cpu_count()) as pool:
-    played = list(pool.map(lambda s: game(e.weights, e.layout, l.weights, l.layout, depth, np.random.default_rng(s)), range(games)))
+    played = list(pool.map(lambda s: game(e.weights, e.layout, l.weights, l.layout, p.weights, p.layout, goal, depth, chain, after, mode, beta, np.random.default_rng(s)), range(start, start + games)))
 x = np.array([g[:2] for g in played], float)
-np.save(f"experiments/paired-games/games/{name}-d{depth}-{games}-boards.npy", np.array([g[2:] for g in played], np.uint64))  # handover, last
-np.save(f"experiments/paired-games/games/{name}-d{depth}-{games}.npy", x)
+tail = f"-from{start}" if start else ""
+np.save(f"experiments/paired-games/games/{name}-d{depth}-{games}{tail}-boards.npy", np.array([g[2:] for g in played], np.uint64))  # handover, last
+np.save(f"experiments/paired-games/games/{name}-d{depth}-{games}{tail}.npy", x)
 made = x[x[:, 1] >= 32768]
 print(f"{name} depth {depth}: {games:,} games, avg {x[:, 0].mean():,.0f} ± {x[:, 0].std(ddof=1) / games ** .5:,.0f}, >=16384 {(x[:, 1] >= 16384).mean():.1%}, >=32768 {len(made) / games:.1%} (mean {made[:, 0].mean():,.0f}), 16384->32768 {len(made) / (x[:, 1] >= 16384).sum():.1%}, two 32768 {(x[:, 1] >= 65536).mean():.1%}")
