@@ -595,6 +595,21 @@ Depth 4 minus depth 3 is +0.4 ± 1.9 points and depth 5 minus depth 3 is −0.3 
 
 The last row falls as the third does, so the fixed value is not the cause: 150,000 to 200,000 games on this stage alone take a third off the network's conversion. Not tested: why. One reading is that the entries a board with a 16384 shares with the board it mirrors a stage earlier held values that suit both, and move off them once only one of the two is trained. Raising GOAL in steps was not tried, since each step would start from a worse network.
 
+#### The same from the 7.3M network, alone and mixed with whole games (`pool_mix.py`, 3 December): no fall, no gain
+
+`START_POOL_FRACTION` starts that share of the training games from the pool and plays the rest whole. Two arms from the finished 7.3M network, rate 0.005, sums kept; before each round and at the end the network plays without learning, 4,000 games from the pool and 2,000 whole games (the first row is the same network measured twice, so a cell is good to about 1.5 points):
+
+| Pool games trained | Half from the pool: pool boards making the 32768 | whole games | ≥16384 | The pool alone: pool boards making the 32768 | whole games | ≥16384 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 32.1% | 385,012 | 83.5% | 34.8% | 382,376 | 82.3% |
+| 50,000 | 33.2% | 380,557 | 80.1% | 32.0% | 371,245 | 79.0% |
+| 100,000 | 32.9% | 371,522 | 79.7% | 31.4% | 360,577 | 75.0% |
+| 150,000 | 32.8% | 376,935 | 80.5% | 31.8% | 352,054 | 73.9% |
+
+- The fall above does not repeat from this network: the pool alone reads 33.1% in the first 25,000 training games and 31.3% in the last, where the 6M network went from 33.5% to 22.7%. Why the two differ is not known (the 6M file is gone); the 7.3M network had a million games at the lowest rate in between.
+- Training the stage alone costs the stage before: whole games lose 30,000 and 8 points of reaching the 16384 in 150,000 games. The entries the two stages share do drift when one of them stops being trained. Mixed, the whole games in the training log go from 381,257 to 377,426.
+- Neither arm raises the conversion, and the mixed network is level at depth 3 in the two-network player: 519,695 ± 5,902 (16384→32768 51.4%), −569 ± 7,767 against the 7.3M network on the same seeds. So 150,000 more games of this stage from first-16384 boards add nothing, at greedy or with search.
+
 #### Predictions against played-out games (`calibrate.py`, 3 December): our values overstate differences, and that does not explain the play
 
 The 6M network's greedy games give 1,197 last-stretch boards; depth 3 carries each on and one decision of each game, drawn evenly, is a root. From every move of a root and every tile that could spawn after it (25,364 boards) the 6M network plays 200 greedy games on to the 32768 or the end; a game is worth its rewards plus 219,000 for the 32768. A second set of 1,145 roots is the first moved two random moves on (boards the search looks at and play does not reach; 19.1% of their played-out games make the 32768 against 37.2%). Slopes are of truth on prediction: 1 means a predicted point is a real point. The other networks predict their own play's value and the truth is the 6M network's, so their rows are a little unfair to them.
