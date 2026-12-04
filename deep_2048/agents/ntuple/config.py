@@ -47,6 +47,8 @@ class NTupleSettings(Settings):
     # A .npy file of boards to start every training game from, drawn uniformly: a fixed pool of genuine positions that
     # games never add to or upgrade (stage 6 trains its late-game stage only from first-16384 positions)
     START_POOL: str | None = None
+    # The share of training games that start from START_POOL; the rest are whole games
+    START_POOL_FRACTION: float = 1.0
     # Share late-game knowledge across tile scales: the tuples read boards with this tile or larger
     # with their tiles above the largest gap halved, and SCALE_FEATURE adds a large-tile count term,
     # for every board or, with SCALE_WHEN_DOWNGRADED, only for boards that were downgraded

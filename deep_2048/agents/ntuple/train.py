@@ -792,7 +792,7 @@ def lambda_at(settings: NTupleSettings, start_games: int, total_games: int, game
 
 
 def _late_starts(settings: NTupleSettings) -> LateStarts | None:
-    """Return an empty pool of synthetic starts if they're enabled, or the fixed START_POOL that every game starts from.
+    """Return an empty pool of synthetic starts if they're enabled, or the fixed START_POOL that a START_POOL_FRACTION of games start from.
     The synthetic pool isn't checkpointed: a resumed run refills it."""
     if settings.START_POOL is not None:
         if settings.LATE_START_FRACTION > 0:
@@ -800,8 +800,8 @@ def _late_starts(settings: NTupleSettings) -> LateStarts | None:
         pool = np.load(settings.START_POOL).astype(np.uint64)
         if pool.size == 0 or (pool == 0).any():
             raise ValueError(f"{settings.START_POOL} must hold boards, none of them empty")
-        # Every game starts from the pool and none donates, so it stays exactly as loaded
-        return LateStarts(pool, 1.0, 0)
+        # No game donates, so the pool stays exactly as loaded
+        return LateStarts(pool, settings.START_POOL_FRACTION, 0)
     if settings.LATE_START_FRACTION <= 0:
         return None
     if settings.LATE_START_TILE & (settings.LATE_START_TILE - 1):

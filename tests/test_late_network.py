@@ -33,6 +33,7 @@ def test_a_start_pool_is_fixed_and_replaces_synthetic_starts(tmp_path) -> None:
     np.save(path, np.array([0x1234, 0x5678], dtype=np.uint64))
     starts = _late_starts(NTupleSettings(START_POOL=str(path)))
     assert starts.fraction == 1.0 and starts.harvest_exponent == 0 and list(starts.pool) == [0x1234, 0x5678]
+    assert _late_starts(NTupleSettings(START_POOL=str(path), START_POOL_FRACTION=0.5)).fraction == 0.5
     with pytest.raises(ValueError):
         _late_starts(NTupleSettings(START_POOL=str(path), LATE_START_FRACTION=0.2))
 
