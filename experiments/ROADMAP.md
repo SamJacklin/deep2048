@@ -449,6 +449,28 @@ Greedy play stays the headline, but other authors report depth 3 and depth 6, so
 - **The three-table network is level with the 9-cell network at depth 3:** 486,207 against 485,685 with the link correction (+522 ± 7,473, seeds 0 to 999), though it is 9.8k ahead at greedy.
 - **Next:** the search weights on the three-table network (`leaf-three`, 1M games, the rate a quarter after 600,000, a copy kept every round; started 30 November). Then small-tile tables inside the search weights, and depth 6.
 
+**1 to 3 December: a second network for the 16384 stage reaches about 520,000 at depth 3; nothing tried since has added to it.**
+
+Depth 3 on the three-table network (`small-three-nolate/latest.npz`, 4.8M games), seeds 0 to 999 unless marked:
+
+| Player | Score | ≥32768 | 16384→32768 | Difference, same seeds (± 1 se) |
+|---|---:|---:|---:|---:|
+| Link correction, 2,000 seeds | 485,116 | 40.9% | | — |
+| Search weights in the last stretch, tile-downgrading at the root after a 32768, 2,000 seeds | 508,619 | 46.3% | | +23,503 ± 4,023 on the link correction |
+| Two networks: the second (below) from the first 16384, at 6M games | 528,270 | 51.2% | 53.4% | |
+| The same, seeds 1,000 to 1,999 | 527,931 | | 53.0% | |
+| The same, second network at 6.3M | 519,664 | 48.6% | 50.7% | −8,605 ± 8,019 on 6M |
+| **The same, second network at 7.3M (its finished schedule)** | **520,264** | 48.0% | 50.1% | −8,005 ± 7,398 on 6M |
+| Guei, two stages and downgrading, 200M games | 563,316 | 57.9% | 59.8% | |
+
+- **The second network** (`methods-8x6-scratch-stall-small-three-from64/latest.npz`) is the three-table design trained from scratch on the same schedule, reading boards with a 16384 with every tile from 64 up halved. That reading does not change as the chain grows. It is 65k behind at greedy (about 380,000) and gains from search where the main network does not: from its own last-stretch boards, greedy 46.2%, depth 3 58.2%.
+- **Its training has stopped paying at depth 3.** Six snapshots from 3.2M to 7.3M score between 514,530 and 528,270. The 6M file was overwritten when the run went on, so its 528,100 over 2,000 seeds stands as saved games only, and the player that can be replayed scores about 520,000.
+- **Two other readings were worse:** large tiles named by their place below the largest (never makes a 32768, stopped at 1M), and every tile halved with a 2 staying a 2 (59k behind at greedy at 2M).
+- **Closed without a gain, all on the 6M player:** scoring moves with both networks (−33k to −317k), a later handover (−22,838 ± 7,422), the main network after the 32768 (−27,609 ± 5,091 a 32768 game), depth 4 and depth 5 in the last stretch (+0.4 and −0.3 points ± 1.9), and carrying the second network on in the 16384 stage alone, with or without a fixed value for the 32768 (−30,412 ± 7,567; its greedy conversion fell from 33% to 21% in 200,000 games).
+- **Predictions against played-out games** (`calibrate.py`): the main network sees nearly twice the difference there is between boards a spawn apart, the second 1.4 times, Guei's 1.1 times. The measure does not follow play, so it is not a stand-in for games.
+- **Games of the 16384 stage mixed into training are safe and add nothing** (`pool_mix.py`, from the 7.3M network, 150,000 games from first-16384 boards). Half from those boards and half whole games: the boards make the 32768 as often as before (32.8% against 32.1%), whole games lose about 4,000, and depth 3 is level (519,695, −569 ± 7,767). From those boards alone, whole games lose 30,000 and reach the 16384 in 73.9% against 82.3%: the entries the stages share drift when one stage stops being trained. The fall in the stage's own play seen from the 6M network did not repeat from the 7.3M one, and why is not known.
+- **Running, 4 December:** the same mixed training from boards the depth 3 player itself reaches in the 16384 stage.
+
 ## Closed: don't revisit
 
 Each of these has been tested and lost. The README has the numbers.
