@@ -1,0 +1,28 @@
+== check: the edited script replays saved games
+Fri Dec  4 08:12:18 GMT 2026
+zz-check depth 3: 8 games, avg 511,679 ± 63,941, >=16384 100.0%, >=32768 37.5% (mean 721,551), 16384->32768 37.5%, two 32768 0.0%
+replays exactly
+== pool
+Fri Dec  4 08:12:46 GMT 2026
+45,955 pool boards
+pool-search-7.3M depth 3: 1,000 games, avg 404,154 ± 2,120, >=16384 96.5%, >=32768 50.8% (mean 452,971), 16384->32768 52.6%, two 32768 0.0%
+== mixed training
+Fri Dec  4 08:38:23 GMT 2026
+MEASURE 7,300,000 games: from the training pool 39.4% make the 32768 (score from there 155,378)
+MEASURE 7,300,000 games: from the pool 33.5% make the 32768 (score from there 221,808); whole games 379,749, >=16384 81.8%, >=32768 26.8%, 16384->32768 32.7%
+MEASURE 7,400,000 games: from the training pool 37.5% make the 32768 (score from there 152,435)
+MEASURE 7,400,000 games: from the pool 32.4% make the 32768 (score from there 219,772); whole games 376,770, >=16384 81.3%, >=32768 26.5%, 16384->32768 32.6%
+MEASURE 7,500,000 games: from the training pool 38.4% make the 32768 (score from there 152,854)
+MEASURE 7,500,000 games: from the pool 32.6% make the 32768 (score from there 218,074); whole games 376,947, >=16384 81.0%, >=32768 26.9%, 16384->32768 33.1%
+MEASURE 7,600,000 games: from the training pool 38.1% make the 32768 (score from there 151,855)
+MEASURE 7,600,000 games: from the pool 32.2% make the 32768 (score from there 216,974); whole games 369,730, >=16384 78.5%, >=32768 26.2%, 16384->32768 33.3%
+== depth 3, seeds 0-999
+Fri Dec  4 09:15:13 GMT 2026
+two-three-from64-7.3M-searchpool0.5-300k depth 3: 1,000 games, avg 519,866 ± 5,926, >=16384 95.8%, >=32768 49.0% (mean 694,714), 16384->32768 51.1%, two 32768 0.0%
+search pool vs 7.3M 519866 520264 -398 ± 7636
+search pool vs 7.3M-mix0.5-300k 519866 519695 171 ± 7477
+== fresh seeds 1000-1999 for the 7.3M player
+Fri Dec  4 09:47:14 GMT 2026
+two-three-from64-7.3M depth 3: 1,000 games, avg 521,314 ± 5,947, >=16384 95.7%, >=32768 48.0% (mean 700,898), 16384->32768 50.2%, two 32768 0.0%
+== done
+Fri Dec  4 10:19:21 GMT 2026

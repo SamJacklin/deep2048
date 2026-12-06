@@ -1,0 +1,42 @@
+== split64 from scratch, on to 7.3M
+Sat Dec  5 08:20:52 GMT 2026
+methods-8x6-scratch-stall-small-three-split64: the stall criteria are met at 5,900,000 games, but phase 4 runs at least 1,000,000 games (to 6,400,000): carrying on. It would have moved on at 5,900,000.
+methods-8x6-scratch-stall-small-three-split64: the stall criteria are met at 6,100,000 games, but phase 4 runs at least 1,000,000 games (to 6,400,000): carrying on. It would have moved on at 5,900,000.
+methods-8x6-scratch-stall-small-three-split64: the stall criteria are met at 6,200,000 games, but phase 4 runs at least 1,000,000 games (to 6,400,000): carrying on. It would have moved on at 5,900,000.
+methods-8x6-scratch-stall-small-three-split64: the stall criteria are met at 6,300,000 games, but phase 4 runs at least 1,000,000 games (to 6,400,000): carrying on. It would have moved on at 5,900,000.
+methods-8x6-scratch-stall-small-three-split64: stalled at 6,400,000 games in its last phase: done
+methods-8x6-scratch-stall-small-three-split64 is at 6,400,000 games (budget 10,000,000; phase 4 of 4; ended by a stall at 6,400,000 in the last phase).
+  phase starts: 0, 3,200,000, 4,400,000, 5,400,000
+  without the floors it would have moved on at: phase 3 at 5,300,000, phase 4 at 5,900,000
+== alone, seeds 0-999
+Sat Dec  5 21:27:22 GMT 2026
+DONE split64-scratch-7.3M 1
+DONE split64-scratch-7.3M 3
+== second network of the two-network player, development seeds
+Sat Dec  5 21:58:05 GMT 2026
+two-three-split64-scratch-7.3M depth 3: 4,000 games, avg 546,120 ± 3,032, >=16384 95.8%, >=32768 54.4% (mean 705,990), 16384->32768 56.7%, two 32768 0.0%
+7.3M: 522,060 ± 2,977, 16384->32768 50.6%, mean 32768 game 699,991
+split32-7.6M: 533,966 ± 3,023, 16384->32768 54.2%, mean 32768 game 701,943
+split64-7.6M: 535,242 ± 3,035, 16384->32768 53.8%, mean 32768 game 705,911
+split64-scratch-7.3M: 546,120 ± 3,032, 16384->32768 56.7%, mean 32768 game 705,990
+  split32-7.6M minus 7.3M: +11,906 ± 3,820 (halves +15,820, +7,992)
+  split64-7.6M minus 7.3M: +13,182 ± 3,905 (halves +11,291, +15,073)
+  split64-7.6M minus split32-7.6M: +1,276 ± 3,875 (halves -4,529, +7,081)
+  split64-scratch-7.3M minus 7.3M: +24,060 ± 3,843 (halves +27,594, +20,526)
+  split64-scratch-7.3M minus split32-7.6M: +12,154 ± 3,889 (halves +11,774, +12,534)
+  split64-scratch-7.3M minus split64-7.6M: +10,878 ± 3,830 (halves +16,303, +5,453)
+== held-out seeds
+Sat Dec  5 23:11:21 GMT 2026
+two-three-split64-scratch-7.3M depth 3: 4,000 games, avg 546,158 ± 3,056, >=16384 95.5%, >=32768 53.9% (mean 708,881), 16384->32768 56.4%, two 32768 0.0%
+7.3M: 521,912 ± 2,974, 16384->32768 51.5%, mean 32768 game 696,199
+split32-7.6M: 529,809 ± 3,022, 16384->32768 53.2%, mean 32768 game 701,160
+split64-7.6M: 536,345 ± 3,021, 16384->32768 54.8%, mean 32768 game 702,951
+split64-scratch-7.3M: 546,158 ± 3,056, 16384->32768 56.4%, mean 32768 game 708,881
+  split32-7.6M minus 7.3M: +7,897 ± 3,840 (halves +12,826, +2,967)
+  split64-7.6M minus 7.3M: +14,433 ± 3,831 (halves +11,331, +17,534)
+  split64-7.6M minus split32-7.6M: +6,536 ± 3,848 (halves -1,495, +14,567)
+  split64-scratch-7.3M minus 7.3M: +24,246 ± 3,848 (halves +22,523, +25,969)
+  split64-scratch-7.3M minus split32-7.6M: +16,349 ± 3,926 (halves +9,697, +23,002)
+  split64-scratch-7.3M minus split64-7.6M: +9,813 ± 3,889 (halves +11,192, +8,435)
+== done
+Sun Dec  6 00:25:37 GMT 2026

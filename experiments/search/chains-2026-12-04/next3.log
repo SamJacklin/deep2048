@@ -1,0 +1,19 @@
+== split64 7.6M on the held-out seeds
+Sat Dec  5 01:31:20 GMT 2026
+two-three-split64-7.6M depth 3: 4,000 games, avg 536,345 ± 3,021, >=16384 95.5%, >=32768 52.4% (mean 702,951), 16384->32768 54.8%, two 32768 0.0%
+7.3M: 521,912 ± 2,974, 16384->32768 51.5%, mean 32768 game 696,199
+split32-7.6M: 529,809 ± 3,022, 16384->32768 53.2%, mean 32768 game 701,160
+split64-7.6M: 536,345 ± 3,021, 16384->32768 54.8%, mean 32768 game 702,951
+  split32-7.6M minus 7.3M: +7,897 ± 3,840 (halves +12,826, +2,967)
+  split64-7.6M minus 7.3M: +14,433 ± 3,831 (halves +11,331, +17,534)
+  split64-7.6M minus split32-7.6M: +6,536 ± 3,848 (halves -1,495, +14,567)
+== split64 from scratch to 2M
+Sat Dec  5 02:46:15 GMT 2026
+== split64 from scratch at 2M: greedy and depth 3, seeds 0-999
+Sat Dec  5 07:49:31 GMT 2026
+DONE split64-three-2M 1
+  depth 1, split64 at 2M minus from64 at 2M: 391,511 vs 352,189, +39,323 ± 6,736
+DONE split64-three-2M 3
+  depth 3, split64 at 2M minus from64 at 2M: 480,776 vs 447,832, +32,944 ± 6,277
+== done
+Sat Dec  5 08:20:36 GMT 2026

@@ -1,0 +1,67 @@
+== control at depth 3
+Fri Dec  4 14:52:20 GMT 2026
+two-three-split32-control-7.6M depth 3: 4,000 games, avg 519,897 ± 2,939, >=16384 95.8%, >=32768 48.9% (mean 692,780), 16384->32768 51.1%, two 32768 0.0%
+7.3M: 522,060 ± 2,977, 16384->32768 50.6%, mean 32768 game 699,991
+split32-control-7.6M: 519,897 ± 2,939, 16384->32768 51.1%, mean 32768 game 692,780
+split32-7.6M: 533,966 ± 3,023, 16384->32768 54.2%, mean 32768 game 701,943
+  split32-control-7.6M minus 7.3M: -2,164 ± 3,806 (halves +2,237, -6,564)
+  split32-7.6M minus 7.3M: +11,906 ± 3,820 (halves +15,820, +7,992)
+  split32-7.6M minus split32-control-7.6M: +14,069 ± 3,851 (halves +13,583, +14,556)
+== both15: 3 rounds of 100,000 whole games
+Fri Dec  4 16:03:56 GMT 2026
+promoted: 43,092,728 entries copied; 47,913 boards valued exactly as before (62% of them hold a 32)
+MEASURE 7,300,000 games: from the pool 33.3% make the 32768 (score from there 220,045); whole games 380,119, >=16384 82.1%, >=32768 27.1%, 16384->32768 33.1%
+  games 7,400,000  moves  88951.4M  avg score   373905  max  629856  ≥2048  99.6%  ≥4096  98.9%  ≥8192  96.9%  ≥16384  81.1%  ≥32768 24.4%  |  107.8 games/s
+  saved checkpoints/ntuple/both15/latest.npz (7,400,000 games, 3.47 GB in 6.9 s)
+MEASURE 7,400,000 games: from the pool 29.5% make the 32768 (score from there 214,505); whole games 370,602, >=16384 80.4%, >=32768 23.8%, 16384->32768 29.6%
+  games 7,500,000  moves  90218.5M  avg score   371011  max  669512  ≥2048  99.8%  ≥4096  98.4%  ≥8192  97.0%  ≥16384  80.9%  ≥32768 24.4%  |  103.5 games/s
+  saved checkpoints/ntuple/both15/latest.npz (7,500,000 games, 3.47 GB in 8.1 s)
+MEASURE 7,500,000 games: from the pool 28.5% make the 32768 (score from there 211,840); whole games 371,513, >=16384 80.6%, >=32768 23.9%, 16384->32768 29.6%
+  games 7,600,000  moves  91481.8M  avg score   373785  max  629200  ≥2048  99.7%  ≥4096  99.0%  ≥8192  96.5%  ≥16384  83.0%  ≥32768 23.9%  |  108.6 games/s
+  saved checkpoints/ntuple/both15/latest.npz (7,600,000 games, 3.47 GB in 8.7 s)
+MEASURE 7,600,000 games: from the pool 29.6% make the 32768 (score from there 212,558); whole games 366,579, >=16384 79.8%, >=32768 22.6%, 16384->32768 28.3%
+== both15 at depth 3
+Fri Dec  4 16:55:19 GMT 2026
+two-three-both15-7.6M depth 3: 4,000 games, avg 506,687 ± 2,848, >=16384 95.8%, >=32768 45.3% (mean 687,905), 16384->32768 47.2%, two 32768 0.0%
+7.3M: 522,060 ± 2,977, 16384->32768 50.6%, mean 32768 game 699,991
+split32-control-7.6M: 519,897 ± 2,939, 16384->32768 51.1%, mean 32768 game 692,780
+split32-7.6M: 533,966 ± 3,023, 16384->32768 54.2%, mean 32768 game 701,943
+both15-7.6M: 506,687 ± 2,848, 16384->32768 47.2%, mean 32768 game 687,905
+  split32-control-7.6M minus 7.3M: -2,164 ± 3,806 (halves +2,237, -6,564)
+  split32-7.6M minus 7.3M: +11,906 ± 3,820 (halves +15,820, +7,992)
+  split32-7.6M minus split32-control-7.6M: +14,069 ± 3,851 (halves +13,583, +14,556)
+  both15-7.6M minus 7.3M: -15,373 ± 3,701 (halves -17,717, -13,029)
+  both15-7.6M minus split32-control-7.6M: -13,210 ± 3,790 (halves -19,954, -6,465)
+  both15-7.6M minus split32-7.6M: -27,279 ± 3,784 (halves -33,537, -21,021)
+== split32 carried on to 7.9M
+Fri Dec  4 18:01:51 GMT 2026
+MEASURE 7,600,000 games: from the pool 35.6% make the 32768 (score from there 229,365); whole games 387,742, >=16384 81.9%, >=32768 29.2%, 16384->32768 35.6%
+  games 7,700,000  moves  92929.2M  avg score   384508  max  630004  ≥2048  99.5%  ≥4096  98.6%  ≥8192  97.4%  ≥16384  81.4%  ≥32768 27.6%  |  102.3 games/s
+  saved checkpoints/ntuple/split32/latest.npz (7,700,000 games, 3.47 GB in 6.9 s)
+MEASURE 7,700,000 games: from the pool 35.9% make the 32768 (score from there 229,753); whole games 389,760, >=16384 82.0%, >=32768 29.9%, 16384->32768 36.5%
+  games 7,800,000  moves  94248.6M  avg score   389113  max  694932  ≥2048 100.0%  ≥4096  98.9%  ≥8192  97.5%  ≥16384  81.5%  ≥32768 29.4%  |  102.1 games/s
+  saved checkpoints/ntuple/split32/latest.npz (7,800,000 games, 3.47 GB in 7.7 s)
+MEASURE 7,800,000 games: from the pool 36.0% make the 32768 (score from there 231,153); whole games 387,409, >=16384 81.9%, >=32768 29.2%, 16384->32768 35.7%
+  games 7,900,000  moves  95571.5M  avg score   398179  max  629412  ≥2048  99.7%  ≥4096  98.9%  ≥8192  98.0%  ≥16384  85.1%  ≥32768 30.6%  |  101.2 games/s
+  saved checkpoints/ntuple/split32/latest.npz (7,900,000 games, 3.47 GB in 8.8 s)
+MEASURE 7,900,000 games: from the pool 36.3% make the 32768 (score from there 231,365); whole games 388,155, >=16384 81.5%, >=32768 30.0%, 16384->32768 36.8%
+== split32 7.9M at depth 3
+Fri Dec  4 18:55:28 GMT 2026
+two-three-split32-7.9M depth 3: 4,000 games, avg 534,487 ± 3,021, >=16384 95.8%, >=32768 51.5% (mean 704,342), 16384->32768 53.7%, two 32768 0.0%
+7.3M: 522,060 ± 2,977, 16384->32768 50.6%, mean 32768 game 699,991
+split32-control-7.6M: 519,897 ± 2,939, 16384->32768 51.1%, mean 32768 game 692,780
+split32-7.6M: 533,966 ± 3,023, 16384->32768 54.2%, mean 32768 game 701,943
+both15-7.6M: 506,687 ± 2,848, 16384->32768 47.2%, mean 32768 game 687,905
+split32-7.9M: 534,487 ± 3,021, 16384->32768 53.7%, mean 32768 game 704,342
+  split32-control-7.6M minus 7.3M: -2,164 ± 3,806 (halves +2,237, -6,564)
+  split32-7.6M minus 7.3M: +11,906 ± 3,820 (halves +15,820, +7,992)
+  split32-7.6M minus split32-control-7.6M: +14,069 ± 3,851 (halves +13,583, +14,556)
+  both15-7.6M minus 7.3M: -15,373 ± 3,701 (halves -17,717, -13,029)
+  both15-7.6M minus split32-control-7.6M: -13,210 ± 3,790 (halves -19,954, -6,465)
+  both15-7.6M minus split32-7.6M: -27,279 ± 3,784 (halves -33,537, -21,021)
+  split32-7.9M minus 7.3M: +12,427 ± 3,839 (halves +6,642, +18,212)
+  split32-7.9M minus split32-control-7.6M: +14,591 ± 3,815 (halves +4,405, +24,776)
+  split32-7.9M minus split32-7.6M: +521 ± 3,880 (halves -9,178, +10,220)
+  split32-7.9M minus both15-7.6M: +27,800 ± 3,785 (halves +24,359, +31,241)
+== done
+Fri Dec  4 20:05:48 GMT 2026

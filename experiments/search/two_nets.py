@@ -10,8 +10,12 @@ what LATE's search adds to LATE's own greedy values; MIX=b as (1 - b) of EARLY's
 PROB=CHECKPOINT.npz gives LATE's boards without a 32768 to a third network trained towards a goal (NTUPLE_GOAL_TILE=32768):
 its search values every afterstate holding a 32768 at GOAL (default 10,000,000, the NTUPLE_GOAL_VALUE it was trained with).
 POOL=n keeps the board at every n-th of LATE's decisions before the 32768 (up to 64 a game) and ends the game there:
-a start pool of the search player's own boards in the 16384 stage, saved as NAME-...-pool.npy."""
-import os, sys
+a start pool of the search player's own boards in the 16384 stage, saved as NAME-...-pool.npy.
+PREFIX=1 plays EARLY's part only and saves each game at its handover (score, board and the generator's state, or the
+game's result if it ended first) as prefix-NAME-dDEPTH-GAMES-fromSTART.pkl; FROM=that file carries those games on. A
+whole game and its two halves are the same game move for move, so candidates for LATE need not replay EARLY's part.
+FINISHER=PATCH.npz plays LATE with a finisher's patch on it (LATE.npz is then only named; the patch names its base)."""
+import hashlib, os, pickle, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from numba import njit
@@ -22,13 +26,15 @@ from deep_2048.game import bitboard as bb
 
 
 @njit(nogil=True)
-def game(w0, lay0, w1, lay1, w2, lay2, goal, depth, chain, after, mode, beta, every, rng):
+def game(w0, lay0, w1, lay1, w2, lay2, goal, depth, chain, after, mode, beta, every, board0, score0, stop, rng):
     """(score, max tile) as play_seeded returns them, then the first board holding a 16384 (0 if none), the last board
     and the boards kept for a pool (zeros where none)."""
     kept, decisions = np.zeros(64, np.uint64), 0
-    bb.spawn_tile_seeded(bb.spawn_tile_seeded(np.uint64(0), rng), rng)  # play_seeded deals a board and throws it away
-    board = bb.spawn_tile_seeded(bb.spawn_tile_seeded(np.uint64(0), rng), rng)
-    early, late, score, handover = new_transpositions(), new_transpositions(), 0, np.uint64(0)
+    board, score = np.uint64(board0), score0  # a game carried on from its handover, with rng as the first part left it
+    if board == 0:
+        bb.spawn_tile_seeded(bb.spawn_tile_seeded(np.uint64(0), rng), rng)  # play_seeded deals a board and throws it away
+        board = bb.spawn_tile_seeded(bb.spawn_tile_seeded(np.uint64(0), rng), rng)
+    early, late, handover = new_transpositions(), new_transpositions(), np.uint64(0)
     early1, late1 = new_transpositions(), new_transpositions()  # depth 1 searches keep their own tables
     to_goal = new_transpositions()
     to_goal.goal[0], to_goal.goal[1] = 15, goal
@@ -42,6 +48,8 @@ def game(w0, lay0, w1, lay1, w2, lay2, goal, depth, chain, after, mode, beta, ev
         if bb.max_exponent(root) >= 14 and bb.largest_gap(root) < chain and not (after and bb.max_exponent(board) >= 15):
             if handover == 0:
                 handover = board
+                if stop:
+                    return score, 1 << bb.max_exponent(board), handover, board, kept
             if every > 0:
                 if bb.max_exponent(board) >= 15:
                     return score, 1 << bb.max_exponent(board), handover, board, kept
@@ -74,10 +82,33 @@ after, every = os.environ.get("AFTER") == "early", int(os.environ.get("POOL", 0)
 mode, beta = (1, float(os.environ["ADV"])) if "ADV" in os.environ else (2, float(os.environ["MIX"])) if "MIX" in os.environ else (0, 0.0)
 name += (f"-chain{chain}" if chain != 15 else "") + ("-afterearly" if after else "") + ("", f"-adv{beta:g}", f"-mix{beta:g}")[mode]
 e, l = NTupleNetwork.load(sys.argv[1])[0], NTupleNetwork.load(sys.argv[2])[0]
+if "FINISHER" in os.environ:  # a finisher patch on LATE (scripts/finisher.py): LATE with its own weights in the window before a 32768
+    from deep_2048.agents.ntuple.finisher import FinisherNetwork
+    l = FinisherNetwork.load(os.environ["FINISHER"])
 p, goal = (NTupleNetwork.load(os.environ["PROB"])[0], float(os.environ.get("GOAL", 1e7))) if "PROB" in os.environ else (l, 0.0)
 name += "-prob" if goal else ""
+stop, prefix = "PREFIX" in os.environ, pickle.load(open(os.environ["FROM"], "rb"))["games"] if "FROM" in os.environ else None
+
+
+def play(seed):
+    """game()'s result and the generator's state after it."""
+    rng, board, score = np.random.default_rng(seed), 0, 0
+    if prefix is not None:
+        score, tile, board, last, state = prefix[seed]
+        if board == 0:  # over before the handover
+            return score, tile, 0, last, np.zeros(64, np.uint64), state
+        rng.bit_generator.state = state
+    return *game(e.weights, e.layout, l.weights, l.layout, p.weights, p.layout, goal, depth, chain, after, mode, beta, every, np.uint64(board), score, stop, rng), rng.bit_generator.state
+
+
 with ThreadPoolExecutor(os.cpu_count()) as pool:
-    played = list(pool.map(lambda s: game(e.weights, e.layout, l.weights, l.layout, p.weights, p.layout, goal, depth, chain, after, mode, beta, every, np.random.default_rng(s)), range(start, start + games)))
+    played = list(pool.map(play, range(start, start + games)))
+if stop:
+    saved = {"early": sys.argv[1], "sha256": hashlib.file_digest(open(sys.argv[1], "rb"), "sha256").hexdigest(), "depth": depth, "chain": chain,
+             "games": {seed: (g[0], g[1], g[2], g[3], g[5]) for seed, g in zip(range(start, start + games), played)}}
+    pickle.dump(saved, open(f"experiments/paired-games/games/prefix-{name}-d{depth}-{games}-from{start}.pkl", "wb"))
+    print(f"{name} depth {depth}: {games:,} prefixes, {sum(g[2] != 0 for g in played) / games:.1%} reach the handover")
+    sys.exit()
 x = np.array([g[:2] for g in played], float)
 if every:
     kept = np.concatenate([g[4] for g in played])

@@ -21,14 +21,14 @@ SOURCE, FIRST = "methods-8x6-scratch-stall-small-three-from64", "experiments/pro
 POOL = os.environ.get("POOL", FIRST)
 
 
-def measure(path: Path) -> None:
+def measure(path: Path, whole_games: int = 2000) -> None:
     network, progress = NTupleNetwork.load(path)
     play = lambda n, starts: play_games_threaded(n, network.weights, None, network.layout, 0.0, False, starts, 8)
     stage = play(4000, LateStarts(np.load(FIRST).astype(np.uint64), 1.0, 0))
     if POOL != FIRST:
         own = play(4000, LateStarts(np.load(POOL).astype(np.uint64), 1.0, 0))
         print(f"MEASURE {progress.games_played:,} games: from the training pool {100 * (own.max_exponents >= 15).mean():.1f}% make the 32768 (score from there {own.scores.mean():,.0f})")
-    whole = play(2000, None)
+    whole = play(whole_games, None)
     made, reached = (whole.max_exponents >= 15).mean(), (whole.max_exponents >= 14).mean()
     print(f"MEASURE {progress.games_played:,} games: from the pool {100 * (stage.max_exponents >= 15).mean():.1f}% make the 32768 "
           f"(score from there {stage.scores.mean():,.0f}); whole games {whole.scores.mean():,.0f}, >=16384 {100 * reached:.1f}%, "
