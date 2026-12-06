@@ -701,6 +701,35 @@ The new network alone is not enough. Greedy on seeds 0 to 999 it scores 414,823 
 
 The checkpoint is `checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split64/latest.npz`; its copy `games_7300000.npz` and the game files named `split64-scratch-7.3M` were named before the run ended at 6.4M.
 
+### A finisher and the search weights on the new network: neither helps (6 December)
+
+Both were tried on `split64` at 6.4M games, on its own boards.
+
+A finisher for the last 64 before the 32768 (`scripts/finisher.py`, the usual recipe) was stopped after its baseline, because its teacher has nothing to teach there. From 1,283 development boards in the window:
+
+| Player | Makes the 32768 |
+|---|---|
+| Greedy | 78.0% |
+| Depth 3 | 77.1% |
+| Depth 8, the teacher | 79.3% |
+
+Greedy from the first 16384 makes it 59.1% of the time on those games, so what greedy loses to depth 3 (43.8% against 56.7% over the whole stage) is lost earlier in the stage. The check before the baseline found a bug: `FinisherNetwork` built its layout without the base's reading rule, so an untrained finisher on a base with any rule but `gap` did not play as the base. Fixed.
+
+The search weights (`FALL_AT=600000 leaf.py … leaf-split64 6 100000`), from 1,318 of its last-stretch test boards (`chains-2026-12-04/leaf-split64.log`):
+
+| Games learned from | Depth 2 | Depth 3 |
+|---|---|---|
+| Plain network, no correction | | 64.1% ± 1.3% |
+| 0, the constant alone | 51.5% | 55.2% |
+| 100,000 | 49.6% | 50.5% |
+| 200,000 | 47.6% | 51.7% |
+| 300,000 | 53.3% | 56.9% |
+| 400,000 | 53.6% | 59.1% |
+| 500,000 | 53.9% | 57.7% |
+| 600,000 | 51.8% | 55.5% |
+
+(each ± 1.4%; greedy 57.8% ± 1.4%). The constant, -180,993, costs 9 points by itself and the learned part never wins them back: the best round is 5 points below the plain search. On the three-table network the same recipe gained. Not tested: why; one difference is that this network's plain depth 3 already beats its greedy by 6 points from these boards.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.

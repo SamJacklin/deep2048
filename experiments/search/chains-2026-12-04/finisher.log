@@ -1,0 +1,28 @@
+Sun Dec  6 08:27:14 GMT 2026
+warning: `VIRTUAL_ENV=/Users/samjacklin/Documents/deep2048/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+pools: 7,469 training boards (3,089 distinct) from 2,000 games
+pools: 15,071 training boards (4,863 distinct) from 4,000 games
+pools: 22,798 training boards (6,275 distinct) from 6,000 games
+pools: 30,526 training boards (7,550 distinct) from 8,000 games
+pools: 38,110 training boards (8,610 distinct) from 10,000 games
+pools: 45,864 training boards (9,618 distinct) from 12,000 games
+pools: 53,464 training boards (10,543 distinct) from 14,000 games
+pools: 50,000 training boards and 2,630 measuring boards (1,283 dev, 1,347 test) within 64 of the sum, in 93 s
+warning: `VIRTUAL_ENV=/Users/samjacklin/Documents/deep2048/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+{
+  "greedy values on training boards": false,
+  "greedy continuations from the window (200)": false,
+  "depth-3 continuations from the window (20)": false,
+  "whole greedy games (100)": false,
+  "first stage is the base": true
+}
+A check failed: an untrained finisher must play exactly as the base
+== exit 1
+Sun Dec  6 08:29:14 GMT 2026
+Sun Dec  6 08:30:13 GMT 2026
+warning: `VIRTUAL_ENV=/Users/samjacklin/Documents/deep2048/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+baseline (dev): greedy from the window makes the 32768 in 78.0%, in 6 s
+baseline (dev): depth3 from the window makes the 32768 in 77.1%, in 59 s
+baseline (dev): teacher depth 8 cutoff 0.02 from the window makes the 32768 in 79.3%, in 1285 s
+baseline (dev): greedy play from arrival makes the 32768 in 59.1%
+Before training, along the teacher's play from 400 dev boards: the base's one-move choice is the teacher's 65.2% of the time; the teacher values its own move 1,929 above the base's on average
