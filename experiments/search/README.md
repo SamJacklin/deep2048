@@ -636,6 +636,71 @@ A root's moves (their true spread is 68,678, most of it the plainly bad moves):
 
 `td.py` (400 greedy games) looked for one cause of the slow greedy learning and did not find it: if halved tiles paid twice what the shared entries allow for, the one-step error r' + V' − V on moves with a large reward would be well above zero with 16384 on top and below it with 8192. It is within about a tenth of the reward in both stages on the network with every tile halved (2M games), and no larger than on the current network. Why these rules learn greedy play more slowly is not known.
 
+## Telling the 32 and the 64 apart (4 to 6 December)
+
+Under `from64` a board holding a 16384 has every tile from 64 up halved, so a real 64 and a real 32 both read as a 32 in the 6-cell tables: 53% of that stage's 6-cell reads hold one or the other, and 28% of its boards have a 32 beside a 64, which reads as a pair that could merge. A board halved once never holds symbol 15, so one of the two can be given it at no cost in table size. Three rules (`bb.downgrade`, `NTUPLE_DOWNGRADE_RULE`):
+
+| Rule | Real 32 reads as | Real 64 reads as |
+|---|---|---|
+| `from64` | 32 | 32 |
+| `split32` | 15 | 32 |
+| `split64` | 32 | 15 |
+| `both15` | 15 | 15 (the stage gets entries of its own, the two still read alike) |
+
+All depth 3 figures below are the two-network player (`two_nets.py`: the three-table network until the first 16384, the network named from there on), ± one standard error, differences paired by seed. `PREFIX=1` saves each game at its handover with the generator's state and `FROM=` carries it on, an exact replay of the whole game, so a candidate costs 18 minutes per 1,000 games, not 32. Development seeds are 0 to 3,999, held-out seeds 100,000 to 103,999.
+
+### Repairing the finished network: +13k, from the collision and not from the split
+
+`split32.py RUN GAMES ROUNDS RULE` starts from the from-64 network at 7.3M games with every entry holding a 15 copied from the entry those cells read before (the network plays exactly as it did, checked on 47,913 boards), then trains whole games with that run's last settings. Each arm had 300,000 games.
+
+| Second network | Development seeds | 16384→32768 | Minus from-64 | Held-out seeds | Minus from-64 |
+|---|---|---|---|---|---|
+| From-64, 7.3M | 522,060 ± 2,977 | 50.6% | | 521,912 ± 2,974 | |
+| Control: 300k more games, `from64` | 519,897 ± 2,939 | 51.1% | −2,164 ± 3,806 | | |
+| `both15`, 7.6M | 506,687 ± 2,848 | 47.2% | −15,373 ± 3,701 | | |
+| `split32`, 7.6M | 533,966 ± 3,023 | 54.2% | +11,906 ± 3,820 | 529,809 ± 3,022 | +7,897 ± 3,840 |
+| `split32`, 7.9M | 534,487 ± 3,021 | 53.7% | +12,427 ± 3,839 | | |
+| `split64`, 7.6M | 535,242 ± 3,035 | 53.8% | +13,182 ± 3,905 | 536,345 ± 3,021 | +14,433 ± 3,831 |
+
+- The gain is the reading, not the games: the control is flat, and `split32` is +14,069 ± 3,851 over it.
+- It is the collision, not the stage having entries of its own: `both15` loses 13,210 ± 3,790 to the control. Sharing entries with the early game is worth keeping.
+- 300,000 more games add nothing (+521 ± 3,880 from 7.6M to 7.9M).
+- The second network's own greedy play (10,000 whole games): control 384,572, `split32` 384,185, `both15` 366,579, `split64` 394,286.
+- Before this, mixing in training games started from the search player's own boards was flat (519,866 ± 5,926 on 1,000 seeds, −398 ± 7,636).
+
+### Trained that way from the start: 546,120 at depth 3, 465,361 greedy
+
+`NTUPLE_DOWNGRADE_RULE=split64 scripts/methods.py scratch-stall --tag small-three-split64`, the from-64 run's settings and schedule. Its phases began at 0, 3.2M, 4.4M and 5.4M games (the from-64 run's at 0, 4.0M, 5.3M and 6.3M) and a stall in the last ended it at 6.4M. Its training score ran about 40,000 above the from-64 run's from 0.5M games on; the two rate cuts added almost nothing.
+
+At 2M games, the network alone on seeds 0 to 999:
+
+| | From-64 | `split64` | Difference |
+|---|---|---|---|
+| Greedy | 352,189 | 391,511 | +39,323 ± 6,736 |
+| Depth 3 | 447,832 | 480,776 | +32,944 ± 6,277 |
+
+Finished (6.4M games), as the two-network player's second network at depth 3:
+
+| Seeds | From-64, 7.3M | `split64` repaired, 7.6M | `split64` from scratch, 6.4M | Minus from-64 | Minus repaired |
+|---|---|---|---|---|---|
+| Development | 522,060 ± 2,977 | 535,242 ± 3,035 | 546,120 ± 3,032 | +24,060 ± 3,843 | +10,878 ± 3,830 |
+| Held-out | 521,912 ± 2,974 | 536,345 ± 3,021 | 546,158 ± 3,056 | +24,246 ± 3,848 | +9,813 ± 3,889 |
+
+It makes the 32768 from 56.7% of its 16384 boards on the development seeds and 56.4% on the held-out ones (from-64: 50.6% and 51.5%); its 32768 games average 705,990 and 708,881. Guei's published depth 3 is 563,316.
+
+Greedy, the same handover with no search (`two_nets.py … 1 10000` against `search_games.py` on the three-table network with repeated halving):
+
+| Seeds | Three-table network alone | Handing over at the first 16384 | Difference | ≥32768 |
+|---|---|---|---|---|
+| 0 to 9,999 | 446,636 ± 1,793 | 465,361 ± 1,916 | +18,725 ± 2,157 | 34.4% → 39.7% |
+| 100,000 to 109,999 | 440,639 ± 1,787 | 461,538 ± 1,911 | +20,899 ± 2,149 | 33.0% → 39.0% |
+
+The two networks cost 4.8M + 6.4M = 11.2M training games.
+
+The new network alone is not enough. Greedy on seeds 0 to 999 it scores 414,823 ± 4,970. At depth 3 for the whole game (`two_nets.py` with it in both places, development seeds) it scores 536,507 ± 3,171, 9,613 ± 4,307 below the two-network player: it converts the same 56.7% but reaches a 16384 in 93.0% of games against 95.8%. `search_games.py` on it gives 480,806 at depth 3 with a 59.3% conversion, because that script does no halving at the root after a 32768 and its 32768 games average 594,658.
+
+The checkpoint is `checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split64/latest.npz`; its copy `games_7300000.npz` and the game files named `split64-scratch-7.3M` were named before the run ended at 6.4M.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
@@ -648,7 +713,8 @@ Scripts, run from the repository root:
 
 | Script | What it does |
 |---|---|
-| `search_games.py` | Seeded games at a depth, saved beside the paired games |
+| `search_games.py` | Seeded games at a depth, saved beside the paired games (`START` in the environment is the first seed) |
+| `split32.py` | The from-64 network carried on under a rule that tells the 32 and the 64 apart, its new entries copied from the old |
 | `search_fix.py` | The same with the values at the end of the search corrected (mode 2: one number; mode 3: one for each position), and an optional value for a death with 16384 on top |
 | `guei_weights.py` | Guei's released weights as one of our checkpoints |
 | `cross.py` | Two networks carrying on from the same boards at the start of the last stretch |
