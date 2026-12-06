@@ -1,0 +1,31 @@
+[2026-11-15T22:34:34Z] start
+12,991,859 decisions (46,042,020 moves) to fit on and 1,907,918 held out, in 64 s
+champion adds 164,153, the lookahead 191,801 (+27,648 ± 5,179)
+real tiles, uncentred, pass 1: picks the lookahead's move 63.1% (champion 72.9%), gives up 155 (champion 91), changes 32.9%
+real tiles, uncentred, pass 2: picks the lookahead's move 64.7% (champion 72.9%), gives up 145 (champion 91), changes 31.1%
+real tiles, uncentred, pass 3: picks the lookahead's move 65.6% (champion 72.9%), gives up 142 (champion 91), changes 29.9%
+real tiles, uncentred, pass 4: picks the lookahead's move 65.8% (champion 72.9%), gives up 141 (champion 91), changes 29.8%
+| V + F: real tiles, uncentred | 65.8% | 141 | 29.8% | 80,827 | 1.4% | -83,326 ± 4,105 | -301% |
+real tiles, centred, pass 1: picks the lookahead's move 56.4% (champion 72.9%), gives up 210 (champion 91), changes 41.8%
+real tiles, centred, pass 2: picks the lookahead's move 57.5% (champion 72.9%), gives up 195 (champion 91), changes 40.6%
+real tiles, centred, pass 3: picks the lookahead's move 58.4% (champion 72.9%), gives up 189 (champion 91), changes 39.8%
+real tiles, centred, pass 4: picks the lookahead's move 58.7% (champion 72.9%), gives up 186 (champion 91), changes 39.4%
+| V + F: real tiles, centred | 58.7% | 186 | 39.4% | 43,317 | 0.0% | -120,836 ± 3,784 | -437% |
+halved tiles, centred, pass 1: picks the lookahead's move 56.3% (champion 72.9%), gives up 210 (champion 91), changes 42.1%
+halved tiles, centred, pass 2: picks the lookahead's move 57.9% (champion 72.9%), gives up 194 (champion 91), changes 40.3%
+halved tiles, centred, pass 3: picks the lookahead's move 58.7% (champion 72.9%), gives up 188 (champion 91), changes 39.5%
+halved tiles, centred, pass 4: picks the lookahead's move 59.2% (champion 72.9%), gives up 186 (champion 91), changes 38.9%
+| V + F: halved tiles, centred | 59.2% | 186 | 38.9% | 41,758 | 0.0% | -122,395 ± 3,750 | -443% |
+# Offline fit of a fine table to the one-move lookahead
+
+Fitted on 12,991,859 late decisions from 2,000 greedy continuations of the champion; choices measured on 1,907,918 decisions from 300 others;
+play is greedy on from 2,000 dev first-16384 positions with shared spawns, paired with the champion ± 95%.
+
+| Value played by | Picks the lookahead's move | Backed-up value given up per decision | Champion's moves changed | Score added | Makes 32768 | vs champion | Share of the lookahead's gain |
+|---|---|---|---|---|---|---|---|
+| Champion (V) | 72.9% | 91 | — | 164,153 | 11.8% | — | — |
+| One-move lookahead (the ceiling) | 100% | 0 | 27.1% | 191,801 | 18.2% | +27,648 ± 5,179 | 100% |
+| V + F: real tiles, uncentred | 65.8% | 141 | 29.8% | 80,827 | 1.4% | -83,326 ± 4,105 | -301% |
+| V + F: real tiles, centred | 58.7% | 186 | 39.4% | 43,317 | 0.0% | -120,836 ± 3,784 | -437% |
+| V + F: halved tiles, centred | 59.2% | 186 | 38.9% | 41,758 | 0.0% | -122,395 ± 3,750 | -443% |
+[2026-11-15T22:41:59Z] exit 0
