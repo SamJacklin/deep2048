@@ -81,10 +81,12 @@ chain, start = int(os.environ.get("CHAIN", 15)), int(os.environ.get("START", 0))
 after, every = os.environ.get("AFTER") == "early", int(os.environ.get("POOL", 0))
 mode, beta = (1, float(os.environ["ADV"])) if "ADV" in os.environ else (2, float(os.environ["MIX"])) if "MIX" in os.environ else (0, 0.0)
 name += (f"-chain{chain}" if chain != 15 else "") + ("-afterearly" if after else "") + ("", f"-adv{beta:g}", f"-mix{beta:g}")[mode]
-e, l = NTupleNetwork.load(sys.argv[1])[0], NTupleNetwork.load(sys.argv[2])[0]
 if "FINISHER" in os.environ:  # a finisher patch on LATE (scripts/finisher.py): LATE with its own weights in the window before a 32768
     from deep_2048.agents.ntuple.finisher import FinisherNetwork
-    l = FinisherNetwork.load(os.environ["FINISHER"])
+    l = FinisherNetwork.load(os.environ["FINISHER"])  # in LATE's place and before EARLY: it holds LATE's weights twice
+else:
+    l = NTupleNetwork.load(sys.argv[2])[0]
+e = NTupleNetwork.load(sys.argv[1])[0]
 p, goal = (NTupleNetwork.load(os.environ["PROB"])[0], float(os.environ.get("GOAL", 1e7))) if "PROB" in os.environ else (l, 0.0)
 name += "-prob" if goal else ""
 stop, prefix = "PREFIX" in os.environ, pickle.load(open(os.environ["FROM"], "rb"))["games"] if "FROM" in os.environ else None

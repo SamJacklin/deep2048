@@ -730,6 +730,53 @@ The search weights (`FALL_AT=600000 leaf.py … leaf-split64 6 100000`), from 1,
 
 (each ± 1.4%; greedy 57.8% ± 1.4%). The constant, -180,993, costs 9 points by itself and the learned part never wins them back: the best round is 5 points below the plain search. On the three-table network the same recipe gained. Not tested: why; one difference is that this network's plain depth 3 already beats its greedy by 6 points from these boards.
 
+How much the search fears a death is not the lever either (`fear.py`, no training). The constant is added to every value after a 16384 and a death is worth 0, so it alone sets how bad a death looks. The same 1,318 boards, paired with the plain search:
+
+| Constant | Depth 2, makes the 32768 | Minus plain | Depth 3 | Minus plain | Depth 3 rewards, minus plain |
+|---|---|---|---|---|---|
+| 0, the plain search | 60.4% | | 64.1% | | |
+| -90,000 | 58.0% | -2.4 ± 0.6 | 61.1% | -3.0 ± 1.1 | -2,326 ± 765 |
+| +50,000 | 59.3% | -1.1 ± 0.3 | 63.6% | -0.5 ± 0.8 | -340 ± 564 |
+| +100,000 | 59.6% | -0.8 ± 0.4 | 63.8% | -0.3 ± 1.0 | -202 ± 640 |
+| +200,000 | 59.3% | -1.1 ± 0.5 | 64.1% | +0.0 ± 1.1 | +27 ± 718 |
+| +400,000 | 59.1% | -1.3 ± 0.6 | 63.4% | -0.7 ± 1.1 | -411 ± 749 |
+| +1,000,000 | 58.3% | -2.0 ± 0.7 | 60.5% | -3.6 ± 1.2 | -2,418 ± 829 |
+
+Less fear costs, much more fear costs, and nothing between gains: the network's own values already sit where the search plays best.
+
+### A finisher for the whole 16384 stage, taught by depth 3: every form makes greedy play worse (6 December)
+
+Over the whole stage depth 3 makes the 32768 from 56.7% of first-16384 boards and greedy from 43.8%, so the stage is where a search has something to teach. `stage_finisher.py` is the finisher's patch with a wider window and a depth 3 teacher; it trains only, since `scripts/finisher.py` measures at depth 3 from the window after every segment. Half its attempts are led by the finisher's own greedy moves, and the share of those that make the 32768 is the quick reading below (about 200 games a segment, so ± 3.5 points). An untrained patch plays the two-network greedy player's games exactly (2,000 of 2,000).
+
+The whole stage (window 16,383 of tile sum, from the first 16384 of the three-table network's greedy games), after 400, 800 and 1,200 attempts:
+
+| Taught | Step | Finisher-led games making the 32768 |
+|---|---|---|
+| Nothing (step 0) | | 42.6% |
+| Mistakes, the usual recipe | 0.01 | 12.6%, 14.6%, 14.6% |
+| Mistakes | 0.001 | 14.9%, 12.2%, 17.5% |
+| Mistakes, the taught gap at most 1,000 (`CAP`) | 0.01 | 9.8%, 5.9%, 6.2% |
+| Mistakes, at most 100 | 0.01 | 4.8%, 5.8%, 3.2% |
+| The search's value of every move | 0.01 | 0.0%, 0.0%, 0.0% |
+| The same | 0.001 | 0.0%, 0.0%, 0.0% |
+| The same, centred at each decision | 0.01 | 0.0%, 0.0%, 0.0% |
+
+Narrower windows, to find where it breaks (means over the segments run):
+
+| Window | Nothing taught | Mistakes | Mistakes, every weight learning | Values |
+|---|---|---|---|---|
+| The last 64 (12 segments each) | 77.5% | 74.1% | | 72.7% |
+| The last stretch, 2,048 (6,628 boards) | 51.7% | 41.5% | 44.7% | 17.3% centred |
+| The whole stage | 42.6% | 13.9% | | 0.0% |
+
+- The damage grows with the window: nothing at the last 64 within noise, 10 points at the last stretch, 29 over the stage.
+- The step is not the cause (0.01 and 0.001 fall alike), nor a few very large gaps (capping them is worse), nor the level of the search's values (centring does not help).
+- For memory only the stage's copies of the 8x6 tables learn here (the small-tile tables' sums would be 14 GB). That is not the cause either: at the last stretch every weight learning gives 44.7% against 41.5%, still below the 51.7% of nothing taught.
+- The learner changes the weights the player reads: `fill_indices` and `evaluate` agree on 33,766 moves from this network's first-16384 boards (`chains-2026-12-04/reads.py`).
+- Why teaching hurts is not established. Greedy and depth 3 differ on about a third of moves on this network (65.2% agreement before the last 64), and the patch is taught at each one through entries the whole window shares.
+
+No measured run was made: a patch that makes the 32768 a third as often in training was not worth 10,000 games.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
@@ -762,6 +809,8 @@ Scripts, run from the repository root:
 | `own.py` | Greedy, depth 2 and depth 3 carrying on from a network's own boards at the start of the last stretch |
 | `td.py` | The one-step error between afterstates by stage and by the size of the reward |
 | `root_down.py` | Seeded games with the board halved above its missing tile at the search root once it holds a 32768, each seed also played plainly |
+| `fear.py` | A constant added to the search's values after a 16384, nothing learned: how much the search should fear a death |
+| `stage_finisher.py` | The finisher's patch over a wider window with a depth 3 teacher, training only |
 | `two_nets.py` | Seeded games with one network until a 16384 and another after, halved at the root after a 32768 |
 
 Games are in `experiments/paired-games/games/`, one row a game (score, largest tile), row i played on seed i:
