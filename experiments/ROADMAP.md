@@ -469,7 +469,23 @@ Depth 3 on the three-table network (`small-three-nolate/latest.npz`, 4.8M games)
 - **Closed without a gain, all on the 6M player:** scoring moves with both networks (−33k to −317k), a later handover (−22,838 ± 7,422), the main network after the 32768 (−27,609 ± 5,091 a 32768 game), depth 4 and depth 5 in the last stretch (+0.4 and −0.3 points ± 1.9), and carrying the second network on in the 16384 stage alone, with or without a fixed value for the 32768 (−30,412 ± 7,567; its greedy conversion fell from 33% to 21% in 200,000 games).
 - **Predictions against played-out games** (`calibrate.py`): the main network sees nearly twice the difference there is between boards a spawn apart, the second 1.4 times, Guei's 1.1 times. The measure does not follow play, so it is not a stand-in for games.
 - **Games of the 16384 stage mixed into training are safe and add nothing** (`pool_mix.py`, from the 7.3M network, 150,000 games from first-16384 boards). Half from those boards and half whole games: the boards make the 32768 as often as before (32.8% against 32.1%), whole games lose about 4,000, and depth 3 is level (519,695, −569 ± 7,767). From those boards alone, whole games lose 30,000 and reach the 16384 in 73.9% against 82.3%: the entries the stages share drift when one stage stops being trained. The fall in the stage's own play seen from the 6M network did not repeat from the 7.3M one, and why is not known.
-- **Running, 4 December:** the same mixed training from boards the depth 3 player itself reaches in the 16384 stage.
+- **Mixed training from boards the depth 3 player itself reaches is flat too** (519,866 ± 5,926, −398 ± 7,636).
+
+**4 to 6 December: telling the 32 and the 64 apart gives 546,000 at depth 3 and 465,000 greedy.** The work is on branch `feat/overflow-tables`; the full tables are in `experiments/search/README.md` there.
+
+Under the from-64 reading a real 64 and a real 32 both read as a 32 once the board holds a 16384. One spare symbol separates them at no cost in table size (`NTUPLE_DOWNGRADE_RULE=split64`: the 64 reads as it). Depth 3 is the two-network player on 4,000 seeds, differences paired; the held-out seeds (100,000 on) chose nothing.
+
+| Second network | Games | Development seeds | Held-out seeds | 16384→32768 |
+|---|---|---|---|---|
+| From-64 | 7.3M | 522,060 ± 2,977 | 521,912 ± 2,974 | 50.6% / 51.5% |
+| From-64 repaired (300k games under `split64`) | 7.6M | 535,242 ± 3,035 (+13,182 ± 3,905) | 536,345 ± 3,021 (+14,433 ± 3,831) | 53.8% / 54.8% |
+| **`split64` from scratch, same schedule** | **6.4M** | **546,120 ± 3,032 (+24,060 ± 3,843)** | **546,158 ± 3,056 (+24,246 ± 3,848)** | 56.7% / 56.4% |
+
+- **Greedy, the same handover with no search:** 465,361 ± 1,916 against the main network's 446,636 on seeds 0 to 9,999 (+18,725 ± 2,157), and 461,538 against 440,639 on held-out seeds (+20,899 ± 2,149). The two networks cost 11.2M training games.
+- **The cause is the collision, not the stage having entries of its own:** an arm that gave the stage its own entries and left the two tiles reading alike lost 13,210 ± 3,790 to a control with the same 300,000 games. The control itself was flat.
+- **Repair recovers half of it.** The repaired network stopped gaining after 300,000 games; the network that never had the collision ran 40,000 ahead in training from 0.5M games on and finished 0.9M games sooner.
+- **One network is not enough:** the new network for the whole game scores 536,507 at depth 3 (−9,613 ± 4,307) and 414,823 greedy. It converts as well and reaches the 16384 less often (93.0% against 95.8%), so what it lacks is the main network's early game.
+- **Guei's 563,316 is 17,000 away.**
 
 ## Closed: don't revisit
 
