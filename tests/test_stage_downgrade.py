@@ -172,10 +172,15 @@ def test_the_whole_rule_halves_every_tile_and_fills_in_no_missing_one(tmp_path) 
     # from64 leaves 32 and smaller alone, so a 64 and a 32 read alike
     small = board([[16384, 8192, 128, 64], [32, 8, 4, 2], [0, 0, 0, 0], [0, 0, 0, 0]])
     assert [bb.get_cell(bb.downgrade(small, 14, False, 3), i) for i in range(9)] == [13, 12, 6, 5, 5, 3, 2, 1, 0]
+    # split32 reads that 32 as 15, the one symbol a board halved once never holds
+    assert [bb.get_cell(bb.downgrade(small, 14, False, 4), i) for i in range(9)] == [13, 12, 6, 5, 15, 3, 2, 1, 0]
+    assert [bb.get_cell(bb.downgrade(small, 14, False, 5), i) for i in range(9)] == [13, 12, 6, 15, 15, 3, 2, 1, 0]
+    assert [bb.get_cell(bb.downgrade(small, 14, False, 6), i) for i in range(9)] == [13, 12, 6, 15, 5, 3, 2, 1, 0]
     after = board([[32768, 16384, 8192, 16], [8, 4, 2, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
     assert [bb.get_cell(bb.halved(after, 14), i) for i in range(7)] == [14, 13, 12, 3, 2, 1, 1]
     assert [bb.get_cell(bb.halved(after, 14, True), i) for i in range(7)] == [13, 12, 11, 2, 1, 1, 1]
     below = board([[8192, 4096, 2048, 0]] + [[0] * 4] * 3)
+    assert bb.downgrade(below, 14, False, 4) == below
     assert bb.halved(below, 14) == below and bb.downgrade(chain, 14, False, 2) == bb.halved(chain, 14)
     assert bb.downgrade(after, 14, True, 2) == bb.halved(after, 14, True)
     plain, whole = TupleLayout.build(SMALL_TUPLES), NTupleNetwork(SMALL_TUPLES, downgrade_tile=16384, downgrade_rule="whole")

@@ -351,7 +351,7 @@ class FinisherNetwork:
         # A base's small-tile tables are copied with its tuples', so the window learns its own (the same pattern as `area`)
         layout = TupleLayout.build(tuple(base.tuples) + self.extra, base.downgrade_tile, stage_tile=1 << top, downgrade_repeat=base.downgrade_repeat, small_tables=base.small_tables,
                                     small_overflow=base.small_overflow, small_limit_tile=base.small_limit_tile, small_contexts=base.small_contexts, small_ninth=base.small_ninth,
-                                    small_overflow_rate=base.small_overflow_rate, small_shapes=base.small_shapes)
+                                    small_overflow_rate=base.small_overflow_rate, small_shapes=base.small_shapes, downgrade_rule=base.downgrade_rule)
         layout = layout._replace(sharing=layout.sharing._replace(stage_sum=self.low))
         # `area` adds a work-area table after the window's stage, from zero weights, so play still starts as the base's
         self.area = area

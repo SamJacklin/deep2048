@@ -255,7 +255,7 @@ def upgrade(board: np.uint64) -> np.uint64:
     return shift_above(board, gap, 1)
 
 
-DOWNGRADE_RULES = ("gap", "anchored", "whole", "from64")  # downgrade()'s `rule`, by position
+DOWNGRADE_RULES = ("gap", "anchored", "whole", "from64", "split32", "both15", "split64")  # downgrade()'s `rule`, by position
 
 
 @njit
@@ -265,7 +265,9 @@ def downgrade(board: np.uint64, min_exponent: int, repeat: bool = False, rule: i
     With `repeat`, halve again (above the new largest gap) until no such tile is left or the board has no gap: a board
     with a 32768 halved once still holds a 16384, which a network that halves from 16384 has hardly ever read.
 
-    That is rule 0 of DOWNGRADE_RULES. Rule 1 reads the board by anchored(), rule 2 by halved() and rule 3 by halved() with 32 and smaller left alone; none fills a gap.
+    That is rule 0 of DOWNGRADE_RULES. Rule 1 reads the board by anchored(), rule 2 by halved() and rule 3 by halved() with 32 and smaller left alone,
+    rule 4 the same with the 32 read as a symbol of its own,
+    rule 5 with the 32 and the 64 both read as that symbol, and rule 6 with the 64 alone read as it; none fills a gap.
     """
     if rule == 1:
         return anchored(board, min_exponent)
@@ -273,6 +275,12 @@ def downgrade(board: np.uint64, min_exponent: int, repeat: bool = False, rule: i
         return halved(board, min_exponent, repeat)
     if rule == 3:
         return halved(board, min_exponent, repeat, 5)
+    if rule == 4:
+        return halved(board, min_exponent, repeat, 5, True)
+    if rule == 5:
+        return halved(board, min_exponent, repeat, 5, True, True)
+    if rule == 6:
+        return halved(board, min_exponent, repeat, 5, False, True)
     while max_exponent(board) >= min_exponent:
         gap = largest_gap(board)
         if gap == 0:
@@ -308,13 +316,17 @@ def anchored(board: np.uint64, min_exponent: int) -> np.uint64:
 
 
 @njit
-def halved(board: np.uint64, min_exponent: int, repeat: bool = False, floor: int = 1) -> np.uint64:
+def halved(board: np.uint64, min_exponent: int, repeat: bool = False, floor: int = 1, split: bool = False, both: bool = False) -> np.uint64:
     """A board with a 2**min_exponent tile or larger with every tile halved, a 2 staying a 2; with `repeat`, halved
     until no such tile is left. Other boards are returned unchanged.
 
     Unlike downgrade()'s first rule no missing tile is filled in: every size from 8 up reads as half of itself, so a
     board reads as the one it mirrors a stage earlier, at the same point of its chain, and making a tile never changes
     how the others are read. The price is at the bottom: a 2 and a 4 read alike (and an 8 too once halved twice).
+
+    With `split` the 2**floor tile itself reads as 15, which no board halved once holds (its largest tile reads as 14 at
+    most), so it and the next size up no longer read alike. Not for boards halved more than once.
+    With `both` as well the next size up reads as 15 too: the two still read alike, in entries no earlier board reads.
     """
     top = max_exponent(board)
     if top < min_exponent:
@@ -325,6 +337,10 @@ def halved(board: np.uint64, min_exponent: int, repeat: bool = False, floor: int
         exponent = get_cell(board, i)
         if exponent > floor:  # tiles of 2**floor and smaller are read as they are, so the next size up reads like 2**floor
             exponent = max(exponent - steps, floor)
+            if both and exponent == floor:
+                exponent = 15
+        elif split and exponent == floor:
+            exponent = 15
         out |= np.uint64(exponent) << (_CELL_BITS * np.uint64(i))
     return out
 
