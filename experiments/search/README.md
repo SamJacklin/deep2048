@@ -777,6 +777,63 @@ Narrower windows, to find where it breaks (means over the segments run):
 
 No measured run was made: a patch that makes the 32768 a third as often in training was not worth 10,000 games.
 
+#### Why: the lessons land on well-trained weights (`gaps.py`, the same day)
+
+`gaps.py` walks 200 games of depth 3 through the stage (1,481,313 decisions, 62.0% make the 32768) and at each compares greedy's move with the search's. They agree at 71.3%. The rest, by how much more the search values its own move (the regret):
+
+| Regret | A game | Share of all regret | Greedy's own margin for its move, median | Greedy has the search's move too low by, median | Its own move too high by |
+|---|---|---|---|---|---|
+| Up to 10 | 362 | 0.3% | 84 | 76 | 13 |
+| 10 to 100 | 1,170 | 9.3% | 137 | 157 | 20 |
+| 100 to 1,000 | 521 | 28.1% | 584 | 765 | 45 |
+| 1,000 to 10,000 | 65 | 32.2% | 3,775 | 5,491 | 529 |
+| 10,000 to 100,000 | 6.1 | 29.4% | 16,715 | 21,417 | 14,921 |
+
+- Where the two agree, the search's value of the move is the network's plus 8 (median): the network is accurate on the moves it plays.
+- Most disagreements are near-ties; 71 a game carry 62% of the regret, and at those greedy is not undecided but wrong by thousands, mostly about the move it does not take.
+
+Weights that 4,000 other greedy games from the first 16384 never read (they read 5.2M of the 870M), among the about 88 an afterstate reads:
+
+| Regret | Behind the search's move | Behind greedy's move |
+|---|---|---|
+| The two agree | 0.15 | 0.15 |
+| 100 to 1,000 | 1.04 | 0.30 |
+| 1,000 to 10,000 | 4.64 | 3.09 |
+| 10,000 to 100,000 | 10.51 | 6.26 |
+
+Weights training never changed (exactly 0) are few: 0.38 behind the search's move at 10,000 to 100,000. So the costly decisions come where a game has left the boards greedy games visit, and both moves read little-trained weights.
+
+Those low values are mostly right, though (`familiar.py`): greedy play that reads each such weight as the mean of the board's familiar weights of its kind makes the 32768 from 0.0% of 5,062 boards (44.6% as the network reads them) and lasts 292 moves against 6,865. Unfamiliar boards are mostly bad boards; the search finds the exceptions.
+
+What teaching did to the mistakes, on the same 200 games (mistakes a game):
+
+| Regret | Untaught | Mistakes, 400 attempts | Only regret of 1,000 or more (`FLOOR`), 800 | Only 100 or less (`CEILING`), 800 | Only the weights those greedy games never read (`RARE`), 1,200 | The same, step 0.1 | The same, every table (`FULL`) |
+|---|---|---|---|---|---|---|---|
+| 100 to 1,000 | 521 | 750 | 1,045 | 948 | 523 | 527 | 521 |
+| 1,000 to 10,000 | 65.0 | 91.2 | 87.3 | 137.0 | 64.8 | 65.7 | 60.6 |
+| 10,000 to 100,000 | 6.1 | 6.1 | 5.0 | 12.5 | 6.0 | 5.5 | 5.2 |
+| Regret a game | 512,971 | 633,044 | 679,536 | 980,466 | 509,504 | 501,444 | 479,261 |
+| Finisher-led games making the 32768 | 42.6% | 9.0% | 8.3%, 10.1% | 14.0%, 3.1% | 41.9%, 45.5%, 42.7% | 37.2%, 37.4%, 44.0% | 48.1%, 41.3%, 41.1% |
+| Greedy's margin at regret up to 100, median | about 110 | about 650 | about 2,100 | about 420 | about 110 | about 110 | about 110 |
+
+- Teaching the costly mistakes alone or the near-ties alone both break play: each lesson moves every weight the two boards read, and the well-trained ones serve thousands of ordinary decisions settled by margins near 100.
+- With the weights greedy games read frozen (their sums set so their step is 0), nothing breaks. At the recipe's step almost nothing is learned either, since 5 to 10 of a board's 88 weights are free; at ten times the step with every table's rare weights learning, the regret falls 6.6% in 1,200 attempts.
+
+Carried on, the last arm does not turn into score. At 4,800 attempts the two-network greedy player with the patch, seeds 0 to 9,999, scores 449,752 ± 1,859 against 465,361: −15,610 ± 2,189, with 37.3% of games reaching the 32768 against 39.7% (−2.41 ± 0.65 points). Along the search's games it was still improving (regret a game 445,101, mistakes of 10,000 or more 4.5 a game). Along each greedy player's own games (`OWN=1`, 400 games):
+
+| | Untaught | Rare weights, both halves, 4,800 attempts | Rare weights, lowering only (`LOWER`), 2,400 |
+|---|---|---|---|
+| Makes the 32768 | 46.5% | 42.2% | 46.8% |
+| Regret a game | 358,171 | 450,170 | 364,514 |
+| Mistakes of 1,000 to 10,000, a game | 51.3 | 68.6 | 52.2 |
+| Mistakes of 10,000 to 100,000 | 3.0 | 4.6 | 3.1 |
+| Share of those disagreements from its own move being too high | 7%, 23% | 18%, 36% | |
+| Two-network greedy player, 10,000 seeds, minus the plain pair | | −15,610 ± 2,189 | −1,756 ± 2,042 |
+
+- A lesson raises the search's move and lowers the finisher's pick. Raising says that an unfamiliar board is better than it reads, and the weights carry that to other unfamiliar boards, most of which are not: on its own games the patch has its own move too high more often and makes a third more costly mistakes.
+- Lowering alone is harmless and teaches nothing that shows: the same mistakes a game, a level score.
+- So what depth 3 knows at a costly decision is that one unfamiliar board is fine. In these tables that cannot be said about the one board without being said about others. Not tried: learning those boards' values by play, with training games that visit them.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
@@ -810,6 +867,8 @@ Scripts, run from the repository root:
 | `td.py` | The one-step error between afterstates by stage and by the size of the reward |
 | `root_down.py` | Seeded games with the board halved above its missing tile at the search root once it holds a 32768, each seed also played plainly |
 | `fear.py` | A constant added to the search's values after a 16384, nothing learned: how much the search should fear a death |
+| `gaps.py` | Along depth 3's play through the 16384 stage: where greedy differs, what it costs, and how familiar the boards are |
+| `familiar.py` | Greedy play that reads little-visited weights as the mean of a board's familiar ones |
 | `stage_finisher.py` | The finisher's patch over a wider window with a depth 3 teacher, training only |
 | `two_nets.py` | Seeded games with one network until a 16384 and another after, halved at the root after a 32768 |
 

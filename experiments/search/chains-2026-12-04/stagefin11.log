@@ -1,0 +1,22 @@
+Sun Dec  6 13:45:42 GMT 2026
+5,205,467 weights read by 4000 greedy games, 3,684,206 of them where the sums reach: those do not learn
+  along the teacher's play, 578,145 choices: the finisher's move is the teacher's 71.4%, regret 74
+rare-mistakes: LATE checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split64/latest.npz, depth 3 teacher, 9,036 first-16384 boards of checkpoints/ntuple/small-three-nolate/latest.npz, from 0 attempts, 89 s
+13:51 400 attempts (286 s, 6,998 moves each): made the 32768 led by the teacher 55.9%, by the finisher 41.9%; 169,208 weights changed
+13:56 800 attempts (291 s, 7,040 moves each): made the 32768 led by the teacher 57.0%, by the finisher 45.5%; 271,741 weights changed
+14:01 1,200 attempts (288 s, 7,066 moves each): made the 32768 led by the teacher 61.4%, by the finisher 42.7%; 372,113 weights changed
+  along the teacher's play, 578,145 choices: the finisher's move is the teacher's 71.3%, regret 74
+4,000 greedy games from the first 16384 read 5,395,418 different weights
+200 games of depth 3 from the first 16384 (62.0% made the 32768), 1,481,313 decisions, 151 s: greedy's move is the search's at 71.3%; mean regret 69 a decision, 509,504 a game
+
+| The search values its move above greedy's by | Share of decisions | A game | Share of all regret | Greedy's own margin for its move, median | Greedy's margin under 100 |
+|---|---|---|---|---|---|
+| 0 to 10 | 4.89% | 362.1 | 0.3% | 84 | 54.5% |
+| 10 to 100 | 15.82% | 1,171.8 | 9.4% | 138 | 42.2% |
+| 100 to 1,000 | 7.06% | 522.7 | 28.3% | 580 | 17.7% |
+| 1,000 to 10,000 | 0.88% | 64.8 | 32.3% | 3,523 | 3.6% |
+| 10,000 to 100,000 | 0.08% | 6.0 | 29.0% | 14,439 | 0.7% |
+| 100,000 to inf | 0.00% | 0.0 | 0.7% | 15,961 | 0.0% |
+
+== exit 0
+Sun Dec  6 14:05:34 GMT 2026

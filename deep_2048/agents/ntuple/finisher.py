@@ -189,7 +189,7 @@ def _td_attempt(weights: np.ndarray, errors: np.ndarray, abs_errors: np.ndarray,
 @njit(nogil=True)
 def train_attempts(weights: np.ndarray, errors: np.ndarray, abs_errors: np.ndarray, layout: TupleLayout, base_layout: TupleLayout, starts: np.ndarray, attempts: int, depth: int,
                    cutoff: float, learning_rate: float, top: int, low: int, first: int, student_share: float, centred: bool, seed: int,
-                   mistakes: bool = False, rollout_length: int = 0, rollouts: int = 32, z: float = 2.0, td: bool = False, learn_from: int = 0, cap: float = 0.0) -> tuple[int, int, int, int, int]:
+                   mistakes: bool = False, rollout_length: int = 0, rollouts: int = 32, z: float = 2.0, td: bool = False, learn_from: int = 0, cap: float = 0.0, floor: float = 0.0, ceiling: float = 0.0, lower_only: bool = False) -> tuple[int, int, int, int, int]:
     """Play `attempts` window attempts from boards drawn from `starts`, learning from the teacher's search at every
     decision, and return (teacher-led attempts, those that made the larger tile, student-led attempts, those that
     made it, moves played).
@@ -198,7 +198,9 @@ def train_attempts(weights: np.ndarray, errors: np.ndarray, abs_errors: np.ndarr
     With `mistakes`, nothing is learned from a decision where the finisher already picks the teacher's move. Where it
     picks another, its value of the teacher's move is raised and of its own pick lowered, half each, until the gap
     between them is the teacher's (so a costly mistake moves the weights most), or `cap` if that is positive and
-    smaller: over a whole stage the few gaps the size of a game's value otherwise swamp the rest. Value matching changes the weights at
+    smaller. A mistake the teacher's gap puts below `floor`, or above a positive `ceiling`, is not taught at all (to
+    teach only the costly mistakes, or only the near-ties). With `lower_only` the teacher's move is not raised, only the
+    finisher's own pick lowered: raising says a board is better than it looks, and weights carry that to other boards. Value matching changes the weights at
     every decision, and through weights boards share, it undoes choices the base made right; this leaves them alone.
     The teacher is the base, the first `first` weights read through `base_layout`, which nothing here changes. An
     attempt is student-led with chance `student_share`: it then plays the finisher's own greedy move at each decision.
@@ -252,11 +254,13 @@ def train_attempts(weights: np.ndarray, errors: np.ndarray, abs_errors: np.ndarr
                     own_value = _value(weights, layout, own_after, board)
                     # how far the finisher's gap between the two falls short of the teacher's (positive: it prefers its own)
                     wanted = values[teacher_best] - values[student_best]
+                    taught = wanted >= floor and (ceiling <= 0 or wanted <= ceiling)
                     if cap > 0:
                         wanted = min(wanted, cap)
                     short = wanted - (best_reward + best_value - own_reward - own_value)
-                    if short > 0:
-                        _learn(weights, errors, abs_errors, layout, best_after, board, best_value + short / 2, learning_rate, first, indices, learn_from)
+                    if short > 0 and taught:
+                        if not lower_only:
+                            _learn(weights, errors, abs_errors, layout, best_after, board, best_value + short / 2, learning_rate, first, indices, learn_from)
                         _learn(weights, errors, abs_errors, layout, own_after, board, own_value - short / 2, learning_rate, first, indices, learn_from)
                 board, _ = bb.move(board, student_best if student == 1 else teacher_best)
                 board = bb.spawn_tile(board)
