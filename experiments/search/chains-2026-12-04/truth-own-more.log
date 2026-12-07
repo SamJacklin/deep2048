@@ -1,0 +1,23 @@
+300 games of the greedy player: 15,863 roots of 1,000 or more (52.9 a game), 15,863 played out, 216 s
+761,424 games played out, 1825 s
+
+Points from the root to the game's end, mean of 24 games a root and move; the search's move minus greedy's, paired by root
+
+| The search values its move above greedy's by | Roots | The search's estimate of the difference | Greedy's own estimate | Real, greedy from there | Real, depth 3 for the next 0 moves then greedy |
+|---|---|---|---|---|---|
+| 1,000 to 10,000 | 15,053 | +2,399 | -9,494 | +563 ± 344 | +0 ± 0 |
+| 10,000 to 100,000 | 809 | +19,554 | -27,480 | +6,071 ± 1,279 | +0 ± 0 |
+
+Share of those games that make the 32768, in points
+
+| The search values its move above greedy's by | After greedy's move | After the search's | Difference | With the lead: after greedy's | After the search's | Difference |
+|---|---|---|---|---|---|---|
+| 1,000 to 10,000 | 44.9% | 45.0% | +0.17 ± 0.10 | 0.0% | 0.0% | +0.00 ± 0.00 |
+| 10,000 to 100,000 | 37.0% | 38.4% | +1.35 ± 0.36 | 0.0% | 0.0% | +0.00 ± 0.00 |
+
+Each value against the real points that followed (greedy from there): the value minus the real mean
+
+| The search values its move above greedy's by | Greedy's value of its own move | Greedy's value of the search's move | The search's value of greedy's move | The search's value of its own move |
+|---|---|---|---|---|
+| 1,000 to 10,000 | +73,595 ± 327 | +63,537 ± 379 | +72,817 ± 327 | +74,653 ± 330 |
+| 10,000 to 100,000 | +61,041 ± 1,596 | +27,489 ± 2,146 | +48,845 ± 1,592 | +62,328 ± 1,587 |

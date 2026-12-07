@@ -8,7 +8,7 @@ only with the search's next moves too?).
     uv run python experiments/search/truth.py LATE.npz BOARDS.npy [GAMES=200] [ROLLOUTS=8] [SMALL=6000]
 BOARDS is a two_nets.py -boards.npy file. Every root of 10,000 or more is played out and SMALL random ones below it.
 Environment: FLOOR (default 1000), LEAD (default 2), OWN=1 (the roots lie along the greedy player's own games, as in
-gaps.py). Saves nothing."""
+gaps.py), SKIP=n (start after the first n games of BOARDS; LEAD=0 plays the two greedy arms only). Saves nothing."""
 import os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -77,11 +77,12 @@ if __name__ == "__main__":
     net = NTupleNetwork.load(sys.argv[1])[0]
     w, lay = net.weights, net.layout
     starts = np.load(sys.argv[2])[:, 0]
-    starts, t0 = starts[starts != 0][:games], time.perf_counter()
+    skip = int(os.environ.get("SKIP", 0))  # other games than an earlier run's
+    starts, t0 = starts[starts != 0][skip:skip + games], time.perf_counter()
 
     def walk(i):
         boards, rows = np.zeros(4000, np.uint64), np.zeros((4000, 6))
-        n = roots(w, lay, starts[i], np.random.default_rng([12, i]), floor, own, boards, rows)
+        n = roots(w, lay, starts[i], np.random.default_rng([12, skip + i]), floor, own, boards, rows)
         return boards[:n], rows[:n]
     walked = list(ThreadPoolExecutor(8).map(walk, range(len(starts))))
     boards, rows = np.concatenate([b for b, _ in walked]), np.concatenate([r for _, r in walked])
@@ -94,11 +95,11 @@ if __name__ == "__main__":
 
     def play(i):
         deep, shallow, out = new_transpositions(), new_transpositions(), np.zeros(8)
-        for j, (col, steps) in enumerate(((1, 0), (0, 0), (1, lead), (0, lead))):  # greedy's move, the search's; then both with the lead
-            out[2 * j:2 * j + 2] = arm(w, lay, boards[i], int(rows[i, col]), steps, rollouts, np.random.default_rng([13, i]), deep, shallow)
+        for j, (col, steps) in enumerate(((1, 0), (0, 0), (1, lead), (0, lead))[:4 if lead else 2]):  # greedy's move, the search's; then both with the lead
+            out[2 * j:2 * j + 2] = arm(w, lay, boards[i], int(rows[i, col]), steps, rollouts, np.random.default_rng([13, skip, i]), deep, shallow)
         return out
     x, r, v = np.array(list(ThreadPoolExecutor(8).map(play, keep))), regret[keep], rows[keep]
-    print(f"{4 * rollouts * len(keep):,} games played out, {time.perf_counter() - t0:.0f} s\n")
+    print(f"{(4 if lead else 2) * rollouts * len(keep):,} games played out, {time.perf_counter() - t0:.0f} s\n")
 
     def pm(d):
         return f"{d.mean():+,.0f} ± {d.std(ddof=1) / len(d) ** .5:,.0f}"
