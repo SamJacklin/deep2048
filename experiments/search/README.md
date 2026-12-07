@@ -834,6 +834,25 @@ Carried on, the last arm does not turn into score. At 4,800 attempts the two-net
 - Lowering alone is harmless and teaches nothing that shows: the same mistakes a game, a level score.
 - So what depth 3 knows at a costly decision is that one unfamiliar board is fine. In these tables that cannot be said about the one board without being said about others. Not tried: learning those boards' values by play, with training games that visit them.
 
+### The costly disagreements played out: the search's move is worth no more when greedy plays on (`truth.py`, 7 December)
+
+The regret above is the search's own estimate: depth 3's value of its move less its value of greedy's. `truth.py` plays both moves out. Its roots are the decisions of 300 games through the stage where depth 3 values its move 1,000 or more above greedy's: every one of 10,000 or more and 6,000 drawn from the rest. After each move, 8 games to the game's end by the two-network player's rules, the same random streams for both moves, with greedy choosing from there or depth 3 choosing the next 2 moves first. The roots lie along depth 3's games (260,416 games played out) or, with `OWN=1`, along the greedy player's own (218,560). Points from the root to the game's end, the search's move minus greedy's, paired by root:
+
+| Roots along | The search's estimate | Roots | A game | The search's estimate, mean | Greedy's own estimate | Real, greedy from there | Real, depth 3 for 2 moves, then greedy | Makes the 32768, greedy from there (points) |
+|---|---|---|---|---|---|---|---|---|
+| Depth 3's games | 1,000 to 10,000 | 6,000 | 64.3 | +2,606 | −13,273 | −409 ± 836 | −1,550 ± 834 | −0.28 ± 0.27 |
+| | 10,000 to 100,000 | 2,135 | 7.1 | +23,532 | −33,095 | +2,172 ± 1,083 | +1,307 ± 1,061 | +0.30 ± 0.36 |
+| Greedy's own games | 1,000 to 10,000 | 6,000 | 49.0 | +2,431 | −9,967 | −107 ± 901 | +310 ± 892 | −0.01 ± 0.27 |
+| | 10,000 to 100,000 | 828 | 2.8 | +20,346 | −26,815 | +3,384 ± 2,006 | +3,243 ± 2,086 | +0.77 ± 0.58 |
+
+(Five roots of 100,000 or more are left out.)
+
+- The search's estimate is several times too large for a player that is greedy from there. Both sets of roots together, the real difference is −269 ± 613 where the search claims about 2,500, and +2,445 ± 953 where it claims over 20,000.
+- Two more moves by depth 3 do not release it. What depth 3 gains over greedy (546,120 against 465,361 a game) it gains by searching at every move, not at decisions a greedy player could copy one at a time. This is 3 December's finding (`calibrate.py`: one decision is too fine to measure) holding at the very decisions the search calls costly.
+- Greedy's estimate is wrong the other way, by 10,000 to 33,000: it reads the search's move as far worse when the two are really level. So real-outcome training from these boards has values to correct, but once corrected greedy is choosing between moves worth the same. That is also a plainer account of why teaching greedy the search's move gained nothing.
+- What is not excluded: a real edge of up to about 1,000 a decision in the first row of each pair (two standard errors), which over 50 decisions a game would be worth having. More play-outs would settle it.
+- Every value in the log's last table, the network's and the search's, of either move, is 60,000 to 107,000 above the real points that followed. It is the same for both moves, so it changes no choice here; not looked into.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
@@ -869,6 +888,7 @@ Scripts, run from the repository root:
 | `fear.py` | A constant added to the search's values after a 16384, nothing learned: how much the search should fear a death |
 | `gaps.py` | Along depth 3's play through the 16384 stage: where greedy differs, what it costs, and how familiar the boards are |
 | `familiar.py` | Greedy play that reads little-visited weights as the mean of a board's familiar ones |
+| `truth.py` | The costly disagreements of `gaps.py` played out: real points after the search's move and after greedy's |
 | `stage_finisher.py` | The finisher's patch over a wider window with a depth 3 teacher, training only |
 | `two_nets.py` | Seeded games with one network until a 16384 and another after, halved at the root after a 32768 |
 
