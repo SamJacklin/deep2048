@@ -834,7 +834,7 @@ Carried on, the last arm does not turn into score. At 4,800 attempts the two-net
 - Lowering alone is harmless and teaches nothing that shows: the same mistakes a game, a level score.
 - So what depth 3 knows at a costly decision is that one unfamiliar board is fine. In these tables that cannot be said about the one board without being said about others. Not tried: learning those boards' values by play, with training games that visit them.
 
-### The costly disagreements played out: the search's move is worth no more when greedy plays on (`truth.py`, 7 December)
+### The costly disagreements played out: a quarter of the search's estimate at most (`truth.py`, 7 December)
 
 The regret above is the search's own estimate: depth 3's value of its move less its value of greedy's. `truth.py` plays both moves out. Its roots are the decisions of 300 games through the stage where depth 3 values its move 1,000 or more above greedy's: every one of 10,000 or more and 6,000 drawn from the rest. After each move, 8 games to the game's end by the two-network player's rules, the same random streams for both moves, with greedy choosing from there or depth 3 choosing the next 2 moves first. The roots lie along depth 3's games (260,416 games played out) or, with `OWN=1`, along the greedy player's own (218,560). Points from the root to the game's end, the search's move minus greedy's, paired by root:
 
@@ -850,7 +850,14 @@ The regret above is the search's own estimate: depth 3's value of its move less 
 - The search's estimate is several times too large for a player that is greedy from there. Both sets of roots together, the real difference is −269 ± 613 where the search claims about 2,500, and +2,445 ± 953 where it claims over 20,000.
 - Two more moves by depth 3 do not release it. What depth 3 gains over greedy (546,120 against 465,361 a game) it gains by searching at every move, not at decisions a greedy player could copy one at a time. This is 3 December's finding (`calibrate.py`: one decision is too fine to measure) holding at the very decisions the search calls costly.
 - Greedy's estimate is wrong the other way, by 10,000 to 33,000: it reads the search's move as far worse when the two are really level. So real-outcome training from these boards has values to correct, but once corrected greedy is choosing between moves worth the same. That is also a plainer account of why teaching greedy the search's move gained nothing.
-- What is not excluded: a real edge of up to about 1,000 a decision in the first row of each pair (two standard errors), which over 50 decisions a game would be worth having. More play-outs would settle it.
+- More play-outs on greedy's own games find a real edge there (`OWN=1 LEAD=0 SKIP=300`, 24 games a move at every one of 15,863 roots of 300 further games, 761,424 games):
+
+| The search's estimate | Roots | A game | The search's estimate, mean | Real, greedy from there | Both runs on greedy's games | Makes the 32768 (points) |
+|---|---|---|---|---|---|---|
+| 1,000 to 10,000 | 15,053 | 50.2 | +2,399 | +563 ± 344 | +478 ± 321 | +0.17 ± 0.10 |
+| 10,000 to 100,000 | 809 | 2.7 | +19,554 | +6,071 ± 1,279 | +5,294 ± 1,078 | +1.35 ± 0.36 |
+
+- So on its own games greedy does lose real points at the decisions the search values at 10,000 or more: about a quarter of the search's estimate, at 2.7 decisions a game some 14,000 a game were each worth what it is alone. Below 10,000 the edge is about a fifth of the estimate and not yet clear of zero (50 a game at +478 ± 321). That is what training on these boards with real outcomes could win for greedy, an upper figure since one changed move changes the decisions after it.
 - Every value in the log's last table, the network's and the search's, of either move, is 60,000 to 107,000 above the real points that followed. It is the same for both moves, so it changes no choice here; not looked into.
 
 ## Next
