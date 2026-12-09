@@ -20,6 +20,7 @@ class GameResults(NamedTuple):
     `synthetic` marks games started from a synthetic late-game position, and `harvested` holds the
     position each normal game donated for making those starts (0 if none). `stats` holds the optimiser's
     counters for the batch (autotidbd.STATS, one row per thread's share of games), empty for other learning rules.
+    `from_afterstate` marks the games started from an afterstate (AfterstateStarts), which count as synthetic too.
     """
 
     scores: np.ndarray
@@ -28,6 +29,7 @@ class GameResults(NamedTuple):
     synthetic: np.ndarray
     harvested: np.ndarray
     stats: np.ndarray
+    from_afterstate: np.ndarray
 
 
 class LateStarts(NamedTuple):
@@ -39,6 +41,18 @@ class LateStarts(NamedTuple):
     pool: np.ndarray
     fraction: float
     harvest_exponent: int
+
+
+class AfterstateStarts(NamedTuple):
+    """Afterstates to start a share of training games from, each with the board its move was made from. A NamedTuple so numba can use it.
+
+    Such a game spawns a tile on the afterstate and plays on. The afterstate learns from the game's first move as any
+    other does, read in the stage of its board, and its own move's reward belongs to the game it came from.
+    """
+
+    states: np.ndarray
+    afterstates: np.ndarray
+    fraction: float
 
 
 class Goal(NamedTuple):
@@ -99,6 +113,8 @@ class TrainingHistoryRow(BaseModel):
     games_per_second: float
     synthetic_games: int = 0
     rate_32768: float = 0.0
+    afterstate_games: int = 0
+    afterstate_moves: int = 0
 
     @classmethod
     def from_results(cls, games_played: int, moves_played: int, results: GameResults, seconds: float) -> "TrainingHistoryRow":
@@ -120,6 +136,8 @@ class TrainingHistoryRow(BaseModel):
             games_per_second=len(results.scores) / max(seconds, 1e-9),
             synthetic_games=int(results.synthetic.sum()),
             rate_32768=100 * float(np.mean(tiles >= 32768)),
+            afterstate_games=int(results.from_afterstate.sum()),
+            afterstate_moves=int(results.moves[results.from_afterstate].sum()),
         )
 
     def __str__(self) -> str:

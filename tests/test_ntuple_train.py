@@ -5,9 +5,9 @@ import pytest
 
 from deep_2048.agents.ntuple import NTupleAgent
 from deep_2048.agents.ntuple.config import NTupleSettings
-from deep_2048.agents.ntuple.models import GameResults, LambdaReturn, LateStarts, TrainingHistoryRow
-from deep_2048.agents.ntuple.network import NETWORKS, NTupleNetwork, load_traces
-from deep_2048.agents.ntuple.train import _append_history, lambda_at, lambda_return, learning_rate_at, play_games, play_games_threaded, train
+from deep_2048.agents.ntuple.models import GameResults, Goal, LambdaReturn, LateStarts, TrainingHistoryRow
+from deep_2048.agents.ntuple.network import NETWORKS, NTupleNetwork, evaluate, load_traces, update
+from deep_2048.agents.ntuple.train import _append_history, lambda_at, lambda_return, learning_rate_at, play_game, play_games, play_games_threaded, train
 from deep_2048.experiments import RunManifest, run_lock
 from deep_2048.game import bitboard as bb
 
@@ -385,3 +385,90 @@ def test_expected_backups_learn_and_improve_play() -> None:
     play_games(2_000, network.weights, None, network.layout, 0.01, True, expected_empty=16)
     after = play(network, 200, learn=False, seed=0)
     assert after.scores.mean() > 1.5 * before.scores.mean()
+
+
+def afterstate_start(rows: list[list[int]], action: int) -> tuple[np.uint64, np.uint64, int]:
+    """A board, the afterstate of `action` from it and the move's reward."""
+    state = np.uint64(bb.from_array(np.array(rows)))
+    afterstate, reward = bb.move(state, action)
+    assert afterstate != state
+    return state, np.uint64(afterstate), reward
+
+
+def move_that_packs_right(rows: list[list[int]]) -> int:
+    """The action that slides the rows to the right."""
+    state = np.uint64(bb.from_array(np.array(rows)))
+    wanted = np.uint64(bb.from_array(np.array([[t for t in row if t == 0] + [t for t in row if t] for row in rows])))
+    return next(a for a in range(bb.NUM_ACTIONS) if bb.move(state, a)[0] == wanted)
+
+
+# One cell is empty after the move and no tile of the full board has an equal neighbour, whichever tile spawns
+STUCK = [[16, 8, 16, 0], [16, 8, 16, 8], [8, 16, 8, 16], [16, 8, 16, 8]]
+
+
+def test_an_afterstate_start_with_no_move_left_learns_towards_zero() -> None:
+    state, afterstate, _ = afterstate_start(STUCK, move_that_packs_right(STUCK))
+    network, expected = NTupleNetwork(tuples=SMALL_TUPLES), NTupleNetwork(tuples=SMALL_TUPLES)
+    network.weights[:], expected.weights[:] = 1.0, 1.0
+    update(expected.weights, expected.layout, afterstate, state, 0.01 * -evaluate(expected.weights, expected.layout, afterstate, state))
+
+    bb.seed(0)
+    score, _, moves, _ = play_game(network.weights, None, network.layout, 0.01, True, afterstate, 0, None, None, 0, state)
+    assert (score, moves) == (0, 0)
+    assert (network.weights == expected.weights).all() and (network.weights != 1.0).any()
+
+
+def test_an_afterstate_start_learns_from_the_first_move_without_its_own_reward() -> None:
+    """The game ends on its first move, which makes the goal tile, so the afterstate's one lesson can be checked exactly."""
+    rows = [[2, 2, 0, 0], [64, 0, 0, 0], [64, 0, 0, 0], [0, 0, 0, 0]]
+    merges_the_twos = next(a for a in range(bb.NUM_ACTIONS) if bb.move(np.uint64(bb.from_array(np.array(rows))), a)[1] == 4)
+    state, afterstate, reward = afterstate_start(rows, merges_the_twos)
+    network, expected = NTupleNetwork(tuples=SMALL_TUPLES), NTupleNetwork(tuples=SMALL_TUPLES)
+    update(expected.weights, expected.layout, afterstate, state, 0.01 * (128 + 5000.0))
+
+    bb.seed(0)
+    score, top, moves, _ = play_game(network.weights, None, network.layout, 0.01, True, afterstate, 0, None, Goal(7, 5000.0, False), 0, state)
+    assert reward == 4 and (score, top, moves) == (128, 7, 1)
+    assert (network.weights == expected.weights).all()
+
+
+def test_an_afterstate_start_plays_on_as_the_game_would_have() -> None:
+    rows = [[2, 4, 8, 0], [0, 16, 32, 64], [0, 0, 0, 2], [0, 0, 0, 0]]
+    state, afterstate, _ = afterstate_start(rows, move_that_packs_right(rows))
+    network = NTupleNetwork(tuples=SMALL_TUPLES)
+    bb.seed(3)
+    started = play_game(network.weights, None, network.layout, 0.0, False, afterstate, 0, None, None, 0, state)
+    bb.seed(3)
+    carried_on = play_game(network.weights, None, network.layout, 0.0, False, np.uint64(bb.spawn_tile(afterstate)), 0)
+    assert started == carried_on and started[2] > 0
+
+
+def afterstate_pool(tmp_path) -> str:
+    rows = [afterstate_start(board.tolist(), a)[:2] for board in random_boards(40, seed=31) for a in range(bb.NUM_ACTIONS) if bb.move(np.uint64(bb.from_array(board)), a)[0] != bb.from_array(board)]
+    np.save(tmp_path / "pool.npy", np.array(rows, dtype=np.uint64))
+    return str(tmp_path / "pool.npy")
+
+
+def test_a_share_of_training_games_start_from_the_afterstate_pool(tmp_path) -> None:
+    settings = late_start_settings(tmp_path, "afterstates").model_copy(update={"AFTERSTATE_POOL": afterstate_pool(tmp_path), "AFTERSTATE_POOL_FRACTION": 0.25, "TEMPORAL_COHERENCE": True})
+    train(total_games=400, settings=settings)
+    with open(tmp_path / "afterstates" / "output" / "training_history.csv") as f:
+        rows = list(csv.DictReader(f))
+    from_pool = sum(int(row["afterstate_games"]) for row in rows)
+    assert 60 < from_pool < 140 and sum(int(row["afterstate_moves"]) for row in rows) > from_pool
+    # The synthetic late starts are still drawn, from the games that don't start from the pool
+    assert sum(int(row["synthetic_games"]) for row in rows) > from_pool + 30
+
+
+def test_the_afterstate_pool_is_checked(tmp_path) -> None:
+    pool = afterstate_pool(tmp_path)
+    settings = late_start_settings(tmp_path, "bad-pool").model_copy(update={"AFTERSTATE_POOL": pool, "AFTERSTATE_POOL_FRACTION": 0.25})
+    with pytest.raises(ValueError, match="plain TD"):
+        NTupleSettings(**settings.model_dump() | {"LAMBDA": 0.5})
+    with pytest.raises(ValueError, match="AFTERSTATE_POOL_FRACTION"):
+        NTupleSettings(**settings.model_dump() | {"AFTERSTATE_POOL_FRACTION": 0.0})
+    rows = np.load(pool)
+    rows[3, 1] = rows[4, 1]
+    np.save(pool, rows)
+    with pytest.raises(ValueError, match="not the afterstate"):
+        train(total_games=100, settings=settings)

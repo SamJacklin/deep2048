@@ -49,6 +49,11 @@ class NTupleSettings(Settings):
     START_POOL: str | None = None
     # The share of training games that start from START_POOL; the rest are whole games
     START_POOL_FRACTION: float = 1.0
+    # A .npy file of (board, afterstate) rows: AFTERSTATE_POOL_FRACTION of the training games start from one drawn
+    # uniformly, with a tile spawned on the afterstate, which learns from the game's first move (its own move's reward
+    # was the earlier game's). The other games start as the settings above have them. Plain TD(0) or TC only.
+    AFTERSTATE_POOL: str | None = None
+    AFTERSTATE_POOL_FRACTION: float = 0.0
     # Share late-game knowledge across tile scales: the tuples read boards with this tile or larger
     # with their tiles above the largest gap halved, and SCALE_FEATURE adds a large-tile count term,
     # for every board or, with SCALE_WHEN_DOWNGRADED, only for boards that were downgraded
@@ -142,6 +147,16 @@ class NTupleSettings(Settings):
             raise ValueError("SCALE_RATE works with plain TD(0) or TC only")
         if not self.SCALE_RATE > 0:
             raise ValueError(f"SCALE_RATE must be positive, not {self.SCALE_RATE}")
+        return self
+
+    @model_validator(mode="after")
+    def _afterstate_pool_fits(self) -> "NTupleSettings":
+        if self.AFTERSTATE_POOL is None:
+            return self
+        if not 0 < self.AFTERSTATE_POOL_FRACTION <= 1:
+            raise ValueError(f"AFTERSTATE_POOL_FRACTION must be in (0, 1], not {self.AFTERSTATE_POOL_FRACTION}")
+        if self.OPTIMIZER == "autotidbd" or self.LAMBDA > 0 or self.GOAL_TILE is not None:
+            raise ValueError("AFTERSTATE_POOL works with plain TD(0) or TC only: no autotidbd, LAMBDA or GOAL_TILE")
         return self
 
     @model_validator(mode="after")

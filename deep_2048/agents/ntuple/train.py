@@ -40,7 +40,7 @@ from deep_2048.agents.ntuple import autotidbd
 from deep_2048.agents.ntuple.autotidbd import Tidbd
 from deep_2048.agents.ntuple.config import NTupleSettings, get_ntuple_settings
 from deep_2048.agents.ntuple.guidance import guided_move
-from deep_2048.agents.ntuple.models import CheckpointMetadata, GameResults, Goal, LambdaReturn, LateStarts, SearchGuide, TrainingHistoryRow, TrainingSummary
+from deep_2048.agents.ntuple.models import AfterstateStarts, CheckpointMetadata, GameResults, Goal, LambdaReturn, LateStarts, SearchGuide, TrainingHistoryRow, TrainingSummary
 from deep_2048.agents.ntuple.search import new_transpositions
 from deep_2048.agents.ntuple.network import NETWORKS, CoherenceTraces, NTupleNetwork, TupleLayout, evaluate, load_traces, network_name, parse_shapes, update, update_coherent
 from deep_2048.bench import file_sha256
@@ -140,6 +140,7 @@ def play_game(
     guide: SearchGuide | None = None,
     goal: Goal | None = None,
     expected_empty: int = 0,
+    start_state: np.uint64 = np.uint64(0),
 ) -> tuple[int, int, int, np.uint64]:
     """Play one greedy game, learning from it if `learn`, and return (score, max exponent, moves, harvested).
 
@@ -148,7 +149,8 @@ def play_game(
     late decisions are searched instead (guidance.guided_move); numba compiles the plain path without it. With a
     `goal`, the move that makes the goal tile ends the game: its afterstate learns towards the goal's value, which is
     also what the move before learns from. An afterstate with at most `expected_empty` empty cells (if positive)
-    learns towards expected_target rather than the spawn that happened.
+    learns towards expected_target rather than the spawn that happened. With a `start_state`, `start` is the afterstate
+    of a move made from it: a tile spawns on it and it learns from the first move, its own reward left out of the score.
     """
     board = bb.initial_board() if start == np.uint64(0) else start
     # Only guided games search, so unguided ones get a one-entry table rather than allocating a full one per game
@@ -159,6 +161,9 @@ def play_game(
     moves = 0
     previous_afterstate = np.uint64(0)
     previous_state = np.uint64(0)
+    if start_state != np.uint64(0):
+        previous_afterstate, previous_state = start, start_state
+        board = bb.spawn_tile(start)
 
     while True:
         if goal is not None:
@@ -168,7 +173,7 @@ def play_game(
         else:
             best_afterstate, best_reward, best_value = guided_move(weights, layout, board, guide, table)
         game_over = best_value == -np.inf
-        if learn and moves > 0:
+        if learn and previous_afterstate != np.uint64(0):
             target = 0.0 if game_over else best_value
             if expected_empty > 0 and bb._count_cells(bb._empty_cells(previous_afterstate)) <= expected_empty:
                 target = expected_target(weights, layout, previous_afterstate)
@@ -330,10 +335,12 @@ def play_games(
     tidbd: Tidbd | None = None,
     goal: Goal | None = None,
     expected_empty: int = 0,
+    afterstate_starts: AfterstateStarts | None = None,
 ) -> GameResults:
     """Play n games, starting a share of them from `late_starts` if given, learning by TD(λ) if `td_lambda` is,
     searching some late decisions if `guide` is, learning by AutoStep TIDBD if `tidbd` is (and `learn`), and ending
-    each game on the move that makes the `goal` tile if one is given.
+    each game on the move that makes the `goal` tile if one is given. A share of `afterstate_starts`, if given, comes
+    first, and the other games start as `late_starts` has them.
 
     Releases the GIL, so several threads can run it at once on the same weights.
     """
@@ -342,13 +349,23 @@ def play_games(
     moves = np.zeros(n, np.int64)
     synthetic = np.zeros(n, np.bool_)
     harvested = np.zeros(n, np.uint64)
+    from_afterstate = np.zeros(n, np.bool_)
     stats = np.zeros(len(autotidbd.STATS))
     for i in range(n):
         start = np.uint64(0)
+        start_state = np.uint64(0)
         harvest_exponent = 0
+        if afterstate_starts is not None:
+            if np.random.random() < afterstate_starts.fraction:
+                chosen = np.random.randint(afterstate_starts.afterstates.size)
+                start, start_state = afterstate_starts.afterstates[chosen], afterstate_starts.states[chosen]
+                synthetic[i] = True
+                from_afterstate[i] = True
         if late_starts is not None:
             harvest_exponent = late_starts.harvest_exponent
-            if late_starts.pool.size > 0 and np.random.random() < late_starts.fraction:
+            if from_afterstate[i]:
+                harvest_exponent = 0
+            elif late_starts.pool.size > 0 and np.random.random() < late_starts.fraction:
                 start = late_starts.pool[np.random.randint(late_starts.pool.size)]
                 # Synthetic games don't donate positions, so starts aren't upgraded again and again
                 harvest_exponent = 0
@@ -356,11 +373,11 @@ def play_games(
         if tidbd is not None and learn:
             game = play_game_tidbd(weights, tidbd, layout, start, harvest_exponent, stats)
         elif td_lambda is None:
-            game = play_game(weights, traces, layout, learning_rate, learn, start, harvest_exponent, guide, goal, expected_empty)
+            game = play_game(weights, traces, layout, learning_rate, learn, start, harvest_exponent, guide, goal, expected_empty, start_state)
         else:
             game = play_game_lambda(weights, traces, layout, learning_rate, learn, start, harvest_exponent, td_lambda)
         scores[i], max_exponents[i], moves[i], harvested[i] = game
-    return GameResults(scores, max_exponents, moves, synthetic, harvested, stats)
+    return GameResults(scores, max_exponents, moves, synthetic, harvested, stats, from_afterstate)
 
 
 def play_games_threaded(
@@ -377,12 +394,13 @@ def play_games_threaded(
     tidbd: Tidbd | None = None,
     goal: Goal | None = None,
     expected_empty: int = 0,
+    afterstate_starts: AfterstateStarts | None = None,
 ) -> GameResults:
     """Play n games split across `threads` threads, which update the shared weights without locks."""
     # Game lengths vary a lot, so small shares handed out as threads free up keep every thread busy
     shares = [len(games) for games in np.array_split(np.arange(n), 8 * threads)]
     with ThreadPoolExecutor(max_workers=threads) as pool:
-        parts = list(pool.map(lambda share: play_games(share, weights, traces, layout, learning_rate, learn, late_starts, td_lambda, guide, tidbd, goal, expected_empty), shares))
+        parts = list(pool.map(lambda share: play_games(share, weights, traces, layout, learning_rate, learn, late_starts, td_lambda, guide, tidbd, goal, expected_empty, afterstate_starts), shares))
     return GameResults(*(np.concatenate(field) for field in zip(*parts)))
 
 
@@ -513,7 +531,10 @@ def _train(
         if td_lambda is not None or tidbd is not None or guide is not None or goal is not None:
             raise ValueError("EXPECTED_BACKUP_EMPTY works with plain TD(0) or TC only")
         print(f"Afterstates with at most {expected} empty cells learn towards the expectation over every spawn")
-    play_games(0, network.weights, traces, network.layout, settings.LEARNING_RATE, True, late_starts, td_lambda, guide, tidbd, goal, expected)
+    afterstate_starts = _afterstate_starts(settings)
+    if afterstate_starts is not None:
+        print(f"{afterstate_starts.fraction:.0%} of the games start from the {afterstate_starts.afterstates.size:,} afterstates of {settings.AFTERSTATE_POOL}")
+    play_games(0, network.weights, traces, network.layout, settings.LEARNING_RATE, True, late_starts, td_lambda, guide, tidbd, goal, expected, afterstate_starts)
 
     interrupted = False
     try:
@@ -528,9 +549,11 @@ def _train(
             threaded = settings.THREADS > 1 and progress.games_played >= settings.THREADS_AFTER
             started = time.monotonic()
             if threaded:
-                results = play_games_threaded(batch, network.weights, traces, network.layout, progress.learning_rate, True, late_starts, settings.THREADS, td_lambda, guide, tidbd, goal, expected)
+                results = play_games_threaded(
+                    batch, network.weights, traces, network.layout, progress.learning_rate, True, late_starts, settings.THREADS, td_lambda, guide, tidbd, goal, expected, afterstate_starts
+                )
             else:
-                results = play_games(batch, network.weights, traces, network.layout, progress.learning_rate, True, late_starts, td_lambda, guide, tidbd, goal, expected)
+                results = play_games(batch, network.weights, traces, network.layout, progress.learning_rate, True, late_starts, td_lambda, guide, tidbd, goal, expected, afterstate_starts)
             if tidbd is not None:
                 batch_stats = autotidbd.combine_stats(results.stats)
                 if batch_stats[autotidbd.NON_FINITE] > 0:
@@ -810,6 +833,19 @@ def _late_starts(settings: NTupleSettings) -> LateStarts | None:
         # upgrade() leaves such boards alone, since doubled they could need two 32768s merged, so no starts would ever be made
         raise ValueError(f"LATE_START_TILE must be below {1 << (bb.MAX_EXPONENT - 1)}, not {settings.LATE_START_TILE}: its positions can't be doubled")
     return LateStarts(np.zeros(0, dtype=np.uint64), settings.LATE_START_FRACTION, settings.LATE_START_TILE.bit_length() - 1)
+
+
+def _afterstate_starts(settings: NTupleSettings) -> AfterstateStarts | None:
+    """Return the AFTERSTATE_POOL's rows, if one is set, each checked to be a board and the afterstate of a move from it."""
+    if settings.AFTERSTATE_POOL is None:
+        return None
+    rows = np.load(settings.AFTERSTATE_POOL).astype(np.uint64)
+    if rows.ndim != 2 or rows.shape[1] != 2 or len(rows) == 0:
+        raise ValueError(f"{settings.AFTERSTATE_POOL} must hold rows of (board, afterstate)")
+    for state, afterstate in rows:
+        if state == afterstate or not any(bb.move(state, action)[0] == afterstate for action in range(bb.NUM_ACTIONS)):
+            raise ValueError(f"{settings.AFTERSTATE_POOL}: {int(afterstate):#018x} is not the afterstate of a move from {int(state):#018x}")
+    return AfterstateStarts(np.ascontiguousarray(rows[:, 0]), np.ascontiguousarray(rows[:, 1]), settings.AFTERSTATE_POOL_FRACTION)
 
 
 def _grow_pool(pool: np.ndarray, results: GameResults, size: int) -> np.ndarray:
