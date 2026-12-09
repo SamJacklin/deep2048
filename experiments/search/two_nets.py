@@ -14,8 +14,9 @@ a start pool of the search player's own boards in the 16384 stage, saved as NAME
 PREFIX=1 plays EARLY's part only and saves each game at its handover (score, board and the generator's state, or the
 game's result if it ended first) as prefix-NAME-dDEPTH-GAMES-fromSTART.pkl; FROM=that file carries those games on. A
 whole game and its two halves are the same game move for move, so candidates for LATE need not replay EARLY's part.
-FINISHER=PATCH.npz plays LATE with a finisher's patch on it (LATE.npz is then only named; the patch names its base)."""
-import hashlib, os, pickle, sys
+FINISHER=PATCH.npz plays LATE with a finisher's patch on it (LATE.npz is then only named; the patch names its base).
+A progress line (the games so far, the first seeds) is printed every EVERY seconds (default 120)."""
+import hashlib, os, pickle, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from numba import njit
@@ -89,6 +90,7 @@ else:
 e = NTupleNetwork.load(sys.argv[1])[0]
 p, goal = (NTupleNetwork.load(os.environ["PROB"])[0], float(os.environ.get("GOAL", 1e7))) if "PROB" in os.environ else (l, 0.0)
 name += "-prob" if goal else ""
+EVERY = float(os.environ.get("EVERY", 120))  # seconds between progress lines
 stop, prefix = "PREFIX" in os.environ, pickle.load(open(os.environ["FROM"], "rb"))["games"] if "FROM" in os.environ else None
 
 
@@ -103,8 +105,13 @@ def play(seed):
     return *game(e.weights, e.layout, l.weights, l.layout, p.weights, p.layout, goal, depth, chain, after, mode, beta, every, np.uint64(board), score, stop, rng), rng.bit_generator.state
 
 
+played, began, told = [], time.perf_counter(), time.perf_counter()
 with ThreadPoolExecutor(os.cpu_count()) as pool:
-    played = list(pool.map(play, range(start, start + games)))
+    for g in pool.map(play, range(start, start + games)):  # in seed order, so the games so far are the first seeds
+        played.append(g)
+        if time.perf_counter() - told > EVERY and len(played) < games:
+            told, x = time.perf_counter(), np.array([q[:2] for q in played], float)
+            print(f"  {len(played):,} of {games:,} games in {told - began:,.0f} s: avg {x[:, 0].mean():,.0f} ± {x[:, 0].std(ddof=1) / len(x) ** .5:,.0f}, >=16384 {(x[:, 1] >= 16384).mean():.1%}, >=32768 {(x[:, 1] >= 32768).mean():.1%}", flush=True)
 if stop:
     saved = {"early": sys.argv[1], "sha256": hashlib.file_digest(open(sys.argv[1], "rb"), "sha256").hexdigest(), "depth": depth, "chain": chain,
              "games": {seed: (g[0], g[1], g[2], g[3], g[5]) for seed, g in zip(range(start, start + games), played)}}
