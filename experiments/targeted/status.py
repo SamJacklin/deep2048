@@ -43,4 +43,9 @@ for arm in ARMS:
 print(f"\nThe start (6.4M): greedy {base_greedy[:, 0].mean():,.0f}, depth 3 on the first 1,000 seeds {base_deep[:1000, 0].mean():,.0f}")
 log = Path("experiments/targeted/run.log")
 if log.exists():
-    print("run.log: " + " / ".join(line.strip()[:200] for line in log.read_text().splitlines()[-2:]))
+    last = log.read_text().splitlines()[-1].strip()
+    print("run.log: " + last[:200])
+    if " games in " in last:  # a measurement under way: the start's average over the same first seeds
+        n, of = (int(x.replace(",", "")) for x in (last.split()[0], last.split()[2]))
+        same = (base_greedy if of == 10_000 else base_deep)[:n, 0]
+        print(f"the start over the same {n:,} seeds: avg {same.mean():,.0f} ± {same.std(ddof=1) / n ** .5:,.0f}")
