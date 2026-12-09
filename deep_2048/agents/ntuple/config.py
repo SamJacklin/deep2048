@@ -64,7 +64,7 @@ class NTupleSettings(Settings):
     # How boards with DOWNGRADE_TILE or larger are read (bb.downgrade): "gap" halves the tiles above the largest missing
     # one, "whole" halves every tile (a 2 stays a 2), "from64" every tile from 64 up (a 64 reads as a 32), "split32" the same with the 32 read as a symbol of its own, "both15" with the 32 and the 64 both read as that symbol, "split64" with the 64 alone read as it, "anchored" renames the large tiles by their place below the
     # largest. A network reads other entries under each, so not something to change on resuming.
-    DOWNGRADE_RULE: Literal["gap", "anchored", "whole", "from64", "split32", "both15", "split64"] = "gap"
+    DOWNGRADE_RULE: Literal["gap", "anchored", "whole", "from64", "split32", "both15", "split64", "split128", "split256", "split512"] = "gap"
     # Two more tables of 8 cells each, for cells holding nothing above 128: the top two rows and the middle two, read
     # from the real board for every symmetry that qualifies (a single stage; not with autotidbd or search guidance)
     SMALL_TABLES: bool = False

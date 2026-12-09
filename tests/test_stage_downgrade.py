@@ -190,3 +190,61 @@ def test_the_whole_rule_halves_every_tile_and_fills_in_no_missing_one(tmp_path) 
     assert NTupleNetwork.load(tmp_path / "n.npz")[0].downgrade_rule == "whole"
     with pytest.raises(ValueError, match="needs downgrade_tile"):
         NTupleNetwork(SMALL_TUPLES, downgrade_rule="whole")
+
+
+SPLIT_RULES = {"split64": 6, "split128": 7, "split256": 8, "split512": 9}  # the exponent each reads as 15
+
+
+@pytest.mark.parametrize("rule", SPLIT_RULES)
+def test_a_split_rule_reads_no_two_sizes_alike(rule: str) -> None:
+    split, number = SPLIT_RULES[rule], bb.DOWNGRADE_RULES.index(rule)
+    every_size = np.uint64(sum(e << (4 * e) for e in range(16)))  # cell e holds 2**e, so the board holds a 32768 and a 16384
+    read = [bb.get_cell(np.uint64(bb.downgrade(every_size, 14, False, number)), e) for e in range(16)]
+    assert read == [e if e < split else 15 if e == split else e - 1 for e in range(16)]
+    assert len(set(read)) == 16
+    stage = board([[16384, 8192, 512, 256], [128, 64, 32, 2], [0, 0, 0, 0], [0, 0, 0, 0]])
+    assert len({bb.get_cell(np.uint64(bb.downgrade(stage, 14, False, number)), i) for i in range(16)}) == 9
+    below = board([[8192, 4096, 512, 256], [128, 64, 32, 2], [0, 0, 0, 0], [0, 0, 0, 0]])
+    assert bb.downgrade(below, 14, False, number) == below
+
+
+@pytest.mark.parametrize("rule", SPLIT_RULES)
+def test_a_split_rule_reads_the_same_entries_to_value_and_to_learn(rule: str, tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from numba import njit
+
+    from deep_2048.agents.ntuple.network import fill_indices, update
+
+    @njit
+    def filled_indices(layout, b, out):  # type: ignore[no-untyped-def]
+        return fill_indices(layout, b, b, out)
+
+    number = bb.DOWNGRADE_RULES.index(rule)
+    plain, network = TupleLayout.build(SMALL_TUPLES), NTupleNetwork(SMALL_TUPLES, downgrade_tile=16384, downgrade_rule=rule)
+    stage = board([[16384, 8192, 512, 256], [128, 64, 32, 2], [4, 0, 0, 0], [0, 0, 0, 0]])
+    below = board([[8192, 4096, 512, 256], [128, 64, 32, 2], [4, 0, 0, 0], [0, 0, 0, 0]])
+    for b in (stage, below):
+        reads = list(weight_indices(network.layout, b, b))
+        assert reads == list(weight_indices(plain, np.uint64(bb.downgrade(b, 14, False, number)), b))
+        filled = np.zeros(64, np.int64)
+        assert sorted(filled[:filled_indices(network.layout, b, filled)]) == sorted(reads)
+        # every symmetry of a board reads the same entries, since the rule renames tiles and moves none
+        assert all(sorted(weight_indices(network.layout, np.uint64(s), np.uint64(s))) == sorted(reads) for s in bb.symmetries(b))
+        before = evaluate(network.weights, network.layout, b, b)
+        update(network.weights, network.layout, b, b, 0.5)
+        assert evaluate(network.weights, network.layout, b, b) == pytest.approx(before + 0.5 * sum(reads.count(i) ** 2 for i in set(reads)))
+    # the rule is in how the network reads, not in the game: a move is the same move
+    assert bb.move(stage, 0) == bb.move(np.uint64(int(stage)), 0) and bb.max_exponent(stage) == 14
+    network.save(tmp_path / "n.npz", CheckpointMetadata(games_played=0, moves_played=0, learning_rate=0.1, temporal_coherence=False, optimizer="td"))
+    assert NTupleNetwork.load(tmp_path / "n.npz")[0].downgrade_rule == rule
+    with pytest.raises(ValueError, match="not with downgrade_repeat"):
+        NTupleNetwork(SMALL_TUPLES, downgrade_tile=16384, downgrade_rule=rule, downgrade_repeat=True)
+
+
+def test_a_split_rule_trains(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from deep_2048.agents.ntuple.config import NTupleSettings
+    from deep_2048.agents.ntuple.train import train
+
+    settings = NTupleSettings(LOG_EVERY=100, CHECKPOINT_DIR=str(tmp_path / "checkpoints"), OUTPUT_DIR=str(tmp_path / "output"), DOWNGRADE_TILE=256, DOWNGRADE_RULE="split128", TEMPORAL_COHERENCE=True)
+    summary = train(total_games=200, settings=settings)
+    network, _ = NTupleNetwork.load(summary.checkpoint_path)
+    assert network.downgrade_rule == "split128" and network.weights.any()
