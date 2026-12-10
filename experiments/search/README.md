@@ -860,6 +860,57 @@ The regret above is the search's own estimate: depth 3's value of its move less 
 - So on its own games greedy does lose real points at the decisions the search values at 10,000 or more: about a quarter of the search's estimate, at 2.7 decisions a game some 14,000 a game were each worth what it is alone. Below 10,000 the edge is about a fifth of the estimate and not yet clear of zero (50 a game at +478 ± 321). That is what training on these boards with real outcomes could win for greedy, an upper figure since one changed move changes the decisions after it.
 - Every value in the log's last table, the network's and the search's, of either move, is 60,000 to 107,000 above the real points that followed. It is the same for both moves, so it changes no choice here; not looked into.
 
+### Training games that start from those decisions: no gain at 100,000 games (`targets.py`, `targeted.py`, 9 and 10 December)
+
+The 8 December roadmap's A1. `truth.py` found real points at the decisions depth 3 values 10,000 or more above greedy's move, so this trains from them by play alone: a fifth of the training games start from the afterstate of one of those decisions and are played out by the usual rule. Nothing of the search's values is taught.
+
+**The trainer** (`NTUPLE_AFTERSTATE_POOL`, `NTUPLE_AFTERSTATE_POOL_FRACTION`). A pool row is a board and one move's afterstate. A game drawn from the pool starts at the afterstate, the tile that follows drawn from the game's own stream, and the afterstate learns from the game's first move like any other afterstate. The reward of the move that made it is not part of that lesson. The other games start as before, a fifth of them from synthetic late starts at 8192 as in the Split64 run: the pool adds to the late starts and does not replace them, in every arm.
+
+**The pools** (`targets.py`, `experiments/targeted/targets.log`). 3,599 greedy games of the two-network player through the 16384 stage on seeds 2,000,000 to 2,003,999, kept apart from every evaluation seed, with depth 3 valuing each decision: 24,729,316 decisions in 3,275 s. Depth 3 values its move 1,000 or more above greedy's at 197,239 of them (54.8 a game) and 10,000 or more at 10,800 (3.00 a game). At most 8 of each kind are kept from a game; all are saved in `experiments/targeted/roots.npz` (37,653 roots: both moves, both afterstates and rewards, every legal move's value to greedy and to depth 3).
+
+| Pool | Rows | Different boards | What a row is |
+|---|---|---|---|
+| `pool-large.npy` | 17,922 | 8,732 | Each move, the search's and greedy's, of the 8,961 kept decisions of 10,000 or more (from 2,930 games) |
+| `pool-mixed.npy` | 23,896 | 11,684 | Those, with one row in four from the decisions of 1,000 to 10,000 |
+| `pool-ordinary.npy` | 17,922 | 16,728 | Greedy's move at decisions that are not disagreements, matched to the large ones by tile sum (bands of 1,024) and empty cells |
+
+The large decisions have a tile sum of 29,421 and 2.09 empty cells on average, 52.9% of them with one empty cell or none; the matched ordinary ones 29,355, 2.09 and 52.9%.
+
+**The arms** (`targeted.py`, `experiments/targeted/run.sh`). Each starts from the finished Split64 network (6.4M games, its coherence sums kept, sha256 `9655030b…`) and trains 100,000 games with that run's last settings (rate 0.00125 with temporal coherence, 8 threads). One training run an arm.
+
+| Arm | Games from its pool | Moves in them | Moves a pool game | All moves trained | Training score | Minutes | Checkpoint sha256 |
+|---|---|---|---|---|---|---|---|
+| control | 0 | | | 1,389M | 409,997 | 25 | `1d485441…` |
+| ordinary | 19,915 | 92.8M | 4,658 | 1,207M | 410,916 | 20 | `35a7b5ba…` |
+| large | 19,909 | 62.1M | 3,118 | 1,175M | 411,165 | 17 | `8ded8fab…` |
+| mixed | 19,999 | 72.3M | 3,616 | 1,184M | 409,943 | 19 | `a5c11011…` |
+
+A pool game is a third as long as a whole game or less, so the pool arms train 13% to 15% fewer moves than the control for the same number of games, and their pool games are 5% to 8% of their moves.
+
+**The screen**, each arm as the two-network player's second network on the development seeds (greedy on 0 to 9,999, depth 3 from the saved prefixes of 0 to 999):
+
+| Arm | Greedy | ≥32768 | Minus the start | Depth 3 | 16384→32768 | Minus the start | Minus the control |
+|---|---|---|---|---|---|---|---|
+| Start, 6.4M | 465,361 ± 1,916 | 39.7% | | 550,001 ± 6,063 | 58.0% | | |
+| control | 465,378 ± 1,909 | 39.9% | +17 ± 2,245 | 538,708 ± 6,133 | 53.5% | −11,293 ± 7,930 | |
+| ordinary | 466,577 ± 1,914 | 40.1% | +1,215 ± 2,219 | 560,856 ± 6,131 | 59.2% | +10,855 ± 7,451 | +22,147 ± 7,710 |
+| large | 467,829 ± 1,916 | 40.1% | +2,468 ± 2,248 | 549,411 ± 6,085 | 57.1% | −590 ± 7,561 | +10,703 ± 7,700 |
+| mixed | 463,839 ± 1,904 | 39.2% | −1,522 ± 2,253 | 555,523 ± 6,153 | 58.2% | +5,522 ± 7,687 | +16,815 ± 7,580 |
+
+Greedy moved in no arm. At depth 3 only ordinary cleared the bar (10,000 on one measure, or 5,000 on both), and every pool arm stood above the control. So ordinary and the control were played on seeds 100,000 on (`experiments/targeted/confirm.sh`: 10,000 greedy games, 4,000 at depth 3 from the saved prefixes):
+
+| Network | Greedy | ≥32768 | Minus the start | Depth 3 | 16384→32768 | Its 32768 games | Minus the start | Minus the control |
+|---|---|---|---|---|---|---|---|---|
+| Start, 6.4M | 461,538 ± 1,911 | 39.0% | | 546,158 ± 3,056 | 56.4% | 708,881 | | |
+| control | 461,369 ± 1,919 | 38.8% | −168 ± 2,217 | 549,659 ± 3,053 | 57.7% | 707,813 | +3,501 ± 3,875 | |
+| ordinary | 462,754 ± 1,917 | 39.5% | +1,216 ± 2,204 | 549,218 ± 3,051 | 57.8% | 706,803 | +3,060 ± 3,929 | −441 ± 3,830 |
+
+- Neither screen result at depth 3 held. The control's −11,293 became +3,501 and ordinary's +10,855 became +3,060; the two are level (−441 ± 3,830). On both seed sets together (5,000 depth 3 games, 20,000 greedy) the control is +542 ± 3,483 and −76 ± 1,577 against the start, and ordinary is +4,077 ± 3,432 and +1,292 ± 1,581 against the control.
+- So 100,000 more games change nothing measurable, with or without a fifth of them started late in the 16384 stage. A gain of a few thousand from the ordinary pool is not ruled out and not shown.
+- The decisions the search calls costly are no better a place to start from than ordinary decisions of the same tile sum and empty cells: on the development seeds large and mixed are −11,445 ± 7,781 and −5,333 ± 7,771 against ordinary at depth 3, and +1,253 ± 2,240 and −2,737 ± 2,244 greedy.
+- 1,000 depth 3 games cannot carry a screen at this size of effect. A paired difference has a standard error of 7,500 to 7,900 there, because 96% of games differ once the networks do, and both of its results of 1.4 to 1.5 standard errors went away on 4,000 seeds.
+- With no arm ahead, no control matched on moves was run.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
@@ -898,6 +949,8 @@ Scripts, run from the repository root:
 | `truth.py` | The costly disagreements of `gaps.py` played out: real points after the search's move and after greedy's |
 | `stage_finisher.py` | The finisher's patch over a wider window with a depth 3 teacher, training only |
 | `two_nets.py` | Seeded games with one network until a 16384 and another after, halved at the root after a 32768 |
+| `targets.py` | Greedy games through the 16384 stage with depth 3 looking on: the disagreements saved, and the pools of boards to start training games from |
+| `targeted.py` | Trains an arm from the finished split64 network with a fifth of its games started from a pool, and reports the arms |
 
 Games are in `experiments/paired-games/games/`, one row a game (score, largest tile), row i played on seed i:
 
@@ -928,3 +981,4 @@ Games are in `experiments/paired-games/games/`, one row a game (score, largest t
 | `leaf-disagree-leaf-ninth-600.npy` | The saved rows from `leaf_disagree.py` |
 | `three-nolate.npy`, `three-nolate-repeat.npy` and their `-30000-70000` files | The three-table network at greedy, 50,000 games |
 | `three-fix3x2-d3-1000.npy` | The three-table network at depth 3 with the link correction |
+| `two-three-targeted-ARM-6.5M-d1-10000.npy`, `-d3-1000.npy` and their `-from100000` files (`-d3-4000-from100000.npy` at depth 3) | The two-network player with a `targeted.py` arm at 6.5M games as its second network, depth 3 carried on from the saved prefixes |
