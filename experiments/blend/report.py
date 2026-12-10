@@ -21,8 +21,8 @@ def cells(x, base):
 load = lambda f: np.load(GAMES / f) if (GAMES / f).exists() else None
 greedy, deep = load("two-three-split64-scratch-6.4M-d1-10000.npy"), load("two-three-split64-scratch-7.3M-d3-4000.npy")[:1000]
 rows = [("0, the scratch network", greedy, deep)]
-for path in sorted(GAMES.glob("two-three-blend-b*-d1-10000.npy"), key=lambda p: float(p.name.split("-b")[1].split("-d1")[0])):
-    beta = path.name.split("-b")[1].split("-d1")[0]
+for path in sorted(GAMES.glob("two-three-blend-b*-d1-10000.npy"), key=lambda p: float(p.name.split("-blend-b")[1].split("-d1")[0])):
+    beta = path.name.split("-blend-b")[1].split("-d1")[0]
     rows.append((beta, np.load(path), load(f"two-three-blend-b{beta}-d3-1000.npy")))
 rows.append(("1, the repaired network", None, load("two-three-split64-7.6M-d3-4000.npy")[:1000]))
 print("| Share of the repaired network | Greedy, 10,000 seeds | 16384->32768 | Minus the scratch network | Depth 3, 1,000 seeds | 16384->32768 | Minus the scratch network |\n|---|---|---|---|---|---|---|")

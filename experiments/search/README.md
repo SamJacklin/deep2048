@@ -860,7 +860,7 @@ The regret above is the search's own estimate: depth 3's value of its move less 
 - So on its own games greedy does lose real points at the decisions the search values at 10,000 or more: about a quarter of the search's estimate, at 2.7 decisions a game some 14,000 a game were each worth what it is alone. Below 10,000 the edge is about a fifth of the estimate and not yet clear of zero (50 a game at +478 ± 321). That is what training on these boards with real outcomes could win for greedy, an upper figure since one changed move changes the decisions after it.
 - Every value in the log's last table, the network's and the search's, of either move, is 60,000 to 107,000 above the real points that followed. It is the same for both moves, so it changes no choice here; not looked into.
 
-### Training games that start from those decisions: no gain at 100,000 games (`targets.py`, `targeted.py`, 9 and 10 December)
+### Training games that start from those decisions: no gain at 100,000 games or at 300,000 (`targets.py`, `targeted.py`, 9 and 10 December)
 
 The 8 December roadmap's A1. `truth.py` found real points at the decisions depth 3 values 10,000 or more above greedy's move, so this trains from them by play alone: a fifth of the training games start from the afterstate of one of those decisions and are played out by the usual rule. Nothing of the search's values is taught.
 

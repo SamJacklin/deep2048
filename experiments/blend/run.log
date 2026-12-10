@@ -1,0 +1,64 @@
+== greedy, beta 0.05
+Thu Dec 10 05:14:57 GMT 2026
+two-three-blend-b0.05 depth 1: 10,000 games, avg 466,262 ± 1,916, >=16384 90.6%, >=32768 40.0% (mean 673,968), 16384->32768 44.1%, two 32768 0.0%
+== greedy, beta 0.1
+Thu Dec 10 05:16:26 GMT 2026
+two-three-blend-b0.1 depth 1: 10,000 games, avg 461,005 ± 1,902, >=16384 90.6%, >=32768 38.6% (mean 672,732), 16384->32768 42.7%, two 32768 0.0%
+== greedy, beta 0.25
+Thu Dec 10 05:17:48 GMT 2026
+two-three-blend-b0.25 depth 1: 10,000 games, avg 452,391 ± 1,861, >=16384 90.6%, >=32768 36.7% (mean 667,749), 16384->32768 40.5%, two 32768 0.0%
+== greedy, beta 0.5
+Thu Dec 10 05:19:18 GMT 2026
+two-three-blend-b0.5 depth 1: 10,000 games, avg 445,339 ± 1,817, >=16384 90.6%, >=32768 34.9% (mean 663,177), 16384->32768 38.5%, two 32768 0.0%
+Traceback (most recent call last):
+  File "/Users/samjacklin/Documents/Coding Projects/deep2048/experiments/blend/report.py", line 24, in <module>
+    for path in sorted(GAMES.glob("two-three-blend-b*-d1-10000.npy"), key=lambda p: float(p.name.split("-b")[1].split("-d1")[0])):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/samjacklin/Documents/Coding Projects/deep2048/experiments/blend/report.py", line 24, in <lambda>
+    for path in sorted(GAMES.glob("two-three-blend-b*-d1-10000.npy"), key=lambda p: float(p.name.split("-b")[1].split("-d1")[0])):
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: 'lend'
+== depth 3, beta 0.1
+Thu Dec 10 05:20:53 GMT 2026
+== depth 3, beta 0.05
+Thu Dec 10 05:21:06 GMT 2026
+  87 of 1,000 games in 120 s: avg 558,902 ± 19,758, >=16384 96.6%, >=32768 56.3%
+  204 of 1,000 games in 240 s: avg 548,689 ± 12,854, >=16384 97.5%, >=32768 54.4%
+  311 of 1,000 games in 361 s: avg 550,491 ± 10,664, >=16384 97.1%, >=32768 54.3%
+  431 of 1,000 games in 483 s: avg 542,450 ± 9,150, >=16384 96.3%, >=32768 52.9%
+  534 of 1,000 games in 605 s: avg 549,596 ± 8,302, >=16384 96.3%, >=32768 54.5%
+  646 of 1,000 games in 727 s: avg 545,794 ± 7,581, >=16384 95.7%, >=32768 53.9%
+  744 of 1,000 games in 852 s: avg 550,670 ± 7,089, >=16384 95.6%, >=32768 55.2%
+  855 of 1,000 games in 972 s: avg 551,266 ± 6,587, >=16384 95.8%, >=32768 55.4%
+  971 of 1,000 games in 1,104 s: avg 548,600 ± 6,156, >=16384 95.9%, >=32768 54.6%
+two-three-blend-b0.05 depth 3: 1,000 games, avg 547,815 ± 6,064, >=16384 95.8%, >=32768 54.4% (mean 706,506), 16384->32768 56.8%, two 32768 0.0%
+| Share of the repaired network | Greedy, 10,000 seeds | 16384->32768 | Minus the scratch network | Depth 3, 1,000 seeds | 16384->32768 | Minus the scratch network |
+|---|---|---|---|---|---|---|
+| 0, the scratch network | 465,361 ± 1,916 | 43.8% |  | 550,001 ± 6,063 | 58.0% |  |
+| 0.05 | 466,262 ± 1,916 | 44.1% | +901 ± 2,241 | 547,815 ± 6,064 | 56.8% | -2,186 ± 7,632 |
+| 0.1 | 461,005 ± 1,902 | 42.7% | -4,356 ± 2,236 |  | |  |
+| 0.25 | 452,391 ± 1,861 | 40.5% | -12,970 ± 2,211 |  | |  |
+| 0.5 | 445,339 ± 1,817 | 38.5% | -20,022 ± 2,193 |  | |  |
+| 1, the repaired network |  | |  | 532,429 ± 6,059 | 53.0% | -17,572 ± 7,760 |
+== depth 3, beta 0.1
+Thu Dec 10 05:39:51 GMT 2026
+  93 of 1,000 games in 122 s: avg 568,629 ± 20,292, >=16384 96.8%, >=32768 57.0%
+  193 of 1,000 games in 244 s: avg 582,101 ± 13,973, >=16384 97.4%, >=32768 60.1%
+  300 of 1,000 games in 365 s: avg 573,232 ± 11,389, >=16384 97.0%, >=32768 58.7%
+  417 of 1,000 games in 486 s: avg 559,400 ± 9,473, >=16384 97.1%, >=32768 55.9%
+  522 of 1,000 games in 607 s: avg 562,347 ± 8,566, >=16384 96.6%, >=32768 56.9%
+  647 of 1,000 games in 727 s: avg 550,692 ± 7,724, >=16384 95.7%, >=32768 54.7%
+  748 of 1,000 games in 848 s: avg 554,057 ± 7,151, >=16384 95.6%, >=32768 55.9%
+  864 of 1,000 games in 974 s: avg 553,227 ± 6,597, >=16384 95.8%, >=32768 55.8%
+  979 of 1,000 games in 1,095 s: avg 551,464 ± 6,198, >=16384 95.8%, >=32768 55.3%
+two-three-blend-b0.1 depth 3: 1,000 games, avg 550,460 ± 6,139, >=16384 95.8%, >=32768 55.0% (mean 710,097), 16384->32768 57.4%, two 32768 0.0%
+| Share of the repaired network | Greedy, 10,000 seeds | 16384->32768 | Minus the scratch network | Depth 3, 1,000 seeds | 16384->32768 | Minus the scratch network |
+|---|---|---|---|---|---|---|
+| 0, the scratch network | 465,361 ± 1,916 | 43.8% |  | 550,001 ± 6,063 | 58.0% |  |
+| 0.05 | 466,262 ± 1,916 | 44.1% | +901 ± 2,241 | 547,815 ± 6,064 | 56.8% | -2,186 ± 7,632 |
+| 0.1 | 461,005 ± 1,902 | 42.7% | -4,356 ± 2,236 | 550,460 ± 6,139 | 57.4% | +459 ± 7,682 |
+| 0.25 | 452,391 ± 1,861 | 40.5% | -12,970 ± 2,211 |  | |  |
+| 0.5 | 445,339 ± 1,817 | 38.5% | -20,022 ± 2,193 |  | |  |
+| 1, the repaired network |  | |  | 532,429 ± 6,059 | 53.0% | -17,572 ± 7,760 |
+== done
+Thu Dec 10 05:58:22 GMT 2026
