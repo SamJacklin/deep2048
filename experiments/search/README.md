@@ -964,6 +964,18 @@ Each trains from scratch with the `split64` run's command, settings, seed and sc
 - So the two rules that split at 256 or above are each about 18,000 ahead of the two that split below, in the evaluation and in training alike, and both by reaching the 16384 more often (73% of games against 66% and 68%).
 - Not yet known: whether the lead is a faster start or a better finish, and which of 256 and 512 ends ahead. Any of the runs carries on from its 500,000 games with the same command and a later `--until`.
 
+`split256` then carried on to 1,000,000 games with the same command (`--until 1000000`), where the `split64` run has an evaluation on the same seeds. Network alone, greedy, seeds 0 to 999:
+
+| Rule | Greedy | Median | ≥16384 | ≥32768 | Minus `split64`, paired | Training score, games 900,000 to 1,000,000 | Moves trained |
+|---|---|---|---|---|---|---|---|
+| `split64` | 362,619 ± 4,990 | 373,966 | 78.1% | 24.7% | | 363,269 | 10,298M |
+| `split256` | 379,809 ± 4,763 | 380,720 | 83.8% | 26.4% | +17,189 ± 7,008 | 375,555 | 10,624M |
+
+- The lead is the one it had at 500,000 games (+17,603 ± 6,833 then), 2.5 standard errors on each occasion, so it is not a faster start that `split64` then catches.
+- It is still mostly in reaching the 16384: 83.8% of games against 78.1%. Its 16384 games score 352,911 against 347,841 and its 32768 games 585,712 against 586,706.
+- In training the lead over `split64` at the same games stayed between 11,500 and 13,200 in every 50,000-game window from 600,000 on.
+- The network at 1,000,000 games is kept as `games_1000000.npz` (sha256 `e466ff19…`).
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
