@@ -978,6 +978,17 @@ Each trains from scratch with the `split64` run's command, settings, seed and sc
 - `split512` against `split256`: level in the evaluation (−905 ± 6,689), which cannot see less than about 13,000. In training `split512` averaged 2,471 more over games 500,000 to 1,000,000 and was ahead in every 50,000-game window after the first, by 1,750 to 5,070; the games within a run put about 400 on that mean, and what a second run of either rule would put on it is not measured. Its late start on the 32768 left no deficit.
 - Both networks at 1,000,000 games are kept as `games_1000000.npz` (sha256 `e466ff19…` and `bbda9142…`).
 
+`split512` is the one carried on, by its training average. At 1,500,000 and 2,000,000 games, the same evaluation:
+
+| Games | `split64` | `split512` | Difference, paired | ≥16384 | 32768 from a 16384 |
+|---|---|---|---|---|---|
+| 1,500,000 | 379,702 ± 4,939 | 398,406 ± 4,750 | +18,704 ± 6,892 | 80.3% and 85.9% | 35.2% and 37.3% |
+| 2,000,000 | 391,511 ± 4,954 | 402,260 ± 4,937 | +10,749 ± 6,989 | 82.2% and 85.0% | 38.0% and 38.5% |
+
+- Its training average over games 1,500,000 to 2,000,000 is 400,237 against `split64`'s 386,198 (+14,038), with the 16384 in 85.8% of games against 80.9%; the lead stayed between 13,400 and 15,500 in every 50,000-game window watched from 1,100,000 on. The evaluation's smaller lead at 2,000,000 is `split64`'s 1,000 games reaching the 16384 in 82.2% there against 81% in training.
+- Games that reach the 16384 still score the same under both rules (448,922 and 444,423 at 2,000,000 games): the lead is in getting there.
+- The network at 2,000,000 games is kept as `games_2000000.npz` (sha256 `81b590e9…`), and the run carries on to the end of its schedule. Depth 3 on it is not yet played.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
