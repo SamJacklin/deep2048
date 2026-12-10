@@ -911,6 +911,15 @@ Greedy moved in no arm. At depth 3 only ordinary cleared the bar (10,000 on one 
 - 1,000 depth 3 games cannot carry a screen at this size of effect. A paired difference has a standard error of 7,500 to 7,900 there, because 96% of games differ once the networks do, and both of its results of 1.4 to 1.5 standard errors went away on 4,000 seeds.
 - With no arm ahead, no control matched on moves was run.
 
+**300,000 games.** No arm had earned more games; the large arm was given them as the direct test of the idea, 200,000 more to 6.7M (59,807 games from its pool in all, 186.6M of its 3,521M moves; sha256 `84179ae4…`). Development seeds:
+
+| Large arm | Greedy | ≥32768 | Minus the start | Depth 3 | 16384→32768 | Minus the start |
+|---|---|---|---|---|---|---|
+| 100,000 games | 467,829 ± 1,916 | 40.1% | +2,468 ± 2,248 | 549,411 ± 6,085 | 57.1% | −590 ± 7,561 |
+| 300,000 games | 466,575 ± 1,917 | 40.2% | +1,214 ± 2,249 | 549,078 ± 6,115 | 57.0% | −923 ± 7,893 |
+
+Three times the games move neither measure (−1,254 ± 2,234 greedy and −333 ± 7,886 at depth 3 against itself at 100,000). Its training score over the 300,000 games is 410,578, the control's over its 100,000 is 409,997. Closed: starting training games at the decisions depth 3 calls costly does not make this network play them better, at greedy or under search. `truth.py`'s 14,000 points a game stay out of reach of play alone at this rate and these counts, as they were of teaching the search's move.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
@@ -982,3 +991,4 @@ Games are in `experiments/paired-games/games/`, one row a game (score, largest t
 | `three-nolate.npy`, `three-nolate-repeat.npy` and their `-30000-70000` files | The three-table network at greedy, 50,000 games |
 | `three-fix3x2-d3-1000.npy` | The three-table network at depth 3 with the link correction |
 | `two-three-targeted-ARM-6.5M-d1-10000.npy`, `-d3-1000.npy` and their `-from100000` files (`-d3-4000-from100000.npy` at depth 3) | The two-network player with a `targeted.py` arm at 6.5M games as its second network, depth 3 carried on from the saved prefixes |
+| `two-three-targeted-large-6.7M-d1-10000.npy`, `-d3-1000.npy` | The same with the large arm at 300,000 games |
