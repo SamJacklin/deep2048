@@ -937,7 +937,7 @@ The 8 December roadmap's A2. The scratch `split64` network (6.4M games) and the 
 - At depth 3 the two blends played are level with the scratch network, and nothing reaches the bar for 4,000 more seeds (10,000 on one measure, or 5,000 on both). The blends of 0.25 and 0.5 were not played at depth 3, being 13,000 and 20,000 down at greedy.
 - Closed. Not tried: the mean of two searches' move values, which costs two searches a move.
 
-### The split a size or two up (`split128`, `split256`, `split512`): at 500,000 games 128 is level with 64, and 256 and 512 are both about 18,000 ahead (10 December)
+### The split a size or two up (`split128`, `split256`, `split512`): 128 is level with 64, and 256 and 512 are both about 17,000 ahead at 500,000 games and at 1,000,000 (10 December)
 
 The 8 December roadmap's B1. `split64` leaves 32 and smaller alone, halves 128 and larger and reads the 64 as symbol 15. Nothing fixes the split at 64: three more rules put it a size up each time, with smaller tiles left alone, larger ones halved and no two sizes read alike (`bb.downgrade`, tests in `tests/test_stage_downgrade.py`):
 
@@ -962,19 +962,21 @@ Each trains from scratch with the `split64` run's command, settings, seed and sc
 - This is a first screen only: one run a rule, greedy, the network alone, and early. `split64` itself was first measured against `from64` at 2M games (+39,323 greedy, +32,944 at depth 3). The `split64` run kept no network from 500,000 games, so there is nothing to play at depth 3 against; the three new runs' are kept (`games_500000.npz`, sha256 `fa884c0a…`, `fa3fb891…` and `4e401469…`).
 - `split512` is level with `split256` (+1,115 ± 6,689) and 14,440 ± 6,771 above `split128`. It gets there late: over games 200,000 to 250,000 it made the 32768 in 0.3% of training games where the other three made it in 5.0% to 6.4%, and over 400,000 to 500,000 in 14.8% against `split256`'s 15.8%. Its symbol 15 sits inside the chain of large tiles a 32768 is built from, which no board before the first 16384 has shown the network.
 - So the two rules that split at 256 or above are each about 18,000 ahead of the two that split below, in the evaluation and in training alike, and both by reaching the 16384 more often (73% of games against 66% and 68%).
-- Not yet known: whether the lead is a faster start or a better finish, and which of 256 and 512 ends ahead. Any of the runs carries on from its 500,000 games with the same command and a later `--until`.
+- Not known at 500,000 games: whether the lead is a faster start or a better finish, and which of 256 and 512 ends ahead. Any of the runs carries on from its 500,000 games with the same command and a later `--until`.
 
-`split256` then carried on to 1,000,000 games with the same command (`--until 1000000`), where the `split64` run has an evaluation on the same seeds. Network alone, greedy, seeds 0 to 999:
+`split256` and `split512` then carried on to 1,000,000 games with the same command (`--until 1000000`), where the `split64` run has an evaluation on the same seeds. Network alone, greedy, seeds 0 to 999:
 
 | Rule | Greedy | Median | ≥16384 | ≥32768 | Minus `split64`, paired | Training score, games 900,000 to 1,000,000 | Moves trained |
 |---|---|---|---|---|---|---|---|
 | `split64` | 362,619 ± 4,990 | 373,966 | 78.1% | 24.7% | | 363,269 | 10,298M |
 | `split256` | 379,809 ± 4,763 | 380,720 | 83.8% | 26.4% | +17,189 ± 7,008 | 375,555 | 10,624M |
+| `split512` | 378,903 ± 4,629 | 378,098 | 83.6% | 24.9% | +16,284 ± 6,677 | 378,615 | 10,580M |
 
-- The lead is the one it had at 500,000 games (+17,603 ± 6,833 then), 2.5 standard errors on each occasion, so it is not a faster start that `split64` then catches.
-- It is still mostly in reaching the 16384: 83.8% of games against 78.1%. Its 16384 games score 352,911 against 347,841 and its 32768 games 585,712 against 586,706.
-- In training the lead over `split64` at the same games stayed between 11,500 and 13,200 in every 50,000-game window from 600,000 on.
-- The network at 1,000,000 games is kept as `games_1000000.npz` (sha256 `e466ff19…`).
+- `split256`'s lead is the one it had at 500,000 games (+17,603 ± 6,833 then), 2.5 standard errors on each occasion, so it is not a faster start that `split64` then catches. `split512`'s is the same (+18,718 ± 6,578 then, +16,284 ± 6,677 now).
+- It is still mostly in reaching the 16384: 83.8% and 83.6% of games against 78.1%. Their 16384 games score 352,911 and 354,419 against 347,841 and their 32768 games 585,712 and 587,649 against 586,706.
+- In training `split256`'s lead over `split64` at the same games stayed between 11,500 and 13,200 in every 50,000-game window from 600,000 on.
+- `split512` against `split256`: level in the evaluation (−905 ± 6,689), which cannot see less than about 13,000. In training `split512` averaged 2,471 more over games 500,000 to 1,000,000 and was ahead in every 50,000-game window after the first, by 1,750 to 5,070; the games within a run put about 400 on that mean, and what a second run of either rule would put on it is not measured. Its late start on the 32768 left no deficit.
+- Both networks at 1,000,000 games are kept as `games_1000000.npz` (sha256 `e466ff19…` and `bbda9142…`).
 
 ## Next
 
