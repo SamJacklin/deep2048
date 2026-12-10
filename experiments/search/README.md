@@ -920,6 +920,23 @@ Greedy moved in no arm. At depth 3 only ordinary cleared the bar (10,000 on one 
 
 Three times the games move neither measure (−1,254 ± 2,234 greedy and −333 ± 7,886 at depth 3 against itself at 100,000). Its training score over the 300,000 games is 410,578, the control's over its 100,000 is 409,997. Closed: starting training games at the decisions depth 3 calls costly does not make this network play them better, at greedy or under search. `truth.py`'s 14,000 points a game stay out of reach of play alone at this rate and these counts, as they were of teaching the search's move.
 
+### One network that is a weighted mean of the scratch and repaired ones: no gain (`blend.py`, 10 December)
+
+The 8 December roadmap's A2. The scratch `split64` network (6.4M games) and the repaired one (7.6M) read the same entries for every board, so a network whose weights are (1 − β) of the first's plus β of the second's values every board at the weighted mean of their two values, in one search at the usual cost. `blend.py` checks that on 40,724 boards (the 16384-stage decisions of `roots.npz` and the last boards of saved depth 3 games, as they are and halved at the root): within 0.011 for every β. It is not the mean of two searches' answers. Each blend as the two-network player's second network on the development seeds (`experiments/blend/run.sh`, depth 3 from the saved prefixes):
+
+| β, the repaired network's share | Greedy, 10,000 seeds | 16384→32768 | Minus the scratch network | Depth 3, 1,000 seeds | 16384→32768 | Minus the scratch network |
+|---|---|---|---|---|---|---|
+| 0, the scratch network | 465,361 ± 1,916 | 43.8% | | 550,001 ± 6,063 | 58.0% | |
+| 0.05 | 466,262 ± 1,916 | 44.1% | +901 ± 2,241 | 547,815 ± 6,064 | 56.8% | −2,186 ± 7,632 |
+| 0.1 | 461,005 ± 1,902 | 42.7% | −4,356 ± 2,236 | 550,460 ± 6,139 | 57.4% | +459 ± 7,682 |
+| 0.25 | 452,391 ± 1,861 | 40.5% | −12,970 ± 2,211 | | | |
+| 0.5 | 445,339 ± 1,817 | 38.5% | −20,022 ± 2,193 | | | |
+| 1, the repaired network | | | | 532,429 ± 6,059 | 53.0% | −17,572 ± 7,760 |
+
+- Greedy falls with every step from 0.1 on. The two networks' errors do not cancel in a mean: the repaired network is the weaker one and its share costs in proportion.
+- At depth 3 the two blends played are level with the scratch network, and nothing reaches the bar for 4,000 more seeds (10,000 on one measure, or 5,000 on both). The blends of 0.25 and 0.5 were not played at depth 3, being 13,000 and 20,000 down at greedy.
+- Closed. Not tried: the mean of two searches' move values, which costs two searches a move.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
@@ -960,6 +977,7 @@ Scripts, run from the repository root:
 | `two_nets.py` | Seeded games with one network until a 16384 and another after, halved at the root after a 32768 |
 | `targets.py` | Greedy games through the 16384 stage with depth 3 looking on: the disagreements saved, and the pools of boards to start training games from |
 | `targeted.py` | Trains an arm from the finished split64 network with a fifth of its games started from a pool, and reports the arms |
+| `blend.py` | One network whose weights are a weighted mean of the scratch and repaired split64 networks', checked against the mean of their values |
 
 Games are in `experiments/paired-games/games/`, one row a game (score, largest tile), row i played on seed i:
 
@@ -992,3 +1010,4 @@ Games are in `experiments/paired-games/games/`, one row a game (score, largest t
 | `three-fix3x2-d3-1000.npy` | The three-table network at depth 3 with the link correction |
 | `two-three-targeted-ARM-6.5M-d1-10000.npy`, `-d3-1000.npy` and their `-from100000` files (`-d3-4000-from100000.npy` at depth 3) | The two-network player with a `targeted.py` arm at 6.5M games as its second network, depth 3 carried on from the saved prefixes |
 | `two-three-targeted-large-6.7M-d1-10000.npy`, `-d3-1000.npy` | The same with the large arm at 300,000 games |
+| `two-three-blend-bBETA-d1-10000.npy`, `-d3-1000.npy` | The two-network player with `blend.py`'s network of that share as its second network |
