@@ -937,6 +937,27 @@ The 8 December roadmap's A2. The scratch `split64` network (6.4M games) and the 
 - At depth 3 the two blends played are level with the scratch network, and nothing reaches the bar for 4,000 more seeds (10,000 on one measure, or 5,000 on both). The blends of 0.25 and 0.5 were not played at depth 3, being 13,000 and 20,000 down at greedy.
 - Closed. Not tried: the mean of two searches' move values, which costs two searches a move.
 
+### The split a size up (`split128`, `split256`, `split512`): 128 level with 64 at 500,000 games (10 December)
+
+The 8 December roadmap's B1. `split64` leaves 32 and smaller alone, halves 128 and larger and reads the 64 as symbol 15. Nothing fixes the split at 64: three more rules put it a size up each time, with smaller tiles left alone, larger ones halved and no two sizes read alike (`bb.downgrade`, tests in `tests/test_stage_downgrade.py`):
+
+| Rule | Left alone | Reads as symbol 15 | Halved |
+|---|---|---|---|
+| `split64` | 32 and smaller | 64 | 128 and larger |
+| `split128` | 64 and smaller | 128 | 256 and larger |
+| `split256` | 128 and smaller | 256 | 512 and larger |
+| `split512` | 256 and smaller | 512 | 1024 and larger |
+
+Each trains from scratch with the `split64` run's command, settings, seed and schedule (`NTUPLE_DOWNGRADE_RULE=split128 … scripts/methods.py scratch-stall --tag small-three-split128 --until 500000`; `experiments/boundaries/run.log`, `status.py`). The rules read alike until a board holds a 16384. At 500,000 games, the network alone at greedy on seeds 0 to 999, as the `split64` run was evaluated then:
+
+| Rule | Greedy | ≥16384 | ≥32768 | Minus `split64`, paired | Training score, games 400,000 to 500,000 | Moves trained |
+|---|---|---|---|---|---|---|
+| `split64` | 308,614 ± 4,860 | 66.2% | 14.4% | | 313,014 | 4,298M |
+| `split128` | 312,892 ± 4,819 | 68.0% | 14.0% | +4,278 ± 6,926 | 315,750 | 4,387M |
+
+- `split128` is level with `split64` at 500,000 games. Its training score ran 9,000 above over games 139,000 to 239,000 and 2,700 above over the last 100,000.
+- This is a first screen only: one run a rule, greedy, the network alone, and early. `split64` itself was first measured against `from64` at 2M games (+39,323 greedy, +32,944 at depth 3). The `split64` run kept no network from 500,000 games, so there is nothing to play at depth 3 against; `split128`'s is kept (`games_500000.npz`, sha256 `fa884c0a…`).
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
