@@ -1113,6 +1113,7 @@ The 8 December roadmap's B2, and the check it asks for before B3. Both ran on a 
 
 - At greedy the mean is worse than either network, by more than three standard errors, and converts less often than either.
 - At depth 3 it sits between the two on every column: the search gets nothing from the second opinion that either network does not give alone.
+- Handing over from `split512` to `split64` partway through the lap would not do it either. By tile sum, the lap from the 16384 to the 32768 in quarters, the two lose 0.3%, 2.0%, 3.1% and 40.1% (`split64`) and 0.2%, 1.4%, 2.8% and 41.7% (`split512`) of the depth 3 games alive at each quarter's start (seeds 0 to 3,999, 3,833 arrivals). `split512`'s rates for the first three quarters and `split64`'s for the last give a conversion of 57.4% against 56.7%, about 2,000 points.
 - Closed. The player would have cost 4.8M + 6.4M + 6.6M = 17.8M training games.
 
 ## Next
