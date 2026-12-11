@@ -15,6 +15,8 @@ PREFIX=1 plays EARLY's part only and saves each game at its handover (score, boa
 game's result if it ended first) as prefix-NAME-dDEPTH-GAMES-fromSTART.pkl; FROM=that file carries those games on. A
 whole game and its two halves are the same game move for move, so candidates for LATE need not replay EARLY's part.
 FINISHER=PATCH.npz plays LATE with a finisher's patch on it (LATE.npz is then only named; the patch names its base).
+DEEP=d,c has LATE search d moves ahead in place of DEPTH once every tile from 2**c up to the 16384 is on the root
+(DEEP=4,12: one more move from the 4096 on, the last quarter of the lap).
 A progress line (the games so far, the first seeds) is printed every EVERY seconds (default 120)."""
 import hashlib, os, pickle, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -27,7 +29,7 @@ from deep_2048.game import bitboard as bb
 
 
 @njit(nogil=True)
-def game(w0, lay0, w1, lay1, w2, lay2, goal, depth, chain, after, mode, beta, every, board0, score0, stop, rng):
+def game(w0, lay0, w1, lay1, w2, lay2, goal, depth, chain, after, mode, beta, every, deep, deep_chain, board0, score0, stop, rng):
     """(score, max tile) as play_seeded returns them, then the first board holding a 16384 (0 if none), the last board
     and the boards kept for a pool (zeros where none)."""
     kept, decisions = np.zeros(64, np.uint64), 0
@@ -57,7 +59,7 @@ def game(w0, lay0, w1, lay1, w2, lay2, goal, depth, chain, after, mode, beta, ev
                 if decisions % every == 0 and decisions // every < 64:
                     kept[decisions // every] = board
                 decisions += 1
-            values = _search(w2, lay2, root, depth, 0.0, to_goal) if goal > 0 and bb.max_exponent(board) < 15 else _search(w1, lay1, root, depth, 0.0, late)
+            values = _search(w2, lay2, root, depth, 0.0, to_goal) if goal > 0 and bb.max_exponent(board) < 15 else _search(w1, lay1, root, deep if bb.largest_gap(root) < deep_chain else depth, 0.0, late)
             if mode == 1:
                 values = _search(w0, lay0, root, 1, 0.0, early1) + beta * (values - _search(w1, lay1, root, 1, 0.0, late1))
             elif mode == 2:
@@ -81,7 +83,8 @@ name, depth, games = sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
 chain, start = int(os.environ.get("CHAIN", 15)), int(os.environ.get("START", 0))
 after, every = os.environ.get("AFTER") == "early", int(os.environ.get("POOL", 0))
 mode, beta = (1, float(os.environ["ADV"])) if "ADV" in os.environ else (2, float(os.environ["MIX"])) if "MIX" in os.environ else (0, 0.0)
-name += (f"-chain{chain}" if chain != 15 else "") + ("-afterearly" if after else "") + ("", f"-adv{beta:g}", f"-mix{beta:g}")[mode]
+deep, deep_chain = (int(v) for v in os.environ["DEEP"].split(",")) if "DEEP" in os.environ else (depth, 0)
+name += (f"-deep{deep}from{deep_chain}" if deep_chain else "") + (f"-chain{chain}" if chain != 15 else "") + ("-afterearly" if after else "") + ("", f"-adv{beta:g}", f"-mix{beta:g}")[mode]
 if "FINISHER" in os.environ:  # a finisher patch on LATE (scripts/finisher.py): LATE with its own weights in the window before a 32768
     from deep_2048.agents.ntuple.finisher import FinisherNetwork
     l = FinisherNetwork.load(os.environ["FINISHER"])  # in LATE's place and before EARLY: it holds LATE's weights twice
@@ -102,7 +105,7 @@ def play(seed):
         if board == 0:  # over before the handover
             return score, tile, 0, last, np.zeros(64, np.uint64), state
         rng.bit_generator.state = state
-    return *game(e.weights, e.layout, l.weights, l.layout, p.weights, p.layout, goal, depth, chain, after, mode, beta, every, np.uint64(board), score, stop, rng), rng.bit_generator.state
+    return *game(e.weights, e.layout, l.weights, l.layout, p.weights, p.layout, goal, depth, chain, after, mode, beta, every, deep, deep_chain, np.uint64(board), score, stop, rng), rng.bit_generator.state
 
 
 played, began, told = [], time.perf_counter(), time.perf_counter()
