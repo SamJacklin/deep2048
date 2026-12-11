@@ -1099,6 +1099,22 @@ The 8 December roadmap's B2, and the check it asks for before B3. Both ran on a 
 
 **After the 32768 the player already does as well as in the 16384 stage.** Of the best player's depth-3 games that make the 32768 (54.4% of seeds 0 to 3,999, averaging 705,990), 57.9% end holding a second 16384 (773,051), 38.4% with an 8192 second (622,143) and 3.6% with a 4096. Its 16384 boards make the 32768 in 56.7%, so the halving at the root leaves the board after the 32768 as hard as the 16384 stage and no harder. At greedy the two are 44.0% and 43.8%. The roadmap's A3 has little to find; making the 32768 from a 16384 pays on both laps.
 
+### The mean of `split64` and `split512` at every leaf: 7,000 down at greedy, level at depth 3 (`dual.py`, 11 December)
+
+`blend.py`'s mean was of the scratch network and a weaker one. The finished `split64` (6.4M games) and `split512` (6.6M) networks are level as the second network and trained apart, so their errors might cancel where the weaker network's did not. They read boards by different rules, so no one set of weights is their mean: `dual.py` values every afterstate at the search's horizon with both, each by its own rule, and takes half of each, in one search with twice the evaluations. With all the weight on either network it replays that network's saved games score for score (300 seeds each). As the two-network player's second part on the development seeds (`experiments/dual/run.log`), paired with each network on its own:
+
+| Second part | Greedy, 10,000 seeds | 16384→32768 | Depth 3, 1,000 seeds | 16384→32768 | Its 16384 games | Its 32768 games |
+|---|---|---|---|---|---|---|
+| `split64` | 465,361 ± 1,916 | 43.8% | 550,001 ± 6,063 | 58.0% | 376,705 | 705,115 |
+| `split512` | 466,036 ± 1,887 | 41.9% | 544,982 ± 5,933 | 55.0% | 390,205 | 702,621 |
+| Half of each | 458,168 ± 1,877 | 41.0% | 546,955 ± 5,992 | 56.6% | 383,909 | 702,449 |
+| Half of each, minus `split64` | −7,193 ± 2,217 | | −3,046 ± 7,603 | | | |
+| Half of each, minus `split512` | −7,867 ± 2,200 | | +1,974 ± 7,453 | | | |
+
+- At greedy the mean is worse than either network, by more than three standard errors, and converts less often than either.
+- At depth 3 it sits between the two on every column: the search gets nothing from the second opinion that either network does not give alone.
+- Closed. The player would have cost 4.8M + 6.4M + 6.6M = 17.8M training games.
+
 ## Next
 
 - Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
@@ -1140,6 +1156,7 @@ Scripts, run from the repository root:
 | `targets.py` | Greedy games through the 16384 stage with depth 3 looking on: the disagreements saved, and the pools of boards to start training games from |
 | `targeted.py` | Trains an arm from the finished split64 network with a fifth of its games started from a pool, and reports the arms |
 | `blend.py` | One network whose weights are a weighted mean of the scratch and repaired split64 networks', checked against the mean of their values |
+| `dual.py` | The two-network player with two networks after the 16384, every leaf valued at a weighted mean of the two, each by its own rule |
 | `../interference/measure.py` | A frozen network's TD errors summed by weight, apart for boards below and from 16384 and for two halves of the games |
 | `../interference/decisions.py` | Greedy play's first and second choices in the 16384 stage, both played out, by how far the conflicted weights favour the first |
 | `../interference/specialise.py` | A late-only correction on chosen weights of a frozen network, with control arms (not run) |
@@ -1176,3 +1193,4 @@ Games are in `experiments/paired-games/games/`, one row a game (score, largest t
 | `two-three-targeted-ARM-6.5M-d1-10000.npy`, `-d3-1000.npy` and their `-from100000` files (`-d3-4000-from100000.npy` at depth 3) | The two-network player with a `targeted.py` arm at 6.5M games as its second network, depth 3 carried on from the saved prefixes |
 | `two-three-targeted-large-6.7M-d1-10000.npy`, `-d3-1000.npy` | The same with the large arm at 300,000 games |
 | `two-three-blend-bBETA-d1-10000.npy`, `-d3-1000.npy` | The two-network player with `blend.py`'s network of that share as its second network |
+| `dual-split64-split512-beta0.5-d1-10000.npy`, `-d3-1000.npy` | `dual.py`'s player with half of each of the finished `split64` and `split512` networks |
