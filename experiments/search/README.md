@@ -1005,7 +1005,8 @@ On through its schedule (11 December). Its phases began at 0, 3.3M, 4.6M and 5.6
 - Over the three evaluations from 5,000,000 games on, `split512` is +22,917 ± 3,788 above `split64`: it makes the 16384 in 90.3% of games against 84.1%, and from a 16384 it makes the 32768 as often (43.1% against 43.2%). The main network alone makes the 16384 in 91.0% of these 1,000 seeds.
 - The evaluations at 3,500,000 and 4,500,000 games fall where the two schedules are out of step: `split512` is 200,000 games into its reset at the first, and `split64` has had its first rate cut and `split512` has not at the second.
 - Its training average was 12,000 to 16,000 above `split64`'s at the same games throughout, and about 427,000 against 412,000 after the first rate cut.
-- Still running at 6,000,000 games; the run ends on a stall in its last phase, 6,600,000 at the earliest.
+- The run ended on a stall in its last phase at 6,600,000 games (`split64`'s at 6,400,000). At 6,500,000 it scores 422,357 ± 4,718 with the 16384 in 88.8% of games; `split64`'s finished network scores 414,823 ± 4,970. Its training average over its last 100,000 games before 6,400,000 is 425,019 against `split64`'s 410,537, with the 16384 in 89.0% of games against 83.9%.
+- The finished network is `stall_6600000.npz` (sha256 `a9668d82…`); the run also kept its networks at 3.3M, 4.6M and 5.6M games and where it would have moved on without the phases' minimum lengths (5.2M and 6.1M).
 
 ## Next
 
