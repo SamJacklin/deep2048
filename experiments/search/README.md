@@ -1008,6 +1008,27 @@ On through its schedule (11 December). Its phases began at 0, 3.3M, 4.6M and 5.6
 - The run ended on a stall in its last phase at 6,600,000 games (`split64`'s at 6,400,000). At 6,500,000 it scores 422,357 ± 4,718 with the 16384 in 88.8% of games; `split64`'s finished network scores 414,823 ± 4,970. Its training average over its last 100,000 games before 6,400,000 is 425,019 against `split64`'s 410,537, with the 16384 in 89.0% of games against 83.9%.
 - The finished network is `stall_6600000.npz` (sha256 `a9668d82…`); the run also kept its networks at 3.3M, 4.6M and 5.6M games and where it would have moved on without the phases' minimum lengths (5.2M and 6.1M).
 
+The finished network in the player (`two_nets.py`, development seeds; `experiments/boundaries/final.log`). Greedy, seeds 0 to 9,999:
+
+| Player | Greedy | ≥16384 | 32768 from a 16384 | Its 16384 games | Its 32768 games |
+|---|---|---|---|---|---|
+| Main network alone | 446,636 ± 1,793 | 90.6% | 37.9% | 364,872 | 664,139 |
+| `split64` alone | 446,897 ± 2,002 | 84.5% | 44.5% | 362,951 | 673,771 |
+| `split512` alone | 458,208 ± 1,930 | 88.6% | 41.8% | 372,978 | 674,636 |
+| Main, then `split64` | 465,361 ± 1,916 | 90.6% | 43.8% | 362,674 | 673,864 |
+| Main, then `split512` | 466,036 ± 1,887 | 90.6% | 41.9% | 374,200 | 674,238 |
+
+Depth 3 with the main network first, seeds 0 to 3,999 from the cached handover:
+
+| Second network | Depth 3 | ≥16384 | 32768 from a 16384 | Its 16384 games | Its 32768 games |
+|---|---|---|---|---|---|
+| `split64` | 546,120 ± 3,032 | 95.8% | 56.7% | 374,924 | 705,990 |
+| `split512` | 549,962 ± 2,984 | 95.8% | 55.8% | 390,638 | 706,449 |
+
+- Alone, `split512` is 11,311 ± 2,756 above `split64` at greedy: one network, the same schedule, the 16384 in 88.6% of games against 84.5%. It is still 7,154 ± 2,734 below the two-network player (`split64` alone is 18,464 ± 2,763 below), because the main network makes the 16384 in 90.6%.
+- As the second network it is level with `split64`: +675 ± 2,226 at greedy and +3,842 ± 3,850 at depth 3, under the screening bar on both. It makes the 32768 from a 16384 a point or two less often and its games that end at the 16384 score 11,500 more at greedy and 15,700 more at depth 3.
+- So the split at 512 is worth its gain before the 16384, where the two-network player does not use this network. The best player is unchanged.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
