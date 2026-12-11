@@ -1030,6 +1030,23 @@ Depth 3 with the main network first, seeds 0 to 3,999 from the cached handover:
 - Alone at depth 3 for the whole game (seeds 0 to 999) it scores 546,690 ± 5,948 and makes the 16384 in 95.9% of games, the main network's 95.8%, where `split64` alone makes it in 92.6%. It makes the 32768 from 53.6% of them (`split64` alone 59.3%, the two-network player 58.0% on these seeds). Against `split64` alone that is +5,971 ± 8,740 and against the two-network player −3,311 ± 8,493: 1,000 games do not separate them.
 - So the split at 512 is worth its gain before the 16384, where the two-network player does not use this network. The best player is unchanged.
 
+### `split512` with no late starts: ahead at 500,000 games, level at 1,000,000 (`--no-late-starts`, 11 December)
+
+The main network makes the 16384 in 90.6% of greedy games and `split512` in 88.6%. The question was whether late starts cost `split512` those games. The `split512` run's command with `--no-late-starts`, so every game starts from an empty board (`experiments/nolate/run.log`), against the `split512` run at the same games, the network alone at greedy on seeds 0 to 999:
+
+| Games | Late starts | Greedy | ≥8192 | ≥16384 | ≥32768 |
+|---|---|---|---|---|---|
+| 500,000 | yes | 327,332 ± 4,658 | 93.9% | 73.1% | 15.1% |
+| 500,000 | no | 342,894 ± 4,572 | 95.1% | 77.8% | 17.6% |
+| | no minus yes | +15,563 ± 6,507 | +1.2 ± 1.0 | +4.7 ± 2.0 | +2.5 ± 1.6 |
+| 1,000,000 | yes | 378,903 ± 4,629 | 97.3% | 83.6% | 24.9% |
+| 1,000,000 | no | 387,126 ± 4,763 | 96.0% | 84.5% | 28.5% |
+| | no minus yes | +8,223 ± 6,709 | −1.3 ± 0.8 | +0.9 ± 1.7 | +3.6 ± 2.0 |
+
+- At like games the run without late starts has played about 10% more moves. At like moves the two runs' training rates of games making the 16384 are about a point apart throughout.
+- The main network's own run, with the old reading and late starts, made the 16384 in 80.6% of these seeds at 500,000 games and 85.6% at 1,000,000, above both rows here. Its last 1M games, at 0.005 with no late starts, took its training rate from 89.3% to 90.3%. So about a point of its lead before the 16384 is the late starts' and the rest is the reading's.
+- Stopped at 1,000,000 games: to matter it has to pass the main network's 90.6%, and it is level with a run that ended at 88.6%. One run. The checkpoint is kept.
+
 ### The two stages pull the shared weights opposite ways, and no move is the worse for it (`experiments/interference/`, 11 December)
 
 The 8 December roadmap's B2, and the check it asks for before B3. Both ran on a second machine; its summaries are recorded here.
