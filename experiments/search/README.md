@@ -1116,6 +1116,20 @@ The 8 December roadmap's B2, and the check it asks for before B3. Both ran on a 
 - Handing over from `split512` to `split64` partway through the lap would not do it either. By tile sum, the lap from the 16384 to the 32768 in quarters, the two lose 0.3%, 2.0%, 3.1% and 40.1% (`split64`) and 0.2%, 1.4%, 2.8% and 41.7% (`split512`) of the depth 3 games alive at each quarter's start (seeds 0 to 3,999, 3,833 arrivals). `split512`'s rates for the first three quarters and `split64`'s for the last give a conversion of 57.4% against 56.7%, about 2,000 points.
 - Closed. The player would have cost 4.8M + 6.4M + 6.6M = 17.8M training games.
 
+### One more move of search in the last quarter of the lap: +10,124 ± 7,061, under two points of it before the 32768 (`DEEP=4,12`, 11 December)
+
+By tile sum, the lap from the 16384 to the 32768 in quarters, the best player loses 0.3%, 2.0%, 3.1% and 40.1% of the depth 3 games alive at each quarter's start, and 78% of the last quarter's losses fall in its own last quarter (greedy: 0.8%, 5.0%, 6.0% and 50.5%). `two_nets.py`'s `DEEP=4,12` has the second network search four moves ahead once its root holds the 16384, 8192 and 4096, and three otherwise: a diagnostic of whether the last quarter wants look-ahead or better values, and not a fixed-depth player. The root after a 32768 is the halved one, so the fourth move is also searched in the last quarter of the lap to the second 16384. Seeds 0 to 999 from the cached handovers (`experiments/deep/run.log`), paired with the best player:
+
+| Player | Depth 3 score | 32768 from a 16384 | Lost in the last quarter | Its 32768 games | A second 16384 in |
+|---|---|---|---|---|---|
+| Best player | 550,001 ± 6,063 | 58.0% | 39.2% | 705,115 | 57.9% |
+| With a fourth move in the last quarter | 560,126 ± 6,224 | 59.7% | 37.4% | 714,711 | 62.1% |
+| Difference | +10,124 ± 7,061 | +1.7 ± 2.1 points | | | |
+
+- Before the 32768 the fourth move is worth 1.7 ± 2.1 points of conversion: not detected, and far from the 6 or 7 points that would close the gap to 563,316. On the from-64 network depths 4 and 5 added +0.4 ± 1.9 and −0.3 ± 1.9 from last-stretch boards; this network is the same.
+- After the 32768 the 360 games that both players convert score 12,901 ± 6,011 more with it, with a second 16384 in 62.1% of converted games against 57.9%. That is where most of the +10,124 is, and it is 1.4 standard errors in all.
+- So the last quarter is not short of look-ahead before the 32768. What is left there is the values. It cost about 2.4 times the best player's time for the part after the handover.
+
 ## Next
 
 - Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
@@ -1195,3 +1209,4 @@ Games are in `experiments/paired-games/games/`, one row a game (score, largest t
 | `two-three-targeted-large-6.7M-d1-10000.npy`, `-d3-1000.npy` | The same with the large arm at 300,000 games |
 | `two-three-blend-bBETA-d1-10000.npy`, `-d3-1000.npy` | The two-network player with `blend.py`'s network of that share as its second network |
 | `dual-split64-split512-beta0.5-d1-10000.npy`, `-d3-1000.npy` | `dual.py`'s player with half of each of the finished `split64` and `split512` networks |
+| `two-three-split64-scratch-6.4M-deep4from12-d3-1000.npy` | The best player with `DEEP=4,12`: four moves ahead once the root holds the 16384, 8192 and 4096 |
