@@ -30,6 +30,7 @@ in the learning rule. Each is its own run, methods-8x6-<arm>, drawn by scripts/w
     uv run python scripts/methods.py scratch-stall --network 12x6       # the same schedule for a larger network, at the same step a board
     NTUPLE_SEED=43 uv run python scripts/methods.py scratch-stall --network 12x6 --tag seed43   # another seed, its own run
     NTUPLE_SMALL_TABLES=true uv run python scripts/methods.py scratch-stall --tag small   # with the two small-tile tables, its own run (set it again to resume)
+    uv run python scripts/methods.py scratch-stall --no-late-starts --tag nolate   # every game from an empty board, its own run (give both again to resume)
     uv run python scripts/methods.py second-reset --base FILE --network 12x6   # a network grown by add_tuples.py, on scratch-stall's schedule from its second phase
     uv run python scripts/methods.py second-reset                       # scratch-stall's 4.6M network: reset the sums again, then cut at the stall
     uv run python scripts/methods.py stage1-goal --goal-value 160000   # stage 1 tailored to building 16384
@@ -241,6 +242,7 @@ class Plan:
         self.long_gain = float("inf") if smoke else 3_000.0
         self.long_gain_32768 = float("inf") if smoke else 0.5  # percentage points
         self.downgrade = True  # td-opt --no-downgrade turns it off for its run
+        self.late_starts = True  # scratch-stall --no-late-starts turns them off for its run
         self.extra_env: dict[str, str] = {}  # stage2's settings for its trainer
         # stage2: the second stage's tile and downgrading tile, the pool's games, the budget and the hold
         self.stage_tile, self.stage_downgrade = (1024, 2048) if smoke else (16384, 32768)
@@ -256,7 +258,7 @@ class Plan:
 
     def environment(self, rate: float, coherent: bool) -> dict[str, str]:
         settings = {"NTUPLE_NETWORK": self.network, "NTUPLE_LEARNING_RATE": repr(rate), "NTUPLE_OPTIMIZER": "tc" if coherent else "td",
-                    "NTUPLE_TEMPORAL_COHERENCE": "true" if coherent else "false", "NTUPLE_DOWNGRADE_TILE": "16384", "NTUPLE_LATE_START_FRACTION": "0.2",
+                    "NTUPLE_TEMPORAL_COHERENCE": "true" if coherent else "false", "NTUPLE_DOWNGRADE_TILE": "16384", "NTUPLE_LATE_START_FRACTION": "0.2" if self.late_starts else "0",
                     "NTUPLE_LATE_START_TILE": "8192", "NTUPLE_THREADS": os.environ.get("THREADS", "2" if self.smoke else "8")}
         if self.smoke:
             settings |= {"NTUPLE_LOG_EVERY": "50", "NTUPLE_CHECKPOINT_EVERY": "250", "NTUPLE_THREADS_AFTER": "200", "NTUPLE_LATE_START_TILE": "512", "NTUPLE_DOWNGRADE_TILE": "2048"}
@@ -1069,6 +1071,7 @@ def main() -> None:
     parser.add_argument("--scale-rate", type=float, default=1 / 64, help="stage1-scale: the large-tile count term's rate as a share of the tuples' (default 1/64)")
     parser.add_argument("--scale-below", type=int, help="stage1-scale: boards holding this tile or more read no count term, e.g. 16384 (run stage1-scale-below<tile>)")
     parser.add_argument("--scale-by-state", action="store_true", help="stage1-scale: read the count term from the board each move is made from (run stage1-scale-by-state)")
+    parser.add_argument("--no-late-starts", action="store_true", help="scratch-stall: every game from an empty board (give it a --tag, and again to resume)")
     parser.add_argument("--with-scale", action="store_true", help="scratch-stall: with the large-tile count term from the first game (run scratch-stall-scale)")
     parser.add_argument("--network", choices=tuple(NETWORKS), help="scratch-stall: another network on the same schedule, at the 8x6's step a board (run scratch-stall-<network>)")
     parser.add_argument("--goal-value", type=float, help="stage1-goal: what making 16384 is worth (a fixed bonus standing in for stage 2), e.g. 160000")
@@ -1097,6 +1100,7 @@ def main() -> None:
         run_stage2_finish(plan, args.source_run, args.rate, args.until)
         return
     if args.arm == "scratch-stall":
+        plan.late_starts = not args.no_late_starts
         run_scratch_stall(plan, args.total or (6_000 if plan.smoke else 10_000_000), args.until, args.scale_rate if args.with_scale else None, network=args.network, tag=args.tag)
         return
     if args.arm == "second-reset":
