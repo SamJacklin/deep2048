@@ -989,6 +989,24 @@ Each trains from scratch with the `split64` run's command, settings, seed and sc
 - Games that reach the 16384 still score the same under both rules (448,922 and 444,423 at 2,000,000 games): the lead is in getting there.
 - The network at 2,000,000 games is kept as `games_2000000.npz` (sha256 `81b590e9…`), and the run carries on to the end of its schedule. Depth 3 on it is not yet played.
 
+On through its schedule (11 December). Its phases began at 0, 3.3M, 4.6M and 5.6M games, `split64`'s at 0, 3.2M, 4.4M and 5.4M:
+
+| Games | `split64` | `split512` | Difference, paired | ≥16384 | 32768 from a 16384 |
+|---|---|---|---|---|---|
+| 2,500,000 | 391,470 ± 5,021 | 404,469 ± 4,618 | +12,999 ± 6,901 | 80.8% and 87.2% | 39.1% and 36.7% |
+| 3,000,000 | 397,295 ± 5,111 | 406,736 ± 4,795 | +9,441 ± 7,080 | 81.3% and 86.7% | 42.4% and 38.9% |
+| 3,500,000 | 398,333 ± 4,904 | 402,332 ± 4,870 | +3,998 ± 6,982 | 83.7% and 85.5% | 40.5% and 38.7% |
+| 4,000,000 | 402,287 ± 5,078 | 414,074 ± 4,719 | +11,786 ± 6,909 | 82.1% and 87.4% | 42.6% and 40.4% |
+| 4,500,000 | 420,228 ± 4,940 | 419,016 ± 4,741 | -1,212 ± 6,939 | 85.8% and 87.9% | 46.3% and 41.2% |
+| 5,000,000 | 411,582 ± 4,864 | 438,489 ± 4,459 | +26,907 ± 6,426 | 84.9% and 91.3% | 43.2% and 45.1% |
+| 5,500,000 | 409,253 ± 4,967 | 432,682 ± 4,589 | +23,429 ± 6,602 | 83.9% and 90.9% | 43.6% and 42.5% |
+| 6,000,000 | 408,359 ± 4,986 | 426,772 ± 4,584 | +18,413 ± 6,655 | 83.5% and 88.8% | 42.6% and 41.8% |
+
+- Over the three evaluations from 5,000,000 games on, `split512` is +22,917 ± 3,788 above `split64`: it makes the 16384 in 90.3% of games against 84.1%, and from a 16384 it makes the 32768 as often (43.1% against 43.2%). The main network alone makes the 16384 in 91.0% of these 1,000 seeds.
+- The evaluations at 3,500,000 and 4,500,000 games fall where the two schedules are out of step: `split512` is 200,000 games into its reset at the first, and `split64` has had its first rate cut and `split512` has not at the second.
+- Its training average was 12,000 to 16,000 above `split64`'s at the same games throughout, and about 427,000 against 412,000 after the first rate cut.
+- Still running at 6,000,000 games; the run ends on a stall in its last phase, 6,600,000 at the earliest.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
