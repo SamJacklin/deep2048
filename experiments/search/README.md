@@ -1027,6 +1027,7 @@ Depth 3 with the main network first, seeds 0 to 3,999 from the cached handover:
 
 - Alone, `split512` is 11,311 ± 2,756 above `split64` at greedy: one network, the same schedule, the 16384 in 88.6% of games against 84.5%. It is still 7,154 ± 2,734 below the two-network player (`split64` alone is 18,464 ± 2,763 below), because the main network makes the 16384 in 90.6%.
 - As the second network it is level with `split64`: +675 ± 2,226 at greedy and +3,842 ± 3,850 at depth 3, under the screening bar on both. It makes the 32768 from a 16384 a point or two less often and its games that end at the 16384 score 11,500 more at greedy and 15,700 more at depth 3.
+- Alone at depth 3 for the whole game (seeds 0 to 999) it scores 546,690 ± 5,948 and makes the 16384 in 95.9% of games, the main network's 95.8%, where `split64` alone makes it in 92.6%. It makes the 32768 from 53.6% of them (`split64` alone 59.3%, the two-network player 58.0% on these seeds). Against `split64` alone that is +5,971 ± 8,740 and against the two-network player −3,311 ± 8,493: 1,000 games do not separate them.
 - So the split at 512 is worth its gain before the 16384, where the two-network player does not use this network. The best player is unchanged.
 
 ## Next
