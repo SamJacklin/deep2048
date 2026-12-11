@@ -1030,6 +1030,21 @@ Depth 3 with the main network first, seeds 0 to 3,999 from the cached handover:
 - Alone at depth 3 for the whole game (seeds 0 to 999) it scores 546,690 ± 5,948 and makes the 16384 in 95.9% of games, the main network's 95.8%, where `split64` alone makes it in 92.6%. It makes the 32768 from 53.6% of them (`split64` alone 59.3%, the two-network player 58.0% on these seeds). Against `split64` alone that is +5,971 ± 8,740 and against the two-network player −3,311 ± 8,493: 1,000 games do not separate them.
 - So the split at 512 is worth its gain before the 16384, where the two-network player does not use this network. The best player is unchanged.
 
+### Checkpoints from partway through the two runs: none better than the finished networks (11 December)
+
+Both runs' evaluations on seeds 0 to 999 were highest partway (`split512` 438,489 at 5.0M games against 422,357 at 6.5M; `split64` 420,228 at 4.5M against 414,823 at the end), and only the finished networks had been put in the player. The checkpoints kept at each phase change and stall check, at greedy on seeds 0 to 9,999 (`two_nets.py`; `experiments/boundaries/mid.log`), with the paired difference from the finished network in the same place:
+
+| Network | Alone | Against its finished network | After the main network | Against its finished network | Against the best player |
+|---|---|---|---|---|---|
+| `split512`, 4.6M | 454,329 | −3,878 ± 2,727 | 461,540 | −4,496 ± 2,180 | −3,822 ± 2,234 |
+| `split512`, 5.2M | 460,007 | +1,799 ± 2,712 | 467,070 | +1,034 ± 2,229 | +1,709 ± 2,258 |
+| `split512`, 5.6M | 462,237 | +4,030 ± 2,684 | 467,776 | +1,740 ± 2,204 | +2,415 ± 2,241 |
+| `split512`, 6.1M | 457,747 | −461 ± 2,701 | 466,840 | +804 ± 2,216 | +1,479 ± 2,241 |
+| `split64`, 4.4M | 434,386 | −12,511 ± 2,825 | 460,889 | −4,472 ± 2,246 | −4,472 ± 2,246 |
+| `split64`, 5.4M | 442,574 | −4,323 ± 2,839 | 463,576 | −1,786 ± 2,247 | −1,786 ± 2,247 |
+
+The high points were the 1,000 seeds' noise: over 10,000 games no checkpoint is as much as two standard errors above its finished network, and none is near the bar as a second network. The best player is unchanged.
+
 ### `split512` with no late starts: ahead at 500,000 games, level at 1,000,000 (`--no-late-starts`, 11 December)
 
 The main network makes the 16384 in 90.6% of greedy games and `split512` in 88.6%. The question was whether late starts cost `split512` those games. The `split512` run's command with `--no-late-starts`, so every game starts from an empty board (`experiments/nolate/run.log`), against the `split512` run at the same games, the network alone at greedy on seeds 0 to 999:
@@ -1086,7 +1101,7 @@ The 8 December roadmap's B2, and the check it asks for before B3. Both ran on a 
 
 ## Next
 
-- Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
+- Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
 
 Still open: depth 6, which other authors report. It costs about 5 hours for 100 games with pruning.
 
