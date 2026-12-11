@@ -1030,6 +1030,43 @@ Depth 3 with the main network first, seeds 0 to 3,999 from the cached handover:
 - Alone at depth 3 for the whole game (seeds 0 to 999) it scores 546,690 ± 5,948 and makes the 16384 in 95.9% of games, the main network's 95.8%, where `split64` alone makes it in 92.6%. It makes the 32768 from 53.6% of them (`split64` alone 59.3%, the two-network player 58.0% on these seeds). Against `split64` alone that is +5,971 ± 8,740 and against the two-network player −3,311 ± 8,493: 1,000 games do not separate them.
 - So the split at 512 is worth its gain before the 16384, where the two-network player does not use this network. The best player is unchanged.
 
+### The two stages pull the shared weights opposite ways, and no move is the worse for it (`experiments/interference/`, 11 December)
+
+The 8 December roadmap's B2, and the check it asks for before B3. Both ran on a second machine; its summaries are recorded here.
+
+**The conflict (`measure.py`).** The scratch `split64` network (6.4M games), frozen, plays 20,000 greedy games as training plays them (seeds from 50,000,000). Each TD error is added to every weight its update would touch, apart for moves made from boards below 16384 (early) and from boards holding one (late), and for games with even and odd seeds (halves A and B, which share no games). The games average 411,940 and make the 16384 in 84.4%, with 145.8M early updates and 155.9M late.
+
+- The mean error an update is +11.5 early and −9.7 late (absolute: 260.9 and 372.3). The late errors of a game sum to what it scores after its first 16384 less the value it had there, so that value is about 90,000 too high (9,240 late updates a game that makes the 16384).
+- 9.1M weights are visited early, 17.8M late and 6.2M in both. The 2,022,784 with at least 20 visits in each stage take 97.7% of early visits and 69.4% of late ones. On those:
+
+| Measure | All | Tuple tables | Small-tile tables | Noise alone |
+|---|---|---|---|---|
+| Weights | 2,022,784 | 1,176,534 | 846,250 | |
+| Late visits on weights whose stages' errors oppose, with the same signs in both halves | 52.2% | 53.7% | 46.4% | 12.5% |
+| Late visits on weights whose stages' errors agree, the same in both halves | 15.8% | 14.7% | 20.0% | 12.5% |
+| Share of the two stages' error sums that cancels | 61.3% | 63.2% | 51.7% | 7.3% and 10.1% between the halves of one stage |
+| Correlation of a weight's early and late bias, noise removed | −0.86 | −0.86 | −0.66 | 0 |
+| A weight's bias that both halves show, as a share of absolute error | 7.2% early, 5.4% late | 7.2%, 5.4% | 7.4%, 5.5% | 0 |
+
+- So the conflict is real and repeatable: early boards want the shared weights higher, late boards want them lower, and it sits on under 1% of the weights. It is a small part of each update's error.
+
+**Does it change the move? (`decisions.py`)** 3,000 boards from the 16384 stage of the network's own games (about ten a game, seeds from 80,000,000). On each, greedy play's first and second choices are each played on by greedy play to the first 32768 or the game's end, 32 times on shared spawns. A decision's tilt is how far the conflicted weights favour the first choice: the second choice's summed late bias less the first's, over the 2.0M weights' stable and opposed ones.
+
+- Over all 3,000 the first choice makes the 32768 in 47.0% and the second in 44.8%: +2.18 ± 0.24 points, and +3,731 ± 324 of score by the end of the lap.
+- Split by the margin between the two moves' values, then by tilt and by the share of reads on conflicted weights (load), the first choice's lead in making the 32768:
+
+| Margin | Lowest third of tilt | Highest third of tilt | Lowest third of load | Highest third of load |
+|---|---|---|---|---|
+| Closest third (median 45) | −0.22 ± 0.53 | +0.18 ± 0.55 | +0.55 ± 0.55 | +0.82 ± 0.52 |
+| Middle third (median 250) | −0.40 ± 0.54 | +0.11 ± 0.52 | −0.69 ± 0.50 | +0.01 ± 0.54 |
+| Widest third | +10.23 ± 1.01 (median margin 9,356) | +5.01 ± 0.94 (3,486) | +10.87 ± 1.07 (12,711) | +2.03 ± 0.67 (2,507) |
+
+- If the conflict cost play, the first choice would do worse where the tilt favours it. At like margins it does not, and nor does it where a board reads mostly conflicted weights. In the widest third the lead follows the margin.
+- In two-thirds of decisions the two moves are level to within half a point. The network's lead is all in the third with the widest margins.
+- **So B3 is not run.** `specialise.py` holds it ready: a late-only correction on 500,000 chosen weights of the frozen network, with arms for the conflicted, the most visited and random weights, and a test that plays the base's own game to the first 16384. A correction of this kind made the values truer and the play far worse on the 2M network ([stage 3](../README.md#stage-3-correcting-the-late-game-values)), and here the weights it would correct do not mislead the choice.
+
+**After the 32768 the player already does as well as in the 16384 stage.** Of the best player's depth-3 games that make the 32768 (54.4% of seeds 0 to 3,999, averaging 705,990), 57.9% end holding a second 16384 (773,051), 38.4% with an 8192 second (622,143) and 3.6% with a 4096. Its 16384 boards make the 32768 in 56.7%, so the halving at the root leaves the board after the 32768 as hard as the 16384 stage and no harder. At greedy the two are 44.0% and 43.8%. The roadmap's A3 has little to find; making the 32768 from a 16384 pays on both laps.
+
 ## Next
 
 - Not yet tried: the constant, which sets how much the search fears a death; learning from the search player's own positions; the later switch-on with the 9-cell network's search weights.
@@ -1071,6 +1108,9 @@ Scripts, run from the repository root:
 | `targets.py` | Greedy games through the 16384 stage with depth 3 looking on: the disagreements saved, and the pools of boards to start training games from |
 | `targeted.py` | Trains an arm from the finished split64 network with a fifth of its games started from a pool, and reports the arms |
 | `blend.py` | One network whose weights are a weighted mean of the scratch and repaired split64 networks', checked against the mean of their values |
+| `../interference/measure.py` | A frozen network's TD errors summed by weight, apart for boards below and from 16384 and for two halves of the games |
+| `../interference/decisions.py` | Greedy play's first and second choices in the 16384 stage, both played out, by how far the conflicted weights favour the first |
+| `../interference/specialise.py` | A late-only correction on chosen weights of a frozen network, with control arms (not run) |
 
 Games are in `experiments/paired-games/games/`, one row a game (score, largest tile), row i played on seed i:
 
