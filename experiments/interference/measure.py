@@ -6,7 +6,9 @@ games with even and odd seeds (halves A and B). Nothing is learned. The two halv
 that shows in both is real and one that shows in only one is noise. From the repository root:
     uv run python experiments/interference/measure.py CHECKPOINT NAME [GAMES] [SUPPORT]
 GAMES defaults to 20,000 and SUPPORT (the visits a weight needs in each stage to be compared) to 20. Seeds start at
-50,000,000. The summary goes to experiments/interference/NAME.json. Needs about 10 GiB for an 8x6 network."""
+50,000,000. The summary goes to experiments/interference/NAME.json and the compared weights' sums to NAME-weights.npz
+(index, visits, errors by half and absolute errors for each stage), which specialise.py selects from. Needs about
+10 GiB for an 8x6 network."""
 import json, sys, time
 from pathlib import Path
 import numpy as np
@@ -154,7 +156,9 @@ def main() -> None:
     show({k: v for k, v in summary.items() if isinstance(v, dict) and k not in ("updates", "mean error an update", "mean absolute error an update")})
     path = Path("experiments/interference") / f"{name}.json"
     path.write_text(json.dumps(summary, indent=2) + "\n")
-    print(f"\nsaved {path}", flush=True)
+    k = np.flatnonzero((visits[0] >= support) & (visits[1] >= support))
+    np.savez(path.with_name(f"{name}-weights.npz"), index=k, small_offset=small, visits=visits[:, k], errors=errors[:, :, k], abs_errors=abs_errors[:, k])
+    print(f"\nsaved {path} and {name}-weights.npz ({len(k):,} weights)", flush=True)
 
 
 if __name__ == "__main__":
