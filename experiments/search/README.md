@@ -1219,7 +1219,7 @@ From the benchmark's arrivals it makes the 32768 from 62.6% against 60.7%, +2.0 
 - Carried past the 32768 (`OWN=1`: no halving at the root, every afterstate at the horizon halved above its own missing tile) it is 1,458 ± 853 below the boundary reading on seeds 0 to 999 (553,696 against 555,154), with the 32768 games averaging 701,238 against 703,746. Stopped there: the halving at the root is kept after the 32768.
 - The same question at the first 16384 has no such gap: on 2,000 boards at the handover the first network values them 293,168 and `split64` 296,727, 3,559 apart (sd 4,168). `HANDOVER=1` (a 16384 at the first network's horizon valued by `split64`) is +893 ± 880 at greedy on seeds 0 to 9,999 and reaches the 16384 exactly as often; not played at depth 3.
 
-### `split512` after the 16384 with that reading: 566,149 ± 3,083 at depth 3 on the development seeds, +16,187 ± 1,574 over `split512` without it (12 December)
+### `split512` after the 16384 with that reading: 566,149 ± 3,083 at depth 3 and 476,577 ± 1,958 at greedy on the development seeds (12 December)
 
 The benchmark put `split512` with the boundary reading first (64.5% against 58.7% without it and 62.6% for `split64` with it), so it was played as whole games: the first network to the first 16384, then the finished `split512` (6.6M games) at full-width depth 3 with `BOUNDARY=1`, from the same cached handovers (`experiments/boundary/run.log`).
 
@@ -1239,6 +1239,16 @@ The benchmark put `split512` with the boundary reading first (64.5% against 58.7
 - 566,149 is 2,833 above Guei's 563,316 at the same fixed depth, under one standard error of these 4,000 games.
 - Without the reading `split512` puts the merge off: its games that end on a 16384 average 390,638 against the others' 371,000 to 375,000, and it makes the 32768 from 55.8%. With it the 32768 share of games rises 5.8 ± 0.4 points, three times the 1.8 the reading gives `split64`.
 - The player is still full-width depth 3 with two networks; the only change from the 11 December `split512` row is the value of a 32768 at the horizon.
+
+At greedy the same player, from the start of the game (`experiments/boundary/greedy.log`), paired with the best greedy player (`split64` after the 16384):
+
+| Greedy | Best player | `split512`, boundary reading | Difference | 32768 |
+|---|---|---|---|---|
+| Seeds 0 to 9,999 | 465,361 ± 1,916 | 476,577 ± 1,958 | +11,215 ± 2,270 | 42.4% against 39.7% |
+| Seeds 100,000 to 109,999 | 461,538 ± 1,911 | 470,487 ± 1,967 | +8,949 ± 2,250 | 40.9% against 39.0% |
+| All 20,000 | 463,450 | 473,532 ± 1,388 | +10,082 ± 1,598 | |
+
+- Over plain `split512` on seeds 0 to 9,999 (466,036) it is +10,541 ± 788: at greedy the reading only changes the move that makes the 32768, and `split512` was refusing that move.
 
 ## Next
 
