@@ -1128,7 +1128,7 @@ By tile sum, the lap from the 16384 to the 32768 in quarters, the best player lo
 
 - Before the 32768 the fourth move is worth 1.7 ± 2.1 points of conversion: not detected, and far from the 6 or 7 points that would close the gap to 563,316. On the from-64 network depths 4 and 5 added +0.4 ± 1.9 and −0.3 ± 1.9 from last-stretch boards; this network is the same.
 - After the 32768 the 360 games that both players convert score 12,901 ± 6,011 more with it, with a second 16384 in 62.1% of converted games against 57.9%. That is where most of the +10,124 is, and it is 1.4 standard errors in all.
-- So the last quarter is not short of look-ahead before the 32768. What is left there is the values. It cost about 2.4 times the best player's time for the part after the handover.
+- So the last quarter is not short of look-ahead before the 32768. What is left there is the values. The 1,000 games took 74 minutes against about 28 for the best player's part after the handover, with other jobs sharing the machine for some of it.
 
 ## Next
 
