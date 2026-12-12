@@ -1287,6 +1287,8 @@ How much of the halved reading the 32768 at the horizon needs (`SHARE=s`: s of t
 
 - Half the halved reading makes the 32768 in exactly the same games as all of it, a move or two later in some. The level of the halved value is not a lever; whole games were not played.
 
+The mean of `split64` and `split512` at every leaf (`BETA=0.5`), each by its own rule and both with the boundary reading, from the benchmark's arrivals at depth 3: it makes the 32768 from 63.7% ± 0.8%, between `split64`'s 62.6% and `split512`'s 64.5% (−0.8 ± 1.1 points against `split512`). No improvement detected; whole games were not played.
+
 ## Next
 
 - Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
