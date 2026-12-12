@@ -41,3 +41,28 @@ q4-split64-beta0-boundary-to32 depth 3: 4,000 games, avg 408,285 ± 1,071, >=163
 == 00:52 the mean of split512 at 5.6M, 6.1M and 6.6M, depth 3
 == 00:53 queue stopped: the boundary reading goes to whole games first; split512's mean above was not finished
 == 02:38 split512 at depth 3
+  896 of 4,000 games in 301 s: avg 416,200 ± 2,549, >=16384 95.9%, >=32768 54.7%
+  1,856 of 4,000 games in 604 s: avg 416,647 ± 1,754, >=16384 95.7%, >=32768 54.3%
+  2,878 of 4,000 games in 910 s: avg 415,617 ± 1,375, >=16384 96.0%, >=32768 53.2%
+  3,811 of 4,000 games in 1,212 s: avg 415,816 ± 1,203, >=16384 96.0%, >=32768 52.5%
+q4-split512-to32 depth 3: 4,000 games, avg 415,474 ± 1,184, >=16384 95.8%, >=32768 52.6% (mean 458,884), 16384->32768 54.9%, two 32768 0.0%
+== 02:59 Guei released network at depth 3
+  2,094 of 4,000 games in 300 s: avg 405,868 ± 1,473, >=16384 95.8%, >=32768 52.4%
+q4-guei-to32 depth 3: 4,000 games, avg 405,334 ± 1,067, >=16384 95.8%, >=32768 52.4% (mean 452,909), 16384->32768 54.7%, two 32768 0.0%
+== 03:08 split64 greedy
+q4-split64-to32 depth 1: 4,000 games, avg 400,450 ± 1,055, >=16384 95.8%, >=32768 45.6% (mean 453,096), 16384->32768 47.6%, two 32768 0.0%
+== 03:08 split64 at depth 2
+q4-split64-to32 depth 2: 4,000 games, avg 407,253 ± 1,079, >=16384 95.8%, >=32768 53.3% (mean 453,867), 16384->32768 55.6%, two 32768 0.0%
+== 03:10 split512 at depth 3 with the boundary reading
+  698 of 4,000 games in 301 s: avg 408,448 ± 2,683, >=16384 95.7%, >=32768 57.9%
+  1,489 of 4,000 games in 603 s: avg 411,748 ± 1,759, >=16384 95.8%, >=32768 60.1%
+  2,269 of 4,000 games in 903 s: avg 410,917 ± 1,418, >=16384 95.9%, >=32768 59.0%
+  3,084 of 4,000 games in 1,204 s: avg 410,184 ± 1,217, >=16384 95.9%, >=32768 58.3%
+  3,881 of 4,000 games in 1,505 s: avg 409,643 ± 1,084, >=16384 96.0%, >=32768 57.6%
+q4-split512-beta0-boundary-to32 depth 3: 4,000 games, avg 409,566 ± 1,074, >=16384 95.8%, >=32768 57.8% (mean 453,052), 16384->32768 60.3%
+== 03:36 the mean of split512 at 5.6M, 6.1M and 6.6M, depth 3
+  995 of 4,000 games in 301 s: avg 417,051 ± 2,383, >=16384 95.9%, >=32768 54.8%
+  2,064 of 4,000 games in 604 s: avg 416,358 ± 1,644, >=16384 95.8%, >=32768 53.9%
+  3,075 of 4,000 games in 907 s: avg 416,078 ± 1,340, >=16384 96.0%, >=32768 52.6%
+q4-average-split512-5.6-6.1-6.6-to32 depth 3: 4,000 games, avg 415,478 ± 1,181, >=16384 95.8%, >=32768 52.4% (mean 458,317), 16384->32768 54.7%, two 32768 0.0%
+== 03:55 table done

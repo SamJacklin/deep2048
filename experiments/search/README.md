@@ -1178,6 +1178,16 @@ Whole games at depth 3 cost 28 minutes a thousand from the handover and tell two
 | Mean of `split64` at 5.4M and 6.4M, depth 3 | 61.1% ± 0.8% | +0.4 ± 1.1 points |
 | `split64` after 10,000 last-quarter games of its own depth 3 play (`follow.py`) | 58.9% ± 0.8% | −1.8 ± 1.1 points |
 | `split64` after 10,000 last-quarter games of greedy play | 60.9% ± 0.8% | +0.3 ± 1.2 points |
+| `split512`, depth 3 | 58.7% ± 0.8% | −1.9 ± 1.1 points |
+| `split512`, depth 3, with the same reading of a 32768 at the horizon | 64.5% ± 0.8% | +3.8 ± 1.1 points |
+| Mean of `split512` at 5.6M, 6.1M and 6.6M, depth 3 | 58.5% ± 0.8% | −2.1 ± 1.2 points |
+| Guei's released network, depth 3 | 58.5% ± 0.8% | −2.2 ± 1.1 points |
+| `split64`, depth 2 | 59.4% ± 0.8% | −1.2 ± 1.1 points |
+| `split64`, greedy | 50.9% ± 0.8% | −9.8 ± 1.2 points |
+
+- The reading of a 32768 at the horizon is worth more to `split512` than to `split64`: +5.8 ± 0.4 points over plain `split512`, and with it `split512` is 1.9 ± 1.1 points above `split64` with it. Plain `split512` collects 6,769 ± 945 more than `split64` before its first 32768 while making it less often: it puts the merge off.
+- From here the third move of search is worth 1.2 ± 1.1 points over the second, and the second and third together 9.8 over greedy.
+- Guei's released network makes the 32768 from these boards no more often than `split512` does and less often than `split64`.
 
 ### A 32768 at the search's horizon read as the player will read it: +5,732 ± 1,399 at depth 3 (`BOUNDARY=1`, 12 December)
 
