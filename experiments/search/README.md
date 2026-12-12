@@ -1237,6 +1237,21 @@ The benchmark put `split512` with the boundary reading first (64.5% against 58.7
 | Best player | +20,029 ± 3,908 | +11,256, +20,957, +25,858, +22,045 |
 
 - 566,149 is 2,833 above Guei's 563,316 at the same fixed depth, under one standard error of these 4,000 games.
+
+The held-out seeds, played once (`experiments/boundary/split512-held-out.log`), paired with the best player and with `split64` under the same reading; `split512` without the reading was not played on them:
+
+| Depth 3, seeds 100,000 to 103,999 | Average (± 1 se) | 32768 from a 16384 | Games ending on a 16384 | 32768 games |
+|---|---|---|---|---|
+| Best player (`split64`) | 546,158 ± 3,056 | 56.4% | 376,449 | 708,881 |
+| `split64`, boundary reading | 552,140 ± 3,090 | 58.3% | 372,640 | 711,447 |
+| `split512`, boundary reading | 561,792 ± 3,099 | 61.4% | 371,445 | 712,049 |
+
+| `split512` with the boundary reading, minus | Paired difference | By thousand seeds |
+|---|---|---|
+| `split64`, boundary reading | +9,653 ± 3,903 | +16,049, +5,883, +6,331, +10,347 |
+| Best player | +15,634 ± 3,880 | +20,640, +10,934, +13,651, +17,311 |
+
+- Over the 8,000 seeds the player averages 563,971 ± 2,186, +17,832 ± 2,754 over the best player and 655 above 563,316: level with Guei's figure at fixed depth 3, not shown above it.
 - Without the reading `split512` puts the merge off: its games that end on a 16384 average 390,638 against the others' 371,000 to 375,000, and it makes the 32768 from 55.8%. With it the 32768 share of games rises 5.8 ± 0.4 points, three times the 1.8 the reading gives `split64`.
 - The player is still full-width depth 3 with two networks; the only change from the 11 December `split512` row is the value of a 32768 at the horizon.
 
