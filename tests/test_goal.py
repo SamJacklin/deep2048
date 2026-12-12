@@ -62,7 +62,8 @@ def test_without_a_goal_games_play_on() -> None:
     "settings",
     [
         {"GOAL_TILE": 100},
-        {"GOAL_TILE": 16384, "LATE_START_FRACTION": 0.2},
+        {"GOAL_TILE": 16384, "LATE_START_FRACTION": 0.2},  # the starts' tiles are doubled from 8192: they'd hold the goal
+        {"GOAL_TILE": 32768, "LATE_START_FRACTION": 0.2, "LATE_START_TILE": 16384},
         {"GOAL_TILE": 16384, "LAMBDA": 0.5},
         {"GOAL_TILE": 16384, "STAGE_TILE": 16384},
     ],
@@ -91,3 +92,21 @@ def test_a_goal_that_is_not_learned_is_still_valued_exactly_in_training_and_in_s
     for depth in (1, 2):
         values = _search(network.weights, network.layout, start, depth, 0.0, table)
         assert np.nanmax(values) == 128 + 5000.0
+
+
+def test_a_goal_allows_late_starts_whose_doubled_tiles_stay_short_of_it() -> None:
+    assert NTupleSettings(GOAL_TILE=32768, DOWNGRADE_TILE=16384, LATE_START_FRACTION=0.2, LATE_START_TILE=8192).LATE_START_FRACTION == 0.2
+
+
+def test_games_from_late_starts_end_on_the_goal_too() -> None:
+    from deep_2048.agents.ntuple.models import LateStarts
+
+    network = NTupleNetwork(tuples=SMALL_TUPLES)
+    bb.seed(4)
+    play_games(300, network.weights, None, network.layout, 0.01, True)
+    donors = play_games(200, network.weights, None, network.layout, 0.01, True, LateStarts(np.zeros(0, np.uint64), 0.0, 5))
+    pool = donors.harvested[donors.harvested != 0]
+    assert pool.size > 100 and max(bb.max_exponent(start) for start in pool) < 7
+    results = play_games(200, network.weights, None, network.layout, 0.01, True, LateStarts(pool, 1.0, 5), None, None, None, Goal(7, 1000.0))
+    assert results.synthetic.all()
+    assert (results.max_exponents <= 7).all() and (results.max_exponents == 7).mean() > 0.9

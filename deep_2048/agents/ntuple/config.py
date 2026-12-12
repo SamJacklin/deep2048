@@ -100,8 +100,8 @@ class NTupleSettings(Settings):
     # scales from 16384 while the late game reads real 16384s and shares only from 32768
     STAGE_DOWNGRADE_TILE: int | None = None
     # A tailored first stage: every training game ends on the move that makes GOAL_TILE, whose afterstate is worth
-    # GOAL_VALUE (a fixed bonus for reaching it, standing in for the later stages). Plain TD(0) or TC only, no synthetic
-    # late starts. With START_POOL the games start from its boards (a stage of its own: from the first 16384 to the
+    # GOAL_VALUE (a fixed bonus for reaching it, standing in for the later stages). Plain TD(0) or TC only, and synthetic
+    # late starts only from a LATE_START_TILE under half of it. With START_POOL the games start from its boards (a stage of its own: from the first 16384 to the
     # 32768, say, and with a GOAL_VALUE far above the rewards on the way, the value is the chance of getting there).
     # With downgrading at or below GOAL_TILE the goal's afterstates share entries with boards still short of it, so
     # they are not learned: moves that make the goal are valued exactly, and a search must do the same.
@@ -167,8 +167,8 @@ class NTupleSettings(Settings):
             raise ValueError(f"GOAL_TILE must be a power of two, not {self.GOAL_TILE}")
         if self.OPTIMIZER == "autotidbd" or self.LAMBDA > 0 or self.GUIDE_DEPTH > 0:
             raise ValueError("GOAL_TILE works with plain TD(0) or TC only: no autotidbd, LAMBDA or GUIDE_DEPTH")
-        if self.LATE_START_FRACTION > 0:
-            raise ValueError("GOAL_TILE works without synthetic late starts: LATE_START_FRACTION must be 0")
+        if self.LATE_START_FRACTION > 0 and 2 * self.LATE_START_TILE >= self.GOAL_TILE:
+            raise ValueError(f"GOAL_TILE with synthetic late starts needs LATE_START_TILE below {self.GOAL_TILE // 2}: a start's tiles are doubled, and it must not hold the goal")
         if self.STAGE_TILE is not None:
             raise ValueError("GOAL_TILE trains a single-stage network: STAGE_TILE must be unset")
         return self
