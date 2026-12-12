@@ -1165,6 +1165,47 @@ The mean of `split64` and `split512` and the mean of the scratch and repaired ne
 - The two-checkpoint mean is +2,524 ± 1,582 over the two seed sets together, 1.6 standard errors and under the bar. At depth 3 from the benchmark's arrivals it makes the 32768 from 61.1% against 60.7% (+0.4 ± 1.1 points).
 - The run kept one checkpoint a phase, so these are means of two or three networks 0.5M to 1M games apart, the 4.4M one from before the last rate cut. A mean over many checkpoints of the last phase is not tested: it needs a run that keeps them.
 
+### A benchmark from the start of the last quarter (`UNTIL=12`, `TO32=1`, `quarter.py`, 12 December)
+
+Whole games at depth 3 cost 28 minutes a thousand from the handover and tell two players apart by about 15,000 points over 1,000 seeds, and nearly every game lost after the 16384 is lost in the lap's last quarter. `two_nets.py`'s `UNTIL=12` plays the best player on from the cached handovers and stops each game at its first board holding the 16384, 8192 and 4096 with no 32768, saving the score, board and generator there (`arrivals-q4-d3-4000-from0.pkl`: 3,585 of seeds 0 to 3,999 arrive, 89.6%). `FROM=` that file carries the same games on with any second network, and `TO32=1` ends each at its first 32768. Carried on as whole games the first 400 are the saved depth 3 games score for score. One player takes about 10 minutes for the 3,585 arrivals, and a paired difference in the share making the 32768 has a standard error of 1.1 points (about 3,500 in score); for players that differ only near the 32768, 0.2.
+
+`quarter.py`, every player paired with `split64` on the same boards and tile streams (`experiments/quarter/run.log`). Rewards to the first 32768 are no measure between players that make it at different moments: a player that merges sooner ends its game with fewer small tiles collected.
+
+| Second network from the arrival on | Makes the 32768 (± 1 se) | Minus `split64` |
+|---|---|---|
+| `split64`, depth 3 | 60.7% ± 0.8% | |
+| `split64`, depth 3, a 32768 at the horizon read as the player will read it (below) | 62.6% ± 0.8% | +2.0 ± 0.2 points |
+| Mean of `split64` at 5.4M and 6.4M, depth 3 | 61.1% ± 0.8% | +0.4 ± 1.1 points |
+| `split64` after 10,000 last-quarter games of its own depth 3 play (`follow.py`) | 58.9% ± 0.8% | −1.8 ± 1.1 points |
+| `split64` after 10,000 last-quarter games of greedy play | 60.9% ± 0.8% | +0.3 ± 1.2 points |
+
+### A 32768 at the search's horizon read as the player will read it: +5,732 ± 1,399 at depth 3 (`BOUNDARY=1`, 12 December)
+
+The 11 December roadmap's A3. Once a board holds a 32768 the player searches it halved above its largest missing tile (`root_down.py`, +8,451), so the board after the first 32768 is played as a 16384-stage board. Inside a search that starts before the 32768, an afterstate that makes it is valued as the network was trained: in the stage of the board the move was made from, with the 32768 read as a symbol of its own that training reached late and seldom. On 2,000 boards just after the best player's first 32768:
+
+| | Value |
+|---|---|
+| As trained | 180,550 |
+| Halved above the missing tile, as the player reads it from then on | 276,235 |
+| What the best player goes on to earn | 251,427 |
+
+The halved reading is above the trained one on every board, by 95,685 on average (sd 15,413). So a search three moves from the 32768 marks the lines that make it about 96,000 below the lines that do not, three times the merge's own reward. `dual.py`'s `BOUNDARY=1` values an afterstate at the horizon that holds a 32768, while the board searched from holds none, on its halved form in the 16384 stage. Nothing else changes: full-width depth 3, the same networks, the same halving at the root after the 32768. Without it `dual.py` replays the best player's saved games score for score.
+
+From the benchmark's arrivals it makes the 32768 from 62.6% against 60.7%, +2.0 ± 0.2 points. Whole games on the development seeds (`experiments/boundary/run.log`; depth 3 from the arrivals, greedy from the start), paired with the best player:
+
+| | Best player | With the boundary reading | Difference |
+|---|---|---|---|
+| Depth 3, seeds 0 to 3,999 | 546,120 ± 3,032 | 551,852 ± 3,070 | +5,732 ± 1,399 |
+| 32768 from a 16384 | 56.7% | 58.6% | +1.8 ± 0.2 points of games |
+| Its 32768 games | 705,990 | 708,707 | |
+| Greedy, seeds 0 to 9,999 | 465,361 ± 1,916 | 465,773 ± 1,914 | +411 ± 582 |
+| Greedy, seeds 100,000 to 109,999 | 461,538 ± 1,911 | 462,701 ± 1,912 | +1,163 ± 568 |
+
+- At depth 3 the gain is 4.1 standard errors and is in each thousand seeds apart (+5,153, +6,037, +7,026, +4,713, each ± 2,800). It is a third of the gap to 563,316, which is now 11,464 on these seeds. The held-out seeds are being played.
+- At greedy the horizon is one move, so the reading matters only on the move that makes the 32768: +787 over the two seed sets together.
+- Carried past the 32768 (`OWN=1`: no halving at the root, every afterstate at the horizon halved above its own missing tile) it is 1,458 ± 853 below the boundary reading on seeds 0 to 999 (553,696 against 555,154), with the 32768 games averaging 701,238 against 703,746. Stopped there: the halving at the root is kept after the 32768.
+- The same question at the first 16384 has no such gap: on 2,000 boards at the handover the first network values them 293,168 and `split64` 296,727, 3,559 apart (sd 4,168). `HANDOVER=1` (a 16384 at the first network's horizon valued by `split64`) is +893 ± 880 at greedy on seeds 0 to 9,999 and reaches the 16384 exactly as often; not played at depth 3.
+
 ## Next
 
 - Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
