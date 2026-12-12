@@ -17,6 +17,10 @@ whole game and its two halves are the same game move for move, so candidates for
 FINISHER=PATCH.npz plays LATE with a finisher's patch on it (LATE.npz is then only named; the patch names its base).
 DEEP=d,c has LATE search d moves ahead in place of DEPTH once every tile from 2**c up to the 16384 is on the root
 (DEEP=4,12: one more move from the 4096 on, the last quarter of the lap).
+UNTIL=c stops each game at LATE's first board, before any 32768, holding every tile from 2**c up to the 16384 (UNTIL=12:
+the 16384, 8192 and 4096, the start of the lap's last quarter) and saves the games there as arrivals-NAME-dDEPTH-GAMES-
+fromSTART.pkl, a file FROM= carries on like a prefix. TO32=1 ends each game at its first 32768: the score to there, for
+the share of boards that make it.
 A progress line (the games so far, the first seeds) is printed every EVERY seconds (default 120)."""
 import hashlib, os, pickle, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -29,7 +33,7 @@ from deep_2048.game import bitboard as bb
 
 
 @njit(nogil=True)
-def game(w0, lay0, w1, lay1, w2, lay2, goal, depth, chain, after, mode, beta, every, deep, deep_chain, board0, score0, stop, rng):
+def game(w0, lay0, w1, lay1, w2, lay2, goal, depth, chain, after, mode, beta, every, deep, deep_chain, until, to32, board0, score0, stop, rng):
     """(score, max tile) as play_seeded returns them, then the first board holding a 16384 (0 if none), the last board
     and the boards kept for a pool (zeros where none)."""
     kept, decisions = np.zeros(64, np.uint64), 0
@@ -49,7 +53,10 @@ def game(w0, lay0, w1, lay1, w2, lay2, goal, depth, chain, after, mode, beta, ev
                 if missing > 0 and bb.get_cell(board, i) > missing:
                     root -= np.uint64(1) << np.uint64(4 * i)
         if bb.max_exponent(root) >= 14 and bb.largest_gap(root) < chain and not (after and bb.max_exponent(board) >= 15):
-            if handover == 0:
+            if until > 0:
+                if bb.max_exponent(board) == 14 and bb.largest_gap(board) < until:
+                    return score, 1 << bb.max_exponent(board), board, board, kept
+            elif handover == 0:
                 handover = board
                 if stop:
                     return score, 1 << bb.max_exponent(board), handover, board, kept
@@ -77,6 +84,8 @@ def game(w0, lay0, w1, lay1, w2, lay2, goal, depth, chain, after, mode, beta, ev
         board = bb.spawn_tile_seeded(board, rng)
         if has_two_top_tiles(board):
             return score, 1 << (bb.MAX_EXPONENT + 1), handover, board, kept
+        if to32 and bb.max_exponent(board) >= 15:
+            return score, 1 << bb.max_exponent(board), handover, board, kept
 
 
 name, depth, games = sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
@@ -84,7 +93,8 @@ chain, start = int(os.environ.get("CHAIN", 15)), int(os.environ.get("START", 0))
 after, every = os.environ.get("AFTER") == "early", int(os.environ.get("POOL", 0))
 mode, beta = (1, float(os.environ["ADV"])) if "ADV" in os.environ else (2, float(os.environ["MIX"])) if "MIX" in os.environ else (0, 0.0)
 deep, deep_chain = (int(v) for v in os.environ["DEEP"].split(",")) if "DEEP" in os.environ else (depth, 0)
-name += (f"-deep{deep}from{deep_chain}" if deep_chain else "") + (f"-chain{chain}" if chain != 15 else "") + ("-afterearly" if after else "") + ("", f"-adv{beta:g}", f"-mix{beta:g}")[mode]
+until, to32 = int(os.environ.get("UNTIL", 0)), "TO32" in os.environ
+name += (f"-deep{deep}from{deep_chain}" if deep_chain else "") + ("-to32" if to32 else "") + (f"-chain{chain}" if chain != 15 else "") + ("-afterearly" if after else "") + ("", f"-adv{beta:g}", f"-mix{beta:g}")[mode]
 if "FINISHER" in os.environ:  # a finisher patch on LATE (scripts/finisher.py): LATE with its own weights in the window before a 32768
     from deep_2048.agents.ntuple.finisher import FinisherNetwork
     l = FinisherNetwork.load(os.environ["FINISHER"])  # in LATE's place and before EARLY: it holds LATE's weights twice
@@ -94,7 +104,7 @@ e = NTupleNetwork.load(sys.argv[1])[0]
 p, goal = (NTupleNetwork.load(os.environ["PROB"])[0], float(os.environ.get("GOAL", 1e7))) if "PROB" in os.environ else (l, 0.0)
 name += "-prob" if goal else ""
 EVERY = float(os.environ.get("EVERY", 120))  # seconds between progress lines
-stop, prefix = "PREFIX" in os.environ, pickle.load(open(os.environ["FROM"], "rb"))["games"] if "FROM" in os.environ else None
+stop, prefix = "PREFIX" in os.environ or until > 0, pickle.load(open(os.environ["FROM"], "rb"))["games"] if "FROM" in os.environ else None
 
 
 def play(seed):
@@ -105,7 +115,7 @@ def play(seed):
         if board == 0:  # over before the handover
             return score, tile, 0, last, np.zeros(64, np.uint64), state
         rng.bit_generator.state = state
-    return *game(e.weights, e.layout, l.weights, l.layout, p.weights, p.layout, goal, depth, chain, after, mode, beta, every, deep, deep_chain, np.uint64(board), score, stop, rng), rng.bit_generator.state
+    return *game(e.weights, e.layout, l.weights, l.layout, p.weights, p.layout, goal, depth, chain, after, mode, beta, every, deep, deep_chain, until, to32, np.uint64(board), score, stop, rng), rng.bit_generator.state
 
 
 played, began, told = [], time.perf_counter(), time.perf_counter()
@@ -117,9 +127,10 @@ with ThreadPoolExecutor(os.cpu_count()) as pool:
             print(f"  {len(played):,} of {games:,} games in {told - began:,.0f} s: avg {x[:, 0].mean():,.0f} ± {x[:, 0].std(ddof=1) / len(x) ** .5:,.0f}, >=16384 {(x[:, 1] >= 16384).mean():.1%}, >=32768 {(x[:, 1] >= 32768).mean():.1%}", flush=True)
 if stop:
     saved = {"early": sys.argv[1], "sha256": hashlib.file_digest(open(sys.argv[1], "rb"), "sha256").hexdigest(), "depth": depth, "chain": chain,
+             "late": sys.argv[2], "late_sha256": hashlib.file_digest(open(sys.argv[2], "rb"), "sha256").hexdigest(), "until": until, "from": os.environ.get("FROM"),
              "games": {seed: (g[0], g[1], g[2], g[3], g[5]) for seed, g in zip(range(start, start + games), played)}}
-    pickle.dump(saved, open(f"experiments/paired-games/games/prefix-{name}-d{depth}-{games}-from{start}.pkl", "wb"))
-    print(f"{name} depth {depth}: {games:,} prefixes, {sum(g[2] != 0 for g in played) / games:.1%} reach the handover")
+    pickle.dump(saved, open(f"experiments/paired-games/games/{'arrivals' if until else 'prefix'}-{name}-d{depth}-{games}-from{start}.pkl", "wb"))
+    print(f"{name} depth {depth}: {games:,} {'arrivals' if until else 'prefixes'}, {sum(g[2] != 0 for g in played) / games:.1%} reach {'the stopping board' if until else 'the handover'}")
     sys.exit()
 x = np.array([g[:2] for g in played], float)
 if every:

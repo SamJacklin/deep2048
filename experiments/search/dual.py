@@ -4,8 +4,11 @@ search. EARLY plays until the first 16384, with the halving at the root after a 
 repository root:
     uv run python experiments/search/dual.py EARLY.npz A.npz B.npz NAME DEPTH GAMES
 BETA in the environment (default 0.5); 0 is two_nets.py with A and 1 with B, game for game. START is the first seed
-(default 0). FROM=a prefix file of two_nets.py carries its games on from their handovers. A progress line is printed
-every EVERY seconds (default 120)."""
+(default 0). FROM=a prefix or arrivals file of two_nets.py carries its games on from their saved boards. TO32=1 ends each
+game at its first 32768. BOUNDARY=1 values an afterstate at the horizon that holds a 32768, while the board being
+searched from holds none, as the player will read it once the 32768 is real: halved above its largest missing tile,
+in the 16384 stage (the 11 December roadmap's A3; the default is the stage of the board the move was made from, as
+trained). A progress line is printed every EVERY seconds (default 120)."""
 import os, pickle, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -17,20 +20,33 @@ from deep_2048.agents.ntuple.search import _HASH_MULTIPLIER, _SPAWN_EXPONENTS, _
 from deep_2048.game import bitboard as bb
 
 
+@njit(inline="always")
+def _halved_above_gap(board):
+    missing, halved = bb.largest_gap(board), board
+    for i in range(16):
+        if missing > 0 and bb.get_cell(board, i) > missing:
+            halved -= np.uint64(1) << np.uint64(4 * i)
+    return halved
+
+
 @njit
-def _state(wa, la, wb, lb, beta, board, depth, table):
+def _state(wa, la, wb, lb, beta, boundary, board, depth, table):
     best = -np.inf
     for action in range(bb.NUM_ACTIONS):
         afterstate, reward = bb.move(board, action)
         if afterstate != board:
-            best = max(best, reward + _afterstate(wa, la, wb, lb, beta, afterstate, board, depth - 1, table))
+            best = max(best, reward + _afterstate(wa, la, wb, lb, beta, boundary, afterstate, board, depth - 1, table))
     return best if best > -np.inf else 0.0
 
 
 @njit(inline="always")
-def _afterstate(wa, la, wb, lb, beta, afterstate, state, depth, table):
+def _afterstate(wa, la, wb, lb, beta, boundary, afterstate, state, depth, table):
     """search._afterstate_value with the two networks' weighted mean at the horizon."""
     if depth == 0:
+        if boundary and bb.max_exponent(afterstate) >= 15:
+            afterstate = state = _halved_above_gap(afterstate)
+        if beta == 0.0:
+            return evaluate(wa, la, afterstate, state)
         return (1 - beta) * evaluate(wa, la, afterstate, state) + beta * evaluate(wb, lb, afterstate, state)
     slot = (afterstate * _HASH_MULTIPLIER + np.uint64(depth)) >> np.uint64(64 - _TABLE_BITS)
     search = table.current[0]
@@ -43,24 +59,24 @@ def _afterstate(wa, la, wb, lb, beta, afterstate, state, depth, table):
             continue
         for exponent, spawn_probability in zip(_SPAWN_EXPONENTS, _SPAWN_PROBABILITIES):
             spawned = afterstate | (exponent << np.uint64(4 * i))
-            expected += cell_probability * spawn_probability * _state(wa, la, wb, lb, beta, spawned, depth, table)
+            expected += cell_probability * spawn_probability * _state(wa, la, wb, lb, beta, boundary, spawned, depth, table)
     table.boards[slot], table.depths[slot], table.values[slot], table.searches[slot] = afterstate, depth, expected, search
     return expected
 
 
 @njit
-def _dual(wa, la, wb, lb, beta, board, depth, table):
+def _dual(wa, la, wb, lb, beta, boundary, board, depth, table):
     table.current[0] += 1
     values = np.full(bb.NUM_ACTIONS, np.nan)
     for action in range(bb.NUM_ACTIONS):
         afterstate, reward = bb.move(board, action)
         if afterstate != board:
-            values[action] = reward + _afterstate(wa, la, wb, lb, beta, afterstate, board, depth - 1, table)
+            values[action] = reward + _afterstate(wa, la, wb, lb, beta, boundary, afterstate, board, depth - 1, table)
     return values
 
 
 @njit(nogil=True)
-def game(w0, lay0, wa, la, wb, lb, beta, depth, board0, score0, rng):
+def game(w0, lay0, wa, la, wb, lb, beta, depth, to32, boundary, board0, score0, rng):
     """(score, max tile), then the first board holding a 16384 (0 if none) and the last board."""
     board, score = np.uint64(board0), score0
     if board == 0:
@@ -77,7 +93,7 @@ def game(w0, lay0, wa, la, wb, lb, beta, depth, board0, score0, rng):
         if bb.max_exponent(root) >= 14:
             if handover == 0:
                 handover = board
-            values = _dual(wa, la, wb, lb, beta, root, depth, late)
+            values = _dual(wa, la, wb, lb, beta, boundary and bb.max_exponent(board) == 14, root, depth, late)
         else:
             values = _search(w0, lay0, root, depth, 0.0, early)
         best = -1
@@ -91,6 +107,8 @@ def game(w0, lay0, wa, la, wb, lb, beta, depth, board0, score0, rng):
         board = bb.spawn_tile_seeded(board, rng)
         if has_two_top_tiles(board):
             return score, 1 << (bb.MAX_EXPONENT + 1), handover, board
+        if to32 and bb.max_exponent(board) >= 15:
+            return score, 1 << bb.max_exponent(board), handover, board
 
 
 name, depth, games = sys.argv[4], int(sys.argv[5]), int(sys.argv[6])
@@ -98,7 +116,8 @@ beta, start = float(os.environ.get("BETA", 0.5)), int(os.environ.get("START", 0)
 EVERY = float(os.environ.get("EVERY", 120))
 e, a, b = (NTupleNetwork.load(path)[0] for path in sys.argv[1:4])
 prefix = pickle.load(open(os.environ["FROM"], "rb"))["games"] if "FROM" in os.environ else None
-name += f"-beta{beta:g}"
+to32, boundary = "TO32" in os.environ, "BOUNDARY" in os.environ
+name += f"-beta{beta:g}" + ("-boundary" if boundary else "") + ("-to32" if to32 else "")
 
 
 def play(seed):
@@ -108,7 +127,7 @@ def play(seed):
         if board == 0:  # over before the handover
             return score, tile, 0, last
         rng.bit_generator.state = state
-    return game(e.weights, e.layout, a.weights, a.layout, b.weights, b.layout, beta, depth, np.uint64(board), score, rng)
+    return game(e.weights, e.layout, a.weights, a.layout, b.weights, b.layout, beta, depth, to32, boundary, np.uint64(board), score, rng)
 
 
 played, began, told = [], time.perf_counter(), time.perf_counter()
