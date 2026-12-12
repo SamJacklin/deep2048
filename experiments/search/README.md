@@ -1265,6 +1265,17 @@ At greedy the same player, from the start of the game (`experiments/boundary/gre
 
 - Over plain `split512` on seeds 0 to 9,999 (466,036) it is +10,541 ± 788: at greedy the reading only changes the move that makes the 32768, and `split512` was refusing that move.
 
+Earlier `split512` checkpoints and the mean of three, each as the second network with the boundary reading, paired with the finished one (6.6M) on the benchmark's arrivals at depth 3 and at greedy on seeds 0 to 9,999:
+
+| `split512` | Makes the 32768 from the arrivals | Minus 6.6M | Greedy | Minus 6.6M |
+|---|---|---|---|---|
+| 6.6M | 64.5% ± 0.8% | | 476,577 ± 1,958 | |
+| 6.1M | 64.8% ± 0.8% | +0.3 ± 1.1 points | 476,032 ± 1,962 | −544 ± 2,298 |
+| 5.6M | 66.1% ± 0.8% | +1.6 ± 1.1 points | 476,440 ± 1,968 | −137 ± 2,291 |
+| Mean of 5.6M, 6.1M and 6.6M | 64.8% ± 0.8% | +0.3 ± 1.1 points | 476,306 ± 1,961 | −270 ± 2,293 |
+
+- No improvement detected from an earlier checkpoint or from their mean; the last million games of the run did not move either measure.
+
 ## Next
 
 - Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
