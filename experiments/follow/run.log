@@ -1,0 +1,143 @@
+== 11 Dec 22:52 split64 6.4M carried on along its own depth 3 play in the last quarter, fresh sums, 0.00125 a weight
+follow-d3-fresh: checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split64/latest.npz (6,400,000 games), 7,877 boards of experiments/paired-games/games/arrivals-pool-greedy-d1-10000-from3000000.pkl, depth 3, 30,000 games at 0.00125 a weight from fresh sums, 8 threads
+  games     500  make the 32768  49.4% (so far  49.4%)  rewards   66,329  moves  1,728  error   -51.3  |error| 3012.2  |  2.7 games/s
+  games   1,000  make the 32768  47.6% (so far  48.5%)  rewards   64,835  moves  1,711  error   -55.8  |error| 3134.9  |  2.8 games/s
+  games   1,500  make the 32768  46.8% (so far  47.9%)  rewards   64,224  moves  1,711  error   -56.8  |error| 3149.2  |  2.8 games/s
+== 23:01 stopped at 1,500 games: 47.9% of them make the 32768 against 60.6% with no learning
+== 11 Dec 23:01 the same with the checkpoint own sums kept, 0.005 a weight (a step of 0.007 of the error a board; fresh sums at 0.00125 stepped 0.093)
+follow-d3-kept: checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split64/latest.npz (6,400,000 games), 7,877 boards of experiments/paired-games/games/arrivals-pool-greedy-d1-10000-from3000000.pkl, depth 3, 20,000 games at 0.005 a weight, 8 threads
+  games     500  make the 32768  55.6% (so far  55.6%)  rewards   73,049  moves  1,838  error   -38.2  |error| 2268.6  |  3.0 games/s
+  games   1,000  make the 32768  60.8% (so far  58.2%)  rewards   76,229  moves  1,834  error   -30.4  |error| 2246.0  |  3.3 games/s
+  games   1,500  make the 32768  61.0% (so far  59.1%)  rewards   77,885  moves  1,899  error   -29.7  |error| 2320.3  |  3.3 games/s
+  games   2,000  make the 32768  59.4% (so far  59.2%)  rewards   75,027  moves  1,828  error   -32.8  |error| 2208.9  |  3.4 games/s
+  games   2,500  make the 32768  56.2% (so far  58.6%)  rewards   72,654  moves  1,814  error   -37.4  |error| 2216.3  |  3.5 games/s
+  games   3,000  make the 32768  59.4% (so far  58.7%)  rewards   76,683  moves  1,882  error   -31.4  |error| 2254.9  |  3.5 games/s
+  games   3,500  make the 32768  61.4% (so far  59.1%)  rewards   75,828  moves  1,813  error   -30.9  |error| 2209.5  |  3.5 games/s
+  games   4,000  make the 32768  58.2% (so far  59.0%)  rewards   74,304  moves  1,826  error   -34.4  |error| 2185.2  |  3.5 games/s
+  games   4,500  make the 32768  57.6% (so far  58.8%)  rewards   73,620  moves  1,803  error   -35.9  |error| 2171.6  |  3.6 games/s
+  games   5,000  make the 32768  58.8% (so far  58.8%)  rewards   74,147  moves  1,800  error   -33.9  |error| 2220.3  |  3.6 games/s
+  games   5,500  make the 32768  58.6% (so far  58.8%)  rewards   74,186  moves  1,816  error   -35.1  |error| 2096.2  |  3.5 games/s
+  games   6,000  make the 32768  63.8% (so far  59.2%)  rewards   77,119  moves  1,804  error   -28.1  |error| 2174.5  |  3.5 games/s
+  games   6,500  make the 32768  55.0% (so far  58.9%)  rewards   72,068  moves  1,815  error   -40.7  |error| 2175.9  |  3.5 games/s
+  games   7,000  make the 32768  54.0% (so far  58.6%)  rewards   70,235  moves  1,780  error   -44.0  |error| 2133.0  |  3.5 games/s
+  games   7,500  make the 32768  61.0% (so far  58.7%)  rewards   76,243  moves  1,829  error   -30.6  |error| 2244.4  |  3.5 games/s
+  games   8,000  make the 32768  55.6% (so far  58.5%)  rewards   71,423  moves  1,781  error   -39.5  |error| 2184.8  |  3.5 games/s
+  games   8,500  make the 32768  53.0% (so far  58.2%)  rewards   69,624  moves  1,771  error   -44.9  |error| 2175.8  |  3.5 games/s
+  games   9,000  make the 32768  50.6% (so far  57.8%)  rewards   68,444  moves  1,789  error   -48.9  |error| 2187.2  |  3.5 games/s
+  games   9,500  make the 32768  58.6% (so far  57.8%)  rewards   73,910  moves  1,801  error   -34.2  |error| 2176.5  |  3.4 games/s
+  games  10,000  make the 32768  55.6% (so far  57.7%)  rewards   71,770  moves  1,788  error   -39.1  |error| 2163.1  |  3.4 games/s
+  games  10,500  make the 32768  55.4% (so far  57.6%)  rewards   72,085  moves  1,809  error   -39.9  |error| 2174.4  |  3.4 games/s
+  games  11,000  make the 32768  54.8% (so far  57.5%)  rewards   71,529  moves  1,803  error   -41.2  |error| 2171.2  |  3.4 games/s
+  games  11,500  make the 32768  55.4% (so far  57.4%)  rewards   71,943  moves  1,800  error   -40.8  |error| 2226.1  |  3.4 games/s
+  games  12,000  make the 32768  55.0% (so far  57.3%)  rewards   71,870  moves  1,817  error   -39.9  |error| 2178.5  |  3.4 games/s
+== 00:01 stopped at 11,500 games: 59.2% of the first 6,000 make the 32768 and 55.4% of the last 5,500; the network at 10,000 games is kept
+== 00:01 the control: the same learning on greedy play, sums kept, 0.005 a weight
+follow-g-kept: checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split64/latest.npz (6,400,000 games), 7,877 boards of experiments/paired-games/games/arrivals-pool-greedy-d1-10000-from3000000.pkl, depth 1, 10,000 games at 0.005 a weight, 8 threads
+  games     500  make the 32768  51.8% (so far  51.8%)  rewards   66,929  moves  1,690  error   -48.4  |error|  753.7  |  51.4 games/s
+  games   1,000  make the 32768  51.2% (so far  51.5%)  rewards   66,367  moves  1,689  error   -49.5  |error|  754.8  |  93.3 games/s
+  games   1,500  make the 32768  48.0% (so far  50.3%)  rewards   64,333  moves  1,692  error   -55.5  |error|  746.1  |  128.2 games/s
+  games   2,000  make the 32768  47.4% (so far  49.6%)  rewards   64,202  moves  1,698  error   -55.4  |error|  782.6  |  157.9 games/s
+  games   2,500  make the 32768  51.4% (so far  50.0%)  rewards   66,713  moves  1,698  error   -48.5  |error|  781.7  |  183.5 games/s
+  games   3,000  make the 32768  47.6% (so far  49.6%)  rewards   63,821  moves  1,677  error   -56.5  |error|  791.7  |  205.8 games/s
+  games   3,500  make the 32768  48.6% (so far  49.4%)  rewards   65,476  moves  1,714  error   -53.7  |error|  784.2  |  225.3 games/s
+  games   4,000  make the 32768  49.6% (so far  49.5%)  rewards   66,016  moves  1,709  error   -50.9  |error|  786.4  |  242.2 games/s
+  games   4,500  make the 32768  49.4% (so far  49.4%)  rewards   65,760  moves  1,714  error   -51.2  |error|  763.1  |  257.6 games/s
+  games   5,000  make the 32768  48.6% (so far  49.4%)  rewards   63,759  moves  1,646  error   -54.5  |error|  800.5  |  271.2 games/s
+  games   5,500  make the 32768  47.2% (so far  49.2%)  rewards   63,828  moves  1,685  error   -57.4  |error|  788.2  |  208.3 games/s
+  games   6,000  make the 32768  48.8% (so far  49.1%)  rewards   64,830  moves  1,680  error   -54.1  |error|  809.4  |  218.5 games/s
+  games   6,500  make the 32768  50.2% (so far  49.2%)  rewards   66,244  moves  1,707  error   -50.5  |error|  802.4  |  228.1 games/s
+  games   7,000  make the 32768  52.0% (so far  49.4%)  rewards   67,661  moves  1,725  error   -48.1  |error|  813.9  |  237.4 games/s
+  games   7,500  make the 32768  50.8% (so far  49.5%)  rewards   66,586  moves  1,709  error   -49.8  |error|  786.8  |  246.2 games/s
+  games   8,000  make the 32768  50.4% (so far  49.6%)  rewards   66,350  moves  1,704  error   -49.4  |error|  831.7  |  254.5 games/s
+  games   8,500  make the 32768  48.8% (so far  49.5%)  rewards   64,853  moves  1,688  error   -53.5  |error|  816.0  |  262.1 games/s
+  games   9,000  make the 32768  47.2% (so far  49.4%)  rewards   63,579  moves  1,678  error   -57.1  |error|  802.3  |  268.7 games/s
+  games   9,500  make the 32768  47.8% (so far  49.3%)  rewards   64,238  moves  1,685  error   -55.0  |error|  820.2  |  275.9 games/s
+  games  10,000  make the 32768  47.8% (so far  49.2%)  rewards   64,186  moves  1,683  error   -55.0  |error|  812.4  |  282.5 games/s
+follow-g-kept: 10,000 games, 49.2% make the 32768, 46 s
+== 00:01 done
+== 00:30 greedy play at the run's own last rate, 0.00125 a weight, sums kept
+follow-g-kept-0.00125: checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split64/latest.npz (6,400,000 games), 7,877 boards of experiments/paired-games/games/arrivals-pool-greedy-d1-10000-from3000000.pkl, depth 1, 20,000 games at 0.00125 a weight, 8 threads
+  games     500  make the 32768  48.4% (so far  48.4%)  rewards   64,735  moves  1,688  error   -54.7  |error|  732.1  |  29.4 games/s
+  games   1,000  make the 32768  54.4% (so far  51.4%)  rewards   69,163  moves  1,718  error   -43.0  |error|  748.0  |  54.1 games/s
+  games   1,500  make the 32768  49.6% (so far  50.8%)  rewards   66,204  moves  1,711  error   -51.8  |error|  745.6  |  75.1 games/s
+  games   2,000  make the 32768  49.0% (so far  50.4%)  rewards   64,908  moves  1,687  error   -53.1  |error|  749.7  |  93.3 games/s
+  games   2,500  make the 32768  46.4% (so far  49.6%)  rewards   62,962  moves  1,671  error   -58.4  |error|  749.2  |  109.1 games/s
+  games   3,000  make the 32768  46.0% (so far  49.0%)  rewards   63,085  moves  1,687  error   -59.2  |error|  776.5  |  122.4 games/s
+  games   3,500  make the 32768  50.6% (so far  49.2%)  rewards   66,567  moves  1,706  error   -50.1  |error|  747.2  |  134.6 games/s
+  games   4,000  make the 32768  49.2% (so far  49.2%)  rewards   65,434  moves  1,702  error   -52.5  |error|  771.7  |  145.9 games/s
+  games   4,500  make the 32768  50.0% (so far  49.3%)  rewards   65,818  moves  1,701  error   -51.2  |error|  745.3  |  155.6 games/s
+  games   5,000  make the 32768  50.4% (so far  49.4%)  rewards   66,016  moves  1,684  error   -49.6  |error|  771.6  |  164.3 games/s
+  games   5,500  make the 32768  53.4% (so far  49.8%)  rewards   68,448  moves  1,717  error   -45.7  |error|  747.8  |  136.9 games/s
+  games   6,000  make the 32768  51.6% (so far  49.9%)  rewards   66,867  moves  1,696  error   -48.8  |error|  744.4  |  144.0 games/s
+  games   6,500  make the 32768  51.2% (so far  50.0%)  rewards   66,524  moves  1,694  error   -50.0  |error|  763.9  |  150.7 games/s
+  games   7,000  make the 32768  48.0% (so far  49.9%)  rewards   64,519  moves  1,692  error   -56.6  |error|  778.4  |  156.8 games/s
+  games   7,500  make the 32768  51.6% (so far  50.0%)  rewards   67,208  moves  1,706  error   -48.7  |error|  762.1  |  162.6 games/s
+  games   8,000  make the 32768  48.0% (so far  49.9%)  rewards   63,989  moves  1,673  error   -55.0  |error|  763.1  |  168.0 games/s
+  games   8,500  make the 32768  54.0% (so far  50.1%)  rewards   68,600  moves  1,708  error   -43.8  |error|  762.0  |  172.8 games/s
+  games   9,000  make the 32768  46.6% (so far  49.9%)  rewards   63,581  moves  1,693  error   -57.6  |error|  777.7  |  177.5 games/s
+  games   9,500  make the 32768  51.4% (so far  50.0%)  rewards   67,015  moves  1,708  error   -48.7  |error|  785.1  |  182.0 games/s
+  games  10,000  make the 32768  51.6% (so far  50.1%)  rewards   67,059  moves  1,705  error   -47.9  |error|  776.4  |  186.4 games/s
+  games  10,500  make the 32768  49.0% (so far  50.0%)  rewards   64,571  moves  1,667  error   -54.1  |error|  778.3  |  165.2 games/s
+  games  11,000  make the 32768  49.0% (so far  50.0%)  rewards   65,437  moves  1,703  error   -52.7  |error|  773.7  |  169.2 games/s
+  games  11,500  make the 32768  47.6% (so far  49.9%)  rewards   64,052  moves  1,684  error   -56.5  |error|  765.4  |  172.9 games/s
+  games  12,000  make the 32768  49.8% (so far  49.9%)  rewards   65,356  moves  1,679  error   -51.9  |error|  773.8  |  176.8 games/s
+  games  12,500  make the 32768  54.4% (so far  50.0%)  rewards   68,519  moves  1,692  error   -43.5  |error|  765.5  |  180.3 games/s
+  games  13,000  make the 32768  49.6% (so far  50.0%)  rewards   65,373  moves  1,688  error   -51.7  |error|  767.5  |  183.4 games/s
+  games  13,500  make the 32768  46.8% (so far  49.9%)  rewards   64,144  moves  1,709  error   -57.5  |error|  760.6  |  186.4 games/s
+  games  14,000  make the 32768  47.4% (so far  49.8%)  rewards   64,937  moves  1,728  error   -53.8  |error|  780.6  |  189.5 games/s
+  games  14,500  make the 32768  42.6% (so far  49.6%)  rewards   60,914  moves  1,687  error   -65.3  |error|  772.0  |  192.3 games/s
+  games  15,000  make the 32768  51.2% (so far  49.6%)  rewards   66,722  moves  1,701  error   -49.6  |error|  753.2  |  194.9 games/s
+  games  15,500  make the 32768  48.0% (so far  49.6%)  rewards   63,575  moves  1,653  error   -56.6  |error|  777.9  |  187.4 games/s
+  games  16,000  make the 32768  50.6% (so far  49.6%)  rewards   66,073  moves  1,689  error   -50.5  |error|  785.2  |  190.0 games/s
+  games  16,500  make the 32768  50.6% (so far  49.6%)  rewards   65,782  moves  1,678  error   -50.7  |error|  777.4  |  192.5 games/s
+  games  17,000  make the 32768  52.2% (so far  49.7%)  rewards   67,025  moves  1,692  error   -48.0  |error|  779.0  |  194.9 games/s
+  games  17,500  make the 32768  45.4% (so far  49.6%)  rewards   61,924  moves  1,653  error   -61.0  |error|  761.0  |  197.3 games/s
+  games  18,000  make the 32768  50.2% (so far  49.6%)  rewards   66,177  moves  1,701  error   -50.9  |error|  785.2  |  199.4 games/s
+  games  18,500  make the 32768  50.6% (so far  49.6%)  rewards   66,214  moves  1,695  error   -50.1  |error|  780.9  |  201.7 games/s
+  games  19,000  make the 32768  50.0% (so far  49.6%)  rewards   66,006  moves  1,708  error   -51.1  |error|  775.8  |  203.8 games/s
+  games  19,500  make the 32768  50.0% (so far  49.7%)  rewards   66,211  moves  1,716  error   -50.9  |error|  770.6  |  205.6 games/s
+  games  20,000  make the 32768  48.8% (so far  49.6%)  rewards   65,133  moves  1,695  error   -52.8  |error|  796.2  |  207.7 games/s
+follow-g-kept-0.00125: 20,000 games, 49.6% make the 32768, 103 s
+== 00:32 greedy play with no learning, the same 20,000 games
+follow-g-none: checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split64/latest.npz (6,400,000 games), 7,877 boards of experiments/paired-games/games/arrivals-pool-greedy-d1-10000-from3000000.pkl, depth 1, 20,000 games at 0.0 a weight, 8 threads
+  games     500  make the 32768  52.6% (so far  52.6%)  rewards   67,299  moves  1,687  error   -47.6  |error|  727.9  |  29.2 games/s
+  games   1,000  make the 32768  53.8% (so far  53.2%)  rewards   68,685  moves  1,711  error   -44.3  |error|  742.0  |  55.0 games/s
+  games   1,500  make the 32768  50.4% (so far  52.3%)  rewards   65,521  moves  1,672  error   -52.1  |error|  747.7  |  78.4 games/s
+  games   2,000  make the 32768  52.4% (so far  52.3%)  rewards   67,728  moves  1,712  error   -46.4  |error|  757.6  |  99.3 games/s
+  games   2,500  make the 32768  52.8% (so far  52.4%)  rewards   67,577  moves  1,693  error   -46.6  |error|  752.3  |  118.2 games/s
+  games   3,000  make the 32768  51.8% (so far  52.3%)  rewards   67,181  moves  1,702  error   -48.5  |error|  751.2  |  134.9 games/s
+  games   3,500  make the 32768  49.0% (so far  51.8%)  rewards   65,168  moves  1,700  error   -53.6  |error|  755.2  |  150.3 games/s
+  games   4,000  make the 32768  48.6% (so far  51.4%)  rewards   64,527  moves  1,684  error   -54.3  |error|  749.4  |  164.4 games/s
+  games   4,500  make the 32768  50.6% (so far  51.3%)  rewards   66,657  moves  1,715  error   -49.7  |error|  745.9  |  177.2 games/s
+  games   5,000  make the 32768  47.6% (so far  51.0%)  rewards   64,254  moves  1,692  error   -54.5  |error|  744.0  |  189.3 games/s
+  games   5,500  make the 32768  52.4% (so far  51.1%)  rewards   67,586  moves  1,703  error   -48.1  |error|  739.4  |  200.2 games/s
+  games   6,000  make the 32768  49.6% (so far  51.0%)  rewards   65,576  moves  1,700  error   -52.8  |error|  758.8  |  210.7 games/s
+  games   6,500  make the 32768  52.0% (so far  51.0%)  rewards   66,865  moves  1,686  error   -49.1  |error|  734.1  |  220.3 games/s
+  games   7,000  make the 32768  50.6% (so far  51.0%)  rewards   66,388  moves  1,708  error   -51.1  |error|  723.8  |  229.3 games/s
+  games   7,500  make the 32768  50.0% (so far  50.9%)  rewards   65,512  moves  1,687  error   -52.5  |error|  739.2  |  237.5 games/s
+  games   8,000  make the 32768  53.4% (so far  51.1%)  rewards   68,174  moves  1,706  error   -44.6  |error|  744.5  |  245.3 games/s
+  games   8,500  make the 32768  49.8% (so far  51.0%)  rewards   65,818  moves  1,698  error   -51.8  |error|  731.7  |  251.9 games/s
+  games   9,000  make the 32768  49.0% (so far  50.9%)  rewards   65,067  moves  1,693  error   -53.7  |error|  745.6  |  258.4 games/s
+  games   9,500  make the 32768  52.6% (so far  51.0%)  rewards   67,974  moves  1,719  error   -46.0  |error|  740.9  |  264.6 games/s
+  games  10,000  make the 32768  46.2% (so far  50.8%)  rewards   62,552  moves  1,658  error   -60.2  |error|  753.2  |  271.0 games/s
+  games  10,500  make the 32768  50.0% (so far  50.7%)  rewards   66,194  moves  1,711  error   -51.2  |error|  767.7  |  276.6 games/s
+  games  11,000  make the 32768  48.4% (so far  50.6%)  rewards   64,260  moves  1,673  error   -55.8  |error|  728.1  |  281.9 games/s
+  games  11,500  make the 32768  50.4% (so far  50.6%)  rewards   66,041  moves  1,697  error   -51.3  |error|  744.5  |  287.0 games/s
+  games  12,000  make the 32768  49.6% (so far  50.6%)  rewards   65,702  moves  1,701  error   -51.9  |error|  750.6  |  292.1 games/s
+  games  12,500  make the 32768  50.0% (so far  50.5%)  rewards   65,954  moves  1,698  error   -50.9  |error|  746.6  |  297.0 games/s
+  games  13,000  make the 32768  50.2% (so far  50.5%)  rewards   65,714  moves  1,691  error   -50.2  |error|  744.0  |  301.5 games/s
+  games  13,500  make the 32768  54.0% (so far  50.7%)  rewards   69,337  moves  1,734  error   -44.1  |error|  741.6  |  305.8 games/s
+  games  14,000  make the 32768  48.2% (so far  50.6%)  rewards   64,139  moves  1,671  error   -55.5  |error|  744.3  |  309.9 games/s
+  games  14,500  make the 32768  50.2% (so far  50.6%)  rewards   66,149  moves  1,707  error   -51.8  |error|  735.4  |  313.7 games/s
+  games  15,000  make the 32768  50.6% (so far  50.6%)  rewards   66,476  moves  1,714  error   -51.0  |error|  724.0  |  317.4 games/s
+  games  15,500  make the 32768  48.8% (so far  50.5%)  rewards   64,684  moves  1,685  error   -54.2  |error|  732.1  |  320.7 games/s
+  games  16,000  make the 32768  45.8% (so far  50.4%)  rewards   62,668  moves  1,672  error   -59.6  |error|  740.4  |  324.2 games/s
+  games  16,500  make the 32768  49.2% (so far  50.3%)  rewards   65,771  moves  1,714  error   -52.6  |error|  763.9  |  327.4 games/s
+  games  17,000  make the 32768  48.6% (so far  50.3%)  rewards   64,974  moves  1,700  error   -53.7  |error|  713.8  |  330.3 games/s
+  games  17,500  make the 32768  48.8% (so far  50.2%)  rewards   65,052  moves  1,701  error   -53.5  |error|  725.5  |  333.1 games/s
+  games  18,000  make the 32768  46.0% (so far  50.1%)  rewards   62,782  moves  1,677  error   -59.9  |error|  740.3  |  336.1 games/s
+  games  18,500  make the 32768  50.8% (so far  50.1%)  rewards   66,429  moves  1,696  error   -50.0  |error|  756.4  |  338.6 games/s
+  games  19,000  make the 32768  48.0% (so far  50.1%)  rewards   64,681  moves  1,702  error   -55.0  |error|  762.5  |  341.3 games/s
+  games  19,500  make the 32768  51.8% (so far  50.1%)  rewards   67,441  moves  1,715  error   -47.9  |error|  736.2  |  343.4 games/s
+  games  20,000  make the 32768  50.8% (so far  50.1%)  rewards   66,993  moves  1,718  error   -48.6  |error|  752.2  |  345.9 games/s
+follow-g-none: 20,000 games, 50.1% make the 32768, 60 s

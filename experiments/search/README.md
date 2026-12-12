@@ -1130,6 +1130,41 @@ By tile sum, the lap from the 16384 to the 32768 in quarters, the best player lo
 - After the 32768 the 360 games that both players convert score 12,901 ± 6,011 more with it, with a second 16384 in 62.1% of converted games against 57.9%. That is where most of the +10,124 is, and it is 1.4 standard errors in all.
 - So the last quarter is not short of look-ahead before the 32768. What is left there is the values. The 1,000 games took 74 minutes against about 28 for the best player's part after the handover, with other jobs sharing the machine for some of it.
 
+### Learning along the depth 3 player's own games in the last quarter: worse at depth 3 (`follow.py`, 12 December)
+
+The 11 December roadmap's B2: the second network learned its values on greedy play and the search reads them on the boards depth 3 play reaches, so it might serve the search better after learning there. `follow.py` carries `split64` at 6.4M games on from last-quarter boards alone: every game starts from one of 7,877 boards holding the 16384, 8192 and 4096 (the two-network greedy player's, seeds from 3,000,000, `two_nets.py`'s `UNTIL=12`) on a tile stream of its own, each move is chosen by a full-width depth 3 search with the network as it then is, and the afterstates learn by TD(0) with temporal coherence towards the next chosen move's reward and value (0 at a death). The game ends at its first 32768, whose afterstate is a target and is not itself learned. Depth 1 in place of 3 is the control, the same learning on greedy play (`experiments/follow/run.log`).
+
+With no learning, depth 3 carries 60.6% of the boards to a 32768 (500 games) and greedy 50.1% (20,000). The error of an update averages −32 on depth 3 play and −48 on greedy play; its size averages 2,265 and 745, so the network's values agree with each other from one move to the next three times worse along the search's games than along its own.
+
+The checkpoint's coherence sums hold 6.4M games of errors: on these boards a read weight's coherence averages 0.020 (median 0.004), so at the run's last rate (0.00125 a weight) a board's value moves by 0.0018 of its error, and by 0.093 with the sums started afresh.
+
+| Arm | Games | In training, make the 32768 | The network at depth 3 from the benchmark's arrivals | Minus `split64` |
+|---|---|---|---|---|
+| No learning | | 60.6% at depth 3, 50.1% greedy | 60.7% ± 0.8% | |
+| Depth 3 play, fresh sums, 0.00125 | 1,500, stopped | 47.9% | | |
+| Depth 3 play, sums kept, 0.005 | 10,000 | 59.2% over the first 6,000, 55.4% over 6,500 to 11,500 | 58.9% ± 0.8% | −1.8 ± 1.1 points, rewards −2,645 ± 861 |
+| Greedy play, sums kept, 0.005 | 10,000 | 49.2% (no learning, the same games: 50.8%) | 60.9% ± 0.8% | +0.3 ± 1.2 points, rewards +792 ± 857 |
+| Greedy play, sums kept, 0.00125 | 20,000 | 49.6% (no learning: 50.1%) | | |
+
+- Fresh sums lose 12 points of conversion inside 1,500 games: every weight steps at the full rate again, as at the long runs' resets.
+- With the sums kept, 10,000 games of the search's own play leave the network 1.8 ± 1.1 points and 2,645 ± 861 in rewards worse at depth 3 from the benchmark's arrivals (below), paired on the same boards and tile streams. The same learning on greedy play leaves it level.
+- So values learned on the search's boards do not serve the search better; in this form they serve it worse. As with the search weights and the late correction before it, the values moved towards what the games paid and the play did not follow. Closed in this form. Not tried: a correction with weights of its own on a frozen network (the reviewer's form), which the search weights were.
+- The networks at 10,000 games are `checkpoints/ntuple/follow-d3-kept/games_10000.npz` and `follow-g-kept/games_10000.npz`.
+
+### The mean of a run's last checkpoints: +2,524 ± 1,582 at greedy over two seed sets, level at depth 3 (`average.py`, 12 December)
+
+The mean of `split64` and `split512` and the mean of the scratch and repaired networks were of networks trained apart. Checkpoints of one run share every game up to the earliest, so their mean is that run with the last steps' noise averaged out, as stochastic weight averaging does, at no more training games than the latest. The checkpoints' values differ by 360 to 380 a board (values near 171,000), about half of what tells a board's moves apart at depth 3. `average.py` writes the mean and checks its value is the mean of theirs (within 0.01). As the two-network player's second network:
+
+| Second network | Greedy, seeds 0 to 9,999 | Minus the best player | Held-out, 100,000 to 109,999 | Minus the best player |
+|---|---|---|---|---|
+| `split64` at 6.4M (the best player) | 465,361 ± 1,916 | | 461,538 ± 1,911 | |
+| Mean of `split64` at 5.4M and 6.4M | 469,276 ± 1,929 | +3,914 ± 2,262 | 462,671 ± 1,916 | +1,133 ± 2,213 |
+| Mean of `split64` at 4.4M, 5.4M and 6.4M | 465,004 ± 1,919 | −358 ± 2,245 | | |
+| Mean of `split512` at 5.6M, 6.1M and 6.6M | 465,532 ± 1,881 | +171 ± 2,203 | | |
+
+- The two-checkpoint mean is +2,524 ± 1,582 over the two seed sets together, 1.6 standard errors and under the bar. At depth 3 from the benchmark's arrivals it makes the 32768 from 61.1% against 60.7% (+0.4 ± 1.1 points).
+- The run kept one checkpoint a phase, so these are means of two or three networks 0.5M to 1M games apart, the 4.4M one from before the last rate cut. A mean over many checkpoints of the last phase is not tested: it needs a run that keeps them.
+
 ## Next
 
 - Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
@@ -1172,6 +1207,9 @@ Scripts, run from the repository root:
 | `targeted.py` | Trains an arm from the finished split64 network with a fifth of its games started from a pool, and reports the arms |
 | `blend.py` | One network whose weights are a weighted mean of the scratch and repaired split64 networks', checked against the mean of their values |
 | `dual.py` | The two-network player with two networks after the 16384, every leaf valued at a weighted mean of the two, each by its own rule |
+| `follow.py` | Carries a network on along its own searched (or greedy) play from last-quarter boards, TD(0) with temporal coherence |
+| `average.py` | One network whose weights are the mean of several checkpoints of one run |
+| `quarter.py` | The last-quarter benchmark's table: players carried on from the same arrivals to their first 32768, paired with the first |
 | `../interference/measure.py` | A frozen network's TD errors summed by weight, apart for boards below and from 16384 and for two halves of the games |
 | `../interference/decisions.py` | Greedy play's first and second choices in the 16384 stage, both played out, by how far the conflicted weights favour the first |
 | `../interference/specialise.py` | A late-only correction on chosen weights of a frozen network, with control arms (not run) |
