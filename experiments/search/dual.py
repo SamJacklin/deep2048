@@ -8,7 +8,8 @@ BETA in the environment (default 0.5); 0 is two_nets.py with A and 1 with B, gam
 game at its first 32768. BOUNDARY=1 values an afterstate at the horizon that holds a 32768, while the board being
 searched from holds none, as the player will read it once the 32768 is real: halved above its largest missing tile,
 in the 16384 stage (the 11 December roadmap's A3; the default is the stage of the board the move was made from, as
-trained). OWN=1 does that and carries it past the 32768: the search runs on the real board, with no halving at the
+trained); SHARE=s with it values that afterstate at s of the halved reading and 1 - s of the trained one (BETA must
+be 0). OWN=1 does that and carries it past the 32768: the search runs on the real board, with no halving at the
 root, and every afterstate at the horizon that holds a 32768 is halved above its own largest missing tile. The halving
 at the root reads the whole tree by the root's missing tile, so a tile that fills it inside the tree stands beside its
 halved neighbour as an equal the search may merge; read by its own missing tile, each board at the horizon is read as
@@ -36,21 +37,24 @@ def _halved_above_gap(board):
 
 
 @njit
-def _state(wa, la, wb, lb, beta, boundary, board, depth, table):
+def _state(wa, la, wb, lb, beta, boundary, share, board, depth, table):
     best = -np.inf
     for action in range(bb.NUM_ACTIONS):
         afterstate, reward = bb.move(board, action)
         if afterstate != board:
-            best = max(best, reward + _afterstate(wa, la, wb, lb, beta, boundary, afterstate, board, depth - 1, table))
+            best = max(best, reward + _afterstate(wa, la, wb, lb, beta, boundary, share, afterstate, board, depth - 1, table))
     return best if best > -np.inf else 0.0
 
 
 @njit(inline="always")
-def _afterstate(wa, la, wb, lb, beta, boundary, afterstate, state, depth, table):
+def _afterstate(wa, la, wb, lb, beta, boundary, share, afterstate, state, depth, table):
     """search._afterstate_value with the two networks' weighted mean at the horizon."""
     if depth == 0:
         if boundary & 1 and bb.max_exponent(afterstate) >= 15:
-            afterstate = state = _halved_above_gap(afterstate)
+            halved = _halved_above_gap(afterstate)
+            if share < 1.0:
+                return (1 - share) * evaluate(wa, la, afterstate, state) + share * evaluate(wa, la, halved, halved)
+            afterstate = state = halved
         if boundary & 2 and bb.max_exponent(afterstate) >= 14:  # EARLY is searching: wa is EARLY's and wb the network after it
             return evaluate(wb, lb, afterstate, afterstate)
         if beta == 0.0:
@@ -67,24 +71,24 @@ def _afterstate(wa, la, wb, lb, beta, boundary, afterstate, state, depth, table)
             continue
         for exponent, spawn_probability in zip(_SPAWN_EXPONENTS, _SPAWN_PROBABILITIES):
             spawned = afterstate | (exponent << np.uint64(4 * i))
-            expected += cell_probability * spawn_probability * _state(wa, la, wb, lb, beta, boundary, spawned, depth, table)
+            expected += cell_probability * spawn_probability * _state(wa, la, wb, lb, beta, boundary, share, spawned, depth, table)
     table.boards[slot], table.depths[slot], table.values[slot], table.searches[slot] = afterstate, depth, expected, search
     return expected
 
 
 @njit
-def _dual(wa, la, wb, lb, beta, boundary, board, depth, table):
+def _dual(wa, la, wb, lb, beta, boundary, share, board, depth, table):
     table.current[0] += 1
     values = np.full(bb.NUM_ACTIONS, np.nan)
     for action in range(bb.NUM_ACTIONS):
         afterstate, reward = bb.move(board, action)
         if afterstate != board:
-            values[action] = reward + _afterstate(wa, la, wb, lb, beta, boundary, afterstate, board, depth - 1, table)
+            values[action] = reward + _afterstate(wa, la, wb, lb, beta, boundary, share, afterstate, board, depth - 1, table)
     return values
 
 
 @njit(nogil=True)
-def game(w0, lay0, wa, la, wb, lb, beta, depth, to32, boundary, own, handover_leaf, board0, score0, rng):
+def game(w0, lay0, wa, la, wb, lb, beta, depth, to32, boundary, share, own, handover_leaf, board0, score0, rng):
     """(score, max tile), then the first board holding a 16384 (0 if none) and the last board."""
     board, score = np.uint64(board0), score0
     if board == 0:
@@ -101,9 +105,9 @@ def game(w0, lay0, wa, la, wb, lb, beta, depth, to32, boundary, own, handover_le
         if bb.max_exponent(root) >= 14:
             if handover == 0:
                 handover = board
-            values = _dual(wa, la, wb, lb, beta, 1 if own or (boundary and bb.max_exponent(board) == 14) else 0, root, depth, late)
+            values = _dual(wa, la, wb, lb, beta, 1 if own or (boundary and bb.max_exponent(board) == 14) else 0, share, root, depth, late)
         elif handover_leaf:
-            values = _dual(w0, lay0, wa, la, 0.0, 2, root, depth, early)
+            values = _dual(w0, lay0, wa, la, 0.0, 2, 1.0, root, depth, early)
         else:
             values = _search(w0, lay0, root, depth, 0.0, early)
         best = -1
@@ -127,9 +131,12 @@ EVERY = float(os.environ.get("EVERY", 120))
 e, a, b = (NTupleNetwork.load(path)[0] for path in sys.argv[1:4])
 prefix = pickle.load(open(os.environ["FROM"], "rb"))["games"] if "FROM" in os.environ else None
 to32, boundary, own, handover_leaf = "TO32" in os.environ, "BOUNDARY" in os.environ, "OWN" in os.environ, "HANDOVER" in os.environ
+share = float(os.environ.get("SHARE", 1.0))
 if handover_leaf and beta != 0:
     raise SystemExit("HANDOVER values a 16384 at the horizon by A alone: BETA must be 0")
-name += f"-beta{beta:g}" + ("-own" if own else "-boundary" if boundary else "") + ("-handover" if handover_leaf else "") + ("-to32" if to32 else "")
+if share != 1 and (beta != 0 or own or not boundary):
+    raise SystemExit("SHARE mixes A's two readings of a 32768 at the horizon: it needs BOUNDARY=1 and BETA=0, without OWN")
+name += f"-beta{beta:g}" + ("-own" if own else "-boundary" if boundary else "") + (f"-share{share:g}" if share != 1 else "") + ("-handover" if handover_leaf else "") + ("-to32" if to32 else "")
 
 
 def play(seed):
@@ -139,7 +146,7 @@ def play(seed):
         if board == 0:  # over before the handover
             return score, tile, 0, last
         rng.bit_generator.state = state
-    return game(e.weights, e.layout, a.weights, a.layout, b.weights, b.layout, beta, depth, to32, boundary, own, handover_leaf, np.uint64(board), score, rng)
+    return game(e.weights, e.layout, a.weights, a.layout, b.weights, b.layout, beta, depth, to32, boundary, share, own, handover_leaf, np.uint64(board), score, rng)
 
 
 played, began, told = [], time.perf_counter(), time.perf_counter()

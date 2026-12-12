@@ -1276,6 +1276,17 @@ Earlier `split512` checkpoints and the mean of three, each as the second network
 
 - No improvement detected from an earlier checkpoint or from their mean; the last million games of the run did not move either measure.
 
+How much of the halved reading the 32768 at the horizon needs (`SHARE=s`: s of the halved value and 1 − s of the trained one). On boards at the first 32768, valued one move ahead, `split512` gives 229,588 as trained and 353,927 halved (`split64` 232,763 and 340,187), and the player goes on to earn about 261,000 (252,000): the halved reading is above what is earned and the trained one below. From the benchmark's arrivals with `split512` at depth 3:
+
+| Share of the halved reading | Makes the 32768 | Rewards to the first 32768, minus the full reading | Games with another score |
+|---|---|---|---|
+| 1 (`BOUNDARY=1`) | 64.5% ± 0.8% | | |
+| 0.75 | 64.5% | +1 ± 0 | 547 of 4,000 |
+| 0.5 | 64.5% | +16 ± 1 | 1,622 of 4,000 |
+| 0 (as trained) | 58.7% ± 0.8% | +6,592 ± 384 | |
+
+- Half the halved reading makes the 32768 in exactly the same games as all of it, a move or two later in some. The level of the halved value is not a lever; whole games were not played.
+
 ## Next
 
 - Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
