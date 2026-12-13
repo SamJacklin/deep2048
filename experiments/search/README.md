@@ -1307,6 +1307,23 @@ The 12 December review asks whether the network values the afterstates of the mo
 
 So the gap the method would mend is there, and large, but it sits on moves the search already looks two steps past, and one more step of search in the last quarter was not a gain. The measurement is of the network against itself, not against what the moves go on to earn. Played out on the benchmark with `split64`, one step more than greedy (depth 2) makes the 32768 8.5 points more often, and one more again (depth 3) 1.2 ± 1.1: the case for the method is stronger at greedy than at depth 3.
 
+## Training with the 32768 as the end of the game (13 December)
+
+`split512` learns the boards after a 32768 through the same entries as the lap before it, and the boundary reading already plays the merge by the halved board, not by what training made of it. The question was whether the values before the merge were held back by what was learned after it. `experiments/goal/run.sh` trains `split512` again from its own 3.3M checkpoint, as the original run did from there (sums reset, rate 0.02 to 4.6M, 0.005 to 5.6M, 0.00125 to 6.6M, a fifth of the games from late starts), with one change: `NTUPLE_GOAL_TILE=32768 NTUPLE_GOAL_VALUE=260000`, so every training game ends on the move that makes the 32768, worth its reward plus 260,000 exactly (what the boards at the first 32768 go on to earn at depth 3), and nothing after it is learned. 3.3M games, 10 hours on the laptop (`experiments/goal/run.log`).
+
+In its own training games (the last 500,000, late starts included) it makes the 32768 in 41.6% against the original's 36.8%, but the rule alone does part of that: the original network at 6.6M, playing greedily to the same rule, makes it in 39.0% ± 2.0% of 600 games against 35.5% ± 2.0% as trained.
+
+From the benchmark's 3,585 arrivals at depth 3 (`experiments/quarter/run.log`), paired with `split512`:
+
+| Second network | Makes the 32768 | Minus `split512` | Rewards from the arrival on | Minus `split512` |
+|---|---|---|---|---|
+| `split512` at 6.6M, boundary reading | 64.5% ± 0.8% | — | 76,855 | — |
+| Goal network, boundary reading | 64.4% ± 0.8% | −0.1 ± 1.1 points | 76,865 | +10 ± 798 |
+| Goal network, every 32768 in the tree worth 260,000 flat (`GOAL=260000`, as it was trained) | 64.3% ± 0.8% | −0.2 ± 1.1 points | 77,448 | +594 ± 806 |
+
+- No improvement detected, read either way. The values before the merge were not held back by the boards after it, so a goal run from scratch is not worth a slot.
+- The goal network is no worse either, with 3.3M of its games never seeing a board past the 32768: what those boards teach the lap before is nothing the benchmark can see.
+
 ## Next
 
 - Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
