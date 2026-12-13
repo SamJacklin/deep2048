@@ -1289,6 +1289,24 @@ How much of the halved reading the 32768 at the horizon needs (`SHARE=s`: s of t
 
 The mean of `split64` and `split512` at every leaf (`BETA=0.5`), each by its own rule and both with the boundary reading, from the benchmark's arrivals at depth 3: it makes the 32768 from 63.7% ± 0.8%, between `split64`'s 62.6% and `split512`'s 64.5% (−0.8 ± 1.1 points against `split512`). No improvement detected; whole games were not played.
 
+## The value of the moves greedy does not play (13 December)
+
+The 12 December review asks whether the network values the afterstates of the moves it does not play worse than those of the move it plays, which is what learning every legal afterstate (Wang's TDA-all) would mend. `value_gap.py` measures it with no training: along greedy play of `split512` at 6.6M as the two-network player reads boards, at every 20th board and for every legal move, the value V of the afterstate against T, the mean over every tile that can appear of the best next move's reward plus value. D is T − V. 300 games from the handover boards of seeds 0 on, 166,188 boards and 585,902 afterstates (`experiments/value-gap/run.log`):
+
+| Afterstate | n | V | Mean D | Mean \|D\| | 10% | 90% |
+|---|---:|---:|---:|---:|---:|---:|
+| The move played | 166,188 | 309,112 | −5 | 171 | −122 | +129 |
+| Not played, under 500 behind the played move | 141,583 | 315,574 | +72 | 113 | −52 | +247 |
+| Not played, 500 to 2,000 behind | 50,244 | 306,557 | +459 | 630 | −158 | +1,246 |
+| Not played, 2,000 to 10,000 behind | 37,214 | 296,593 | +805 | 3,917 | −1,935 | +5,688 |
+| Not played, 10,000 or more behind | 190,673 | 119,541 | +55,128 | 59,462 | +835 | +123,262 |
+
+- The move played and the moves close behind it agree with their own backup to a few hundred points. The moves far behind, a third of all afterstates, are valued 55,128 too low: about a third below what one more step says of them.
+- The same holds in every part of the game: by greedy's rank, the fourth move is 77,867 too low in the first three quarters after the 16384, 33,488 in the last quarter and 64,071 after the 32768. It holds at any number of empty cells, and in the 200 moves after depth 3's own boards at the start of the last quarter (48,109 too low, 65,002 afterstates) and at the first 32768 (68,271, 65,600).
+- The backup picks another move than greedy at 24.1% of boards in the first three quarters, 21.3% in the last and 23.2% after the 32768, for a backed-up gain of 42, 83 and 48 points a board: the changes are among moves that were nearly level, where the values already agree.
+
+So the gap the method would mend is there, and large, but it sits on moves the search already looks two steps past, and one more step of search in the last quarter was not a gain. The measurement is of the network against itself, not against what the moves go on to earn. Played out on the benchmark with `split64`, one step more than greedy (depth 2) makes the 32768 8.5 points more often, and one more again (depth 3) 1.2 ± 1.1: the case for the method is stronger at greedy than at depth 3.
+
 ## Next
 
 - Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
@@ -1334,6 +1352,8 @@ Scripts, run from the repository root:
 | `follow.py` | Carries a network on along its own searched (or greedy) play from last-quarter boards, TD(0) with temporal coherence |
 | `average.py` | One network whose weights are the mean of several checkpoints of one run |
 | `quarter.py` | The last-quarter benchmark's table: players carried on from the same arrivals to their first 32768, paired with the first |
+| `value_gap.py` | A network's value of every legal afterstate against its own one-step backup, by greedy's rank of the move |
+| `post32.py` | The boards where a run's games made the 32768, to carry every player on from, and what each adds after it |
 | `../interference/measure.py` | A frozen network's TD errors summed by weight, apart for boards below and from 16384 and for two halves of the games |
 | `../interference/decisions.py` | Greedy play's first and second choices in the 16384 stage, both played out, by how far the conflicted weights favour the first |
 | `../interference/specialise.py` | A late-only correction on chosen weights of a frozen network, with control arms (not run) |
