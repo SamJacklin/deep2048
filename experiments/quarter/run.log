@@ -154,3 +154,46 @@ q4-dual-split512-seeds42-43-beta0.5-boundary-to32 depth 3: 4,000 games, avg 409,
 | q4-split512-seed43-beta0-boundary-to32-d3-4000 | 63.0% ± 0.8% | -1.6 ± 1.1 points | 75,763 | -1,091 ± 795 |
 | q4-dual-split512-seeds42-43-beta0.5-boundary-to32-d3-4000 | 64.7% ± 0.8% | +0.1 ± 1.1 points | 76,924 | +69 ± 786 |
 == 12:21 seeds mean done
+== 16:18 split512 seed 44 at 6.6M at depth 3 with the boundary reading, from the arrivals (the handover run shares the machine)
+  967 of 4,000 games in 301 s: avg 408,831 ± 2,214, >=16384 95.9%, >=32768 56.9%
+  2,096 of 4,000 games in 601 s: avg 409,611 ± 1,484, >=16384 95.8%, >=32768 57.5%
+  3,195 of 4,000 games in 901 s: avg 408,958 ± 1,194, >=16384 95.9%, >=32768 56.7%
+q4-split512-seed44-beta0-boundary-to32 depth 3: 4,000 games, avg 408,689 ± 1,073, >=16384 95.8%, >=32768 56.8% (mean 453,010), 16384->32768 59.2%
+3,585 arrivals of 4,000 games
+
+| Player | Makes the 32768 (± 1 se) | Minus the first row | Rewards from the arrival on | Minus the first row |
+|---|---|---|---|---|
+| q4-split512-beta0-boundary-to32-d3-4000 | 64.5% ± 0.8% | — | 76,855 | — |
+| q4-split512-seed43-beta0-boundary-to32-d3-4000 | 63.0% ± 0.8% | -1.6 ± 1.1 points | 75,763 | -1,091 ± 795 |
+| q4-split512-seed44-beta0-boundary-to32-d3-4000 | 63.3% ± 0.8% | -1.2 ± 1.1 points | 75,876 | -979 ± 815 |
+== 16:36 seed 44 alone done
+== 16:41 the mean of split512 seeds 42 and 44 at every leaf, depth 3 with the boundary reading, from the arrivals
+  335 of 4,000 games in 302 s: avg 416,867 ± 3,484, >=16384 97.0%, >=32768 63.3%
+  885 of 4,000 games in 603 s: avg 409,891 ± 2,309, >=16384 95.9%, >=32768 58.0%
+  1,394 of 4,000 games in 904 s: avg 410,880 ± 1,776, >=16384 96.2%, >=32768 57.7%
+  1,911 of 4,000 games in 1,206 s: avg 410,092 ± 1,562, >=16384 95.8%, >=32768 58.2%
+  2,368 of 4,000 games in 1,506 s: avg 410,372 ± 1,394, >=16384 95.8%, >=32768 58.4%
+  2,884 of 4,000 games in 1,807 s: avg 410,244 ± 1,250, >=16384 96.0%, >=32768 57.9%
+  3,384 of 4,000 games in 2,107 s: avg 410,166 ± 1,161, >=16384 95.9%, >=32768 58.2%
+  3,848 of 4,000 games in 2,410 s: avg 410,046 ± 1,090, >=16384 95.9%, >=32768 58.1%
+q4-dual-split512-seeds42-44-beta0.5-boundary-to32 depth 3: 4,000 games, avg 409,779 ± 1,073, >=16384 95.8%, >=32768 58.0% (mean 453,049), 16384->32768 60.5%
+== 17:23 the mean of split512 seeds 43 and 44 at every leaf, the same
+  356 of 4,000 games in 300 s: avg 416,456 ± 3,316, >=16384 97.2%, >=32768 62.1%
+  861 of 4,000 games in 602 s: avg 410,439 ± 2,368, >=16384 95.8%, >=32768 59.5%
+  1,334 of 4,000 games in 902 s: avg 409,697 ± 1,840, >=16384 96.0%, >=32768 56.9%
+  1,909 of 4,000 games in 1,202 s: avg 407,950 ± 1,558, >=16384 95.8%, >=32768 55.4%
+  2,489 of 4,000 games in 1,502 s: avg 408,608 ± 1,352, >=16384 95.9%, >=32768 56.0%
+  3,057 of 4,000 games in 1,802 s: avg 408,496 ± 1,215, >=16384 96.0%, >=32768 55.8%
+  3,670 of 4,000 games in 2,104 s: avg 408,469 ± 1,108, >=16384 96.0%, >=32768 56.0%
+q4-dual-split512-seeds43-44-beta0.5-boundary-to32 depth 3: 4,000 games, avg 408,230 ± 1,072, >=16384 95.8%, >=32768 56.1% (mean 453,006), 16384->32768 58.5%
+3,585 arrivals of 4,000 games
+
+| Player | Makes the 32768 (± 1 se) | Minus the first row | Rewards from the arrival on | Minus the first row |
+|---|---|---|---|---|
+| q4-split512-beta0-boundary-to32-d3-4000 | 64.5% ± 0.8% | — | 76,855 | — |
+| q4-split512-seed43-beta0-boundary-to32-d3-4000 | 63.0% ± 0.8% | -1.6 ± 1.1 points | 75,763 | -1,091 ± 795 |
+| q4-split512-seed44-beta0-boundary-to32-d3-4000 | 63.3% ± 0.8% | -1.2 ± 1.1 points | 75,876 | -979 ± 815 |
+| q4-dual-split512-seeds42-43-beta0.5-boundary-to32-d3-4000 | 64.7% ± 0.8% | +0.1 ± 1.1 points | 76,924 | +69 ± 786 |
+| q4-dual-split512-seeds42-44-beta0.5-boundary-to32-d3-4000 | 64.7% ± 0.8% | +0.2 ± 1.1 points | 77,092 | +237 ± 778 |
+| q4-dual-split512-seeds43-44-beta0.5-boundary-to32-d3-4000 | 62.6% ± 0.8% | -2.0 ± 1.1 points | 75,364 | -1,491 ± 790 |
+== 18:01 seed 44 means done

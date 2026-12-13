@@ -47,3 +47,13 @@ after the 32768                   62,177         23.2%                 209      
   6,932 of 10,000 games in 240 s: avg 472,578 ± 2,343, >=16384 90.7%, >=32768 40.9%
 two-three-dual-split512-seeds42-43-beta0.5-boundary depth 1: 10,000 games, avg 471,222 ± 1,943, >=16384 90.6%, >=32768 40.8% (mean 678,584), 16384->32768 45.0%
 == 13:38 greedy mean done
+== 16:36 greedy whole games, seeds 0 to 9,999: the first network to the first 16384, then split512 seed 44 with the boundary reading
+two-three-split512-seed44-beta0-boundary depth 1: 10,000 games, avg 469,697 ± 1,934, >=16384 90.6%, >=32768 40.5% (mean 677,211), 16384->32768 44.7%
+== 16:40 seed 42 along its greedy play, with seed 44 choosing at the same boards
+
+Whether the one-step backup picks another move than greedy
+                                  boards  another move  its backed-up gain  gain a board  other network agrees
+16384, first three quarters       81,199         24.1%                 175            42                 87.6%
+16384, last quarter               22,812         21.3%                 391            83                 89.3%
+after the 32768                   62,177         23.2%                 209            48                 88.3%
+== 16:41 greedy and agreement of seed 44 done
