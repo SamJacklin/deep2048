@@ -1,0 +1,44 @@
+== 11:41 greedy whole games, seeds 0 to 9,999: the first network to the first 16384, then split512 seed 43 with the boundary reading
+two-three-split512-seed43-beta0-boundary depth 1: 10,000 games, avg 465,118 ± 1,907, >=16384 90.6%, >=32768 39.5% (mean 673,908), 16384->32768 43.6%
+== 11:45 seed 42 along its greedy play, with seed 43 choosing at the same boards
+checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz
+300 greedy games from experiments/paired-games/games/prefix-main-d3-4000-from0.pkl, a board every 20 moves: 166,188 boards, 585,902 afterstates, 31 s
+
+By stage and by greedy's rank of the move (1 is the move it plays)
+                                                     n         V   mean D mean |D|    rms D       10%      50%      90%
+16384, first three quarters, rank 1             81,199   321,188       +8      121      751      -101       -4     +104
+16384, first three quarters, rank 2             81,191   308,671   +2,885    4,566   18,313       -74      +68   +3,859
+16384, first three quarters, rank 3             76,199   244,860  +26,525   29,373   53,842       -41   +1,229 +100,792
+16384, first three quarters, rank 4             49,215   116,800  +77,867   78,720   90,733   +17,376  +76,678 +138,582
+16384, last quarter, rank 1                     22,812   276,284      -32      321    1,742      -223       -3     +230
+16384, last quarter, rank 2                     22,811   255,219   +1,457    4,475   14,824      -448     +111   +6,414
+16384, last quarter, rank 3                     20,868   178,608  +12,412   17,253   31,494    -3,188   +1,628  +50,342
+16384, last quarter, rank 4                     12,745    44,366  +33,488   35,772   44,960      -881  +30,256  +72,306
+after the 32768, rank 1                         62,177   305,386      -12      181    1,225      -124       -4     +136
+after the 32768, rank 2                         62,174   289,944   +2,475    4,526   17,210      -115      +77   +4,898
+after the 32768, rank 3                         57,798   222,894  +21,828   25,094   47,035      -156   +1,277  +85,597
+after the 32768, rank 4                         36,713    93,189  +64,071   65,323   78,994    +7,457  +59,842 +126,995
+
+The move greedy plays, then the others by how far their value is behind it
+                                                     n         V   mean D mean |D|    rms D       10%      50%      90%
+played                                         166,188   309,112       -5      171    1,119      -122       -4     +129
+0 to 500                                       141,583   315,574      +72      113      229       -52      +47     +247
+500 to 2,000                                    50,244   306,557     +459      630    1,045      -158     +443   +1,246
+2,000 to 10,000                                 37,214   296,593     +805    3,917    6,903    -1,935   +1,883   +5,688
+10,000 or more                                 190,673   119,541  +55,128   59,462   75,201      +835  +49,805 +123,262
+
+By the afterstate's empty cells: the played move, then the others
+                                                     n         V   mean D mean |D|    rms D       10%      50%      90%
+0 to 2 empty, played                            33,644   299,018       +3      269    1,259      -169       -2     +188
+0 to 2 empty, not played                        97,017   204,321  +15,934   24,575   45,598    -7,950   +1,259  +73,915
+3 to 5 empty, played                           112,652   309,208       -7      142      996      -113       -4     +116
+3 to 5 empty, not played                       272,099   223,566  +28,013   28,427   52,734       -34     +668 +100,242
+6 to 15 empty, played                           19,892   325,645       -7      172    1,473      -105       -5     +128
+6 to 15 empty, not played                       50,598   262,033  +27,793   27,905   49,052       -17     +782  +91,859
+
+Whether the one-step backup picks another move than greedy
+                                  boards  another move  its backed-up gain  gain a board  other network agrees
+16384, first three quarters       81,199         24.1%                 175            42                 83.2%
+16384, last quarter               22,812         21.3%                 391            83                 87.9%
+after the 32768                   62,177         23.2%                 209            48                 85.0%
+== 11:45 greedy and agreement done

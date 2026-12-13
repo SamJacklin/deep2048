@@ -1,0 +1,27 @@
+== 10:01 a second set of arrivals: seeds 300,000 to 303,999 at depth 3, the first network to the first 16384 and split512 at 6.6M to the first board with the 16384, 8192 and 4096
+  427 of 4,000 games in 601 s: avg 337,720 ± 2,366, >=16384 94.1%, >=32768 0.0%
+  849 of 4,000 games in 1,201 s: avg 338,623 ± 1,613, >=16384 94.8%, >=32768 0.0%
+  1,269 of 4,000 games in 1,801 s: avg 340,100 ± 1,218, >=16384 95.5%, >=32768 0.0%
+  1,689 of 4,000 games in 2,401 s: avg 339,529 ± 1,063, >=16384 95.1%, >=32768 0.0%
+  2,115 of 4,000 games in 3,008 s: avg 339,797 ± 942, >=16384 95.2%, >=32768 0.0%
+  2,532 of 4,000 games in 3,610 s: avg 340,621 ± 826, >=16384 95.5%, >=32768 0.0%
+  2,920 of 4,000 games in 4,213 s: avg 340,773 ± 762, >=16384 95.5%, >=32768 0.0%
+  3,306 of 4,000 games in 4,813 s: avg 340,401 ± 728, >=16384 95.4%, >=32768 0.0%
+  3,518 of 4,000 games in 5,418 s: avg 340,665 ± 699, >=16384 95.5%, >=32768 0.0%
+  3,723 of 4,000 games in 6,019 s: avg 340,864 ± 673, >=16384 95.6%, >=32768 0.0%
+  3,959 of 4,000 games in 6,622 s: avg 341,164 ± 644, >=16384 95.7%, >=32768 0.0%
+q4b-split512 depth 3: 4,000 arrivals, 90.6% reach the stopping board
+arrivals-q4b-split512-d3-4000-from300000.pkl
+== 11:53 split512 with the boundary reading from them, to the 32768
+  632 of 4,000 games in 303 s: avg 406,682 ± 3,002, >=16384 94.5%, >=32768 58.1%
+  1,424 of 4,000 games in 603 s: avg 408,945 ± 1,891, >=16384 95.3%, >=32768 58.4%
+  2,195 of 4,000 games in 904 s: avg 409,072 ± 1,505, >=16384 95.3%, >=32768 58.0%
+  2,948 of 4,000 games in 1,205 s: avg 410,260 ± 1,268, >=16384 95.6%, >=32768 58.5%
+  3,730 of 4,000 games in 1,505 s: avg 410,488 ± 1,120, >=16384 95.6%, >=32768 58.6%
+q4b-split512-beta0-boundary-to32 depth 3: 4,000 games, avg 411,003 ± 1,074, >=16384 95.7%, >=32768 58.9% (mean 453,065), 16384->32768 61.6%
+== 12:20 arrivals done
+3,626 arrivals of 4,000 games
+
+| Player | Makes the 32768 (± 1 se) | Minus the first row | Rewards from the arrival on | Minus the first row |
+|---|---|---|---|---|
+| q4b-split512-beta0-boundary-to32-d3-4000-from300000 | 65.0% ± 0.8% | — | 77,111 | — |

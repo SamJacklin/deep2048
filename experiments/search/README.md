@@ -1355,6 +1355,40 @@ The gap above is what learning every legal afterstate would mend, so the trainer
 
 So this network cannot be refined this way: the errors it would mend sit on shared weights, and mending them costs the values that choose the move. Whether a network trained this way from the start does better is not answered here; a run of that kind updates about three and a half afterstates a board with a full backup each, several times the cost of a game of plain TD(0).
 
+## A second seed of `split512`, and the mean of the two (13 December)
+
+Every figure for `split512` so far rests on one training run, seed 42. Seed 43 is the same recipe trained on the tower; the stall rule ended its last phase at 6.4M games where seed 42's ended at 6.6M. Each takes over from the first network at the first 16384 with the boundary reading, as seed 42 does.
+
+Greedy whole games on seeds 0 to 9,999, the same games to the first 16384 (`experiments/seeds/run.log`):
+
+| Second network | Average score | 16384 | 32768 |
+|---|---|---|---|
+| Seed 42 | 476,577 ± 1,958 | 90.6% | 42.4% |
+| Seed 43 | 465,118 ± 1,907 | 90.6% | 39.5% |
+| Seed 43 minus seed 42 | −11,459 ± 2,255 | — | −2.9 ± 0.7 points |
+
+At depth 3 from the benchmark's 3,585 arrivals (`experiments/quarter/run.log`):
+
+| Second network | Makes the 32768 | Minus seed 42 | Rewards from the arrival on | Minus seed 42 |
+|---|---|---|---|---|
+| Seed 42 | 64.5% ± 0.8% | — | 76,855 | — |
+| Seed 43 | 63.0% ± 0.8% | −1.6 ± 1.1 points | 75,763 | −1,091 ± 795 |
+| The mean of the two at every leaf (`dual.py`, `BETA=0.5`) | 64.7% ± 0.8% | +0.1 ± 1.1 points | 76,924 | +69 ± 786 |
+
+At depth 3 after the 32768, from the 2,313 boards (`experiments/post32/run.log`):
+
+| Network after the 32768 | Points added after it | Makes a second 16384 | Minus seed 42 |
+|---|---|---|---|
+| Seed 42 | 262,827 ± 1,756 | 62.4% | — |
+| Seed 43 | 257,695 ± 1,762 | 60.5% | −5,132 ± 2,457 |
+
+- Seed 43 is behind seed 42 on all three: five standard errors at greedy, two after the 32768, one and a half on the benchmark. Put together as rate times points, the two depth 3 rows come to about 7,700 ± 3,000 a whole game from the last quarter on, the first three quarters after the 16384 not measured.
+- So the difference between two runs of the same recipe is larger than any gain looked for since the boundary reading, and the quoted figures are those of the better of two seeds. Which of the two is the usual one needs the third seed.
+- The mean of the two at every leaf is level with seed 42 alone, as the mean of `split64` and `split512` was, at twice the evaluations. No improvement detected.
+- Along seed 42's greedy play (300 games, 166,188 boards) seed 43 picks the same move at 83.2% of boards in the first three quarters after the 16384, 87.9% in the last quarter and 85.0% after the 32768. The two differ at one board in seven and the mean still gains nothing.
+
+A second set of arrivals for confirming anything the benchmark passes: seeds 300,000 to 303,999, 3,626 arrivals of 4,000 games, from which seed 42 makes the 32768 in 65.0% ± 0.8% with 77,111 in rewards (`arrivals-q4b-split512-d3-4000-from300000.pkl`, `experiments/arrivals/run.log`), against 64.5% ± 0.8% and 76,855 from the first set.
+
 ## Next
 
 - Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
