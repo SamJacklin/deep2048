@@ -1353,7 +1353,40 @@ The gap above is what learning every legal afterstate would mend, so the trainer
 - `value_gap.py` on the slow arm after its 800 games shows the trade. The moves 10,000 or more behind are mended, 7,963 too low where they were 55,128, and the move played has paid for it: its mean |D| is 1,578 where it was 171, and 746 for the moves under 500 behind where it was 113. The backup now picks another move at 33.8% of boards for 694 points a board (24.1% and 42 before).
 - The moves far behind are not valued through weights training never reached: of the 72.6 weights an afterstate reads, 0.7% are still at 0 for the moves 10,000 or more behind and none for the rest (`unvisited.py`, 97 games, 122,753 afterstates). They read the same trained weights as the boards greedy plays, so a third of the updates arriving with errors 300 times the usual size move the weights the played moves stand on.
 
-So this network cannot be refined this way: the errors it would mend sit on shared weights, and mending them costs the values that choose the move. Whether a network trained this way from the start does better is not answered here; a run of that kind updates about three and a half afterstates a board with a full backup each, several times the cost of a game of plain TD(0).
+So this network cannot be refined this way: the errors it would mend sit on shared weights, and mending them costs the values that choose the move.
+
+### The same from a fresh network: far behind plain TD(0) in every form (13 December)
+
+`split512`'s recipe from a fresh network with `NTUPLE_UPDATE_ALL`, the score of its own training games against the original run's at the same counts:
+
+| Games | Plain TD(0) | Copy of the weights for the targets (tower) | No copy (laptop) |
+|---:|---:|---:|---:|
+| 5,000 | 42,648 | | 9,243 |
+| 8,000 | 53,347 | | 9,155 |
+| 10,000 | 59,385 | 12,515 | |
+| 20,000 | 80,913 | 15,486 | |
+| 50,000 | 130,558 | 21,803 | |
+| 100,000 | 179,236 | 27,915 | |
+
+- The tower's run (`split512-all-scratch`, 8 threads, 32 to 50 games a second against plain's 300 or so) was stopped at 100,000 games by its rule, no game having reached an 8192. Its record is on the tower. `NTUPLE_TARGET_SYNC_GAMES=100` with `NTUPLE_LOG_EVERY=1000` refreshed the copy every 1,000 games, since it is refreshed between batches: 100 refreshes in all. What the values know of the future reaches back one move a refresh, so this run tests the copy more than the method.
+- With no copy (`split512-all-scratch-online`, `experiments/update-all/run.log`) the score sits at 9,100 to 9,400 from 2,000 games on. Stopped at 8,000 games; the stop saved no weights.
+
+`experiments/update-all/small.py` puts the forms side by side on a fresh 4x6 network, temporal coherence, one thread, 6,000 games each (4,000 at the lower rate):
+
+| Form | Rate | Score at 2,000 games | At 4,000 | At 6,000 | Largest weight at the end |
+|---|---:|---:|---:|---:|---:|
+| Plain TD(0) | 0.04 | 23,444 | 30,612 | 38,827 | 4,034 |
+| Every afterstate, no copy | 0.04 | 6,674 | 6,945 | 6,729 | 9 × 10^31 |
+| Every afterstate, no copy | 0.004 | 7,584 | 8,564 | | 21,687 and rising |
+| Every afterstate, copy refreshed every 50 games | 0.04 | 12,071 | 15,982 | 20,440 | 1,864 |
+| Two networks, each learning from the other's value of its own best move | 0.04 | 9,247 | 10,021 | 10,456 | 8 × 10^7 |
+| Two networks | 0.004 | 6,453 | 7,356 | | 4,248 and rising |
+
+- Reading the current weights, the weights run away and the play stays where it started, at either rate. The moves not played learn from boards the game never goes on to, whose values nothing corrects, and raise each other through the shared weights. The big network's flat 9,100 is the same picture.
+- Two networks in the manner of double Q-learning slow the growth and do not stop it.
+- A copy holds the weights down and learns, at half of plain's score a game on the small network and at about ten times the cost a game.
+
+So learning every legal afterstate towards a full backup is closed here, as a refinement and from scratch: no form of it reaches plain TD(0) at equal games, at several times the cost. Wang's settings were not found, so a form that works may exist that these do not cover.
 
 ## Two more seeds of `split512`, and the means of pairs (13 December)
 
