@@ -1324,6 +1324,15 @@ From the benchmark's 3,585 arrivals at depth 3 (`experiments/quarter/run.log`), 
 - No improvement detected, read either way. The values before the merge were not held back by the boards after it, so a goal run from scratch is not worth a slot.
 - The goal network is no worse either, with 3.3M of its games never seeing a board past the 32768: what those boards teach the lap before is nothing the benchmark can see.
 
+After the 32768 the two are level too. `post32.py` keeps the 2,313 boards where the benchmark's `split512` games made the 32768 (score there 453,052), each with a tile stream of its own, and every player carries on from them to the end of the game at depth 3 (`experiments/post32/run.log`):
+
+| Network after the 32768 | Points added after it | Makes a second 16384 | Minus `split512` |
+|---|---|---|---|
+| `split512` at 6.6M | 262,827 ± 1,756 | 62.4% | — |
+| Goal network | 262,635 ± 1,791 | 62.2% | −192 ± 2,537 |
+
+So there is no part of the game to give to the goal network. A paired difference after the 32768 has a standard error of about 2,500 points over these boards, for 44 minutes a player alone.
+
 ## Learning every legal afterstate from the finished network (13 December)
 
 The gap above is what learning every legal afterstate would mend, so the trainer gained `NTUPLE_UPDATE_ALL`: at each board every legal afterstate, played or not, learns towards the mean over every spawn of the best next move's reward plus value, and with `NTUPLE_TARGET_SYNC_GAMES` those values are read from a copy of the weights refreshed every so many games, the current weights choosing each spawn's move (the review's TDA-all with full backups and double learning). Without the copy the weights of small networks grow without bound: a fresh 4x6 network's largest weight at rate 0.0025 is 13,428 after 1,200 games against 117 with the copy refreshed every 100 games and 384 under plain TD(0).
