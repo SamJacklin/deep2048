@@ -104,3 +104,45 @@ Whether the one-step backup picks another move than greedy
                                   boards  another move  its backed-up gain  gain a board
 after the 32768                   59,997         29.6%                 298            88
 == 00:34 done
+== 07:59 split512 after 800 games of UPDATE_ALL at TC rate 0.000078125 (split512-all-slow), greedy from the handover boards of seeds 0 on
+checkpoints/ntuple/split512-all-slow/latest.npz
+300 greedy games from experiments/paired-games/games/prefix-main-d3-4000-from0.pkl, a board every 20 moves: 57,423 boards, 199,973 afterstates, 19 s
+
+By stage and by greedy's rank of the move (1 is the move it plays)
+                                                     n         V   mean D mean |D|    rms D       10%      50%      90%
+16384, first three quarters, rank 1             48,358   306,798      -76    1,635    3,968    -2,009      -77   +2,092
+16384, first three quarters, rank 2             48,346   292,743   +1,293    5,151   15,478    -1,648     +444   +8,084
+16384, first three quarters, rank 3             44,282   251,665   +5,142   14,287   26,555   -14,697   +1,545  +32,198
+16384, first three quarters, rank 4             27,665   179,737  +11,263   26,033   34,684   -26,482   +8,454  +52,868
+16384, last quarter, rank 1                      4,606   265,896     -125    1,188    3,778    -1,365      -42   +1,504
+16384, last quarter, rank 2                      4,606   244,919     +287    5,066   14,908    -2,426     +359   +6,225
+16384, last quarter, rank 3                      4,158   183,175     -402   11,532   21,483   -21,641     +713  +17,072
+16384, last quarter, rank 4                      2,475    81,289     -249   17,752   24,472   -26,736   -2,822  +27,367
+after the 32768, rank 1                          4,459   296,431      +28    1,367    3,298    -1,643      -32   +1,900
+after the 32768, rank 2                          4,456   280,510     +756    5,348   16,874    -1,574     +404   +7,384
+after the 32768, rank 3                          4,061   232,313   +3,924   14,107   25,792   -17,769   +1,239  +30,405
+after the 32768, rank 4                          2,501   150,203   +8,781   24,124   32,506   -25,792   +5,727  +48,632
+
+The move greedy plays, then the others by how far their value is behind it
+                                                     n         V   mean D mean |D|    rms D       10%      50%      90%
+played                                          57,423   302,712      -72    1,578    3,905    -1,937      -70   +2,023
+0 to 500                                        17,519   316,404     +243      746    1,713      -703     +126   +1,320
+500 to 2,000                                    25,756   311,396     +582    1,082    1,994      -739     +438   +2,036
+2,000 to 10,000                                 26,768   295,058   +1,699    2,973    5,070    -1,263   +1,502   +5,711
+10,000 or more                                  72,507   185,749   +7,963   23,971   34,497   -25,971   +6,675  +46,676
+
+By the afterstate's empty cells: the played move, then the others
+                                                     n         V   mean D mean |D|    rms D       10%      50%      90%
+0 to 2 empty, played                            13,881   290,156      -44    1,299    3,224    -1,421      -17   +1,443
+0 to 2 empty, not played                        38,347   224,182   +1,512   16,157   31,675   -21,768     +653  +30,105
+3 to 5 empty, played                            36,874   303,197      +62    1,394    3,453    -1,589      -59   +1,971
+3 to 5 empty, not played                        89,854   247,235   +5,579   11,776   21,812   -10,900     +880  +30,312
+6 to 15 empty, played                            6,668   326,168     -873    3,181    6,614    -4,117     -660   +3,470
+6 to 15 empty, not played                       14,349   286,979   +5,775   12,606   20,282   -12,339   +2,077  +30,105
+
+Whether the one-step backup picks another move than greedy
+                                  boards  another move  its backed-up gain  gain a board
+16384, first three quarters       48,358         33.8%               2,052           694
+16384, last quarter                4,606         30.8%               1,434           442
+after the 32768                    4,459         31.4%               1,692           532
+== 07:59 done

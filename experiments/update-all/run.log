@@ -1,0 +1,287 @@
+== 07:48 split512-all-keep: 2000 games from 6.6M at TC rate 0.00125, a frozen copy refreshed every 100 games, 
+Resuming from checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz at 6,600,000 games
+Training 8x6 n-tuple network (288,832,981 weights) to 6,602,000 games, lr 0.00125, temporal coherence, 8 threads after 10,000 games
+Every legal afterstate learns towards the expectation over every spawn, valued by a copy of the weights refreshed every 100 games
+  games 6,600,100  moves  88596.3M  avg score   278064  max  572604  ≥2048 100.0%  ≥4096  98.0%  ≥8192  95.0%  ≥16384  58.0%  ≥32768 16.0%  |    2.4 games/s
+  games 6,600,200  moves  88597.0M  avg score   217021  max  561900  ≥2048  92.7%  ≥4096  87.8%  ≥8192  80.5%  ≥16384  43.9%  ≥32768  9.8%  |    3.4 games/s
+  games 6,600,300  moves  88597.8M  avg score   189790  max  555664  ≥2048  96.5%  ≥4096  89.5%  ≥8192  80.2%  ≥16384  36.0%  ≥32768  3.5%  |    3.5 games/s
+  games 6,600,400  moves  88598.4M  avg score   188261  max  528936  ≥2048  96.0%  ≥4096  90.7%  ≥8192  82.7%  ≥16384  33.3%  ≥32768  4.0%  |    3.9 games/s
+  games 6,600,500  moves  88599.1M  avg score   185701  max  518520  ≥2048  97.5%  ≥4096  96.2%  ≥8192  82.3%  ≥16384  35.4%  ≥32768  1.3%  |    3.9 games/s
+  games 6,600,600  moves  88599.6M  avg score   151674  max  477748  ≥2048  95.0%  ≥4096  82.5%  ≥8192  68.8%  ≥16384  23.8%  ≥32768  1.2%  |    4.3 games/s
+  games 6,600,700  moves  88600.2M  avg score   147117  max  507176  ≥2048  98.8%  ≥4096  89.2%  ≥8192  74.7%  ≥16384  18.1%  ≥32768  1.2%  |    4.7 games/s
+  games 6,600,800  moves  88600.8M  avg score   153046  max  528648  ≥2048  95.2%  ≥4096  88.0%  ≥8192  71.1%  ≥16384  16.9%  ≥32768  2.4%  |    4.2 games/s
+  games 6,600,900  moves  88601.3M  avg score   141308  max  511152  ≥2048  91.6%  ≥4096  85.5%  ≥8192  66.3%  ≥16384  20.5%  ≥32768  1.2%  |    4.4 games/s
+Traceback (most recent call last):
+  File "/Users/samjacklin/Documents/Coding Projects/deep2048/deep_2048/agents/ntuple/train.py", line 465, in play_games_threaded
+    parts = list(pool.map(lambda share: play_games(share, weights, traces, layout, learning_rate, learn, late_starts, td_lambda, guide, tidbd, goal, expected_empty, afterstate_starts, update_all, frozen), shares))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/samjacklin/.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/samjacklin/.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/samjacklin/.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/concurrent/futures/_base.py", line 451, in result
+    self._condition.wait(timeout)
+  File "/Users/samjacklin/.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/threading.py", line 327, in wait
+    waiter.acquire()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/samjacklin/Documents/Coding Projects/deep2048/deep_2048/agents/ntuple/train.py", line 622, in _train
+    results = play_games_threaded(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/samjacklin/Documents/Coding Projects/deep2048/deep_2048/agents/ntuple/train.py", line 464, in play_games_threaded
+    with ThreadPoolExecutor(max_workers=threads) as pool:
+  File "/Users/samjacklin/.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/concurrent/futures/_base.py", line 647, in __exit__
+    self.shutdown(wait=True)
+  File "/Users/samjacklin/.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/concurrent/futures/thread.py", line 235, in shutdown
+    t.join()
+  File "/Users/samjacklin/.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/threading.py", line 1119, in join
+    self._wait_for_tstate_lock()
+  File "/Users/samjacklin/.local/share/uv/python/cpython-3.11.13-macos-aarch64-none/lib/python3.11/threading.py", line 1139, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/samjacklin/Documents/Coding Projects/deep2048/scripts/train_ntuple.py", line 103, in <module>
+    main()
+  File "/Users/samjacklin/Documents/Coding Projects/deep2048/scripts/train_ntuple.py", line 88, in main
+    summary = train(
+              ^^^^^^
+  File "/Users/samjacklin/Documents/Coding Projects/deep2048/deep_2048/agents/ntuple/train.py", line 511, in train
+    return _train(resume_from, total_games, snapshot_at, settings, coherence_scale, optimistic_unvisited, fork_normalisation)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/samjacklin/Documents/Coding Projects/deep2048/deep_2048/agents/ntuple/train.py", line 657, in _train
+    print(f"\nStopped at {progress.games_played:,} games")
+BrokenPipeError: [Errno 32] Broken pipe
+== 07:54 split512-all-keep stopped at 900 games: its own games fell from about 424,000 (32768 in 37%) to 141,308 (1.2%); the post-32768 runs shared the machine
+== 07:54 split512-all-slow: 800 games from 6.6M at TC rate 0.000078125, a frozen copy refreshed every 100 games, 
+Resuming from checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz at 6,600,000 games
+Training 8x6 n-tuple network (288,832,981 weights) to 6,600,800 games, lr 7.8125e-05, temporal coherence, 8 threads after 10,000 games
+Every legal afterstate learns towards the expectation over every spawn, valued by a copy of the weights refreshed every 100 games
+  games 6,600,100  moves  88596.5M  avg score   350264  max  617124  ≥2048  99.0%  ≥4096  99.0%  ≥8192  92.0%  ≥16384  76.0%  ≥32768 23.0%  |    1.7 games/s
+  games 6,600,200  moves  88597.3M  avg score   226421  max  562456  ≥2048 100.0%  ≥4096  98.8%  ≥8192  91.5%  ≥16384  40.2%  ≥32768  9.8%  |    2.9 games/s
+  games 6,600,300  moves  88598.0M  avg score   200377  max  512140  ≥2048 100.0%  ≥4096  94.0%  ≥8192  90.4%  ≥16384  39.8%  ≥32768  4.8%  |    3.3 games/s
+  games 6,600,400  moves  88598.8M  avg score   195984  max  580964  ≥2048 100.0%  ≥4096  96.2%  ≥8192  85.0%  ≥16384  36.2%  ≥32768  5.0%  |    4.0 games/s
+  games 6,600,500  moves  88599.4M  avg score   189477  max  483332  ≥2048  98.8%  ≥4096  91.7%  ≥8192  84.5%  ≥16384  36.9%  ≥32768  4.8%  |    5.3 games/s
+  games 6,600,600  moves  88600.1M  avg score   176596  max  571972  ≥2048  98.6%  ≥4096  93.2%  ≥8192  86.5%  ≥16384  25.7%  ≥32768  5.4%  |    6.5 games/s
+  games 6,600,700  moves  88600.8M  avg score   182293  max  474672  ≥2048  97.7%  ≥4096  89.8%  ≥8192  87.5%  ≥16384  33.0%  ≥32768  1.1%  |    5.5 games/s
+  games 6,600,800  moves  88601.4M  avg score   167551  max  463596  ≥2048  92.6%  ≥4096  86.4%  ≥8192  81.5%  ≥16384  29.6%  ≥32768  2.5%  |    6.3 games/s
+
+Training complete
+== 07:58 split512-all-slow done
+== 08:00 split512-all-slow's checkpoint measured by value_gap.py (experiments/value-gap/run.log) and deleted: the disk was down to 1.7 GiB
+== 08:00 split512-all-long: 20000 games from 6.6M at TC rate 0.00125, a frozen copy refreshed every 100 games, 
+Resuming from checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz at 6,600,000 games
+Training 8x6 n-tuple network (288,832,981 weights) to 6,620,000 games, lr 0.00125, temporal coherence, 8 threads after 10,000 games
+Every legal afterstate learns towards the expectation over every spawn, valued by a copy of the weights refreshed every 100 games
+  games 6,600,100  moves  88596.3M  avg score   265684  max  528128  ≥2048 100.0%  ≥4096 100.0%  ≥8192  89.0%  ≥16384  57.0%  ≥32768 11.0%  |    3.3 games/s
+  games 6,600,200  moves  88597.1M  avg score   229248  max  526892  ≥2048  94.0%  ≥4096  88.0%  ≥8192  83.1%  ≥16384  48.2%  ≥32768  8.4%  |    4.5 games/s
+  games 6,600,300  moves  88597.8M  avg score   199099  max  463396  ≥2048 100.0%  ≥4096  93.7%  ≥8192  87.3%  ≥16384  38.0%  ≥32768  1.3%  |    5.1 games/s
+  games 6,600,400  moves  88598.5M  avg score   173688  max  483128  ≥2048  96.6%  ≥4096  90.8%  ≥8192  79.3%  ≥16384  27.6%  ≥32768  2.3%  |    5.4 games/s
+  games 6,600,500  moves  88599.0M  avg score   156938  max  559044  ≥2048  94.7%  ≥4096  89.5%  ≥8192  72.4%  ≥16384  23.7%  ≥32768  2.6%  |    6.4 games/s
+  games 6,600,600  moves  88599.6M  avg score   136499  max  337236  ≥2048  92.5%  ≥4096  83.8%  ≥8192  66.2%  ≥16384  17.5%  ≥32768  0.0%  |    6.5 games/s
+  games 6,600,700  moves  88600.1M  avg score   139593  max  467080  ≥2048  94.7%  ≥4096  88.0%  ≥8192  66.7%  ≥16384  16.0%  ≥32768  1.3%  |    6.7 games/s
+  games 6,600,800  moves  88600.6M  avg score   149579  max  373244  ≥2048  95.3%  ≥4096  92.9%  ≥8192  80.0%  ≥16384  17.6%  ≥32768  0.0%  |    6.2 games/s
+  games 6,600,900  moves  88601.2M  avg score   150569  max  377184  ≥2048  98.6%  ≥4096  89.0%  ≥8192  75.3%  ≥16384  21.9%  ≥32768  0.0%  |    6.3 games/s
+  games 6,601,000  moves  88601.7M  avg score   123415  max  336456  ≥2048  96.2%  ≥4096  87.5%  ≥8192  58.8%  ≥16384  11.2%  ≥32768  0.0%  |    7.1 games/s
+  games 6,601,100  moves  88602.1M  avg score   108647  max  387252  ≥2048  93.7%  ≥4096  79.7%  ≥8192  48.1%  ≥16384   8.9%  ≥32768  0.0%  |    7.8 games/s
+  games 6,601,200  moves  88602.6M  avg score   134261  max  387212  ≥2048  95.3%  ≥4096  88.2%  ≥8192  63.5%  ≥16384  16.5%  ≥32768  0.0%  |    6.6 games/s
+  games 6,601,300  moves  88603.0M  avg score   112444  max  276496  ≥2048  97.4%  ≥4096  84.2%  ≥8192  55.3%  ≥16384   9.2%  ≥32768  0.0%  |    7.7 games/s
+  games 6,601,400  moves  88603.5M  avg score   108174  max  320980  ≥2048  95.1%  ≥4096  81.5%  ≥8192  49.4%  ≥16384   4.9%  ≥32768  0.0%  |    7.6 games/s
+  games 6,601,500  moves  88603.9M  avg score   117590  max  342804  ≥2048  95.0%  ≥4096  83.8%  ≥8192  65.0%  ≥16384   8.8%  ≥32768  0.0%  |    6.9 games/s
+  games 6,601,600  moves  88604.3M  avg score    97617  max  378992  ≥2048  83.5%  ≥4096  69.4%  ≥8192  47.1%  ≥16384   7.1%  ≥32768  0.0%  |    8.6 games/s
+  games 6,601,700  moves  88604.7M  avg score    98553  max  352772  ≥2048  94.1%  ≥4096  75.3%  ≥8192  45.9%  ≥16384   7.1%  ≥32768  0.0%  |    8.5 games/s
+  games 6,601,800  moves  88605.1M  avg score    96368  max  290604  ≥2048  96.3%  ≥4096  77.8%  ≥8192  43.2%  ≥16384   6.2%  ≥32768  0.0%  |    8.3 games/s
+  games 6,601,900  moves  88605.5M  avg score    91170  max  244236  ≥2048  88.1%  ≥4096  76.2%  ≥8192  41.7%  ≥16384   3.6%  ≥32768  0.0%  |    8.6 games/s
+  games 6,602,000  moves  88605.8M  avg score    95895  max  314004  ≥2048  92.3%  ≥4096  78.2%  ≥8192  42.3%  ≥16384   3.8%  ≥32768  0.0%  |    8.5 games/s
+  games 6,602,100  moves  88606.2M  avg score    81101  max  270504  ≥2048  85.2%  ≥4096  67.9%  ≥8192  39.5%  ≥16384   2.5%  ≥32768  0.0%  |    8.9 games/s
+  games 6,602,200  moves  88606.5M  avg score    94484  max  264632  ≥2048  95.1%  ≥4096  74.4%  ≥8192  46.3%  ≥16384   4.9%  ≥32768  0.0%  |    7.3 games/s
+  games 6,602,300  moves  88606.9M  avg score    94683  max  335048  ≥2048  97.7%  ≥4096  73.3%  ≥8192  46.5%  ≥16384   1.2%  ≥32768  0.0%  |    7.3 games/s
+  games 6,602,400  moves  88607.3M  avg score   104250  max  342896  ≥2048  92.3%  ≥4096  82.1%  ≥8192  50.0%  ≥16384   5.1%  ≥32768  0.0%  |    7.0 games/s
+  games 6,602,500  moves  88607.7M  avg score    90936  max  275616  ≥2048  88.0%  ≥4096  73.3%  ≥8192  42.7%  ≥16384   2.7%  ≥32768  0.0%  |    7.9 games/s
+  games 6,602,600  moves  88608.0M  avg score    84050  max  286124  ≥2048  87.0%  ≥4096  67.5%  ≥8192  33.8%  ≥16384   5.2%  ≥32768  0.0%  |    6.8 games/s
+  games 6,602,700  moves  88608.4M  avg score    88887  max  244228  ≥2048  93.1%  ≥4096  77.8%  ≥8192  41.7%  ≥16384   1.4%  ≥32768  0.0%  |    8.3 games/s
+  games 6,602,800  moves  88608.7M  avg score    75687  max  170892  ≥2048  86.6%  ≥4096  67.1%  ≥8192  32.9%  ≥16384   0.0%  ≥32768  0.0%  |    7.9 games/s
+  games 6,602,900  moves  88609.0M  avg score    78778  max  240492  ≥2048  82.7%  ≥4096  64.2%  ≥8192  37.0%  ≥16384   1.2%  ≥32768  0.0%  |    8.8 games/s
+  games 6,603,000  moves  88609.4M  avg score    95679  max  244880  ≥2048  98.6%  ≥4096  83.6%  ≥8192  43.8%  ≥16384   2.7%  ≥32768  0.0%  |    6.6 games/s
+  games 6,603,100  moves  88609.7M  avg score    89216  max  269988  ≥2048  93.3%  ≥4096  72.0%  ≥8192  41.3%  ≥16384   4.0%  ≥32768  0.0%  |    8.1 games/s
+  games 6,603,200  moves  88610.0M  avg score    71530  max  174896  ≥2048  90.8%  ≥4096  67.1%  ≥8192  27.6%  ≥16384   0.0%  ≥32768  0.0%  |    9.8 games/s
+  games 6,603,300  moves  88610.3M  avg score    80798  max  266396  ≥2048  88.9%  ≥4096  69.1%  ≥8192  32.1%  ≥16384   3.7%  ≥32768  0.0%  |    8.9 games/s
+  games 6,603,400  moves  88610.6M  avg score    73037  max  269700  ≥2048  82.1%  ≥4096  60.7%  ≥8192  32.1%  ≥16384   1.2%  ≥32768  0.0%  |    9.7 games/s
+  games 6,603,500  moves  88611.0M  avg score    79505  max  172420  ≥2048  94.3%  ≥4096  73.9%  ≥8192  36.4%  ≥16384   0.0%  ≥32768  0.0%  |    8.5 games/s
+  games 6,603,600  moves  88611.3M  avg score    71857  max  245856  ≥2048  86.2%  ≥4096  63.7%  ≥8192  27.5%  ≥16384   1.2%  ≥32768  0.0%  |   10.1 games/s
+  games 6,603,700  moves  88611.6M  avg score    71049  max  242244  ≥2048  84.1%  ≥4096  62.2%  ≥8192  26.8%  ≥16384   3.7%  ≥32768  0.0%  |   10.1 games/s
+  games 6,603,800  moves  88611.8M  avg score    59074  max  163764  ≥2048  87.8%  ≥4096  54.9%  ≥8192  15.9%  ≥16384   0.0%  ≥32768  0.0%  |   11.5 games/s
+  games 6,603,900  moves  88612.1M  avg score    74388  max  167232  ≥2048  91.9%  ≥4096  68.6%  ≥8192  32.6%  ≥16384   0.0%  ≥32768  0.0%  |    8.4 games/s
+  games 6,604,000  moves  88612.5M  avg score    83504  max  268352  ≥2048  88.8%  ≥4096  72.5%  ≥8192  36.2%  ≥16384   1.2%  ≥32768  0.0%  |    8.8 games/s
+  games 6,604,100  moves  88612.8M  avg score    72781  max  217088  ≥2048  88.9%  ≥4096  63.0%  ≥8192  27.2%  ≥16384   2.5%  ≥32768  0.0%  |   10.5 games/s
+  games 6,604,200  moves  88613.1M  avg score    78785  max  277068  ≥2048  88.6%  ≥4096  67.1%  ≥8192  30.4%  ≥16384   5.1%  ≥32768  0.0%  |    9.4 games/s
+  games 6,604,300  moves  88613.4M  avg score    76038  max  259644  ≥2048  87.7%  ≥4096  65.4%  ≥8192  32.1%  ≥16384   1.2%  ≥32768  0.0%  |    9.9 games/s
+  games 6,604,400  moves  88613.7M  avg score    75622  max  174812  ≥2048  91.5%  ≥4096  70.7%  ≥8192  30.5%  ≥16384   0.0%  ≥32768  0.0%  |    9.9 games/s
+  games 6,604,500  moves  88614.0M  avg score    71192  max  285952  ≥2048  83.5%  ≥4096  62.0%  ≥8192  26.6%  ≥16384   1.3%  ≥32768  0.0%  |    9.8 games/s
+  games 6,604,600  moves  88614.3M  avg score    74113  max  221960  ≥2048  89.3%  ≥4096  65.5%  ≥8192  32.1%  ≥16384   1.2%  ≥32768  0.0%  |    9.7 games/s
+  games 6,604,700  moves  88614.6M  avg score    60354  max  246392  ≥2048  83.3%  ≥4096  46.4%  ≥8192  19.0%  ≥16384   1.2%  ≥32768  0.0%  |   10.2 games/s
+  games 6,604,800  moves  88614.8M  avg score    75233  max  234388  ≥2048  87.5%  ≥4096  66.2%  ≥8192  31.2%  ≥16384   1.2%  ≥32768  0.0%  |    9.5 games/s
+  games 6,604,900  moves  88615.1M  avg score    67314  max  167460  ≥2048  81.2%  ≥4096  65.0%  ≥8192  22.5%  ≥16384   0.0%  ≥32768  0.0%  |   10.5 games/s
+  games 6,605,000  moves  88615.4M  avg score    61884  max  155288  ≥2048  88.2%  ≥4096  69.1%  ≥8192  14.7%  ≥16384   0.0%  ≥32768  0.0%  |   11.3 games/s
+  games 6,605,100  moves  88615.6M  avg score    63008  max  132032  ≥2048  85.1%  ≥4096  62.2%  ≥8192  18.9%  ≥16384   0.0%  ≥32768  0.0%  |   11.1 games/s
+  games 6,605,200  moves  88615.9M  avg score    69619  max  236368  ≥2048  86.1%  ≥4096  72.2%  ≥8192  21.5%  ≥16384   1.3%  ≥32768  0.0%  |   10.5 games/s
+  games 6,605,300  moves  88616.2M  avg score    66587  max  356360  ≥2048  73.2%  ≥4096  57.3%  ≥8192  22.0%  ≥16384   2.4%  ≥32768  0.0%  |   10.3 games/s
+  games 6,605,400  moves  88616.4M  avg score    63310  max  163820  ≥2048  86.8%  ≥4096  60.5%  ≥8192  22.4%  ≥16384   0.0%  ≥32768  0.0%  |   10.9 games/s
+  games 6,605,500  moves  88616.7M  avg score    62102  max  164764  ≥2048  84.2%  ≥4096  56.6%  ≥8192  22.4%  ≥16384   0.0%  ≥32768  0.0%  |   11.6 games/s
+  games 6,605,600  moves  88617.0M  avg score    69957  max  281652  ≥2048  86.8%  ≥4096  63.2%  ≥8192  22.4%  ≥16384   1.3%  ≥32768  0.0%  |   10.7 games/s
+  games 6,605,700  moves  88617.3M  avg score    66318  max  165832  ≥2048  92.9%  ≥4096  64.7%  ≥8192  22.4%  ≥16384   0.0%  ≥32768  0.0%  |   11.1 games/s
+  games 6,605,800  moves  88617.5M  avg score    63935  max  171624  ≥2048  89.7%  ≥4096  55.1%  ≥8192  21.8%  ≥16384   0.0%  ≥32768  0.0%  |   11.7 games/s
+  games 6,605,900  moves  88617.8M  avg score    61703  max  167964  ≥2048  82.1%  ≥4096  50.0%  ≥8192  24.4%  ≥16384   0.0%  ≥32768  0.0%  |   10.2 games/s
+  games 6,606,000  moves  88618.0M  avg score    56132  max  162928  ≥2048  80.0%  ≥4096  47.8%  ≥8192  18.9%  ≥16384   0.0%  ≥32768  0.0%  |   10.8 games/s
+  games 6,606,100  moves  88618.3M  avg score    55045  max  215772  ≥2048  75.6%  ≥4096  50.0%  ≥8192  17.1%  ≥16384   1.2%  ≥32768  0.0%  |   11.4 games/s
+  games 6,606,200  moves  88618.5M  avg score    56626  max  130928  ≥2048  90.4%  ≥4096  50.6%  ≥8192  18.1%  ≥16384   0.0%  ≥32768  0.0%  |   10.2 games/s
+  games 6,606,300  moves  88618.8M  avg score    58691  max  217844  ≥2048  87.5%  ≥4096  59.1%  ≥8192  14.8%  ≥16384   1.1%  ≥32768  0.0%  |   11.2 games/s
+  games 6,606,400  moves  88619.0M  avg score    58023  max  155412  ≥2048  78.8%  ≥4096  56.1%  ≥8192  18.2%  ≥16384   0.0%  ≥32768  0.0%  |   12.5 games/s
+  games 6,606,500  moves  88619.2M  avg score    59721  max  155432  ≥2048  89.2%  ≥4096  55.4%  ≥8192  19.3%  ≥16384   0.0%  ≥32768  0.0%  |   11.0 games/s
+  games 6,606,600  moves  88619.5M  avg score    54354  max  226792  ≥2048  79.7%  ≥4096  46.8%  ≥8192  13.9%  ≥16384   1.3%  ≥32768  0.0%  |   12.2 games/s
+  games 6,606,700  moves  88619.7M  avg score    57376  max  154744  ≥2048  87.2%  ≥4096  51.3%  ≥8192  16.7%  ≥16384   0.0%  ≥32768  0.0%  |   12.2 games/s
+  games 6,606,800  moves  88619.9M  avg score    58604  max  167168  ≥2048  91.6%  ≥4096  51.8%  ≥8192  19.3%  ≥16384   0.0%  ≥32768  0.0%  |   11.4 games/s
+  games 6,606,900  moves  88620.2M  avg score    53023  max  133208  ≥2048  82.7%  ≥4096  53.1%  ≥8192  11.1%  ≥16384   0.0%  ≥32768  0.0%  |   11.9 games/s
+  games 6,607,000  moves  88620.4M  avg score    53288  max  133304  ≥2048  81.6%  ≥4096  46.1%  ≥8192  14.5%  ≥16384   0.0%  ≥32768  0.0%  |   13.4 games/s
+  games 6,607,100  moves  88620.6M  avg score    50433  max  158104  ≥2048  83.7%  ≥4096  48.8%  ≥8192   7.0%  ≥16384   0.0%  ≥32768  0.0%  |   13.4 games/s
+  games 6,607,200  moves  88620.8M  avg score    53523  max  170888  ≥2048  81.7%  ≥4096  51.2%  ≥8192  14.6%  ≥16384   0.0%  ≥32768  0.0%  |   12.9 games/s
+  games 6,607,300  moves  88621.1M  avg score    50307  max  164228  ≥2048  78.7%  ≥4096  45.3%  ≥8192  13.3%  ≥16384   0.0%  ≥32768  0.0%  |   13.8 games/s
+  games 6,607,400  moves  88621.3M  avg score    52581  max  177472  ≥2048  75.0%  ≥4096  45.0%  ≥8192  17.5%  ≥16384   0.0%  ≥32768  0.0%  |   13.6 games/s
+  games 6,607,500  moves  88621.5M  avg score    56503  max  146492  ≥2048  79.2%  ≥4096  54.5%  ≥8192  16.9%  ≥16384   0.0%  ≥32768  0.0%  |   12.0 games/s
+  games 6,607,600  moves  88621.7M  avg score    54439  max  143332  ≥2048  80.0%  ≥4096  56.0%  ≥8192  14.7%  ≥16384   0.0%  ≥32768  0.0%  |   13.4 games/s
+  games 6,607,700  moves  88621.9M  avg score    48573  max  153524  ≥2048  75.7%  ≥4096  45.9%  ≥8192  12.2%  ≥16384   0.0%  ≥32768  0.0%  |   14.2 games/s
+  games 6,607,800  moves  88622.1M  avg score    52511  max  124788  ≥2048  85.9%  ≥4096  49.3%  ≥8192   9.9%  ≥16384   0.0%  ≥32768  0.0%  |   14.7 games/s
+  games 6,607,900  moves  88622.4M  avg score    52163  max  166472  ≥2048  78.8%  ≥4096  53.8%  ≥8192  13.8%  ≥16384   0.0%  ≥32768  0.0%  |   13.8 games/s
+  games 6,608,000  moves  88622.6M  avg score    50551  max  134664  ≥2048  74.7%  ≥4096  51.9%  ≥8192  11.4%  ≥16384   0.0%  ≥32768  0.0%  |   12.8 games/s
+  games 6,608,100  moves  88622.8M  avg score    55826  max  147288  ≥2048  85.2%  ≥4096  50.0%  ≥8192  14.8%  ≥16384   0.0%  ≥32768  0.0%  |   12.1 games/s
+  games 6,608,200  moves  88623.0M  avg score    49104  max  142940  ≥2048  83.5%  ≥4096  49.4%  ≥8192  10.1%  ≥16384   0.0%  ≥32768  0.0%  |   13.5 games/s
+  games 6,608,300  moves  88623.2M  avg score    44086  max  147168  ≥2048  73.5%  ≥4096  38.6%  ≥8192   6.0%  ≥16384   0.0%  ≥32768  0.0%  |   13.8 games/s
+  games 6,608,400  moves  88623.4M  avg score    49066  max  166296  ≥2048  73.1%  ≥4096  43.6%  ≥8192  11.5%  ≥16384   0.0%  ≥32768  0.0%  |   12.8 games/s
+  games 6,608,500  moves  88623.6M  avg score    42158  max  145240  ≥2048  69.1%  ≥4096  37.0%  ≥8192   7.4%  ≥16384   0.0%  ≥32768  0.0%  |   15.4 games/s
+  games 6,608,600  moves  88623.8M  avg score    48867  max  124920  ≥2048  80.0%  ≥4096  45.7%  ≥8192  11.4%  ≥16384   0.0%  ≥32768  0.0%  |   14.4 games/s
+  games 6,608,700  moves  88624.0M  avg score    47826  max  128064  ≥2048  80.5%  ≥4096  40.2%  ≥8192  11.0%  ≥16384   0.0%  ≥32768  0.0%  |   13.5 games/s
+  games 6,608,800  moves  88624.2M  avg score    41812  max  120016  ≥2048  85.3%  ≥4096  36.0%  ≥8192   4.0%  ≥16384   0.0%  ≥32768  0.0%  |   16.0 games/s
+  games 6,608,900  moves  88624.4M  avg score    54863  max  171540  ≥2048  83.8%  ≥4096  47.5%  ≥8192  16.2%  ≥16384   0.0%  ≥32768  0.0%  |   12.7 games/s
+  games 6,609,000  moves  88624.6M  avg score    37474  max  127828  ≥2048  65.9%  ≥4096  28.0%  ≥8192   3.7%  ≥16384   0.0%  ≥32768  0.0%  |   15.8 games/s
+  games 6,609,100  moves  88624.8M  avg score    45329  max  146124  ≥2048  74.7%  ≥4096  40.5%  ≥8192  10.1%  ≥16384   0.0%  ≥32768  0.0%  |   14.6 games/s
+  games 6,609,200  moves  88625.0M  avg score    44115  max  110676  ≥2048  77.0%  ≥4096  42.5%  ≥8192   4.6%  ≥16384   0.0%  ≥32768  0.0%  |   14.4 games/s
+  games 6,609,300  moves  88625.2M  avg score    44164  max  155416  ≥2048  68.8%  ≥4096  38.8%  ≥8192   7.5%  ≥16384   0.0%  ≥32768  0.0%  |   13.8 games/s
+  games 6,609,400  moves  88625.4M  avg score    42947  max  129092  ≥2048  75.0%  ≥4096  35.0%  ≥8192   6.2%  ≥16384   0.0%  ≥32768  0.0%  |   14.3 games/s
+  games 6,609,500  moves  88625.6M  avg score    44881  max  168284  ≥2048  80.2%  ≥4096  39.5%  ≥8192   4.9%  ≥16384   0.0%  ≥32768  0.0%  |   14.0 games/s
+  games 6,609,600  moves  88625.8M  avg score    49388  max  146348  ≥2048  77.9%  ≥4096  53.2%  ≥8192   6.5%  ≥16384   0.0%  ≥32768  0.0%  |   14.5 games/s
+  games 6,609,700  moves  88626.0M  avg score    46220  max  144184  ≥2048  80.0%  ≥4096  48.8%  ≥8192   2.5%  ≥16384   0.0%  ≥32768  0.0%  |   14.1 games/s
+  games 6,609,800  moves  88626.2M  avg score    48278  max  155060  ≥2048  75.6%  ≥4096  42.3%  ≥8192  10.3%  ≥16384   0.0%  ≥32768  0.0%  |   14.1 games/s
+  games 6,609,900  moves  88626.4M  avg score    49834  max  127076  ≥2048  79.2%  ≥4096  50.6%  ≥8192  11.7%  ≥16384   0.0%  ≥32768  0.0%  |   13.3 games/s
+  games 6,610,000  moves  88626.6M  avg score    37092  max  123496  ≥2048  62.5%  ≥4096  32.5%  ≥8192   3.8%  ≥16384   0.0%  ≥32768  0.0%  |   16.3 games/s
+  games 6,610,100  moves  88626.7M  avg score    36320  max  133576  ≥2048  65.4%  ≥4096  27.2%  ≥8192   4.9%  ≥16384   0.0%  ≥32768  0.0%  |   16.7 games/s
+  games 6,610,200  moves  88626.9M  avg score    42030  max  149968  ≥2048  70.9%  ≥4096  37.2%  ≥8192   8.1%  ≥16384   0.0%  ≥32768  0.0%  |   15.1 games/s
+  games 6,610,300  moves  88627.1M  avg score    41129  max  119848  ≥2048  76.3%  ≥4096  35.5%  ≥8192   3.9%  ≥16384   0.0%  ≥32768  0.0%  |   15.9 games/s
+  games 6,610,400  moves  88627.3M  avg score    38917  max  119796  ≥2048  73.6%  ≥4096  33.3%  ≥8192   2.8%  ≥16384   0.0%  ≥32768  0.0%  |   16.8 games/s
+  games 6,610,500  moves  88627.4M  avg score    45183  max  133344  ≥2048  79.2%  ≥4096  39.0%  ≥8192   7.8%  ≥16384   0.0%  ≥32768  0.0%  |   15.8 games/s
+  games 6,610,600  moves  88627.6M  avg score    41546  max  154808  ≥2048  74.1%  ≥4096  38.3%  ≥8192   3.7%  ≥16384   0.0%  ≥32768  0.0%  |   15.1 games/s
+  games 6,610,700  moves  88627.8M  avg score    44454  max  133348  ≥2048  77.6%  ≥4096  41.2%  ≥8192   7.1%  ≥16384   0.0%  ≥32768  0.0%  |   14.3 games/s
+  games 6,610,800  moves  88628.0M  avg score    45827  max  119444  ≥2048  77.3%  ≥4096  41.3%  ≥8192  10.7%  ≥16384   0.0%  ≥32768  0.0%  |   14.6 games/s
+  games 6,610,900  moves  88628.2M  avg score    38558  max  112788  ≥2048  64.6%  ≥4096  38.0%  ≥8192   7.6%  ≥16384   0.0%  ≥32768  0.0%  |   16.1 games/s
+  games 6,611,000  moves  88628.4M  avg score    44353  max  157012  ≥2048  75.6%  ≥4096  38.5%  ≥8192   7.7%  ≥16384   0.0%  ≥32768  0.0%  |   15.3 games/s
+  games 6,611,100  moves  88628.6M  avg score    43329  max  133540  ≥2048  72.5%  ≥4096  33.8%  ≥8192  11.2%  ≥16384   0.0%  ≥32768  0.0%  |   15.7 games/s
+  games 6,611,200  moves  88628.7M  avg score    40420  max  103944  ≥2048  82.3%  ≥4096  36.7%  ≥8192   2.5%  ≥16384   0.0%  ≥32768  0.0%  |   15.9 games/s
+  games 6,611,300  moves  88628.9M  avg score    40514  max  133824  ≥2048  70.7%  ≥4096  34.1%  ≥8192   6.1%  ≥16384   0.0%  ≥32768  0.0%  |   16.1 games/s
+  games 6,611,400  moves  88629.1M  avg score    43064  max  132984  ≥2048  73.1%  ≥4096  38.5%  ≥8192   6.4%  ≥16384   0.0%  ≥32768  0.0%  |   15.8 games/s
+  games 6,611,500  moves  88629.3M  avg score    37938  max  103216  ≥2048  65.8%  ≥4096  34.2%  ≥8192   2.6%  ≥16384   0.0%  ≥32768  0.0%  |   17.4 games/s
+  games 6,611,600  moves  88629.4M  avg score    39958  max  129808  ≥2048  76.7%  ≥4096  34.9%  ≥8192   5.8%  ≥16384   0.0%  ≥32768  0.0%  |   15.7 games/s
+  games 6,611,700  moves  88629.6M  avg score    39054  max  109892  ≥2048  71.2%  ≥4096  36.2%  ≥8192   6.2%  ≥16384   0.0%  ≥32768  0.0%  |   16.9 games/s
+  games 6,611,800  moves  88629.8M  avg score    40647  max  167348  ≥2048  78.8%  ≥4096  31.2%  ≥8192   3.8%  ≥16384   0.0%  ≥32768  0.0%  |   16.1 games/s
+  games 6,611,900  moves  88630.0M  avg score    45325  max  152444  ≥2048  73.8%  ≥4096  41.7%  ≥8192   7.1%  ≥16384   0.0%  ≥32768  0.0%  |   14.2 games/s
+  games 6,612,000  moves  88630.2M  avg score    36486  max  112452  ≥2048  67.9%  ≥4096  25.9%  ≥8192   2.5%  ≥16384   0.0%  ≥32768  0.0%  |   17.1 games/s
+  games 6,612,100  moves  88630.3M  avg score    41481  max  154816  ≥2048  77.6%  ≥4096  36.8%  ≥8192   3.9%  ≥16384   0.0%  ≥32768  0.0%  |   15.5 games/s
+  games 6,612,200  moves  88630.5M  avg score    43571  max  155512  ≥2048  75.6%  ≥4096  41.0%  ≥8192   6.4%  ≥16384   0.0%  ≥32768  0.0%  |   15.5 games/s
+  games 6,612,300  moves  88630.7M  avg score    38951  max  110732  ≥2048  73.0%  ≥4096  28.4%  ≥8192   8.1%  ≥16384   0.0%  ≥32768  0.0%  |   16.1 games/s
+  games 6,612,400  moves  88630.9M  avg score    40826  max  148068  ≥2048  75.9%  ≥4096  31.0%  ≥8192   5.7%  ≥16384   0.0%  ≥32768  0.0%  |   15.4 games/s
+  games 6,612,500  moves  88631.0M  avg score    37936  max  131028  ≥2048  66.3%  ≥4096  30.3%  ≥8192   5.6%  ≥16384   0.0%  ≥32768  0.0%  |   15.8 games/s
+  games 6,612,600  moves  88631.2M  avg score    37277  max  125888  ≥2048  62.1%  ≥4096  33.3%  ≥8192   4.6%  ≥16384   0.0%  ≥32768  0.0%  |   15.0 games/s
+  games 6,612,700  moves  88631.4M  avg score    38059  max  120404  ≥2048  73.8%  ≥4096  35.0%  ≥8192   1.2%  ≥16384   0.0%  ≥32768  0.0%  |   16.0 games/s
+  games 6,612,800  moves  88631.6M  avg score    40092  max  128708  ≥2048  66.7%  ≥4096  31.9%  ≥8192   8.3%  ≥16384   0.0%  ≥32768  0.0%  |   17.2 games/s
+  games 6,612,900  moves  88631.7M  avg score    41139  max  112696  ≥2048  76.1%  ≥4096  35.2%  ≥8192   5.6%  ≥16384   0.0%  ≥32768  0.0%  |   15.5 games/s
+  games 6,613,000  moves  88631.9M  avg score    38367  max  127296  ≥2048  73.8%  ≥4096  30.0%  ≥8192   2.5%  ≥16384   0.0%  ≥32768  0.0%  |   14.3 games/s
+  games 6,613,100  moves  88632.1M  avg score    37051  max  111244  ≥2048  71.6%  ≥4096  30.9%  ≥8192   2.5%  ≥16384   0.0%  ≥32768  0.0%  |   15.3 games/s
+  games 6,613,200  moves  88632.2M  avg score    41309  max  121508  ≥2048  76.8%  ≥4096  42.7%  ≥8192   3.7%  ≥16384   0.0%  ≥32768  0.0%  |   14.5 games/s
+  games 6,613,300  moves  88632.4M  avg score    32294  max  113756  ≥2048  63.4%  ≥4096  25.6%  ≥8192   2.4%  ≥16384   0.0%  ≥32768  0.0%  |   16.0 games/s
+  games 6,613,400  moves  88632.5M  avg score    35380  max   79620  ≥2048  68.9%  ≥4096  32.4%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   17.1 games/s
+  games 6,613,500  moves  88632.7M  avg score    33821  max  119956  ≥2048  64.5%  ≥4096  23.7%  ≥8192   3.9%  ≥16384   0.0%  ≥32768  0.0%  |   17.3 games/s
+  games 6,613,600  moves  88632.9M  avg score    34612  max  103820  ≥2048  64.2%  ≥4096  28.4%  ≥8192   1.2%  ≥16384   0.0%  ≥32768  0.0%  |   16.3 games/s
+  games 6,613,700  moves  88633.0M  avg score    36020  max  103592  ≥2048  73.1%  ≥4096  29.5%  ≥8192   1.3%  ≥16384   0.0%  ≥32768  0.0%  |   16.7 games/s
+  games 6,613,800  moves  88633.2M  avg score    37100  max  108804  ≥2048  71.4%  ≥4096  26.0%  ≥8192   2.6%  ≥16384   0.0%  ≥32768  0.0%  |   15.5 games/s
+  games 6,613,900  moves  88633.3M  avg score    32782  max  107288  ≥2048  69.5%  ≥4096  25.6%  ≥8192   2.4%  ≥16384   0.0%  ≥32768  0.0%  |   17.7 games/s
+  games 6,614,000  moves  88633.5M  avg score    36697  max  122408  ≥2048  69.2%  ≥4096  29.5%  ≥8192   2.6%  ≥16384   0.0%  ≥32768  0.0%  |   17.4 games/s
+  games 6,614,100  moves  88633.6M  avg score    34225  max  112288  ≥2048  69.4%  ≥4096  28.2%  ≥8192   2.4%  ≥16384   0.0%  ≥32768  0.0%  |   16.8 games/s
+  games 6,614,200  moves  88633.8M  avg score    32978  max  131000  ≥2048  60.5%  ≥4096  23.3%  ≥8192   2.3%  ≥16384   0.0%  ≥32768  0.0%  |   17.9 games/s
+  games 6,614,300  moves  88633.9M  avg score    35793  max  124160  ≥2048  66.2%  ≥4096  27.5%  ≥8192   3.8%  ≥16384   0.0%  ≥32768  0.0%  |   16.2 games/s
+  games 6,614,400  moves  88634.1M  avg score    37934  max  132980  ≥2048  65.3%  ≥4096  28.0%  ≥8192   6.7%  ≥16384   0.0%  ≥32768  0.0%  |   16.0 games/s
+  games 6,614,500  moves  88634.3M  avg score    33913  max  112648  ≥2048  66.7%  ≥4096  27.6%  ≥8192   2.3%  ≥16384   0.0%  ≥32768  0.0%  |   17.0 games/s
+  games 6,614,600  moves  88634.4M  avg score    37039  max  143368  ≥2048  65.4%  ≥4096  29.6%  ≥8192   6.2%  ≥16384   0.0%  ≥32768  0.0%  |   16.4 games/s
+  games 6,614,700  moves  88634.6M  avg score    37060  max  108760  ≥2048  72.0%  ≥4096  29.3%  ≥8192   5.3%  ≥16384   0.0%  ≥32768  0.0%  |   15.5 games/s
+  games 6,614,800  moves  88634.7M  avg score    31995  max   78208  ≥2048  69.9%  ≥4096  21.7%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   17.1 games/s
+  games 6,614,900  moves  88634.9M  avg score    30534  max  121712  ≥2048  61.4%  ≥4096  18.1%  ≥8192   1.2%  ≥16384   0.0%  ≥32768  0.0%  |   16.7 games/s
+  games 6,615,000  moves  88635.0M  avg score    37887  max  118144  ≥2048  77.5%  ≥4096  32.4%  ≥8192   4.2%  ≥16384   0.0%  ≥32768  0.0%  |   17.2 games/s
+  games 6,615,100  moves  88635.2M  avg score    32483  max  148916  ≥2048  64.9%  ≥4096  19.5%  ≥8192   2.6%  ≥16384   0.0%  ≥32768  0.0%  |   17.2 games/s
+  games 6,615,200  moves  88635.3M  avg score    32800  max   74056  ≥2048  69.8%  ≥4096  24.4%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   17.1 games/s
+  games 6,615,300  moves  88635.5M  avg score    31967  max   81900  ≥2048  59.0%  ≥4096  27.7%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   17.8 games/s
+  games 6,615,400  moves  88635.6M  avg score    32453  max  123220  ≥2048  64.1%  ≥4096  23.1%  ≥8192   3.8%  ≥16384   0.0%  ≥32768  0.0%  |   17.2 games/s
+  games 6,615,500  moves  88635.8M  avg score    41931  max  144008  ≥2048  70.0%  ≥4096  34.3%  ≥8192  10.0%  ≥16384   0.0%  ≥32768  0.0%  |   16.8 games/s
+  games 6,615,600  moves  88635.9M  avg score    32458  max  122436  ≥2048  61.4%  ≥4096  19.3%  ≥8192   3.6%  ≥16384   0.0%  ≥32768  0.0%  |   18.0 games/s
+  games 6,615,700  moves  88636.1M  avg score    28955  max   81776  ≥2048  64.9%  ≥4096  13.5%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   18.0 games/s
+  games 6,615,800  moves  88636.2M  avg score    35484  max  104080  ≥2048  68.0%  ≥4096  25.3%  ≥8192   2.7%  ≥16384   0.0%  ≥32768  0.0%  |   17.6 games/s
+  games 6,615,900  moves  88636.4M  avg score    28781  max   78060  ≥2048  56.8%  ≥4096  18.5%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   18.4 games/s
+  games 6,616,000  moves  88636.5M  avg score    32732  max   79028  ≥2048  66.7%  ≥4096  22.6%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   18.4 games/s
+  games 6,616,100  moves  88636.6M  avg score    30954  max   78940  ≥2048  62.2%  ≥4096  22.0%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   17.6 games/s
+  games 6,616,200  moves  88636.8M  avg score    30615  max   81988  ≥2048  67.9%  ≥4096  17.9%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   17.8 games/s
+  games 6,616,300  moves  88636.9M  avg score    29350  max   78168  ≥2048  59.0%  ≥4096  19.3%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   17.2 games/s
+  games 6,616,400  moves  88637.1M  avg score    26952  max  123736  ≥2048  48.8%  ≥4096  17.1%  ≥8192   1.2%  ≥16384   0.0%  ≥32768  0.0%  |   18.5 games/s
+  games 6,616,500  moves  88637.2M  avg score    30836  max   80336  ≥2048  61.4%  ≥4096  19.3%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   17.3 games/s
+  games 6,616,600  moves  88637.3M  avg score    33900  max  111240  ≥2048  64.1%  ≥4096  24.4%  ≥8192   2.6%  ≥16384   0.0%  ≥32768  0.0%  |   17.7 games/s
+  games 6,616,700  moves  88637.5M  avg score    27842  max   70316  ≥2048  59.1%  ≥4096  12.5%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   17.6 games/s
+  games 6,616,800  moves  88637.6M  avg score    29801  max   69396  ≥2048  63.3%  ≥4096  19.0%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   17.6 games/s
+  games 6,616,900  moves  88637.8M  avg score    29008  max  112880  ≥2048  64.9%  ≥4096  16.9%  ≥8192   1.3%  ≥16384   0.0%  ≥32768  0.0%  |   17.8 games/s
+  games 6,617,000  moves  88637.9M  avg score    30367  max  105092  ≥2048  62.8%  ≥4096  17.9%  ≥8192   1.3%  ≥16384   0.0%  ≥32768  0.0%  |   18.2 games/s
+  games 6,617,100  moves  88638.0M  avg score    28373  max   77824  ≥2048  54.4%  ≥4096  17.7%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   16.9 games/s
+  games 6,617,200  moves  88638.2M  avg score    27784  max   78076  ≥2048  59.5%  ≥4096  13.1%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   16.3 games/s
+  games 6,617,300  moves  88638.3M  avg score    28927  max  106304  ≥2048  57.6%  ≥4096  16.5%  ≥8192   2.4%  ≥16384   0.0%  ≥32768  0.0%  |   18.7 games/s
+  games 6,617,400  moves  88638.4M  avg score    30324  max   80020  ≥2048  61.5%  ≥4096  20.5%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   18.4 games/s
+  games 6,617,500  moves  88638.6M  avg score    28515  max   78860  ≥2048  55.4%  ≥4096  20.3%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   20.0 games/s
+  games 6,617,600  moves  88638.7M  avg score    30119  max   99904  ≥2048  63.2%  ≥4096  19.5%  ≥8192   1.1%  ≥16384   0.0%  ≥32768  0.0%  |   16.8 games/s
+  games 6,617,700  moves  88638.8M  avg score    28231  max   98184  ≥2048  53.4%  ≥4096  14.8%  ≥8192   1.1%  ≥16384   0.0%  ≥32768  0.0%  |   17.4 games/s
+  games 6,617,800  moves  88639.0M  avg score    27012  max   75584  ≥2048  56.1%  ≥4096  14.6%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   18.7 games/s
+  games 6,617,900  moves  88639.1M  avg score    27083  max  108780  ≥2048  55.3%  ≥4096  11.8%  ≥8192   1.2%  ≥16384   0.0%  ≥32768  0.0%  |   18.7 games/s
+  games 6,618,000  moves  88639.2M  avg score    27679  max   80620  ≥2048  62.0%  ≥4096  16.5%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   18.8 games/s
+  games 6,618,100  moves  88639.4M  avg score    26504  max  103812  ≥2048  46.9%  ≥4096  14.8%  ≥8192   1.2%  ≥16384   0.0%  ≥32768  0.0%  |   20.0 games/s
+  games 6,618,200  moves  88639.5M  avg score    26933  max   74248  ≥2048  58.2%  ≥4096  10.1%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   19.3 games/s
+  games 6,618,300  moves  88639.6M  avg score    26910  max   99660  ≥2048  53.8%  ≥4096  15.0%  ≥8192   1.2%  ≥16384   0.0%  ≥32768  0.0%  |   19.8 games/s
+  games 6,618,400  moves  88639.7M  avg score    27368  max   75008  ≥2048  54.5%  ≥4096  19.5%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   20.0 games/s
+  games 6,618,500  moves  88639.9M  avg score    27145  max   78460  ≥2048  57.3%  ≥4096  12.0%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   19.4 games/s
+  games 6,618,600  moves  88640.0M  avg score    26243  max   62916  ≥2048  58.2%  ≥4096  10.1%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   19.1 games/s
+  games 6,618,700  moves  88640.1M  avg score    27795  max   73528  ≥2048  55.8%  ≥4096  15.1%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   18.3 games/s
+  games 6,618,800  moves  88640.2M  avg score    23316  max   79328  ≥2048  47.1%  ≥4096   4.6%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   19.7 games/s
+  games 6,618,900  moves  88640.4M  avg score    28196  max   71080  ≥2048  55.1%  ≥4096  16.7%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   19.0 games/s
+  games 6,619,000  moves  88640.5M  avg score    29733  max  107152  ≥2048  60.5%  ≥4096  15.1%  ≥8192   1.2%  ≥16384   0.0%  ≥32768  0.0%  |   18.2 games/s
+  games 6,619,100  moves  88640.6M  avg score    26535  max  108824  ≥2048  52.3%  ≥4096  12.8%  ≥8192   1.2%  ≥16384   0.0%  ≥32768  0.0%  |   19.6 games/s
+  games 6,619,200  moves  88640.7M  avg score    25960  max   67884  ≥2048  55.4%  ≥4096  13.3%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   20.4 games/s
+  games 6,619,300  moves  88640.9M  avg score    23678  max   74768  ≥2048  45.5%  ≥4096  11.7%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   22.3 games/s
+  games 6,619,400  moves  88641.0M  avg score    26921  max   77300  ≥2048  52.4%  ≥4096  15.5%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   18.5 games/s
+  games 6,619,500  moves  88641.1M  avg score    25022  max   70704  ≥2048  50.6%  ≥4096  10.1%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   20.4 games/s
+  games 6,619,600  moves  88641.2M  avg score    26572  max  106324  ≥2048  57.5%  ≥4096  11.2%  ≥8192   1.2%  ≥16384   0.0%  ≥32768  0.0%  |   18.0 games/s
+  games 6,619,700  moves  88641.3M  avg score    25293  max  103104  ≥2048  44.4%  ≥4096   9.7%  ≥8192   1.4%  ≥16384   0.0%  ≥32768  0.0%  |   19.2 games/s
+  games 6,619,800  moves  88641.5M  avg score    27014  max   80004  ≥2048  53.7%  ≥4096  15.9%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   19.5 games/s
+  games 6,619,900  moves  88641.6M  avg score    25433  max   76516  ≥2048  57.1%  ≥4096   9.1%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   19.7 games/s
+  games 6,620,000  moves  88641.7M  avg score    27468  max   66848  ≥2048  57.5%  ≥4096  17.2%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |   17.5 games/s
+
+Training complete
+== 08:28 split512-all-long done
+== 08:29 split512-all-long's checkpoint deleted (its weights: rms 926.5 against 887.4 before, none non-finite)

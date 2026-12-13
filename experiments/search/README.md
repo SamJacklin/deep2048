@@ -1324,6 +1324,28 @@ From the benchmark's 3,585 arrivals at depth 3 (`experiments/quarter/run.log`), 
 - No improvement detected, read either way. The values before the merge were not held back by the boards after it, so a goal run from scratch is not worth a slot.
 - The goal network is no worse either, with 3.3M of its games never seeing a board past the 32768: what those boards teach the lap before is nothing the benchmark can see.
 
+## Learning every legal afterstate from the finished network (13 December)
+
+The gap above is what learning every legal afterstate would mend, so the trainer gained `NTUPLE_UPDATE_ALL`: at each board every legal afterstate, played or not, learns towards the mean over every spawn of the best next move's reward plus value, and with `NTUPLE_TARGET_SYNC_GAMES` those values are read from a copy of the weights refreshed every so many games, the current weights choosing each spawn's move (the review's TDA-all with full backups and double learning). Without the copy the weights of small networks grow without bound: a fresh 4x6 network's largest weight at rate 0.0025 is 13,428 after 1,200 games against 117 with the copy refreshed every 100 games and 384 under plain TD(0).
+
+`experiments/update-all/run.sh` carries `split512` on from 6.6M games with it, the original run's last phase otherwise (temporal coherence with its sums kept, a fifth of the games from late starts, 8 threads), the copy refreshed every 100 games. The run's own training games, which scored 424,582 with the 32768 in 36.8% over the original's last 500,000 (`experiments/update-all/run.log`):
+
+| Arm | Games | Score of its games | 16384 | 32768 |
+|---|---:|---:|---:|---:|
+| Rate 0.00125, stopped at 900 games | first 100 | 278,064 | 58.0% | 16.0% |
+| | 800 to 900 | 141,308 | 20.5% | 1.2% |
+| Rate 0.000078 (a sixteenth) | first 100 | 350,264 | 76.0% | 23.0% |
+| | 700 to 800 | 167,551 | 29.6% | 2.5% |
+| Rate 0.00125, 20,000 games (47M boards) | first 4,000 | 110,688 | 9.9% | 0.7% |
+| | 8,000 to 12,000 | 43,710 | 0.0% | 0.0% |
+| | last 4,000 | 27,843 | 0.0% | 0.0% |
+
+- The network is destroyed within a few hundred games at either rate and does not come back: after 20,000 games it makes a 2048 in 56.7% of its games. Its weights do not run away (root mean square 926.5 against 887.4 before, none non-finite).
+- `value_gap.py` on the slow arm after its 800 games shows the trade. The moves 10,000 or more behind are mended, 7,963 too low where they were 55,128, and the move played has paid for it: its mean |D| is 1,578 where it was 171, and 746 for the moves under 500 behind where it was 113. The backup now picks another move at 33.8% of boards for 694 points a board (24.1% and 42 before).
+- The moves far behind are not valued through weights training never reached: of the 72.6 weights an afterstate reads, 0.7% are still at 0 for the moves 10,000 or more behind and none for the rest (`unvisited.py`, 97 games, 122,753 afterstates). They read the same trained weights as the boards greedy plays, so a third of the updates arriving with errors 300 times the usual size move the weights the played moves stand on.
+
+So this network cannot be refined this way: the errors it would mend sit on shared weights, and mending them costs the values that choose the move. Whether a network trained this way from the start does better is not answered here; a run of that kind updates about three and a half afterstates a board with a full backup each, several times the cost of a game of plain TD(0).
+
 ## Next
 
 - Not yet tried: learning from the search player's own positions; the later switch-on with the 9-cell network's search weights. (How much the search fears a death was tried later, in `fear.py`, and is not the lever.)
@@ -1371,6 +1393,7 @@ Scripts, run from the repository root:
 | `quarter.py` | The last-quarter benchmark's table: players carried on from the same arrivals to their first 32768, paired with the first |
 | `value_gap.py` | A network's value of every legal afterstate against its own one-step backup, by greedy's rank of the move |
 | `post32.py` | The boards where a run's games made the 32768, to carry every player on from, and what each adds after it |
+| `unvisited.py` | How many of the weights each legal move's afterstate reads were never trained, by how far the move is behind the played one |
 | `../interference/measure.py` | A frozen network's TD errors summed by weight, apart for boards below and from 16384 and for two halves of the games |
 | `../interference/decisions.py` | Greedy play's first and second choices in the 16384 stage, both played out, by how far the conflicted weights favour the first |
 | `../interference/specialise.py` | A late-only correction on chosen weights of a frozen network, with control arms (not run) |
