@@ -123,6 +123,13 @@ class NTupleSettings(Settings):
     # TD(0)'s target for an afterstate with at most this many empty cells is the expectation over every spawn
     # (each cell, 2 or 4) of the best next move's value, not the one spawn sampled. 0 is off.
     EXPECTED_BACKUP_EMPTY: int = 0
+    # Every legal afterstate of each board learns towards that expectation, the played one and the others alike
+    # (Wang et al., 2025: TDA-all with full backups). Plain TD(0) or TC only.
+    UPDATE_ALL: bool = False
+    # With UPDATE_ALL, the expectation's values are read from a copy of the weights refreshed every this many games
+    # (at the next LOG_EVERY), the current weights choosing each spawn's move. 0 reads the current weights for both,
+    # under which the weights of small networks grew without bound.
+    TARGET_SYNC_GAMES: int = 0
     THREADS: int = 1
     THREADS_AFTER: int = 10_000
     TRAINING_GAMES: int = 100_000
@@ -171,6 +178,14 @@ class NTupleSettings(Settings):
             raise ValueError(f"GOAL_TILE with synthetic late starts needs LATE_START_TILE below {self.GOAL_TILE // 2}: a start's tiles are doubled, and it must not hold the goal")
         if self.STAGE_TILE is not None:
             raise ValueError("GOAL_TILE trains a single-stage network: STAGE_TILE must be unset")
+        return self
+
+    @model_validator(mode="after")
+    def _update_all_fits(self) -> "NTupleSettings":
+        if self.TARGET_SYNC_GAMES < 0 or (self.TARGET_SYNC_GAMES > 0 and not self.UPDATE_ALL):
+            raise ValueError("TARGET_SYNC_GAMES is a count of games and needs UPDATE_ALL")
+        if self.UPDATE_ALL and (self.OPTIMIZER == "autotidbd" or self.LAMBDA > 0 or self.GUIDE_DEPTH > 0 or self.GOAL_TILE is not None or self.EXPECTED_BACKUP_EMPTY > 0 or self.AFTERSTATE_POOL is not None):
+            raise ValueError("UPDATE_ALL works with plain TD(0) or TC only: no autotidbd, LAMBDA, GUIDE_DEPTH, GOAL_TILE, EXPECTED_BACKUP_EMPTY or AFTERSTATE_POOL")
         return self
 
 

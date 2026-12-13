@@ -472,3 +472,76 @@ def test_the_afterstate_pool_is_checked(tmp_path) -> None:
     np.save(pool, rows)
     with pytest.raises(ValueError, match="not the afterstate"):
         train(total_games=100, settings=settings)
+
+
+def test_double_target_picks_by_the_current_weights_and_values_by_the_frozen_ones() -> None:
+    from deep_2048.agents.ntuple.train import double_target, expected_target
+
+    network, frozen = NTupleNetwork(tuples=SMALL_TUPLES), NTupleNetwork(tuples=SMALL_TUPLES)
+    rng = np.random.default_rng(0)
+    network.weights[:] = rng.normal(0, 10, network.weights.size).astype(network.weights.dtype)
+    frozen.weights[:] = rng.normal(0, 10, network.weights.size).astype(network.weights.dtype)
+    afterstate = np.uint64(bb.from_array(np.array([[2, 4, 8, 16], [32, 64, 128, 256], [2, 4, 8, 0], [0, 0, 32, 64]])))
+    expected = 0.0
+    for cell in (11, 12, 13):
+        for exponent, chance in ((1, 0.9), (2, 0.1)):
+            board = afterstate | np.uint64(exponent << (4 * cell))
+            moves = [(np.uint64(a), r) for a, r in (bb.move(board, m) for m in range(4)) if np.uint64(a) != board]
+            a, r = max(moves, key=lambda move: move[1] + evaluate(network.weights, network.layout, move[0], board))
+            expected += chance * (r + evaluate(frozen.weights, frozen.layout, a, board)) / 3
+    assert double_target(network.weights, frozen.weights, network.layout, afterstate) == pytest.approx(expected)
+    assert double_target(network.weights, network.weights, network.layout, afterstate) == pytest.approx(expected_target(network.weights, network.layout, afterstate))
+
+
+@pytest.mark.parametrize("with_frozen", [False, True])
+def test_update_all_teaches_every_legal_afterstate_its_expected_target(with_frozen: bool) -> None:
+    from deep_2048.agents.ntuple.train import double_target, expected_target, play_game_all
+
+    network, reference = NTupleNetwork(tuples=SMALL_TUPLES), NTupleNetwork(tuples=SMALL_TUPLES)
+    frozen = np.random.default_rng(2).normal(0, 10, network.weights.size).astype(network.weights.dtype) if with_frozen else None
+    start = np.uint64(bb.from_array(np.array([[2, 4, 8, 16], [32, 64, 128, 256], [2, 4, 8, 0], [0, 0, 32, 64]])))
+
+    bb.seed(5)
+    board, score, moves, weights, layout = start, 0, 0, reference.weights, reference.layout
+    while True:
+        legal = [(np.uint64(a), r) for a, r in (bb.move(board, m) for m in range(4)) if np.uint64(a) != board]
+        if not legal:
+            break
+        played, reward = max(legal, key=lambda move: move[1] + evaluate(weights, layout, move[0], board))
+        for afterstate, _ in legal:
+            target = expected_target(weights, layout, afterstate) if frozen is None else double_target(weights, frozen, layout, afterstate)
+            update(weights, layout, afterstate, board, 0.01 * (target - evaluate(weights, layout, afterstate, board)))
+        board, score, moves = np.uint64(bb.spawn_tile(played)), score + reward, moves + 1
+
+    bb.seed(5)
+    assert play_game_all(network.weights, frozen, None, network.layout, 0.01, True, start, 0)[:3] == (score, bb.max_exponent(board), moves)
+    assert moves > 5 and network.weights.any()
+    assert network.weights == pytest.approx(reference.weights)
+
+
+def test_update_all_learns_and_improves_play_from_a_frozen_copy() -> None:
+    network = NTupleNetwork(tuples=SMALL_TUPLES)
+    before = play(network, 200, learn=False, seed=0)
+    bb.seed(1)
+    frozen = network.weights.copy()
+    for _ in range(12):
+        frozen[:] = network.weights
+        play_games(50, network.weights, None, network.layout, 0.0025, True, update_all=True, frozen=frozen)
+    after = play(network, 200, learn=False, seed=0)
+    assert after.scores.mean() > 1.5 * before.scores.mean() and np.abs(network.weights).max() < 1_000
+
+
+def test_update_all_trains_with_a_frozen_copy_and_late_starts(tmp_path) -> None:
+    settings = late_start_settings(tmp_path, "all").model_copy(update={"UPDATE_ALL": True, "TARGET_SYNC_GAMES": 100, "TEMPORAL_COHERENCE": True, "THREADS": 2, "THREADS_AFTER": 100})
+    train(total_games=300, settings=settings)
+    with open(tmp_path / "all" / "output" / "training_history.csv") as f:
+        rows = list(csv.DictReader(f))
+    assert float(rows[-1]["avg_score"]) > float(rows[0]["avg_score"]) and sum(int(row["synthetic_games"]) for row in rows) > 30
+
+
+def test_update_all_is_checked() -> None:
+    with pytest.raises(ValueError, match="needs UPDATE_ALL"):
+        NTupleSettings(TARGET_SYNC_GAMES=100)
+    for clash in ({"LAMBDA": 0.5}, {"GOAL_TILE": 2048}, {"EXPECTED_BACKUP_EMPTY": 4}, {"OPTIMIZER": "autotidbd"}):
+        with pytest.raises(ValueError, match="UPDATE_ALL works with"):
+            NTupleSettings(UPDATE_ALL=True, **clash)

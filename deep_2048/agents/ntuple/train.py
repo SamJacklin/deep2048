@@ -20,6 +20,11 @@ locks, as in Jaśkowski (2018). Updates are sparse, so threads rarely touch the 
 no longer bit-reproducible. The first THREADS_AFTER games stay single-threaded, because a fresh
 network's few common positions make collisions frequent.
 
+With UPDATE_ALL, every legal afterstate of each board learns, the played one and the others alike, towards the mean
+over every spawn of the best next move's reward plus value (Wang et al., 2025: TDA-all with full backups). With
+TARGET_SYNC_GAMES, those values are read from a copy of the weights refreshed every so many games, the current weights
+choosing each spawn's move.
+
 With OPTIMIZER=autotidbd, each weight learns its own rate by AutoStep TIDBD(0) instead (autotidbd.py). Its
 checkpoints carry the optimiser's whole state, and each batch's optimiser counters go to optimizer_history.csv.
 """
@@ -126,6 +131,56 @@ def expected_target(weights: np.ndarray, layout: TupleLayout, afterstate: np.uin
         count += 1
         cells &= cells - np.uint64(1)
     return total / count if count else 0.0
+
+
+@njit
+def double_target(weights: np.ndarray, frozen: np.ndarray, layout: TupleLayout, afterstate: np.uint64) -> float:
+    """expected_target with each spawn's best move chosen by `weights` and its afterstate valued by `frozen`."""
+    cells = bb._empty_cells(afterstate)
+    total = 0.0
+    count = 0
+    while cells:
+        lowest = cells & (~cells + np.uint64(1))
+        for exponent, chance in ((np.uint64(1), 1.0 - bb.SPAWN_FOUR_PROBABILITY), (np.uint64(2), bb.SPAWN_FOUR_PROBABILITY)):
+            board = afterstate | (exponent * lowest)
+            best_afterstate, best_reward, best_value = _best_move(weights, layout, board)
+            if best_value > -np.inf:
+                total += chance * (best_reward + evaluate(frozen, layout, best_afterstate, board))
+        count += 1
+        cells &= cells - np.uint64(1)
+    return total / count if count else 0.0
+
+
+@njit
+def play_game_all(
+    weights: np.ndarray, frozen: np.ndarray | None, traces: CoherenceTraces | None, layout: TupleLayout, learning_rate: float, learn: bool, start: np.uint64, harvest_exponent: int
+) -> tuple[int, int, int, np.uint64]:
+    """As play_game, but at each board every legal afterstate learns towards its expected_target, or its double_target
+    if there are `frozen` weights. The move played is the best by the values before the board's updates."""
+    board = bb.initial_board() if start == np.uint64(0) else start
+    harvested = np.uint64(0)
+    harvest_reward = 1 << harvest_exponent if harvest_exponent > 0 else 0
+    score = 0
+    moves = 0
+    while True:
+        best_afterstate, best_reward, best_value = _best_move(weights, layout, board)
+        if best_value == -np.inf:
+            return score, bb.max_exponent(board), moves, harvested
+        if learn:
+            for action in range(bb.NUM_ACTIONS):
+                afterstate, _ = bb.move(board, action)
+                if afterstate == board:
+                    continue
+                if frozen is None:
+                    target = expected_target(weights, layout, afterstate)
+                else:
+                    target = double_target(weights, frozen, layout, afterstate)
+                _learn(weights, traces, layout, afterstate, board, target, learning_rate)
+        score += best_reward
+        moves += 1
+        board = bb.spawn_tile(best_afterstate)
+        if harvest_reward > 0 and harvested == np.uint64(0) and best_reward >= harvest_reward and bb.max_exponent(board) >= harvest_exponent:
+            harvested = board
 
 
 @njit
@@ -336,11 +391,14 @@ def play_games(
     goal: Goal | None = None,
     expected_empty: int = 0,
     afterstate_starts: AfterstateStarts | None = None,
+    update_all: bool = False,
+    frozen: np.ndarray | None = None,
 ) -> GameResults:
     """Play n games, starting a share of them from `late_starts` if given, learning by TD(λ) if `td_lambda` is,
     searching some late decisions if `guide` is, learning by AutoStep TIDBD if `tidbd` is (and `learn`), and ending
     each game on the move that makes the `goal` tile if one is given. A share of `afterstate_starts`, if given, comes
-    first, and the other games start as `late_starts` has them.
+    first, and the other games start as `late_starts` has them. With `update_all`, every legal afterstate learns
+    (play_game_all), from the `frozen` weights if given.
 
     Releases the GIL, so several threads can run it at once on the same weights.
     """
@@ -372,6 +430,8 @@ def play_games(
                 synthetic[i] = True
         if tidbd is not None and learn:
             game = play_game_tidbd(weights, tidbd, layout, start, harvest_exponent, stats)
+        elif update_all:
+            game = play_game_all(weights, frozen, traces, layout, learning_rate, learn, start, harvest_exponent)
         elif td_lambda is None:
             game = play_game(weights, traces, layout, learning_rate, learn, start, harvest_exponent, guide, goal, expected_empty, start_state)
         else:
@@ -395,12 +455,14 @@ def play_games_threaded(
     goal: Goal | None = None,
     expected_empty: int = 0,
     afterstate_starts: AfterstateStarts | None = None,
+    update_all: bool = False,
+    frozen: np.ndarray | None = None,
 ) -> GameResults:
     """Play n games split across `threads` threads, which update the shared weights without locks."""
     # Game lengths vary a lot, so small shares handed out as threads free up keep every thread busy
     shares = [len(games) for games in np.array_split(np.arange(n), 8 * threads)]
     with ThreadPoolExecutor(max_workers=threads) as pool:
-        parts = list(pool.map(lambda share: play_games(share, weights, traces, layout, learning_rate, learn, late_starts, td_lambda, guide, tidbd, goal, expected_empty, afterstate_starts), shares))
+        parts = list(pool.map(lambda share: play_games(share, weights, traces, layout, learning_rate, learn, late_starts, td_lambda, guide, tidbd, goal, expected_empty, afterstate_starts, update_all, frozen), shares))
     return GameResults(*(np.concatenate(field) for field in zip(*parts)))
 
 
@@ -534,7 +596,12 @@ def _train(
     afterstate_starts = _afterstate_starts(settings)
     if afterstate_starts is not None:
         print(f"{afterstate_starts.fraction:.0%} of the games start from the {afterstate_starts.afterstates.size:,} afterstates of {settings.AFTERSTATE_POOL}")
-    play_games(0, network.weights, traces, network.layout, settings.LEARNING_RATE, True, late_starts, td_lambda, guide, tidbd, goal, expected, afterstate_starts)
+    update_all, frozen, synced_at = settings.UPDATE_ALL, None, progress.games_played
+    if update_all:
+        if settings.TARGET_SYNC_GAMES > 0:
+            frozen = network.weights.copy()
+        print("Every legal afterstate learns towards the expectation over every spawn" + ("" if frozen is None else f", valued by a copy of the weights refreshed every {settings.TARGET_SYNC_GAMES:,} games"))
+    play_games(0, network.weights, traces, network.layout, settings.LEARNING_RATE, True, late_starts, td_lambda, guide, tidbd, goal, expected, afterstate_starts, update_all, frozen)
 
     interrupted = False
     try:
@@ -547,13 +614,16 @@ def _train(
             if td_lambda is not None:
                 td_lambda = td_lambda._replace(lam=lambda_at(settings, start_games, total_games, progress.games_played))
             threaded = settings.THREADS > 1 and progress.games_played >= settings.THREADS_AFTER
+            if frozen is not None and progress.games_played - synced_at >= settings.TARGET_SYNC_GAMES:
+                np.copyto(frozen, network.weights)
+                synced_at = progress.games_played
             started = time.monotonic()
             if threaded:
                 results = play_games_threaded(
-                    batch, network.weights, traces, network.layout, progress.learning_rate, True, late_starts, settings.THREADS, td_lambda, guide, tidbd, goal, expected, afterstate_starts
+                    batch, network.weights, traces, network.layout, progress.learning_rate, True, late_starts, settings.THREADS, td_lambda, guide, tidbd, goal, expected, afterstate_starts, update_all, frozen
                 )
             else:
-                results = play_games(batch, network.weights, traces, network.layout, progress.learning_rate, True, late_starts, td_lambda, guide, tidbd, goal, expected, afterstate_starts)
+                results = play_games(batch, network.weights, traces, network.layout, progress.learning_rate, True, late_starts, td_lambda, guide, tidbd, goal, expected, afterstate_starts, update_all, frozen)
             if tidbd is not None:
                 batch_stats = autotidbd.combine_stats(results.stats)
                 if batch_stats[autotidbd.NON_FINITE] > 0:
