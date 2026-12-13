@@ -1420,8 +1420,9 @@ At depth 3 after the 32768, from the 2,313 boards (`experiments/post32/run.log`)
 |---|---|---|---|
 | Seed 42 | 262,827 ± 1,756 | 62.4% | — |
 | Seed 43 | 257,695 ± 1,762 | 60.5% | −5,132 ± 2,457 |
+| Seed 44 | 258,276 ± 1,779 | 60.3% | −4,551 ± 2,498 |
 
-- Seed 42 is the best of the three everywhere it was measured: 11,459 and 6,879 ahead at greedy (five and three standard errors), 1.6 and 1.2 points on the benchmark, and 5,132 ± 2,457 ahead of seed 43 after the 32768. Put together as rate times points, seed 43's two depth 3 rows come to about 7,700 ± 3,000 a whole game from the last quarter on, the first three quarters after the 16384 not measured.
+- Seed 42 is the best of the three everywhere it was measured: 11,459 and 6,879 ahead at greedy (five and three standard errors), 1.6 and 1.2 points on the benchmark, and 5,132 ± 2,457 and 4,551 ± 2,498 after the 32768. Put together as rate times points, seed 43's two depth 3 rows come to about 7,700 ± 3,000 a whole game from the last quarter on, the first three quarters after the 16384 not measured.
 - So the difference between runs of the same recipe is larger than any gain looked for since the boundary reading, and the quoted figures are those of the best of three seeds: the recipe's greedy score is nearer 470,000 than 476,577.
 - The mean of two seeds at every leaf is level with its better member at depth 3 (42 with 43, 42 with 44) or a little under both (43 with 44, 0.4 and 0.7 points), as the mean of `split64` and `split512` was, at twice the evaluations, and at greedy it scores halfway between the two. No improvement detected from any pair.
 - Along seed 42's greedy play (300 games, 166,188 boards), in the first three quarters after the 16384, the last quarter and after the 32768, seed 43 picks the same move at 83.2%, 87.9% and 85.0% of boards and seed 44 at 87.6%, 89.3% and 88.3%. The seeds differ at one board in seven or eight and the mean still gains nothing.
