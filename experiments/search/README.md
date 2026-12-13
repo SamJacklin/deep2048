@@ -1366,6 +1366,9 @@ Greedy whole games on seeds 0 to 9,999, the same games to the first 16384 (`expe
 | Seed 42 | 476,577 ± 1,958 | 90.6% | 42.4% |
 | Seed 43 | 465,118 ± 1,907 | 90.6% | 39.5% |
 | Seed 43 minus seed 42 | −11,459 ± 2,255 | — | −2.9 ± 0.7 points |
+| The mean of the two at every leaf (`dual.py`, `BETA=0.5`) | 471,222 ± 1,943 | 90.6% | 40.8% |
+| The mean minus seed 42 | −5,354 ± 2,284 | — | −1.6 ± 0.7 points |
+| The mean minus seed 43 | +6,104 ± 2,245 | — | +1.3 ± 0.7 points |
 
 At depth 3 from the benchmark's 3,585 arrivals (`experiments/quarter/run.log`):
 
@@ -1384,7 +1387,7 @@ At depth 3 after the 32768, from the 2,313 boards (`experiments/post32/run.log`)
 
 - Seed 43 is behind seed 42 on all three: five standard errors at greedy, two after the 32768, one and a half on the benchmark. Put together as rate times points, the two depth 3 rows come to about 7,700 ± 3,000 a whole game from the last quarter on, the first three quarters after the 16384 not measured.
 - So the difference between two runs of the same recipe is larger than any gain looked for since the boundary reading, and the quoted figures are those of the better of two seeds. Which of the two is the usual one needs the third seed.
-- The mean of the two at every leaf is level with seed 42 alone, as the mean of `split64` and `split512` was, at twice the evaluations. No improvement detected.
+- The mean of the two at every leaf is level with seed 42 alone at depth 3, as the mean of `split64` and `split512` was, at twice the evaluations, and at greedy it scores halfway between the two. No improvement detected at either.
 - Along seed 42's greedy play (300 games, 166,188 boards) seed 43 picks the same move at 83.2% of boards in the first three quarters after the 16384, 87.9% in the last quarter and 85.0% after the 32768. The two differ at one board in seven and the mean still gains nothing.
 
 A second set of arrivals for confirming anything the benchmark passes: seeds 300,000 to 303,999, 3,626 arrivals of 4,000 games, from which seed 42 makes the 32768 in 65.0% ± 0.8% with 77,111 in rewards (`arrivals-q4b-split512-d3-4000-from300000.pkl`, `experiments/arrivals/run.log`), against 64.5% ± 0.8% and 76,855 from the first set.

@@ -42,3 +42,8 @@ Whether the one-step backup picks another move than greedy
 16384, last quarter               22,812         21.3%                 391            83                 87.9%
 after the 32768                   62,177         23.2%                 209            48                 85.0%
 == 11:45 greedy and agreement done
+== 13:33 greedy whole games, seeds 0 to 9,999: the first network to the first 16384, then the mean of split512 seeds 42 and 43 with the boundary reading
+  2,349 of 10,000 games in 120 s: avg 475,130 ± 4,104, >=16384 90.5%, >=32768 41.3%
+  6,932 of 10,000 games in 240 s: avg 472,578 ± 2,343, >=16384 90.7%, >=32768 40.9%
+two-three-dual-split512-seeds42-43-beta0.5-boundary depth 1: 10,000 games, avg 471,222 ± 1,943, >=16384 90.6%, >=32768 40.8% (mean 678,584), 16384->32768 45.0%
+== 13:38 greedy mean done
