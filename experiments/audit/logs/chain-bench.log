@@ -1,0 +1,14 @@
+== chain: dual.py from experiments/paired-games/games/arrivals-chain-split512-d3-4000-from300000.pkl to the first 32768
+chain-split512-beta0-boundary-to32 depth 3: 4,000 games, avg 411,003 ± 1,074, >=16384 95.7%, >=32768 58.9% (mean 453,065), 16384->32768 61.6%
+FROM=$G/arrivals-$k-split512-d3-4000-from300000.pkl TO32=1 BOUNDARY=1 BETA=0   830.28s user 4.20s system 725% cpu 1:54.99 total
+== chain512: dual.py from experiments/paired-games/games/arrivals-chain512-split512-d3-4000-from300000.pkl to the first 32768
+  3,951 of 4,000 games in 120 s: avg 410,974 ± 1,079, >=16384 95.7%, >=32768 58.8%
+chain512-split512-beta0-boundary-to32 depth 3: 4,000 games, avg 411,003 ± 1,074, >=16384 95.7%, >=32768 58.9% (mean 453,065), 16384->32768 61.6%
+FROM=$G/arrivals-$k-split512-d3-4000-from300000.pkl TO32=1 BOUNDARY=1 BETA=0   910.82s user 3.90s system 745% cpu 2:02.71 total
+== chain512 again, for the time
+chain512-split512-beta0-boundary-to32 depth 3: 4,000 games, avg 411,003 ± 1,074, >=16384 95.7%, >=32768 58.9% (mean 453,065), 16384->32768 61.6%
+FROM=$G/arrivals-$k-split512-d3-4000-from300000.pkl TO32=1 BOUNDARY=1 BETA=0   402.20s user 4.43s system 557% cpu 1:12.99 total
+== chain again, for the time
+  2,132 of 4,000 games in 120 s: avg 408,803 ± 1,532, >=16384 95.3%, >=32768 57.8%
+chain-split512-beta0-boundary-to32 depth 3: 4,000 games, avg 411,003 ± 1,074, >=16384 95.7%, >=32768 58.9% (mean 453,065), 16384->32768 61.6%
+FROM=$G/arrivals-$k-split512-d3-4000-from300000.pkl TO32=1 BOUNDARY=1 BETA=0   1625.81s user 8.22s system 808% cpu 3:22.00 total

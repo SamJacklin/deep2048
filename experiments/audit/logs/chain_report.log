@@ -1,0 +1,35 @@
+{'early': 'checkpoints/ntuple/small-three-nolate/latest.npz', 'sha256': '73007d74400bb4cec3ea21eb7c201649fcd53f9751a2334d9f88072b5681739a', 'depth': 3, 'chain': 15, 'late': 'checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz', 'late_sha256': 'a9668d825c2f3b7d6c0f44a57ed6c8afe261014712da57b036a74ed26cda5118', 'from': 'experiments/paired-games/games/arrivals-q4b-split512-d3-4000-from300000.pkl', 'from_sha256': '1baca7e14911d159c674f8fda52dc53d929df3509bb31f2cbc3be4dfba8b62f7', 'seeds': (300000, 303999), 'player': 'experiments/search/dual.py: EARLY to the first 16384, then LATE alone (BETA=0) with BOUNDARY=1, no HANDOVER or OWN, depth 3, cutoff 0', 'dual_sha256': '8126ebfdc1a0e19976e1176698619ba5b315cc936a62a96ec501759d6feafc0e', 'generated_by': 'experiments/audit/chain.py', 'commit': '1ec866297df8778b3f3b85284b0d977d6a019a0f', 'generated': '2026-12-14T10:05:56', 'seconds': 4892, 'stops': {'chain': 10, 'chain512': 9}}
+
+4,000 games, 3,626 quarter arrivals (the 16384, 8192 and 4096), 65.0% of them make the 32768
+
+== chain: 3,303 boards (91.1% of the quarter arrivals), score at the stop 380,324, 1,393 moves after the arrival
+holds a 512: 1 (0.0%)
+makes the 32768: 71.4% ± 0.8% (2,357 of 3,303)
+rewards to the first 32768 or the end before it: 53,501 ± 529; games that make it 72,746 ± 4, games that do not 5,553 ± 55
+rewards to the end of the game: 238,131 ± 2,857; games that make the 32768 331,477 ± 1,765
+moves to the first 32768 or the end before it: 456 (median 479, 5% to 95% 253 to 519); games that make it 494 (median 498, 5% to 95% 465 to 522); games that do not 363 (median 399, 5% to 95% 167 to 460)
+moves to the end of the game: 7,603 (median 7,859, 5% to 95% 253 to 13,995)
+| Boards | n | Split512's value of its best move | Depth 3 value | Rewards the reference player collected to the end of the game | Value minus rewards | Makes the 32768 |
+|---|---:|---:|---:|---:|---:|---:|
+| all | 3,303 | 284,538 ± 581 | 284,693 ± 576 | 238,131 ± 2,857 | 46,407 ± 2,792 | 71.4% |
+| no 512 on the board | 3,302 | 284,624 ± 575 | 284,778 ± 570 | 238,203 ± 2,857 | 46,422 ± 2,793 | 71.4% |
+
+== chain512: 3,129 boards (86.3% of the quarter arrivals), score at the stop 384,350, 1,629 moves after the arrival
+holds a 512: 3,129 (100.0%)
+makes the 32768: 75.3% ± 0.8% (2,357 of 3,129)
+rewards to the first 32768 or the end before it: 52,302 ± 513; games that make it 68,717 ± 4, games that do not 2,184 ± 33
+rewards to the end of the game: 247,198 ± 2,838; games that make the 32768 327,449 ± 1,765
+moves to the first 32768 or the end before it: 235 (median 245, 5% to 95% 118 to 283); games that make it 258 (median 262, 5% to 95% 230 to 285); games that do not 165 (median 189, 5% to 95% 22 to 225)
+moves to the end of the game: 7,779 (median 7,651, 5% to 95% 118 to 13,786)
+| Boards | n | Split512's value of its best move | Depth 3 value | Rewards the reference player collected to the end of the game | Value minus rewards | Makes the 32768 |
+|---|---:|---:|---:|---:|---:|---:|
+| all | 3,129 | 239,732 ± 576 | 240,983 ± 560 | 247,198 ± 2,838 | -7,467 ± 2,784 | 75.3% |
+| a 512 on the board | 3,129 | 239,732 ± 576 | 240,983 ± 560 | 247,198 ± 2,838 | -7,467 ± 2,784 | 75.3% |
+
+moves from chain to chain512: 236 (median 236, 5% to 95% 225 to 247); the same board in 1 of 3,129
+
+1,269 of 3,626 quarter arrivals do not make the 32768. Their last board comes
+  before chain: 323 (25.5%)
+  from chain to before chain512: 174 (13.7%)
+  from chain512 on: 772 (60.8%)
+  moves from chain512 to the last board, games that fail from there: 165 (median 189, 5% to 95% 22 to 225)

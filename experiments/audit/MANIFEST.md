@@ -21,7 +21,7 @@ To read this branch on another machine without stopping or changing anything the
 
 ## Code
 
-Nothing outside `experiments/audit/` was changed. The reference search (`experiments/search/dual.py`) is loaded
+Nothing outside `experiments/audit/` was changed (result files go to `experiments/paired-games/games/`). The reference search (`experiments/search/dual.py`) is loaded
 unchanged by `ref.py`. The candidates are in `player.py`, which is the reference player written again with corrections
 switched on by a sum of flags. With flags 0 it is the reference move for move (`a2.py`: 7,749 of 7,749 roots bit for
 bit; `roots.py`: 100 of 100 whole games as saved).
@@ -83,6 +83,42 @@ From the repository root, with both checkpoints in place:
 
 A benchmark takes 8 to 17 minutes (quarter) or about 45 minutes (after the 32768) on 10 cores.
 
+## Last-stretch benchmark (follow-up)
+
+Real boards from the reference player's own depth 3 games, development seeds 300,000 to 303,999, generated in one run
+by `chain.py` from the second quarter set's arrivals. Figures and limits are in section 6 of the report.
+
+| File in `experiments/paired-games/games/` | Holds | sha256 |
+|---|---|---|
+| `arrivals-chain-split512-d3-4000-from300000.pkl` | 3,303 boards: the first, before any 32768, holding the 16384, 8192, 4096, 2048 and 1024 | `7d5da520907252e041cc199608c7a6e913546ca7d71dc8dbcdd2fb0878483caa` |
+| `arrivals-chain512-split512-d3-4000-from300000.pkl` | 3,129 boards: the first from there on holding a 512 as well | `bc31776e78b7769667c25e75fa198be364af135101ae447b64a0f7afef12d23c` |
+| `chain-split512-d3-4000-from300000-reference.pkl` | every game at the arrival, both stops, its first 32768 and its end | `5bd9ac23dade24d6834f4a3fdc2c190938020fa49c928eab347d1114b3ae1688` |
+| `chain-split512-beta0-boundary-to32-d3-4000-from300000.npy`, `chain512-split512-beta0-boundary-to32-d3-4000-from300000.npy` | the reference's games from each stop to the first 32768 (score, largest tile), the same bytes in both | `f486c81506219291ffbac44f8a9dca27ea1d173c5d2a8457aef66c1e4da3fab4` |
+
+Each stop file is keyed by source seed: (score, largest tile, real board, real board, generator's state), or the game's
+result with board 0 if it ended before the stop. Beside the games each `.pkl` holds both checkpoints' paths and sha256,
+the source arrivals file and its sha256, `dual.py`'s sha256, the player's configuration, the stop rule, the commit and
+the time of the run.
+
+| | `chain` | `chain512` |
+|---|---:|---:|
+| Boards | 3,303 | 3,129 |
+| Reference makes the 32768 | 71.4% ± 0.8% | 75.3% ± 0.8% |
+| Rewards to the first 32768 or the end before it | 53,501 ± 529 | 52,302 ± 513 |
+| Rewards to the end of the game | 238,131 ± 2,857 | 247,198 ± 2,838 |
+| Moves to the first 32768 or the end before it | 456 | 235 |
+| Runtime to the first 32768, 10 cores | 2 to 4 minutes | 1 to 2 minutes |
+| Replays exact | 4,000 of 4,000 games | 4,000 of 4,000 games |
+
+    uv run python experiments/audit/chain.py                         the generating run, about 82 minutes
+    uv run python experiments/audit/chain_report.py                  the reference figures
+    uv run python experiments/audit/chain_check.py 100 150 4000      exact replay, about 12 minutes
+    FROM=experiments/paired-games/games/arrivals-chain-split512-d3-4000-from300000.pkl TO32=1 BOUNDARY=1 BETA=0 START=300000 \
+      uv run python experiments/search/dual.py MAIN.npz SECOND.npz SECOND.npz chain-NAME 3 4000
+    uv run python experiments/audit/bench.py chain FLAGS NAME        a correction of player.py; chain512 likewise
+
+Logs: `chain.log`, `chain-bench.log`, `chain_check.log`, `chain_report.log`.
+
 ## Limitations
 
 - Each benchmark is one screen on development seeds. None was confirmed on whole games, because none passed its screen.
@@ -92,5 +128,9 @@ A benchmark takes 8 to 17 minutes (quarter) or about 45 minutes (after the 32768
   different second network needs them measured again.
 - `player.py` plays the reference configuration only (one network after the first 16384, `BETA=0`, `BOUNDARY`).
   `dual.py`'s other switches are not in it.
-- The `a4.py` and `a5.py` residuals use the expectation over what the networks themselves play; they say where values
-  are inconsistent, not what a perfect player's value would be.
+- The `a4.py`, `a4_alias.py` and `a5.py` residuals are one-step: reward plus next value less the value before, over
+  the moves the networks themselves play. They say where values disagree with each other, not which value is wrong or
+  what a player goes on to score. The only values set against scores are in section 6 of the report.
+- The benchmarks bound the four corrections tested. They are not a bound on other changes to the search at depth 3.
+- The last-stretch benchmark measures the moves made after its stop, on the reference player's boards and one set of
+  seeds. Where failing games end is not evidence of where they were lost.

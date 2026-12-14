@@ -1,8 +1,9 @@
 """A candidate of player.py on the reference benchmarks, saved beside the reference's games for quarter.py and
 post32.py to pair. From the repository root:
     uv run python experiments/audit/bench.py KIND FLAGS NAME [GAMES]
-KIND is quarter (the 3,585 arrivals, to the first 32768), quarter-b (the second set, 3,626), post32 (the 2,313 boards
-at the first 32768, to the end of the game) or whole (development seeds 0 on, whole games). FLAGS is player.py's sum
+KIND is quarter (the 3,585 arrivals, to the first 32768), quarter-b (the second set, 3,626), chain or chain512 (the
+last-stretch boards of chain.py, to the first 32768), post32 (the 2,313 boards at the first 32768, to the end of the
+game) or whole (development seeds 0 on, whole games). FLAGS is player.py's sum
 of corrections (0 is the reference). Writes experiments/paired-games/games/audit-KIND-NAME.npy (score, largest tile) and
 -boards.npy (first board with a 16384, last board), then prints the paired difference from the reference's file."""
 import pickle, sys, time
@@ -15,6 +16,8 @@ from experiments.audit.roots import load
 KINDS = {
     "quarter": (ref.QUARTER, True, "q4-split512-beta0-boundary-to32-d3-4000.npy"),
     "quarter-b": (ref.QUARTER_B, True, "q4b-split512-beta0-boundary-to32-d3-4000-from300000.npy"),
+    "chain": (ref.CHAIN, True, "chain-split512-beta0-boundary-to32-d3-4000-from300000.npy"),
+    "chain512": (ref.CHAIN512, True, "chain512-split512-beta0-boundary-to32-d3-4000-from300000.npy"),
     "post32": (ref.POST32, False, "post32-split512-beta0-boundary-d3-4000.npy"),
     "whole": (None, False, "two-three-split512-beta0-boundary-d3-2000.npy"),
 }
@@ -58,7 +61,7 @@ def report(kind, name, seeds, prefix, x):
     gained, base_gained = x[:, 0] - start, base[:, 0] - start
     differ = (x != base).any(axis=1).mean()
     line = f"{name} on {kind}: {len(x):,} games carried on, {differ:.1%} differ from the reference's."
-    if kind.startswith("quarter"):
+    if KINDS[kind][1]:
         line += f" Makes the 32768 {made.mean():.1%} against {base_made.mean():.1%}: {100 * (made - base_made).mean():+.2f} ± {100 * se(made - base_made):.2f} points. Rewards to there {gained.mean():,.0f} against {base_gained.mean():,.0f}: {(gained - base_gained).mean():+,.0f} ± {se(gained - base_gained):,.0f}."
     else:
         line += f" Points added {gained.mean():,.0f} against {base_gained.mean():,.0f}: {(gained - base_gained).mean():+,.0f} ± {se(gained - base_gained):,.0f}. Makes a 32768 (whole) or a second 16384 (post32): see the files."

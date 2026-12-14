@@ -8,10 +8,25 @@ The reference player throughout: the main network (4.8M games) to the first 1638
 65.0% ± 0.8% (3,626), 262,827 ± 1,756 added after the 32768 (2,313 boards). ± is one standard error throughout, and a
 difference between players is game for game on the same boards and tiles.
 
+## Amended in the follow-up of 14 December
+
+Stream A was accepted as complete. The follow-up added the last-stretch benchmark (section 6) and separated three
+pairs of statements that the first version ran together. No earlier figure changed and no earlier experiment was rerun.
+
+- **A one-step residual is not a continuation value.** Every "step" and "residual" in sections 3 to 5 is the reward
+  plus the next value less the value before, averaged over the moves of one kind in the networks' own games. It shows
+  that two values disagree. It does not show which is wrong, or what a player goes on to score. The only values set
+  against scores are in section 6.
+- **A bound on the corrections tested is not a bound on the search.** The benchmarks bound four named corrections. The
+  recommendation to leave the search alone is a judgement that nothing else points at it, and is worded that way now.
+- **Where a game ends is not where it was lost.** The counts of last boards say where failing games end. They do not
+  locate the moves responsible, and the report no longer says the last stretch "decides the outcome". Section 6 says
+  what would tell the two apart; it was not run.
+
 ## Executive summary
 
-- **Most important finding.** The search is correct, and the places where it is an approximation cost nothing
-  measurable. Four corrections were built and benchmarked; none improves play:
+- **Most important finding.** The reference search computes what it is specified to compute, and the four corrections
+  to it that were built and benchmarked do not improve play:
 
   | Correction | Benchmark | Reference | Candidate | Difference |
   |---|---|---:|---:|---:|
@@ -24,13 +39,19 @@ difference between players is game for game on the same boards and tiles.
   at 7,749 of 7,749 roots and by a slow plain-Python search at 400 of 400, and replays its saved games exactly.
 - **Does any candidate improve gameplay: no.** No candidate is promoted. The reference stays as it is.
 - **The largest thing the audit turned up is in the value function, not the search.** Split512 reads a second-lap board
-  that holds no real 512 with the same tuple weights as a first-lap board, and its value steps by about 54,000 points
-  in one move where that sharing ends (the 512 made with 16384, 8192, 4096, 2048 and 1024 on the board), then back up
-  by about 65,000 when the 32768 is made. Taking the step out of the search's leaves changes 7 decisions a game in the
-  last quarter and does not change the conversion rate.
-- **Recommended next step.** Stop looking for gains in the search. 77% of the games that fail to make the 32768 end
-  with the whole chain 16384 to 1024 on the board (162 of 211), 64% with a 512 beside it: what is left is how well the
-  second network plays those last few hundred moves, which is a training question. See the ranked list below.
+  that holds no real 512 with the same tuple weights as a first-lap board. On the move where that sharing ends (the
+  512 made with 16384, 8192, 4096, 2048 and 1024 on the board) the reward plus the next value is about 54,000 below
+  the value before, and on the move that makes the 32768 about 65,000 above. These are one-step residuals on those
+  moves in the networks' own greedy games: they show that the values on the two sides disagree, not which side is
+  wrong or how far either is from what a player goes on to score (section 3; section 6 has the one direct comparison).
+  Taking the step out of the search's leaves changes 7 decisions a game in the last quarter and does not change the
+  conversion rate.
+- **Recommended next step.** No further search correction is proposed. The four tested are bounded by the table
+  above and nothing else in the audit points at the search; that is a judgement about where to look, not a bound on
+  what a change to the search at depth 3 could give. 77% of the games that fail to make the 32768 have their last board
+  with the whole chain 16384 to 1024 on it (162 of 211), 64% with a 512 beside it. That is where those games end. It
+  does not show that the moves which lost them were made there. The last-stretch benchmark built in the follow-up
+  (section 6) measures play from the first full-chain board on. See the ranked list below.
 
 ## Experiment table
 
@@ -40,16 +61,17 @@ difference between players is game for game on the same boards and tiles.
 | A1 Terminal leaves | Done, negative | 0.16% to 0.51% of leaves are afterstates after which every spawn ends the game; the network gives them 6,879 to 62,810 on average. Valuing them at 0 changes a move's value at 43 of 4,999 roots and the best move at 0. | 64.2% against 64.5% on the quarter: −0.36 ± 0.11 points | High that it does not help (3 standard errors the wrong way) | Keep the reference |
 | A2 Slow reference | Done, clean | Second implementation identical at 7,749 of 7,749 roots; slow search agrees at 400 of 400 roots and at the first 32768 made on move 1, 2 or 3; values the same under the 8 symmetries to 6e-16; exact ties at 3 of 7,748 roots; score equals the potential gained less 4 a spawned 4 in 20 of 20 games | None | High | None |
 | A3.1 Halved tree | Done | The halved and real trees are the same tree until a tile the size of the root's gap is made. That can happen within the tree at 0.148% of roots after the 32768 (14.1 a game); at 54% of those the halved tree holds a merge the real board lacks | See B and C | High | — |
-| A3.2 B: real tree, leaves halved above the root's gap | Done, not promoted | Best move differs at 0.026% of roots after the 32768 (13.1% of the roots that can fill the gap) | +905 ± 698 after the 32768; second 16384 on the last board 62.4% for both | High that any gain is under 2,500 | Keep the reference. B is safe to adopt as a tidier model but is not an improvement |
+| A3.2 B: real tree, leaves halved above the root's gap | Done, not promoted | Best move differs at 0.026% of roots after the 32768 (13.1% of the roots that can fill the gap) | +905 ± 698 after the 32768; second 16384 on the last board 62.4% for both | High that B's gain is under 2,500 | Keep the reference. B is safe to adopt as a tidier model but is not an improvement |
 | A3.2 C: B with each leaf read by its own gap | Done, negative | Best move differs at 0.037% of roots (23.9% of the roots that can fill the gap). The fresh reading moves a leaf's value by tens of thousands of points against its neighbours | −2,002 ± 724 after the 32768 | High that it does not help (2.8 standard errors the wrong way) | Do not use |
 | A3.2 D: real rewards | Unresolved, not benchmarked | Real rewards differ from the halved-scale ones only for merges of tiles above the gap, which a three-move tree cannot reach before the trees part: D's values are C's at all 788 gap-filling roots. Real rewards beside leaves on the halved scale are in two units, and no scaling of the leaves was justified | Not measured | — | Do not run |
 | A4.1 Evaluator by table | Done | Tuples carry 97% of the value, the strips about 5,000 points and the shapes about 4,900 before the first 16384. The three sums match a slow reference exactly | None | High | None |
-| A4.2 Small tables switching on and off | Done | No bias: a move that makes a 128 (shapes switch off, −2,641) has residual +23 ± 6, tuples making it up (+2,765); the move after it +49 ± 6. Same for the 256 and the strips | None found | High | None |
-| A4.2 Lap alias (found here) | Done | −54,153 ± 1,904 when the 512 is made with the full chain on the board; +64,813 ± 2,121 when the 32768 is made; +19,310 ± 1,099 when the main network makes the 16384; +20,320 ± 250 at the handover | Leaves lowered by the step: +0.81 ± 1.03 and −0.85 ± 1.01 points on the two quarter sets, −0.02 ± 0.72 pooled | High that the search does not lose conversions to it | No search change. A training question (below) |
+| A4.2 Small tables switching on and off | Done | No one-step inconsistency: a move that makes a 128 (shapes switch off, −2,641) has residual +23 ± 6, tuples making it up (+2,765); the move after it +49 ± 6. Same for the 256 and the strips | None found | High | None |
+| A4.2 Lap alias (found here) | Done | One-step residuals in greedy games: −54,153 ± 1,904 when the 512 is made with the full chain on the board; +64,813 ± 2,121 when the 32768 is made; +19,310 ± 1,099 when the main network makes the 16384; +20,320 ± 250 at the handover | Leaves lowered by the step: +0.81 ± 1.03 and −0.85 ± 1.01 points on the two quarter sets, −0.02 ± 0.72 pooled | High that this one correction moves conversion by less than about 1.4 points either way. Not a bound on other treatments of the step | No search change proposed. A training question (below) |
 | A4.3 Real-input small tables | Skipped: its condition is not met | After the 32768 the small tables read the halved board exactly as the real one at 4,000 of 4,000 roots: tiles are halved only above the gap, the smallest gap seen is the 512, and the tables read no cell above 128 | — | High | None |
 | A4.4 Overflow category | Skipped: its condition is not met | Switching the small tables on and off is not harmful (A4.2), and an overflow category would not touch the lap alias, which is in the tuples | — | — | None |
 | A5 Update size | Done | Repeated weights barely matter: the sum of m² is 64 to 91 for 90% of boards. The step varies 7 to 10 times over among played afterstates and 44 to 108 times among afterstates not played, all of it through coherence | Diagnostic only | High | One cap proposed for any future training that updates afterstates not played |
 | A6 Confirmation | Done | No candidate promoted. The alias diagnostic was run on the independent second arrival set, which reversed its sign | — | — | None |
+| Follow-up: last-stretch benchmark | Done | 3,303 boards at the first full chain (16384 to 1024) and 3,129 at the first with a 512 as well, from the reference player's own games on seeds 300,000 on. Replays exact: 4,000 of 4,000 from each stop | Reference makes the 32768 from 71.4% ± 0.8% and 75.3% ± 0.8% | High | Use for any candidate second network |
 
 ## Technical evidence
 
@@ -145,8 +167,12 @@ difference between players is game for game on the same boards and tiles.
   `2048 4096 8192 16384 / 1024 256 256 0 / 2 8 4 0 / 4 0 0 0` is worth 298,672 to Split512. A 2 spawns in the last
   cell and the best move merges the 256s for 512 points: `2048 4096 8192 16384 / 1024 512 0 0 / 2 8 4 0 / 4 2 0 0`,
   worth 240,713. Nothing was lost on the board and the value fell by 57,446.
-- **Frequency and size** (`a4_alias.log`, 200 greedy games each). The step is r + V(next afterstate) − V(afterstate),
-  which should average 0:
+- **Frequency and size** (`a4_alias.log`, 200 greedy games each). The step is the one-step residual
+  r + V(next afterstate) − V(afterstate), averaged over the moves of one kind (a given tile made from a given kind of
+  board). Over every spawn from an afterstate it averages 0 for a value that is consistent with its own play. Over the
+  moves of one kind it need not, because which move follows depends on the spawn. A mean this large with a median
+  beside it is an inconsistency between the values on the two sides of the move. The residual does not say which side
+  is off, and it compares neither with what a player goes on to score:
 
   | Player | Largest tile | Chain below it | 512s before the move | Tile made | n | Mean step | Median |
   |---|---:|---|---:|---:|---:|---:|---:|
@@ -161,9 +187,11 @@ difference between players is game for game on the same boards and tiles.
   | Composite | 16384 | none | 0 | 32768 (`BOUNDARY` reading) | 88 | +64,813 ± 2,121 | +63,721 |
   | Composite | first move by Split512 | | | | 217 | +20,320 ± 250 | |
 
-  The same weights are pulled up by the first lap (+55,766 at the matching first-lap board) and down by the second
-  (−53,619): the two laps' true values there differ by about 110,000 and the shared weights sit between them. It
-  happens once a game that reaches the full chain (91.8% of quarter arrivals).
+  One reading that fits: the same weights are pulled up by the first lap (+55,766 at the matching first-lap board)
+  and down by the second (−53,619), and sit between two targets about 110,000 apart. That is inferred from the
+  residuals, not measured: no continuation score was measured in the first lap. Section 6 has the one direct comparison
+  there is, Split512's value of the benchmark's boards beside what the reference player went on to score from them.
+  The step happens once a game that reaches the full chain (91.8% of quarter arrivals).
 - **It is the rule, not the seed.** Each network alone on 200 whole greedy games:
 
   | Network | First lap, full chain, second 512 made | First 16384 made | Second lap, full chain, first 512 made | First 32768 made |
@@ -186,9 +214,10 @@ difference between players is game for game on the same boards and tiles.
 - **Gameplay.** `ALIAS` on the quarter 65.3% against 64.5%, +0.81 ± 1.03 points; on the second set 64.1% against 65.0%,
   −0.85 ± 1.01; pooled over 7,211 arrivals −0.02 ± 0.72 (`bench-alias.log`). 94% of games differ, so the correction
   does change play; it does not change how often the 32768 is made.
-- **Kind.** A representational limitation of sharing weights between laps. It distorts values by tens of thousands of
-  points at known boards and does not distort the choice of move enough to measure, because the search rarely has leaves
-  on both sides of a step in one tree.
+- **Kind.** A representational limitation of sharing weights between laps. The values on the two sides of the step
+  disagree by tens of thousands of points at known boards. One correction of the leaves, fixed in advance, did not
+  change conversion measurably; a likely reason, not tested, is that the search rarely has leaves on both sides of a
+  step in one tree. No other treatment of the step was tried.
 
 ### 4. The small-tile tables (A4)
 
@@ -220,12 +249,14 @@ difference between players is game for game on the same boards and tiles.
 - **Halved tiles.** After the 32768 the tables read the halved board exactly as the real one at 4,000 of 4,000 roots.
 - **Hypothetical branches.** On the tree's branches residuals are large (+9,797 to +24,291 on average by part of the game) and
   about 94% of it is the tuples: the known low value of afterstates the player would not choose, not the small tables.
-- **Kind.** No issue found.
+- **Kind.** No one-step inconsistency where the tables switch. The values there were not compared with continuation
+  scores.
 
 ### 5. How far one update moves a value (A5)
 
 - **Code.** [network.py](../../deep_2048/agents/ntuple/network.py) `update_coherent`: each read of a weight adds
   rate × coherence × error. A board's value moves by rate × error × Σ m² × coherence, m the times a weight is read.
+- **Error** below is the TD error against the network's own one-step target, not against a continuation score.
 - **Measured** (`a5.log`: 6,000 states of greedy games, every legal afterstate, 7 checkpoints of Split512; the exact
   update replayed on a copy of the touched weights and sums; no checkpoint written):
 
@@ -256,6 +287,126 @@ difference between players is game for game on the same boards and tiles.
   step is under β (every played afterstate measured from 2M games on) and bounds the 0.4% to 8% of afterstates not
   played whose step is above it at rate 0.02. Dividing by Σ m² alone would do almost nothing: that sum barely varies.
 
+### 6. Follow-up: the last-stretch benchmark
+
+Built after Stream A was accepted, with no new search correction and no training.
+
+- **What it is.** Two sets of real boards from the reference player's own depth 3 games on development seeds 300,000
+  to 303,999, each with its score and the generator's state, so any player can carry the same game on against the same
+  tiles:
+
+  | Stop | The board saved | Boards | Share of the 3,626 quarter arrivals |
+  |---|---|---:|---:|
+  | `chain` | The first board, before any 32768, holding the 16384, 8192, 4096, 2048 and 1024 | 3,303 | 91.1% |
+  | `chain512` | The first board from there on that holds a 512 as well | 3,129 | 86.3% |
+
+  One `chain` board already holds a 512 and is its own `chain512` board. The others come 236 moves apart (5% to 95%:
+  225 to 247), the time the 512 takes to build.
+- **Where the games come from.** The second quarter set's arrivals, which the reference player itself played from the
+  deal: the main network to the first 16384, then Split512, depth 3. `chain.py` carries each on with `dual.py`'s own
+  search (`BETA=0`, `BOUNDARY=1`, no `HANDOVER` or `OWN`, depth 3, cutoff 0) to the end of the game, in one run,
+  returning to Python at each stop for the generator's state. The first quarter set (seeds 0 on) was not used: an
+  earlier network (split64) played it to the arrival. The final evaluation seeds were not touched.
+- **What is saved** (`experiments/paired-games/games/`):
+
+  | File | Holds |
+  |---|---|
+  | `arrivals-chain-split512-d3-4000-from300000.pkl` | Each game at `chain`: score, real board, generator's state, keyed by source seed; a game that ended first has its result and board 0. The format `dual.py`, `two_nets.py` and `bench.py` carry on with `FROM=` |
+  | `arrivals-chain512-split512-d3-4000-from300000.pkl` | The same at `chain512` |
+  | `chain-split512-d3-4000-from300000-reference.pkl` | Every game's score, real board, moves since the quarter arrival and generator's state at the arrival, at both stops and at its first 32768, with its result at the first 32768 and at the end of the game |
+  | `chain-split512-beta0-boundary-to32-d3-4000-from300000.npy`, `chain512-…` (and `-boards.npy`) | `dual.py`'s reference games from each stop to the first 32768: the baseline a candidate is paired with |
+
+  Each `.pkl` also records both checkpoints' paths and sha256, the source arrivals file and its sha256, `dual.py`'s
+  sha256, the player's configuration, the stop rule, the seeds, the commit and the time of the run. The file hashes
+  are in `MANIFEST.md`.
+- **Reference figures** (`chain_report.log`; the reference player, every board):
+
+  | | `chain` | `chain512` |
+  |---|---:|---:|
+  | Boards | 3,303 | 3,129 |
+  | Score at the stop | 380,324 | 384,350 |
+  | Makes the 32768 | 71.4% ± 0.8% (2,357) | 75.3% ± 0.8% (2,357) |
+  | Rewards from the stop to the first 32768, or to the end before it | 53,501 ± 529 | 52,302 ± 513 |
+  | The same, games that make the 32768 | 72,746 ± 4 | 68,717 ± 4 |
+  | The same, games that do not | 5,553 ± 55 | 2,184 ± 33 |
+  | Rewards from the stop to the end of the game | 238,131 ± 2,857 | 247,198 ± 2,838 |
+  | Moves to the first 32768, or to the end before it: mean (median; 5% to 95%) | 456 (479; 253 to 519) | 235 (245; 118 to 283) |
+  | The same, games that make the 32768 | 494 (498; 465 to 522) | 258 (262; 230 to 285) |
+  | The same, games that do not | 363 (399; 167 to 460) | 165 (189; 22 to 225) |
+  | Moves to the end of the game: mean (median) | 7,603 (7,859) | 7,779 (7,651) |
+
+  Conversion is the benchmark's measure. The rewards to the first 32768 add almost nothing to it: a game that makes
+  the 32768 collects the same 72,746 ± 4 on the way.
+- **Runtime** (10 cores). `dual.py` from the `chain` file to the first 32768 took 1 min 55 s and 3 min 22 s on two runs,
+  loading and compiling included; from `chain512`, 2 min 3 s and 1 min 13 s (`chain-bench.log`). The play alone, by
+  `bench.py`'s player once compiled, took 102 s and 47 s (`chain_check.log`). The same run varied about twofold on
+  this laptop with no other job running, so allow 2 to 4 minutes for `chain` and 1 to 2 for `chain512`, against 8 to
+  17 for the quarter benchmark. Carrying every board on to the end of the game takes about 80 minutes (the generating
+  run, 4,892 s).
+- **Exact replay** (`chain.log`, `chain_check.log`):
+
+  | Check | Result |
+  |---|---|
+  | The generating run against `dual.py`'s saved games from the same arrivals, played without stopping: score, largest tile and last board at the first 32768 | 4,000 of 4,000 |
+  | `dual.py` carried on from the `chain` file to the first 32768, against the generating run: score, largest tile, first and last board | 4,000 of 4,000 games (3,303 carried on) |
+  | The same from the `chain512` file | 4,000 of 4,000 games (3,129 carried on) |
+  | Whole games from the deal by `dual.py`'s game without a break, seeds 300,000 to 300,099, against the generating run's results at the end of the game | 100 of 100 |
+  | Carried on from the stop to the end of the game, first 150 boards of each stop | 150 of 150 and 150 of 150 |
+  | `bench.py`'s player with no correction on, every board of each stop to the first 32768 | 4,000 of 4,000 and 4,000 of 4,000 |
+
+  The two reference `.npy` files are byte for byte the same file, as they should be: a game's score and largest tile
+  at its first 32768 do not depend on where it was stopped on the way.
+- **To run a candidate** (a second network `CANDIDATE.npz` in Split512's place):
+
+      FROM=experiments/paired-games/games/arrivals-chain-split512-d3-4000-from300000.pkl TO32=1 BOUNDARY=1 BETA=0 START=300000 \
+        uv run python experiments/search/dual.py checkpoints/ntuple/small-three-nolate/latest.npz CANDIDATE.npz CANDIDATE.npz chain-NAME 3 4000
+      uv run python experiments/search/quarter.py experiments/paired-games/games/arrivals-chain-split512-d3-4000-from300000.pkl \
+        chain-split512-beta0-boundary-to32-d3-4000-from300000.npy chain-NAME-beta0-boundary-to32-d3-4000-from300000.npy
+
+  and the same with `chain512` in place of `chain`. `bench.py chain FLAGS NAME` and `bench.py chain512 FLAGS NAME` run
+  a correction of `player.py` on them.
+- **Split512's value of the boards beside what followed.** This is the one place where a value is set against a
+  continuation score and not against the next value. The value is Split512's own for its best move from the stop
+  board (what a greedy player reads; the depth 3 root value is within 1,300 of it). The score is what the reference
+  depth 3 player went on to collect from that board to the end of the game, one game a board:
+
+  | Boards | n | Split512's value | Rewards collected to the end of the game | Value minus rewards |
+  |---|---:|---:|---:|---:|
+  | `chain`, no 512 on the board | 3,302 | 284,624 ± 575 | 238,203 ± 2,857 | +46,422 ± 2,793 |
+  | `chain512` | 3,129 | 239,732 ± 576 | 247,198 ± 2,838 | −7,467 ± 2,784 |
+
+  Before the 512 the value is about 46,000 above what the reference player goes on to score. After it the value is
+  about 7,500 below. The two rows differ by about 54,000, the size of the one-step residual in section 3. Against
+  this player's scores, then, most of that step is on the side before the 512: the boards the tuples read like a board
+  a lap earlier are valued too high, and the value once the 512 is real is close. Two limits on
+  that reading. The player that collected the rewards searches three moves ahead and the value was trained on
+  Split512's own greedy games, which score less; the greedy continuation from these boards was not measured. And
+  this is one pair of board kinds in the second lap. Nothing here measures the first-lap side of the alias.
+- **Where the failing games end** (all 1,269 of the 3,626 quarter arrivals that do not make the 32768):
+
+  | Last board comes | Games | Share of the failures | Share of the arrivals |
+  |---|---:|---:|---:|
+  | Before `chain` | 323 | 25.5% | 8.9% |
+  | From `chain` to before `chain512` | 174 | 13.7% | 4.8% |
+  | From `chain512` on | 772 | 60.8% | 21.3% |
+
+  A game that fails after `chain512` ends 165 moves later on average (median 189), where one that succeeds makes the
+  32768 after 258 (median 262): the failures come late, where the board holds the most large tiles. This table is where games end. It does not say where they were lost. A board can reach `chain` already in a
+  shape that fails most of the time whatever is played from it, and the end would still come here, where the board is
+  fullest. Telling the two apart needs each stop board carried on several times against fresh tiles: boards whose
+  conversion rates differ by more than chance were settled before the stop, and the rest was settled after it. That
+  was not run.
+- **Limits.**
+  - The benchmark measures the moves a player makes after the stop, on boards the reference player made. It cannot
+    credit a player that would arrive with better boards, and a network that differs from Split512 is measured from
+    boards it did not make.
+  - `chain512` leaves out the 174 games that end between the stops, so its 75.3% is conditional on getting that far.
+    The two stops are the same games and are not independent samples.
+  - One set of seeds. There is no second, independent set as the quarter benchmark has, so a difference found here
+    has no confirmation set yet.
+  - The paired standard error of a difference on these boards is not known until a second player has been run on
+    them. Unpaired, conversion has a standard error of 0.8 points at each stop.
+
 ## Candidate performance
 
 | | Reference | TERMINAL (A1) | B: REAL (A3) | C: REAL + FRESH (A3) | ALIAS (A4 diagnostic) |
@@ -277,21 +428,27 @@ for a promoted candidate, and none was promoted.
 
 Ranked by evidence, likely effect, cost and fit with fixed depth 3 (all five fit: none changes the search's depth).
 
-1. **Freeze the search.** Evidence: strong (five paired benchmarks of four corrections, none positive beyond 1.3
-   standard errors and two clearly negative; the code reproduced two independent ways). Effect of further search corrections: under about 2,500 points after the 32768
-   and under about 1.5 points of conversion at 95%. Cost: none.
-2. **Measure the last stretch directly.** 162 of 211 failed conversions end with the full chain on the board and 134
-   with a 512 as well. A benchmark that starts at the first board with the full chain (91.8% of quarter arrivals reach
-   it, 70.6% of those convert) would put every game in the part that decides the outcome, so it would see a given
-   change with fewer games than the quarter benchmark. Evidence: strong for where games end, none yet for a fix.
-   Cost: one prefix run.
-3. **The lap alias as a training question.** Evidence: strong that the value is wrong by tens of thousands of points at
-   known boards. Against it mattering: taking it out of the search's leaves does not change conversions, and the three
+1. **Leave the search as it is.** What the audit supports: the code computes the search it specifies (reproduced two
+   independent ways), and each of the four corrections tested is bounded on its own benchmark. At 95%: TERMINAL is
+   worse than the reference (−0.36 ± 0.11 points), B gains under about 2,300 points after the 32768 (+905 ± 698), C is
+   worse (−2,002 ± 724), ALIAS moves conversion by under about 1.4 points either way (−0.02 ± 0.72). What it does
+   not support is a bound on changes to the search that were not tested. A different value at the leaves, a different
+   rule at the handover or after the 32768, or another treatment of the lap alias's step could still gain at depth 3.
+   The audit has no candidate of that kind and no evidence for one, which is why none is proposed. Cost: none.
+2. **Measure the last stretch directly: built in the follow-up (section 6).** The benchmark starts at the first
+   full-chain board (3,303 boards, 71.4% ± 0.8% make the 32768) and at the first with a 512 as well (3,129,
+   75.3% ± 0.8%), and runs in 1 to 4 minutes. It measures the moves made after the stop. Whether those are the moves
+   that lose the failing games is not known: 74.5% of the failures end after the first full-chain board (946 of
+   1,269), which is where they end, not where they were lost. Evidence: strong for where games end, none yet for a
+   fix. Cost: minutes a candidate.
+3. **The lap alias as a training question.** Evidence: strong that the values on the two sides of the step disagree by
+   tens of thousands of points at known boards (one-step residuals; section 6 compares the values with the scores that
+   followed). Against it mattering: taking it out of the search's leaves does not change conversions, and the three
    seeds of Split512 have the same step while their play differs by 7,000 to 11,000 points at greedy, so it is not what
    separates a good network from a worse one. What is untested is whether a network trained without it (a lap marker
    that is always on, or first-lap games kept out of the entries the composite player reads) would be better
-   everywhere. In the composite player Split512 never plays the first lap, yet its first-lap games pull those weights
-   up by about 55,000. Effect: unknown, and the two checks above point to small. Cost: one training run.
+   everywhere. In the composite player Split512 never plays the first lap, yet in its own first-lap games the
+   residual at those weights is about +55,000. Effect: unknown, and the two checks above point to small. Cost: one training run.
 4. **The update cap (A5)** for any future run that updates afterstates the player did not choose. Evidence: the step
    there varies 44 to 108 times over and 0.4% to 8% of updates remove over half the error at rate 0.02. It is not
    shown that this caused the failed refinements. Cost: a few lines; needs its own screen.
@@ -312,6 +469,12 @@ Ranked by evidence, likely effect, cost and fit with fixed depth 3 (all five fit
   the candidate manifest in `experiments/audit/MANIFEST.md`. No checkpoint was written, changed or deleted. The
   reference implementation (`experiments/search/dual.py`, `deep_2048/`) is untouched: every candidate lives in
   `experiments/audit/player.py` behind a flag that is off by default.
-- **Final evaluation seeds 200,000 to 209,999:** not touched.
+- **Follow-up, completed:** the last-stretch benchmark at both stops, generated in one run from the reference
+  player's own games (development seeds 300,000 to 303,999); its reference figures, runtime and exact replay
+  (section 6); the three amendments listed at the top. Not started, as instructed: adopting B, lap-specific training,
+  all-afterstate TD, any further experiment. The reference player, both checkpoints and all earlier code are as they
+  were; `bench.py` gained the two benchmarks as kinds and nothing else changed in it.
+- **Final evaluation seeds 200,000 to 209,999:** not touched, in the audit or the follow-up.
 - **Jobs running:** none.
-- **Time used:** about 3 hours 20 minutes of the 12 hours.
+- **Time used:** about 3 hours 20 minutes of the 12 hours for the audit; about 1 hour 50 minutes for the follow-up, 82
+  minutes of it the generating run.

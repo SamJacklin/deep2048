@@ -1,0 +1,12 @@
+== 1. dual.py from each stop to the first 32768, every game
+chain: 3,303 boards carried on. Score and largest tile as recorded in 4,000 of 4,000 games, last board in 4,000, first board in 4,000
+chain512: 3,129 boards carried on. Score and largest tile as recorded in 4,000 of 4,000 games, last board in 4,000, first board in 4,000
+== 2. 100 whole games from the deal without a break
+seeds 300,000 to 300,099: score, largest tile and last board as the generating run's in 100 of 100, 221 s
+== 3. the first 150 boards of each stop carried on to the end of the game
+chain: score, largest tile and last board as the generating run's in 150 of 150, 123 s
+chain512: score, largest tile and last board as the generating run's in 150 of 150, 155 s
+== 4. bench.py's player with no correction on, the first 4000 seeds of each stop to the first 32768
+chain: score, largest tile and last board as the generating run's in 4000 of 4000, 102 s
+chain512: score, largest tile and last board as the generating run's in 4000 of 4000, 47 s
+uv run python experiments/audit/chain_check.py 100 150 4000  6077.00s user 18.76s system 884% cpu 11:29.10 total
