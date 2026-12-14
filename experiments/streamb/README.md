@@ -10,18 +10,21 @@ CPUs 0-7 carried the `goal260k` training run (user-requested earlier) until it e
 - **No new player.** Nothing measured here beats the reference (Main, then split512 seed 42 6.6M, BOUNDARY=1,
   depth 3: 566,149 ± 3,083 on seeds 0-3,999). No player is adopted or frozen.
 - **The earlier checkpoints are not better (B1).** 5.6M's +1.6 ± 1.1 points on the original quarter benchmark
-  becomes −1.2 ± 1.1 on the independent one; 6.1M is +0.6 ± 1.1; 5.6M is −2.7k ± 2.5k after the 32768.
-- **Main's opening is not needed by seed 42 (B2).** Seed 42 alone scores the same as Main then seed 42 (−1.5k ± 8.9k
-  for the handover, 1,000 paired seeds); for seed 44 the handover helps (+20.6k ± 8.7k), through conversion of the
+  becomes −1.2 ± 1.1 on the independent one; 6.1M is +0.6 ± 1.1; after the 32768, 5.6M is −2.7k ± 2.5k and 6.1M
+  −1.8k ± 2.5k.
+- **Main's opening is not shown to matter for seed 42 (B2).** Seed 42 alone scores about the same as Main then seed
+  42 (+3.3k ± 6.2k for the handover over 2,000 paired seeds); for seed 44 the handover helps (+20.6k ± 8.7k), through conversion of the
   16384, not through reaching it.
 - **The last quarter decides the game (B3).** 95.8% reach a 16384; 32.6% of those then die in the last quarter at
   full lap mass, and each point of 16384-to-32768 conversion is worth about 3,300 a game.
 - **Network disagreements are near-ties and coin flips (B4).** Seeds 42, 43 and 44 choose different depth 3 moves at
   12-22% of positions, almost always where all of them see a gap of ~100 points; played out, the other network's
-  move is neither better nor worse at any stage reliably.
+  move is neither better nor worse at any stage reliably, except in a larger last-quarter sample where it looked
+  better one move at a time (+5.9k ± 3.7k, +8.2k ± 3.5k), a gain B5 shows no player can collect.
 - **Cheap board features cannot tell the better move (B6):** out-of-sample r ≤ 0.1.
-- **B5 was not run:** no combination had strong enough support, and the 12-hour budget was reached; the one weak
-  candidate is recorded. **B7 was not applicable.**
+- **No combination helps (B5).** Seed 43 switched in just after the 32768: −870 ± 2,400. A last-quarter majority
+  vote of the three networks: −2.6 ± 1.1 points of conversion, although B4's one-move rollouts had favoured the
+  other networks' last-quarter moves (+6-8k a disagreement). **B7 was not applicable.**
 - **Recommendation:** further points need better last-quarter learning, not recombining the existing networks.
 
 ## B0. Reference and evaluation environment
@@ -35,12 +38,12 @@ CPUs 0-7 carried the `goal260k` training run (user-requested earlier) until it e
 | split512 seed 44 | `…-split512-seed44/stall_6600000.npz` | `98704e74…60ce2` | 6.6M |
 | split512 seed 44, 5.6M / 6.1M | `…-seed44/stall_5600000.npz`, `would_stall_6100000.npz` | `eaef4b75…`, `e28725ba…` | |
 | split64 seed 42 | `…-split64/latest.npz` | `9655030b…2c955` | 6.4M |
-| **split512 seed 42 (the reference), 5.6M, 6.1M, 6.6M** | **not on the tower** | 6.6M: `a9668d82…cda5118` (from the arrivals file's metadata) | |
+| **split512 seed 42 (the reference), 5.6M, 6.1M, 6.6M** | `…-split512/stall_5600000.npz`, `would_stall_6100000.npz`, `stall_6600000.npz` (copied from the MacBook on 14 December, below) | `cd89ece3…`, `b7b6a1d7…`, `a9668d82…cda5118` | 6.6M |
 
-The reference Split512 seed 42 checkpoints live only on the MacBook. One bounded repair was tried (pulling them over
-SSH): refused, `Permission denied (publickey,password,keyboard-interactive)`, as for the earlier rsync. Experiments that
-need seed 42's network (B1, B2 as specified, B4 with seed 42) were therefore run on seed 44 as a stated stand-in where
-that answers the same question, and are marked so.
+At first the reference Split512 seed 42 checkpoints were only on the MacBook, and the one bounded repair (pulling them
+over SSH) was refused (`Permission denied (publickey,password,keyboard-interactive)`). B2 and B4 were begun on seed 44
+as a stated stand-in; once the user authorised the tower's key the checkpoints were copied, and B1, B2 and B4 were
+run with seed 42 as specified (the seed 44 runs are kept as a second seed).
 
 **Cached boards and their provenance** (from each pickle's own metadata):
 
@@ -95,7 +98,7 @@ After the first 32768 (the 2,313 boards of `post32-q4-…pkl`, to the end of the
 |---|---|---|---|
 | 6.6M | 262,827 ± 1,756 | 62.4% | — |
 | 5.6M | 260,102 ± 1,759 | 61.2% | −2,724 ± 2,500 |
-| 6.1M | not finished (stopped at 1,900 of 4,000 games at the 12-hour budget) | | |
+| 6.1M | 261,066 ± 1,779 | 61.1% | −1,760 ± 2,515 |
 | seed 43 6.4M / seed 44 6.6M (for comparison) | 257,695 / 258,276 | 60.5% / 60.3% | −5,132 ± 2,457 / −4,551 ± 2,498 |
 
 **Reading.** 5.6M's lead on the original quarter benchmark (+1.6 ± 1.1) reverses on the independent one (−1.2 ± 1.1):
@@ -118,10 +121,20 @@ games of a seed share their tiles until the first different move; ± is the se o
 | Second 16384 after it | 34.8% | 36.8% | −2.0 ± 2.2 points | 37.4% | 32.3% | +5.1 ± 2.2 points |
 | 16384 to 32768 (both arms reach 16384) | 60.8% | 59.4% | +1.4 ± 2.3 points | 63.6% | 57.9% | +5.7 ± 2.3 points |
 
+**Seed 42 on 1,000 more seeds** (1,000-1,999, run in the extra time; `logs/b2-seed42-2000.log`):
+
+| | Seeds 1,000-1,999: Main then | alone | Difference | Seeds 0-1,999 pooled: Main then | alone | Difference |
+|---|---|---|---|---|---|---|
+| Average score | 567,721 | 559,579 | +8,142 ± 8,504 | 564,489 | 561,147 | **+3,343 ± 6,155** |
+| Reaches 16384 | 95.7% | 96.3% | −0.6 ± 0.9 points | 95.8% | 96.1% | −0.4 ± 0.6 points |
+| Reaches 32768 | 59.5% | 57.9% | +1.6 ± 2.2 points | 58.9% | 57.6% | +1.3 ± 1.6 points |
+| 16384 to 32768 (both reach 16384) | 62.4% | 60.0% | +2.4 ± 2.2 points | 61.6% | 59.7% | +1.9 ± 1.6 points |
+
 **Reading.** Neither arm reaches the 16384 more often: up to the 16384 the split512 networks play as well as Main. For
-seed 42 the single network is as good as the two-network player (−1.5k ± 8.9k). For seed 44 the handover is worth
+seed 42 the single network is about as good as the two-network player (+3.3k ± 6.2k for the handover over 2,000
+seeds; a gain above ~16k is ruled out at 2 se, a loss of more than ~9k likewise). For seed 44 the handover is worth
 +20.6k ± 8.7k, all of it in converting the 16384 (+5.7 ± 2.3 points): seed 44's own boards at the 16384 convert worse
-than Main's. Over the two seeds, +9.6k ± 6.2k. The handover is not shown to matter for the reference; it is kept
+than Main's. The two seeds weighted equally (seed 42 on 2,000 seeds, seed 44 on 1,000): +12.0k ± 5.3k, driven by seed 44. The handover is not shown to matter for the reference; it is kept
 because it is the measured player, not because it is shown to help. Playing seed 42 alone would be a
 simplification, not an improvement in score.
 
@@ -198,24 +211,57 @@ predicted margin: below 100 points (70% of pairs) the realised gap is indistingu
 showed the reference's choice doing worse at margins of 100-2,000 points (−7.7k ± 3.7k and −13.7k ± 5.6k), but the
 depth 3 validation did not repeat it (−4.6k ± 6.7k and +14.0k ± 17.5k): an artefact of greedy continuations.
 
-**Reading.** The three networks disagree on 12-22% of moves, almost only where every one of them sees a near-tie, and
-at those positions no network is measurably right more often than another. Disagreement is not where the points are
-being lost; nor does any stage show a network that should replace the reference there.
+**Last-quarter extension (the extra 8 hours).** Because B3 puts the game's outcome in the last quarter and the depth 3
+estimates there were ±13-15k, 4,481 last-quarter positions were sampled from 700 more games (seeds 300-999,
+`roots-q4ref42.npz`), and all 936 where seed 44 or 43 differs from seed 42 (plus 100 agreements) played out at depth
+3, 4 repetitions (`logs/b4-q4ref42-analysis-d3.log`):
+
+| Other network | Positions where it differs | Its move minus seed 42's | It was right |
+|---|---|---|---|
+| seed 44 | 616 | +5,933 ± 3,693 | 50% |
+| seed 43 | 697 | +8,215 ± 3,468 | 52% |
+
+By who disagrees: seeds 43 and 44 together against seed 42 +6,508 ± 4,973 (345 positions); only seed 43 +10,389 ±
+5,021 (320); only seed 44 +5,203 ± 5,949 (239). The earlier, smaller sample had the opposite sign (−13.4k ± 14.6k and
+−22.8k ± 13.2k); pooled, seed 43 is about +6.2k ± 3.4k. Read on its own this says seed 42's last-quarter choices are
+slightly worse than its peers' at the positions where they differ. B5 tested whether a player can collect that: it
+cannot (the vote is 2.6 ± 1.1 points *worse*).
+
+**Reading.** The three networks disagree on 12-22% of moves, almost only where every one of them sees a near-tie. One
+move played out, with seed 42 continuing, the other networks' last-quarter moves look a few thousand points better;
+but such one-move effects do not predict what a player built on them does (B5): playing those moves consistently makes
+the player worse. Disagreement-level rollouts are a poor guide to policy changes here, and no stage shows a network
+that should replace or overrule the reference.
 
 ## B5. Combinations
 
-None was run. B5 allowed at most two combinations supported by evidence. The candidates the data could suggest:
+Two combinations were tested, each from a hypothesis stated before its run, each paired with seed 42 on the same
+boards and tiles. Both scripts reproduce dual.py's saved seed 42 games exactly when the combination is switched off
+(`switch.py` 8 of 8 post-32768 games, `vote.py` 16 of 16 arrivals), so the seed 42 arm is its saved file.
 
-- seed 43 in stage 2 (just after the 32768): one consistent stage cell against seed 42, but not against seed 44, and
-  seed 43 is worse than seed 42 after the 32768 as a whole player. Weak, and one of 24 cells.
-- seed 42 alone without Main (B2): level with the player, a simplification rather than a gain.
-- a mean of networks: already measured (level with seed 42, commit `63b27b5`); not repeated without a new hypothesis.
+**1. Seed 43 just after the 32768** (`switch.py`; B4: seed 43's moves +7,150 ± 2,547 greedy, +10,515 ± 6,937 depth
+3 in stage 2). Seed 43 plays while the tiles other than the 32768 sum to under 8192, seed 42 otherwise; the 2,313
+post-32768 boards to the end of the game (`logs/b5-switch.log`; seed 43 played 8.5M of the moves):
 
-The first would have been the one to test (the post-32768 benchmark with seed 43 switched in until the board's second
-8192, ~70 min). It was not run because the 12-hour budget had been reached (the assignment arrived at 00:02; a broken
-watcher left the machine idle from 00:37 to 08:15, see *Process notes*). It is recorded here as untested, with the
-evidence above, not as a result.
+| Player | Added after the 32768 | Minus seed 42 |
+|---|---|---|
+| seed 42 | 262,827 ± 1,756 | — |
+| seed 43 in stage 2, seed 42 after | 261,956 ± 1,775 | **−870 ± 2,400** |
+| seed 43 throughout (for comparison) | 257,695 ± 1,762 | −5,132 ± 2,457 |
 
+**2. A majority vote in the last quarter** (`vote.py`; the B4 last-quarter extension above). From each arrival to the
+first 32768, seed 42's move is played unless seeds 43 and 44 both choose the same other move; the independent quarter
+benchmark's 3,626 arrivals (`logs/b5-vote.log`; the vote overturned seed 42 at 392,450 moves, ~108 an arrival):
+
+| Player | Makes the 32768 | Minus seed 42 | Rewards | Minus seed 42 |
+|---|---|---|---|---|
+| seed 42 | 65.0% ± 0.8% | — | 77,111 | — |
+| vote of 42, 43, 44 | 62.4% ± 0.8% | **−2.6 ± 1.1 points** | 75,265 | −1,846 ± 793 |
+
+**Reading.** Neither combination helps; the vote measurably hurts (−2.6 points ≈ −8,500 a game at B3's rate). The
+moves the other networks prefer look better one at a time but make a worse player together, presumably because each
+network's choices serve its own later play and a mixture follows no one plan. No combination is a candidate, and none
+is adopted.
 ## B6. Can cheap board features say which move is better?
 
 `features.py` computes 21 features of a board (tile inventory, missing tile, chain length and adjacency, corner and
@@ -238,7 +284,7 @@ learn from these data.
 
 ## B7. MacBook candidate confirmation
 
-Not run: there was no MacBook candidate to confirm, and the budget had been reached.
+Not run: there was no candidate to confirm on the MacBook.
 
 ## Experiment table
 
@@ -246,11 +292,13 @@ Not run: there was no MacBook candidate to confirm, and the budget had been reac
 |---|---|---|---|---|
 | B0 | Environment, provenance, parity | saved games, pickles | all references reproduced; 200/200 and 300/300 games identical | `b0-parity.log` |
 | B1 | Earlier seed 42 checkpoints, independent quarter | 3,626 arrivals | 5.6M −1.2 ± 1.1 points, 6.1M +0.6 ± 1.1 | `b1-q4b.log` |
-| B1 | Earlier seed 42 checkpoint, after the 32768 | 2,313 boards | 5.6M −2,724 ± 2,500 | `b1-post32.log` |
-| B2 | Main then the network against the network alone | 1,000 paired seeds each | seed 42 −1,456 ± 8,902; seed 44 +20,635 ± 8,676 | `b2-paired.log`, `b2-seed44.log` |
+| B1 | Earlier seed 42 checkpoints, after the 32768 | 2,313 boards | 5.6M −2,724 ± 2,500, 6.1M −1,760 ± 2,515 | `b1-post32.log` |
+| B2 | Main then the network against the network alone | 2,000 / 1,000 paired seeds | seed 42 +3,343 ± 6,155 (2,000 seeds); seed 44 +20,635 ± 8,676 | `b2-paired.log`, `b2-seed42-2000.log`, `b2-seed44.log` |
 | B3 | Where the points are | 8,000 depth 3 + 30,000 greedy games | last quarter loses 32.6% of 16384 games; 1 point of conversion ≈ 3,300 | `b3-stages.log` |
 | B4 | Disagreements played out | 2 references, 2,195 positions greedy, 600 at depth 3 | no network better at any stage reliably; disagreements are near-ties | `b4-ref*-analysis-d*.log` |
-| B5 | Combinations | — | none supported strongly enough; one candidate recorded untested (budget) | — |
+| B4 | Last quarter, extended | 936 disagreements at depth 3 | other networks' moves +5.9k ± 3.7k / +8.2k ± 3.5k one at a time | `b4-q4ref42-analysis-d3.log` |
+| B5 | Seed 43 just after the 32768 | 2,313 boards | −870 ± 2,400 | `b5-switch.log` |
+| B5 | Last-quarter vote of three | 3,626 arrivals | −2.6 ± 1.1 points | `b5-vote.log` |
 | B6 | Features predicting the better move | the B4 disagreements | out-of-sample r ≤ 0.1 | in the B4 logs |
 | B7 | MacBook candidate | — | not applicable | — |
 
@@ -259,16 +307,20 @@ Not run: there was no MacBook candidate to confirm, and the budget had been reac
 1. **The player is limited by its value function in the last quarter, not by which network plays it or by search
    choices among near-ties.** One third of the 16384 games die there at full lap mass (B3); three independently
    trained networks reach the same conversion (B0, B1); their move-level disagreements are coin flips (B4); and a
-   single network can play the whole game as well as two (B2, seed 42). Extra seeds, checkpoints, mixtures or
-   switches of existing networks are exhausted as a source of points.
+   single network can play the whole game as well as two (B2, seed 42); switching networks after the 32768 gains
+   nothing and voting in the last quarter loses 2.6 points (B5). Extra seeds, checkpoints, mixtures, switches and
+   votes of existing networks are exhausted as a source of points.
 2. **The next gain has to come from what is learnt for the last quarter.** Targets that make last-quarter values
    sharper where the player now sees ties (for example, more of the training budget on last-quarter starts, or
    targets that reach past the 32768 so the network learns what an extra merge chain is worth) are where to look.
    Measure any new network first on the independent quarter benchmark (q4b), where 1 point is ±1.1.
 3. **Do not build a learned correction on cheap global features** (B6): they carry no signal about which near-tie is
    better.
-4. **Untested and cheap if wanted:** seed 43 switched in just after the 32768 (B5); and a larger B2 on seed 42 if
-   dropping Main as a simplification ever matters.
+4. **Judge changes by whole-policy benchmarks, not by one-move rollouts.** B4's one-move gains were real-looking
+   (2.4 se) and the policy built on them was worse (B5). A proposed change to move choice should go straight to the
+   quarter or post-32768 benchmark.
+5. **Dropping Main** would cost at most a few thousand points for seed 42 (+3.3k ± 6.2k), if a one-network player is
+   ever wanted for simplicity.
 
 ## Reproducibility
 
@@ -284,11 +336,12 @@ From the repository root on branch `streamb/gameplay-tower`, with the checkpoint
     uv run python experiments/streamb/analyze.py experiments/streamb/b4/roots-TAG.npz experiments/streamb/b4/roll-TAG-dD.npz --features
     uv run python experiments/search/quarter.py <arrivals>.pkl <baseline>.npy <player>.npy ...
     uv run python experiments/search/post32.py report <post32>.pkl <baseline>.npy <player>.npy ...
+    bash experiments/streamb/extend.sh 1 | 2 | 3 | 4                # B5 switch and 6.1M; B4 last quarter; B5 vote; B2 seeds 1,000-1,999
 
 Every random stream is seeded (game seeds as dual.py; continuations `[position, source seed, repetition, 20261214]`;
 sampling `[seed, 20261214]`; selection `SELECT_SEED` 1 for the screen, 2 for the validation; bootstraps seed 0).
 Outputs: `experiments/streamb/games/`, `experiments/streamb/b4/`, `experiments/paired-games/games/q4b-split512-5.6M-*`,
-`-6.1M-*`, `post32-split512-5.6M-*`. Seeds 200,000-209,999 were not used.
+`-6.1M-*`, `-vote3-*`, `post32-split512-5.6M-*`, `-6.1M-*`, `-switch43s2-*`. Seeds 200,000-209,999 were not used.
 
 ## Process notes
 
@@ -298,4 +351,8 @@ Outputs: `experiments/streamb/games/`, `experiments/streamb/b4/`, `experiments/p
   second, without the escape, succeeded.
 - `analyze.py` first printed a "points a game" total that multiplied one move's whole-game effect by every
   disagreement in a game; those effects do not add, and the section was replaced by disagreement rates.
-- The 6.1M run after the 32768 was started on idle CPUs and stopped unfinished at the budget; no number from it is used.
+- The first budget (12 hours) ended at 12:45 with B5 unrun; the user then allowed 8 more hours for the idle time.
+  The 6.1M run after the 32768, stopped unfinished at the first budget, was rerun in full; B5 and the last-quarter
+  B4 extension were run in the extra time.
+- `switch.py` does not save last boards, so `post32.py report` shows 0.0% second 16384 for its arm; the score
+  comparison is unaffected.

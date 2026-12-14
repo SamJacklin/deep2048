@@ -1,0 +1,54 @@
+/home/sam11/deep2048/experiments/streamb/analyze.py:112: RuntimeWarning: invalid value encountered in scalar divide
+  parts.append(f"{STAGES[s]}: {m.sum() / R['rates'][s] / n_games:,.0f} moves, differs at {np.mean(best[m, k] != best[m, 0]):.1%}")
+/home/sam11/deep2048/.venv/lib/python3.11/site-packages/numpy/_core/fromnumeric.py:3824: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/home/sam11/deep2048/.venv/lib/python3.11/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+# experiments/streamb/b4/roll-q4ref42-d3.npz: continuation depth 3, 4 reps, by checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz; roots experiments/streamb/b4/roots-q4ref42.npz; networks ['split512/stall_6600000', 'seed44/stall_6600000', 'seed43/stall_6400000']
+source games 499, roots 1036, continuations 8,416
+  stratum stage 0 (first three quarters), disagree: 0 available, 0 played
+  stratum stage 0 (first three quarters), agree: 0 available, 0 played
+  stratum stage 1 (last quarter), disagree: 936 available, 936 played
+  stratum stage 1 (last quarter), agree: 3545 available, 100 played
+  stratum stage 2 (early after 32768), disagree: 0 available, 0 played
+  stratum stage 2 (early after 32768), agree: 0 available, 0 played
+  stratum stage 3 (later after 32768), disagree: 0 available, 0 played
+  stratum stage 3 (later after 32768), agree: 0 available, 0 played
+
+## Each network's depth 3 move against the reference's, played out (points: its move minus the reference's)
+| Network | Stage | Roots where it differs | Realised gap (± se, games clustered) | Reference's predicted gap | Its own predicted gap | It was right |
+|---|---|---|---|---|---|---|
+| seed44/stall_6600000 | last quarter | 616 | +5,933 ± 3,693 | -271 | +374 | 50% |
+| seed44/stall_6600000 | all | 616 | +5,933 ± 3,658 | -271 | +374 | 50% |
+| seed43/stall_6400000 | last quarter | 697 | +8,215 ± 3,468 | -342 | +308 | 52% |
+| seed43/stall_6400000 | all | 697 | +8,215 ± 3,392 | -342 | +308 | 52% |
+
+## Calibration: realised gap between two moves against each network's predicted gap (all played pairs, first move = reference's or best-ranked)
+1068 pairs; mean realised gap -5,492; median per-pair noise (se of its 4 reps) 82,609
+| Network | Stage | Mean predicted gap | Mean realised gap | Slope (realised on predicted, ± se) | Sign agrees | Sign agrees where realised gap > 2 se |
+|---|---|---|---|---|---|---|
+| split512/stall_6600000 | last quarter | +2,131 | -5,492 | 0.89 ± 0.25 | 49% | 53% (36) |
+| split512/stall_6600000 | all | +2,131 | -5,492 | 0.89 ± 0.25 | 49% | 53% (36) |
+| seed44/stall_6600000 | last quarter | +1,697 | -5,492 | 0.84 ± 0.23 | 49% | 50% (36) |
+| seed44/stall_6600000 | all | +1,697 | -5,492 | 0.84 ± 0.24 | 49% | 50% (36) |
+| seed43/stall_6400000 | last quarter | +1,640 | -5,492 | 0.86 ± 0.24 | 53% | 58% (36) |
+| seed43/stall_6400000 | all | +1,640 | -5,492 | 0.86 ± 0.24 | 53% | 58% (36) |
+
+## By the reference's predicted margin between the two moves (all pairs)
+  |predicted| 0-100: 737 pairs, predicted +32, realised -7,356 ± 3,247, sign agrees 48%
+  |predicted| 100-500: 226 pairs, predicted +224, realised -8,671 ± 5,871, sign agrees 48%
+  |predicted| 500-2,000: 60 pairs, predicted +1,009, realised +7,175 ± 10,676, sign agrees 62%
+  |predicted| 2,000-10,000: 25 pairs, predicted +3,438, realised -36,843 ± 15,858, sign agrees 28%
+  |predicted| 10,000-inf: 20 pairs, predicted +102,752, realised +100,298 ± 30,392, sign agrees 80%
+
+## Moves per game in each stage and how often each network's depth 3 move differs from the reference's
+  seed44/stall_6600000: first three quarters: nan moves, differs at nan%; last quarter: 1,600 moves, differs at 13.7%; early after 32768: nan moves, differs at nan%; later after 32768: nan moves, differs at nan%
+  seed43/stall_6400000: first three quarters: nan moves, differs at nan%; last quarter: 1,600 moves, differs at 15.6%; early after 32768: nan moves, differs at nan%; later after 32768: nan moves, differs at nan%
+
+## B4.4/B6: do features of the two afterstates predict which network's move did better? (ridge, fit even seeds, score odd)
+  lambda   1.0: 686 train, 627 test rows; out-of-sample r +0.160; sign right 51% (always-the-majority 50%); points a disagreement if the other move were taken when predicted better +4,733 (always +4,195)
+    largest weights: root_chain_adjacent -26,750, root_merges_small +24,343, root_large_on_edge +17,965, root_merges -16,546, d_merges_small +16,004, d_merges -13,958
+  lambda  10.0: 686 train, 627 test rows; out-of-sample r +0.167; sign right 51% (always-the-majority 50%); points a disagreement if the other move were taken when predicted better +3,140 (always +4,195)
+    largest weights: root_chain_adjacent -22,674, root_large_on_edge +10,053, d_large_on_edge -9,704, root_chain_len +9,674, root_missing -9,674, root_mass_frac -9,604
+  lambda 100.0: 686 train, 627 test rows; out-of-sample r +0.118; sign right 50% (always-the-majority 50%); points a disagreement if the other move were taken when predicted better +2,080 (always +4,195)
+    largest weights: root_chain_adjacent -9,759, d_inv_mid +6,693, root_small_regions +6,594, root_mono_cols -5,423, d_empty -4,881, d_large_on_edge -4,880
