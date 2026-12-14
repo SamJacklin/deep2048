@@ -1,0 +1,121 @@
+# Stream B, B3: stage decomposition from saved whole games
+
+## Champion, depth 3, seeds 0-3,999 (Main to the first 16384, split512 seed 42 6.6M BOUNDARY=1): 4,000 games, average 566,149 ± 3,083
+- reach 8192 99.8%, 16384 95.8%, 32768 59.2%; 32768 given 16384 61.8%
+- average given 32768 714,225; given 16384 and no 32768 372,453; given no 16384 163,638
+- score at the first 16384 210,069; added after it 373,617 ± 2,901
+- the 1,464 games with a 16384 and no 32768 end at (share of 16384 games; mean lap mass fraction):
+    16384          2.5%  0.45
+    +8192          3.1%  0.73
+    +8192+4096    32.6%  0.97
+    lap mass fraction at death, 10/25/50/75/90%: 0.75, 0.90, 0.97, 1.00, 1.00
+- the 2,369 32768 games: second 16384 on the last board 60.9%; mass past the 32768 at the end in 16384s, 10/50/90%: 0.93, 1.47, 1.80
+- sensitivity (not a forecast; each alone, not additive):
+    +1 point reaching 16384, at the conversion seen (61.8%): +4,200
+    +1 point 32768 given 16384: +3,275 (a converted game is worth 341,771 more than a 16384 game that dies)
+    +5,000 / +10,000 a 32768 game: +2,961 / +5,923
+
+## Champion, depth 3, seeds 100,000-103,999: 4,000 games, average 561,792 ± 3,099
+- reach 8192 99.6%, 16384 95.5%, 32768 58.6%; 32768 given 16384 61.4%
+- average given 32768 712,049; given 16384 and no 32768 371,445; given no 16384 161,736
+- score at the first 16384 210,068; added after it 370,356 ± 2,909
+- the 1,477 games with a 16384 and no 32768 end at (share of 16384 games; mean lap mass fraction):
+    16384          2.9%  0.46
+    +8192          3.2%  0.73
+    +8192+4096    32.5%  0.97
+    lap mass fraction at death, 10/25/50/75/90%: 0.74, 0.88, 0.97, 1.00, 1.00
+- the 2,345 32768 games: second 16384 on the last board 60.4%; mass past the 32768 at the end in 16384s, 10/50/90%: 0.91, 1.47, 1.80
+- sensitivity (not a forecast; each alone, not additive):
+    +1 point reaching 16384, at the conversion seen (61.4%): +4,187
+    +1 point 32768 given 16384: +3,254 (a converted game is worth 340,604 more than a 16384 game that dies)
+    +5,000 / +10,000 a 32768 game: +2,931 / +5,863
+
+## Champion, greedy, seeds 0-9,999: 10,000 games, average 476,577 ± 1,958
+- reach 8192 97.8%, 16384 90.6%, 32768 42.4%; 32768 given 16384 46.8%
+- average given 32768 678,653; given 16384 and no 32768 364,296; given no 16384 139,672
+- the 4,820 games with a 16384 and no 32768 end at (share of 16384 games; mean lap mass fraction):
+    16384          6.9%  0.46
+    +8192          5.3%  0.72
+    +8192+4096    41.0%  0.95
+    lap mass fraction at death, 10/25/50/75/90%: 0.50, 0.82, 0.96, 0.99, 1.00
+- the 4,242 32768 games: second 16384 on the last board 46.1%; mass past the 32768 at the end in 16384s, 10/50/90%: 0.74, 1.00, 1.77
+- sensitivity (not a forecast; each alone, not additive):
+    +1 point reaching 16384, at the conversion seen (46.8%): +3,718
+    +1 point 32768 given 16384: +2,849 (a converted game is worth 314,358 more than a 16384 game that dies)
+    +5,000 / +10,000 a 32768 game: +2,121 / +4,242
+
+## Main then split512 seed 43 BOUNDARY=1, greedy, seeds 0-9,999: 10,000 games, average 465,118 ± 1,907
+- reach 8192 97.8%, 16384 90.6%, 32768 39.5%; 32768 given 16384 43.6%
+- average given 32768 673,908; given 16384 and no 32768 363,321; given no 16384 139,672
+- the 5,109 games with a 16384 and no 32768 end at (share of 16384 games; mean lap mass fraction):
+    16384          7.2%  0.42
+    +8192          5.5%  0.71
+    +8192+4096    43.7%  0.95
+    lap mass fraction at death, 10/25/50/75/90%: 0.50, 0.82, 0.96, 0.99, 1.00
+- the 3,953 32768 games: second 16384 on the last board 43.2%; mass past the 32768 at the end in 16384s, 10/50/90%: 0.74, 1.00, 1.75
+- sensitivity (not a forecast; each alone, not additive):
+    +1 point reaching 16384, at the conversion seen (43.6%): +3,591
+    +1 point 32768 given 16384: +2,815 (a converted game is worth 310,587 more than a 16384 game that dies)
+    +5,000 / +10,000 a 32768 game: +1,976 / +3,953
+
+## Main then split512 seed 44 BOUNDARY=1, greedy, seeds 0-9,999: 10,000 games, average 469,697 ± 1,934
+- reach 8192 97.8%, 16384 90.6%, 32768 40.5%; 32768 given 16384 44.7%
+- average given 32768 677,211; given 16384 and no 32768 363,653; given no 16384 139,672
+- the 5,010 games with a 16384 and no 32768 end at (share of 16384 games; mean lap mass fraction):
+    16384          6.8%  0.43
+    +8192          6.1%  0.72
+    +8192+4096    42.4%  0.95
+    lap mass fraction at death, 10/25/50/75/90%: 0.50, 0.82, 0.95, 0.99, 1.00
+- the 4,052 32768 games: second 16384 on the last board 45.2%; mass past the 32768 at the end in 16384s, 10/50/90%: 0.74, 1.00, 1.76
+- sensitivity (not a forecast; each alone, not additive):
+    +1 point reaching 16384, at the conversion seen (44.7%): +3,642
+    +1 point 32768 given 16384: +2,841 (a converted game is worth 313,558 more than a 16384 game that dies)
+    +5,000 / +10,000 a 32768 game: +2,026 / +4,052
+
+## split512 seed 42 6.6M alone, depth 3, no BOUNDARY, seeds 0-999: 1,000 games, average 546,690 ± 5,948
+- reach 8192 99.7%, 16384 95.9%, 32768 51.4%; 32768 given 16384 53.6%
+- average given 32768 710,387; given 16384 and no 32768 392,668; given no 16384 166,200
+- the 445 games with a 16384 and no 32768 end at (share of 16384 games; mean lap mass fraction):
+    16384          5.3%  1.01
+    +8192          4.9%  1.19
+    +8192+4096    36.2%  0.98
+    lap mass fraction at death, 10/25/50/75/90%: 0.81, 0.94, 0.99, 1.00, 1.40
+- the 514 32768 games: second 16384 on the last board 60.7%; mass past the 32768 at the end in 16384s, 10/50/90%: 0.88, 1.47, 1.80
+- sensitivity (not a forecast; each alone, not additive):
+    +1 point reaching 16384, at the conversion seen (53.6%): +3,968
+    +1 point 32768 given 16384: +3,047 (a converted game is worth 317,719 more than a 16384 game that dies)
+    +5,000 / +10,000 a 32768 game: +2,570 / +5,140
+
+## Main then split512 seed 42 6.6M, no BOUNDARY, depth 3, seeds 0-3,999: 4,000 games, average 549,962 ± 2,984
+- reach 8192 99.8%, 16384 95.8%, 32768 53.4%; 32768 given 16384 55.8%
+- average given 32768 706,449; given 16384 and no 32768 390,638; given no 16384 163,638
+- score at the first 16384 210,069; added after it 356,725 ± 2,814
+- the 1,695 games with a 16384 and no 32768 end at (share of 16384 games; mean lap mass fraction):
+    16384          6.5%  1.03
+    +8192          4.9%  1.08
+    +8192+4096    32.9%  0.97
+    lap mass fraction at death, 10/25/50/75/90%: 0.75, 0.93, 0.99, 1.00, 1.43
+- the 2,138 32768 games: second 16384 on the last board 57.5%; mass past the 32768 at the end in 16384s, 10/50/90%: 0.86, 1.46, 1.80
+- sensitivity (not a forecast; each alone, not additive):
+    +1 point reaching 16384, at the conversion seen (55.8%): +4,032
+    +1 point 32768 given 16384: +3,026 (a converted game is worth 315,811 more than a 16384 game that dies)
+    +5,000 / +10,000 a 32768 game: +2,672 / +5,345
+Champion depth 3, all 8,000 games: 2,494 last-quarter deaths (32.6% of 16384 games); the chain runs down to:
+    2^12 ( 4096):  10.5%
+    2^11 ( 2048):  13.4%
+    2^10 ( 1024):  14.9%
+    2^9 (  512):  15.6%
+    2^8 (  256):  14.1%
+    2^7 (  128):   3.6%
+    2^6 (   64):   3.0%
+    lower:  24.8%
+
+Champion greedy, seeds 0-9,999: 3,714 last-quarter deaths (41.0% of 16384 games); the chain runs down to:
+    2^12 ( 4096):  15.0%
+    2^11 ( 2048):  17.0%
+    2^10 ( 1024):  11.1%
+    2^9 (  512):  17.5%
+    2^8 (  256):  14.8%
+    2^7 (  128):   4.0%
+    2^6 (   64):   2.6%
+    lower:  17.9%

@@ -1,0 +1,27 @@
+== 2026-12-14 00:04:55 B0 parity: seed43 depth 3 boundary from arrivals 0-199 on CPUs 8-15
+  31 of 200 games in 60 s: avg 407,723 ± 13,033, >=16384 93.5%, >=32768 58.1%
+sb0-parity-seed43-beta0-boundary-to32 depth 3: 200 games, avg 413,480 ± 4,210, >=16384 97.5%, >=32768 57.0% (mean 453,007), 16384->32768 58.5%
+	Command being timed: "env FROM=experiments/paired-games/games/arrivals-q4-d3-4000-from0.pkl BETA=0 BOUNDARY=1 TO32=1 EVERY=60 taskset -c 8-15 uv run python experiments/search/dual.py checkpoints/ntuple/small-three-nolate/latest.npz checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed43/stall_6400000.npz checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed43/stall_6400000.npz sb0-parity-seed43 3 200"
+	User time (seconds): 342.91
+	System time (seconds): 11.30
+	Percent of CPU this job got: 360%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:38.28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3978664
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 8
+	Minor (reclaiming a frame) page faults: 2174877
+	Voluntary context switches: 4759
+	Involuntary context switches: 64941
+	Swaps: 0
+	File system inputs: 2239952
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 2026-12-14 00:06:33 done

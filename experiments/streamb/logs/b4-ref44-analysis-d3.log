@@ -1,0 +1,52 @@
+# experiments/streamb/b4/roll-ref44-d3.npz: continuation depth 3, 4 reps, by checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed44/stall_6600000.npz; roots experiments/streamb/b4/roots-ref44.npz; networks ['seed44/stall_6600000', 'seed43/stall_6400000']
+source games 170, roots 300, continuations 2,400
+  stratum stage 0 (first three quarters), disagree: 251 available, 60 played
+  stratum stage 0 (first three quarters), agree: 956 available, 15 played
+  stratum stage 1 (last quarter), disagree: 183 available, 60 played
+  stratum stage 1 (last quarter), agree: 1075 available, 15 played
+  stratum stage 2 (early after 32768), disagree: 182 available, 60 played
+  stratum stage 2 (early after 32768), agree: 624 available, 15 played
+  stratum stage 3 (later after 32768), disagree: 171 available, 60 played
+  stratum stage 3 (later after 32768), agree: 825 available, 15 played
+
+## Each network's depth 3 move against the reference's, played out (points: its move minus the reference's)
+| Network | Stage | Roots where it differs | Realised gap (± se, games clustered) | Reference's predicted gap | Its own predicted gap | It was right |
+|---|---|---|---|---|---|---|
+| seed43/stall_6400000 | first three quarters | 60 | -2,947 ± 12,766 | -73 | +188 | 55% |
+| seed43/stall_6400000 | last quarter | 60 | +24,437 ± 11,387 | -192 | +192 | 57% |
+| seed43/stall_6400000 | early after 32768 | 60 | +2,732 ± 6,950 | -67 | +132 | 52% |
+| seed43/stall_6400000 | later after 32768 | 60 | +2,540 ± 3,957 | -169 | +131 | 53% |
+| seed43/stall_6400000 | all | 240 | +6,691 ± 4,838 | -125 | +161 | 54% |
+
+## Calibration: realised gap between two moves against each network's predicted gap (all played pairs, first move = reference's or best-ranked)
+300 pairs; mean realised gap -1,766; median per-pair noise (se of its 4 reps) 57,212
+| Network | Stage | Mean predicted gap | Mean realised gap | Slope (realised on predicted, ± se) | Sign agrees | Sign agrees where realised gap > 2 se |
+|---|---|---|---|---|---|---|
+| seed44/stall_6600000 | first three quarters | +7,159 | +5,272 | 0.99 ± 16.09 | 49% | 100% (3) |
+| seed44/stall_6600000 | last quarter | +2,640 | -14,948 | 0.64 ± 7.03 | 43% | 100% (2) |
+| seed44/stall_6600000 | early after 32768 | +10,086 | +2,767 | 0.41 ± 5.78 | 51% | 80% (5) |
+| seed44/stall_6600000 | later after 32768 | +1,239 | -155 | -0.05 ± 4.13 | 49% | 0% (4) |
+| seed44/stall_6600000 | all | +5,281 | -1,766 | 0.67 ± 0.18 | 48% | 64% (14) |
+| seed43/stall_6400000 | first three quarters | +6,703 | +5,272 | 1.02 ± 2.67 | 57% | 33% (3) |
+| seed43/stall_6400000 | last quarter | +2,465 | -14,948 | 0.62 ± 7.63 | 55% | 0% (2) |
+| seed43/stall_6400000 | early after 32768 | +9,811 | +2,767 | 0.42 ± 3.18 | 55% | 80% (5) |
+| seed43/stall_6400000 | later after 32768 | +915 | -155 | -0.04 ± 8.75 | 55% | 50% (4) |
+| seed43/stall_6400000 | all | +4,973 | -1,766 | 0.68 ± 0.18 | 55% | 50% (14) |
+
+## By the reference's predicted margin between the two moves (all pairs)
+  |predicted| 0-100: 221 pairs, predicted +31, realised -2,206 ± 4,928, sign agrees 47%
+  |predicted| 100-500: 51 pairs, predicted +241, realised -8,277 ± 10,396, sign agrees 49%
+  |predicted| 500-2,000: 11 pairs, predicted +725, realised -18,817 ± 20,070, sign agrees 36%
+  |predicted| 2,000-10,000: 5 pairs, predicted +3,484, realised +5,461 ± 3,627, sign agrees 60%
+  |predicted| 10,000-inf: 12 pairs, predicted +128,307, realised +46,624 ± 35,419, sign agrees 67%
+
+## Moves per game in each stage and how often each network's depth 3 move differs from the reference's
+  seed43/stall_6400000: first three quarters: 5,029 moves, differs at 20.8%; last quarter: 1,677 moves, differs at 14.5%; early after 32768: 2,239 moves, differs at 22.6%; later after 32768: 4,150 moves, differs at 17.2%
+
+## B4.4/B6: do features of the two afterstates predict which network's move did better? (ridge, fit even seeds, score odd)
+  lambda   1.0: 122 train, 118 test rows; out-of-sample r +0.050; sign right 53% (always-the-majority 55%); points a disagreement if the other move were taken when predicted better +2,680 (always +1,063)
+    largest weights: root_chain_adjacent -22,828, root_top_edge +21,191, root_top_corner -21,019, root_chain_len +20,318, root_missing -16,268, root_work_largest -13,494
+  lambda  10.0: 122 train, 118 test rows; out-of-sample r +0.022; sign right 50% (always-the-majority 55%); points a disagreement if the other move were taken when predicted better +1,811 (always +1,063)
+    largest weights: root_top_corner -13,943, root_top_edge +12,614, root_mono_rows +11,864, root_chain_len +10,456, root_chain_adjacent -9,607, root_inv_mid +8,846
+  lambda 100.0: 122 train, 118 test rows; out-of-sample r -0.005; sign right 51% (always-the-majority 55%); points a disagreement if the other move were taken when predicted better -1,793 (always +1,063)
+    largest weights: root_mono_rows +7,607, root_inv_mid +4,817, d_mono_cols +4,712, d_empty +3,949, root_top_corner -3,089, d_inv_small -3,024

@@ -1,0 +1,31 @@
+== 2026-12-14 08:15:23 B4 ref44: roots from 300 games (seeds 0-), REF checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed44/stall_6600000.npz, NETS checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed44/stall_6600000.npz checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed43/stall_6400000.npz, CPUs 0-15
+  25 games, 304 roots, 51 s
+  50 games, 703 roots, 80 s
+  75 games, 1,104 roots, 101 s
+  100 games, 1,457 roots, 124 s
+  125 games, 1,784 roots, 154 s
+  150 games, 2,179 roots, 181 s
+  175 games, 2,508 roots, 206 s
+  200 games, 2,865 roots, 229 s
+  225 games, 3,215 roots, 254 s
+  250 games, 3,485 roots, 278 s
+  275 games, 3,910 roots, 304 s
+  300 games, 4,267 roots, 328 s
+experiments/streamb/b4/roots-ref44.npz: 4,267 roots from 300 games in 337 s; by stage [1207 1258  806  996]; mean final score 577,237
+  checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed43/stall_6400000.npz agrees with checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed44/stall_6600000.npz at stage 0: 79.2%, stage 1: 85.5%, stage 2: 77.4%, stage 3: 82.8%
+== 2026-12-14 08:21:10 greedy screen
+1026 roots chosen (786 disagreements), 16,416 continuations at depth 1; strata (stage, disagree): available, chosen = {(0, True): (251, 250), (0, False): (956, 60), (1, True): (183, 183), (1, False): (1075, 60), (2, True): (182, 182), (2, False): (624, 60), (3, True): (171, 171), (3, False): (825, 60)}
+  2,000 of 16,416 in 14 s
+  4,000 of 16,416 in 17 s
+  6,000 of 16,416 in 18 s
+  8,000 of 16,416 in 18 s
+  10,000 of 16,416 in 21 s
+  12,000 of 16,416 in 24 s
+  14,000 of 16,416 in 27 s
+  16,000 of 16,416 in 28 s
+experiments/streamb/b4/roll-ref44-d1.npz: 16,416 continuations in 28 s, mean moves 3,994
+== 2026-12-14 08:21:40 depth 3 validation
+300 roots chosen (240 disagreements), 2,400 continuations at depth 3; strata (stage, disagree): available, chosen = {(0, True): (251, 60), (0, False): (956, 15), (1, True): (183, 60), (1, False): (1075, 15), (2, True): (182, 60), (2, False): (624, 15), (3, True): (171, 60), (3, False): (825, 15)}
+  2,000 of 2,400 in 613 s
+experiments/streamb/b4/roll-ref44-d3.npz: 2,400 continuations in 694 s, mean moves 4,413
+== 2026-12-14 08:33:15 B4 ref44 done
