@@ -1,0 +1,18 @@
+100 reference games, 56 reach the 32768: 532,288 roots after it in 282 s; 1,555 pass the cheap test
+roots whose tree holds a move that fills the gap: 788, 0.148% of all, 14.1 a game that reaches the 32768
+of them the tree holds a move where the halved and real trees part at 426 (54.1%); 233,796 such moves, 10.2% of them not legal on the real board; merges of two gap-sized tiles 0
+the played move's line: passes a parting move with mean chance 11.97% (above 0 at 22.8% of roots), fills the gap with mean chance 43.0%, ends on a leaf the player would read otherwise with mean chance 31.0%
+
+| Candidate | Roots whose best move differs from the reference's | Where the tree holds a parting move | Reference value given up by the candidate's move (mean where they differ) | Candidate's value given up by the reference's move (mean where they differ) | Played move's value, candidate minus reference (mean) |
+|---|---:|---:|---:|---:|---:|
+| B: real moves, leaves halved above the root's gap | 103 of 788 (13.1%) | 24.2% of 426 | 19,447 | 13,410 | +1,158 |
+| C: real moves, leaves halved above their own gap | 188 of 788 (23.9%) | 36.6% of 426 | 17,512 | 24,272 | -18,843 |
+| D: C with real rewards (the earlier OWN) | 188 of 788 (23.9%) | 36.6% of 426 | 17,512 | 24,272 | -18,843 |
+
+By the root's gap: roots, with a parting move in the tree, where B's best move differs, where C's does, where D's does
+  gap  16384:   327    254     43     75     75
+  gap   8192:   259     85     40     77     77
+  gap   4096:   185     75     17     23     23
+  gap   2048:    11      8      1      8      8
+  gap   1024:     6      4      2      5      5
+uv run python experiments/audit/a3_fills.py 100  2572.33s user 8.40s system 858% cpu 5:00.46 total

@@ -1,0 +1,8 @@
+| Candidate | Before the 32768: decisions a second | against the reference | After the 32768 | against the reference | Roots whose tree can fill the gap | against the reference |
+|---|---:|---:|---:|---:|---:|---:|
+| reference | 1,671 | 1.00 | 1,733 | 1.00 | 1,334 | 1.00 |
+| TERMINAL | 1,675 | 1.00 | 1,725 | 1.00 | 1,332 | 1.00 |
+| REAL (B) | 1,680 | 1.01 | 1,743 | 1.01 | 1,186 | 0.89 |
+| REAL + FRESH (C) | 1,676 | 1.00 | 1,747 | 1.01 | 1,180 | 0.88 |
+| ALIAS | 1,675 | 1.00 | 1,725 | 1.00 | 1,325 | 0.99 |
+uv run python experiments/audit/speed.py 3  92.61s user 1.32s system 99% cpu 1:34.23 total

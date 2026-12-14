@@ -133,3 +133,82 @@ def test_a_spawned_four_adds_four_to_the_potential_and_a_two_nothing():
     grid = [[0, 3, 5, 3], [3, 5, 3, 5], [5, 3, 5, 3], [3, 5, 3, 5]]
     gains = sorted(slow.potential(g) - slow.potential(grid) for _, g in slow.spawns(grid))
     assert gains == [0, 4]
+
+
+def test_the_cell_by_cell_move_is_the_bitboards_and_scales_rewards_by_the_gap():
+    from experiments.audit import shadow, slow
+    rng = np.random.default_rng(2)
+    for _ in range(3_000):
+        grid = rng.choice([0, 0, 1, 2, 3, 3, 4, 9, 10, 13, 14, 15], (4, 4)).tolist()
+        board, gap = np.uint64(slow.pack(grid)), int(rng.integers(1, 14))
+        for action in range(4):
+            after, reward = bb.move(board, action)
+            mine, real, scaled, fills, crossings = shadow.moved(board, action, gap)
+            merges = slow.move(grid, action)[2]
+            assert mine == after and real == reward
+            assert scaled == sum(1 << (m - 1) if m >= gap + 2 else 1 << m for m in merges)
+            assert fills == merges.count(gap) and crossings == merges.count(gap + 1)
+
+
+def test_the_synthetic_counterexample_merges_on_the_halved_board_and_not_on_the_real_one():
+    from experiments.audit import shadow, slow
+    # the largest missing tile is the 4096: the 8192 reads as a 4096 on the halved board
+    real = [[15, 14, 13, 1], [10, 9, 8, 7], [6, 5, 4, 3], [11, 11, 13, 0]]
+    assert slow.largest_gap(real) == 12
+    halved = slow.halved_above_gap(real)
+    assert halved[3] == [11, 11, 12, 0] and halved[0] == [14, 13, 12, 1]
+    real_after, real_reward, _ = slow.move(real, 2)
+    halved_after, halved_reward, _ = slow.move(halved, 2)
+    assert real_after[3] == [12, 13, 0, 0] and halved_after[3] == [12, 12, 0, 0] and real_reward == halved_reward == 4096
+    board = np.uint64(slow.pack(real))
+    after, _, scaled, fills, _ = shadow.moved(board, 2, 12)
+    assert fills == 1 and scaled == 4096 and bb.shift_above(after, 12, -1) == np.uint64(slow.pack(halved_after))
+    # the next move left merges the two 4096s of the halved board; the real board's 4096 and 8192 stay apart,
+    # and with no other row free to slide, that move is legal on the halved board and not on the real one
+    assert slow.move(halved_after, 2)[2] == [13] and slow.move(real_after, 2)[0] == real_after
+
+
+def test_the_halved_scale_rewards_are_the_halved_boards_potential_gained_except_where_two_gap_tiles_merge():
+    from experiments.audit import slow
+    rng = np.random.default_rng(3)
+    halved = lambda board, gap: slow.potential(slow.to_grid(bb.shift_above(np.uint64(board), gap, -1)))
+    crossed = 0
+    for _ in range(3_000):
+        grid = rng.choice([0, 0, 1, 2, 3, 3, 4, 9, 10, 10, 13, 14, 15], (4, 4)).tolist()
+        board, gap = np.uint64(slow.pack(grid)), int(rng.choice([2, 3, 5, 9, 11, 12]))
+        for action in range(4):
+            after, _, scaled, _, crossings = player.moved(board, action, gap)
+            assert scaled - (halved(after, gap) - halved(board, gap)) == crossings * (gap + 1) * (1 << gap)
+            crossed += crossings
+    assert crossed > 100
+
+
+def test_where_the_test_says_the_trees_cannot_part_no_move_within_three_parts_them():
+    from experiments.audit import shadow, slow
+    rng = np.random.default_rng(4)
+    said_no = parted = 0
+    for _ in range(600):
+        gap = int(rng.integers(1, 14))
+        above = [e for e in range(gap + 1, 16)]
+        if rng.random() < .15 and gap < 13:
+            above.append(int(rng.integers(gap + 1, 15)))
+        below = rng.choice([0, 0, 0, 1, 1, 2, 2, 3] + [e for e in range(max(gap - 4, 1), gap)] * 2, 16 - len(above)).tolist() if gap > 1 else [0] * (16 - len(above))
+        cells = above + below
+        rng.shuffle(cells)
+        board = np.uint64(slow.pack([cells[i:i + 4] for i in (0, 4, 8, 12)]))
+        if bb.largest_gap(board) != gap:
+            continue
+        if not player.could_part(board):
+            said_no += 1
+            assert shadow.partings(board, gap, 3) == 0
+        else:
+            parted += shadow.partings(board, gap, 3) > 0
+    assert said_no > 100 and parted > 100
+
+
+@pytest.mark.parametrize("tiles, premium", [
+    ([14, 13, 12, 11, 10, 8, 8], player.ALIAS_FULL), ([14, 13, 12, 11, 8, 8], player.ALIAS_TO_2048), ([14, 13, 12, 11, 10, 9], 0.0),
+    ([14, 13, 12, 10, 8], 0.0), ([15, 14, 13, 12, 11, 10], 0.0), ([13, 12, 11, 10], 0.0)])
+def test_the_alias_premium_is_for_the_chain_below_a_16384_with_no_512(tiles, premium):
+    board = np.uint64(sum(e << (4 * i) for i, e in enumerate(tiles)))
+    assert player.alias_premium(board) == premium

@@ -1,0 +1,30 @@
+/Users/samjacklin/Documents/Coding Projects/deep2048/experiments/audit/a3.py:148: RuntimeWarning: Mean of empty slice
+  print(f"| {label} | {m.sum():,} | {parts[rows, best][m].mean():.3%} | {(parts[rows, best][m] > 0).mean():.1%} | {filled[rows, best][m].mean():.2%} | {reread[rows, best][m].mean():.2%} |")
+/Users/samjacklin/Documents/Coding Projects/deep2048/.venv/lib/python3.11/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/Users/samjacklin/Documents/Coding Projects/deep2048/experiments/audit/a3.py:156: RuntimeWarning: Mean of empty slice
+  print(f"| {names[mode]} | {differs.sum()} of {len(boards):,} ({differs.mean():.2%}) | {differs[fill_root].mean():.2%} of {fill_root.sum():,} | {differs[part_root].mean():.2%} of {part_root.sum():,} | {given_up.mean() if len(given_up) else 0:,.0f} | {(c[rows, best] - value[rows, best]).mean():+,.1f} |")
+4,000 real roots after the 32768. The root's gap (largest missing tile):
+  16384: 74.5%, 8192: 18.2%, 4096: 5.9%, 2048: 1.1%, 1024: 0.2%, 512: 0.0%
+0 roots have no gap (searched unhalved) and 0 have it at the 2 (every spawned 4 then reads as a 2 on the halved board): left out of the walk below
+4,000 roots walked in 6 s; the walk's reference values are the player's: True
+roots whose tree holds a move that fills the gap: 0.1%; a move where the trees part: 0.0%; of the 0 such moves the real board cannot make 0.0% at all; merges of two gap-sized tiles in matched trees: 0
+matched leaves the player would read otherwise once real: 0.01% of all, at 0.1% of roots
+| Roots | n | Played move's line passes a parting move (mean chance) | Roots where it can | Line fills the gap (mean chance) | Line ends on a leaf read otherwise (mean chance) |
+|---|---:|---:|---:|---:|---:|
+| all | 4,000 | 0.000% | 0.0% | 0.03% | 0.03% |
+| tree can fill the gap | 5 | 0.000% | 0.0% | 20.41% | 20.41% |
+| tree holds a parting move | 0 | nan% | nan% | nan% | nan% |
+| Candidate | Roots whose best move differs from the reference's | Among roots whose tree can fill the gap | Among roots with a parting move | Reference value the reference gives up by the candidate's move (mean where they differ) | Played move's value, candidate minus reference (mean) |
+|---|---:|---:|---:|---:|---:|
+| B: real moves, leaves halved above the root's gap | 0 of 4,000 (0.00%) | 0.00% of 5 | nan% of 0 | 0 | +0.0 |
+| C: real moves, leaves halved above their own gap | 1 of 4,000 (0.03%) | 20.00% of 5 | nan% of 0 | 12,923 | -6.9 |
+| D: C with real rewards (the earlier OWN) | 1 of 4,000 (0.03%) | 20.00% of 5 | nan% of 0 | 12,923 | -6.9 |
+By the root's gap: roots, share with a parting move in the tree, share where B's best move differs, share where C's does
+  gap  16384: 2,981    0.0%    0.0%    0.0%
+  gap   8192:   730    0.0%    0.0%    0.1%
+  gap   4096:   237    0.0%    0.0%    0.0%
+  gap   2048:    43    0.0%    0.0%    0.0%
+  gap   1024:     8    0.0%    0.0%    0.0%
+  gap    512:     1    0.0%    0.0%    0.0%
+uv run python experiments/audit/a3.py  50.33s user 1.37s system 228% cpu 22.610 total

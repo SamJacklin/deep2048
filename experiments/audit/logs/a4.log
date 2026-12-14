@@ -1,0 +1,207 @@
+== the families' sums against evaluate() and the slow reference
+80 board and network pairs: the three sums agree with the slow reference's and add up to evaluate() within 0.0e+00; the tables read are the same
+
+== what each family adds, at the sampled roots' afterstates as the player reads them (the move it plays)
+| Part of the game | Value | Tuples | Strips | Shapes | Strips read (of 16) | Shapes read (of 24) | Weights read | Different weights |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| before the first 16384 | 343,250 | 333,284 | 5,071 | 4,896 | 6.3 | 7.2 | 77.5 | 77.2 |
+| 16384, first three quarters | 321,009 | 311,302 | 4,936 | 4,771 | 5.5 | 6.6 | 76.2 | 75.9 |
+| 16384, last quarter | 279,557 | 272,298 | 3,953 | 3,306 | 3.3 | 3.9 | 71.2 | 71.1 |
+| after the 32768 | 303,152 | 294,440 | 4,491 | 4,221 | 4.7 | 5.6 | 74.3 | 74.2 |
+
+== the same by table: mean sum over the 8 symmetries (mean number of the 8 read; share of afterstates where the table is read at all)
+| Table | before the first 16384 | 16384, first three quarters | 16384, last quarter | after the 32768 |
+|---|---:|---:|---:|---:|
+| six-tuple 1 | +60,103 (8.0; 100%) | +55,327 (8.0; 100%) | +51,259 (8.0; 100%) | +53,867 (8.0; 100%) |
+| six-tuple 2 | +24,223 (8.0; 100%) | +22,133 (8.0; 100%) | +13,431 (8.0; 100%) | +18,636 (8.0; 100%) |
+| six-tuple 3 | +73,827 (8.0; 100%) | +70,950 (8.0; 100%) | +84,639 (8.0; 100%) | +75,035 (8.0; 100%) |
+| six-tuple 4 | +25,312 (8.0; 100%) | +24,375 (8.0; 100%) | +18,704 (8.0; 100%) | +22,136 (8.0; 100%) |
+| six-tuple 5 | +35,179 (8.0; 100%) | +34,276 (8.0; 100%) | +26,411 (8.0; 100%) | +31,125 (8.0; 100%) |
+| six-tuple 6 | +32,644 (8.0; 100%) | +27,785 (8.0; 100%) | +16,434 (8.0; 100%) | +23,273 (8.0; 100%) |
+| six-tuple 7 | +31,311 (8.0; 100%) | +28,737 (8.0; 100%) | +22,035 (8.0; 100%) | +26,104 (8.0; 100%) |
+| six-tuple 8 | +50,685 (8.0; 100%) | +47,720 (8.0; 100%) | +39,385 (8.0; 100%) | +44,264 (8.0; 100%) |
+| top strip | +3,859 (2.6; 100%) | +3,858 (2.3; 100%) | +3,480 (2.0; 100%) | +3,617 (2.2; 99%) |
+| middle strip | +1,211 (3.7; 87%) | +1,078 (3.2; 77%) | +473 (1.3; 32%) | +874 (2.5; 60%) |
+| nine-cell shape 1 | +2,180 (1.9; 100%) | +1,786 (1.7; 100%) | +1,275 (1.2; 96%) | +1,579 (1.5; 98%) |
+| nine-cell shape 2 | +1,392 (2.1; 99%) | +1,595 (2.0; 97%) | +1,360 (1.3; 82%) | +1,486 (1.7; 92%) |
+| nine-cell shape 3 | +1,325 (3.2; 87%) | +1,390 (2.9; 84%) | +672 (1.4; 48%) | +1,157 (2.4; 70%) |
+
+== the small-tile tables after the 32768: read from the halved board they give another sum or count than from the real board at 0 of 4,000 roots (the smallest gap among them is the 512; a tile is halved only above the gap, and the tables read no cell above 128)
+
+24 depth 3 games (463,102 moves), 240 greedy games (4,201,762 moves) and 126,805 tree branches at 5,000 roots in 164 s
+
+Along the reference's depth 3 games
+| Part of the game | Transition | n | Mean residual (± 1 se) | Mean \|residual\| | Tuples' sum, mean change | Strips' | Shapes' |
+|---|---|---:|---:|---:|---:|---:|---:|
+| before the first 16384 | all | 178,954 | +14 ± 11 | 818 | -20 | +2 | +4 |
+| before the first 16384 | no change in the small tables read | 173,479 | -4 ± 11 | 803 | -58 | +9 | +31 |
+| before the first 16384 | fewer read | 3,406 | +47 ± 70 | 772 | +1,844 | -217 | -1,739 |
+| before the first 16384 | more read | 2,069 | +1,492 ± 193 | 2,087 | +93 | -233 | +640 |
+| before the first 16384 | makes a 128 | 3,070 | +294 ± 96 | 680 | +2,990 | -309 | -2,522 |
+| before the first 16384 | makes a 256 | 1,534 | +394 ± 89 | 797 | +649 | -1,495 | +980 |
+| before the first 16384 | from an afterstate reading no small table | 94 | +3,257 ± 4,006 | 17,751 | +2,974 | +121 | +95 |
+| before the first 16384 | reading 1 to 8 | 23,746 | +19 ± 41 | 1,320 | +6 | -61 | +29 |
+| before the first 16384 | reading 9 to 24 | 148,595 | +13 ± 11 | 681 | -12 | +6 | -7 |
+| before the first 16384 | reading 25 or more | 6,519 | -18 ± 83 | 1,849 | -359 | +149 | +180 |
+| before the first 16384 | the move after one with fewer read | 3,406 | -4 ± 72 | 666 | -420 | -425 | +700 |
+| before the first 16384 | the move after one with more read | 2,047 | -69 ± 137 | 1,467 | -2,496 | +814 | +1,064 |
+| before the first 16384 | the move after one making a 128 | 3,070 | -100 ± 64 | 514 | -855 | -290 | +953 |
+| before the first 16384 | the move after one making a 256 | 1,534 | -95 ± 96 | 657 | -1,899 | +669 | +938 |
+| 16384, first three quarters | all | 121,132 | +14 ± 16 | 1,034 | -13 | -0 | +1 |
+| 16384, first three quarters | no change in the small tables read | 117,528 | +3 ± 17 | 1,020 | -34 | +3 | +19 |
+| 16384, first three quarters | fewer read | 2,178 | -223 ± 143 | 1,156 | +658 | +157 | -1,191 |
+| 16384, first three quarters | more read | 1,404 | +1,001 ± 166 | 1,733 | +517 | -584 | +343 |
+| 16384, first three quarters | makes a 128 | 2,079 | +362 ± 80 | 706 | +1,784 | +40 | -1,596 |
+| 16384, first three quarters | makes a 256 | 1,039 | +71 ± 127 | 842 | +517 | -1,425 | +718 |
+| 16384, first three quarters | from an afterstate reading no small table | 70 | +11,805 ± 5,593 | 27,880 | +10,530 | +678 | +276 |
+| 16384, first three quarters | reading 1 to 8 | 28,239 | -7 ± 44 | 1,426 | -21 | -33 | +12 |
+| 16384, first three quarters | reading 9 to 24 | 91,221 | +7 ± 16 | 874 | -19 | +9 | -4 |
+| 16384, first three quarters | reading 25 or more | 1,580 | -32 ± 137 | 1,786 | -118 | +25 | +49 |
+| 16384, first three quarters | the move after one with fewer read | 2,178 | +241 ± 122 | 1,080 | +272 | -677 | +517 |
+| 16384, first three quarters | the move after one with more read | 1,401 | -157 ± 118 | 1,109 | -2,766 | +850 | +1,308 |
+| 16384, first three quarters | the move after one making a 128 | 2,079 | -198 ± 64 | 532 | -602 | -452 | +765 |
+| 16384, first three quarters | the move after one making a 256 | 1,039 | -341 ± 157 | 1,290 | -1,825 | +474 | +818 |
+| 16384, last quarter | all | 37,199 | +21 ± 48 | 1,900 | -17 | -5 | -1 |
+| 16384, last quarter | no change in the small tables read | 35,952 | -24 ± 41 | 1,705 | -42 | -20 | +28 |
+| 16384, last quarter | fewer read | 712 | -1,030 ± 844 | 3,628 | -193 | +556 | -1,534 |
+| 16384, last quarter | more read | 521 | +1,870 ± 1,361 | 10,373 | +138 | +297 | +140 |
+| 16384, last quarter | makes a 128 | 631 | +738 ± 250 | 1,644 | +1,660 | +730 | -1,786 |
+| 16384, last quarter | makes a 256 | 313 | -411 ± 469 | 2,927 | -198 | -404 | -70 |
+| 16384, last quarter | from an afterstate reading no small table | 408 | +2,190 ± 1,876 | 15,932 | +1,976 | +84 | +58 |
+| 16384, last quarter | reading 1 to 8 | 24,714 | -29 ± 58 | 1,974 | -45 | -18 | +3 |
+| 16384, last quarter | reading 9 to 24 | 12,063 | -66 ± 51 | 1,159 | -107 | +19 | -11 |
+| 16384, last quarter | the move after one with fewer read | 712 | +473 ± 684 | 3,508 | +262 | -284 | +333 |
+| 16384, last quarter | the move after one with more read | 520 | -4,639 ± 962 | 8,181 | -6,355 | +133 | +815 |
+| 16384, last quarter | the move after one making a 128 | 631 | -530 ± 204 | 1,567 | -767 | -233 | +381 |
+| 16384, last quarter | the move after one making a 256 | 313 | -5,759 ± 964 | 7,526 | -6,634 | +35 | +659 |
+| after the 32768 | all | 125,817 | -8 ± 20 | 1,368 | -30 | -2 | -0 |
+| after the 32768 | no change in the small tables read | 121,897 | -11 ± 18 | 1,286 | -42 | -1 | +19 |
+| after the 32768 | fewer read | 2,353 | -592 ± 309 | 2,613 | +310 | +126 | -1,188 |
+| after the 32768 | more read | 1,555 | +1,760 ± 474 | 5,246 | +1,050 | -325 | +288 |
+| after the 32768 | makes a 128 | 2,158 | +690 ± 145 | 1,256 | +1,878 | +184 | -1,506 |
+| after the 32768 | makes a 256 | 1,074 | +75 ± 192 | 1,580 | +489 | -1,180 | +505 |
+| after the 32768 | from an afterstate reading no small table | 521 | +1,677 ± 1,354 | 15,432 | +1,351 | +154 | +113 |
+| after the 32768 | reading 1 to 8 | 46,236 | -14 ± 39 | 1,878 | -28 | -23 | +5 |
+| after the 32768 | reading 9 to 24 | 78,280 | -3 ± 19 | 954 | -28 | +8 | -4 |
+| after the 32768 | reading 25 or more | 768 | +46 ± 187 | 2,012 | -31 | +57 | +7 |
+| after the 32768 | the move after one with fewer read | 2,349 | +183 ± 200 | 1,866 | +100 | -576 | +522 |
+| after the 32768 | the move after one with more read | 1,560 | -1,622 ± 413 | 3,860 | -3,903 | +718 | +1,162 |
+| after the 32768 | the move after one making a 128 | 2,158 | -263 ± 91 | 927 | -671 | -346 | +661 |
+| after the 32768 | the move after one making a 256 | 1,074 | -1,860 ± 320 | 3,045 | -3,258 | +402 | +806 |
+
+Along greedy games of the same two networks
+| Part of the game | Transition | n | Mean residual (± 1 se) | Mean \|residual\| | Tuples' sum, mean change | Strips' | Shapes' |
+|---|---|---:|---:|---:|---:|---:|---:|
+| before the first 16384 | all | 1,756,849 | +14 ± 1 | 173 | -21 | +3 | +5 |
+| before the first 16384 | no change in the small tables read | 1,702,638 | +9 ± 1 | 154 | -42 | +8 | +30 |
+| before the first 16384 | fewer read | 33,684 | -216 ± 29 | 523 | +1,619 | -187 | -1,804 |
+| before the first 16384 | more read | 20,527 | +786 ± 34 | 1,203 | -1,011 | -103 | +921 |
+| before the first 16384 | makes a 128 | 30,134 | +23 ± 6 | 235 | +2,765 | -235 | -2,641 |
+| before the first 16384 | makes a 256 | 15,057 | +77 ± 9 | 327 | +20 | -1,422 | +1,219 |
+| before the first 16384 | from an afterstate reading no small table | 664 | +873 ± 580 | 8,859 | +538 | +242 | +55 |
+| before the first 16384 | reading 1 to 8 | 236,219 | +43 ± 5 | 430 | -7 | -41 | +45 |
+| before the first 16384 | reading 9 to 24 | 1,455,033 | +10 ± 1 | 125 | -10 | +3 | -9 |
+| before the first 16384 | reading 25 or more | 64,933 | -15 ± 3 | 225 | -347 | +150 | +171 |
+| before the first 16384 | the move after one with fewer read | 33,681 | +86 ± 15 | 446 | -359 | -421 | +718 |
+| before the first 16384 | the move after one with more read | 20,310 | +532 ± 27 | 958 | -1,307 | +521 | +735 |
+| before the first 16384 | the move after one making a 128 | 30,134 | +49 ± 6 | 261 | -610 | -332 | +893 |
+| before the first 16384 | the move after one making a 256 | 15,057 | +89 ± 15 | 360 | -1,599 | +643 | +856 |
+| 16384, first three quarters | all | 1,175,433 | +12 ± 1 | 186 | -14 | -0 | +0 |
+| 16384, first three quarters | no change in the small tables read | 1,139,788 | +8 ± 1 | 169 | -26 | +3 | +16 |
+| 16384, first three quarters | fewer read | 21,488 | -154 ± 30 | 476 | +780 | +86 | -1,172 |
+| 16384, first three quarters | more read | 13,940 | +289 ± 21 | 756 | -449 | -460 | +510 |
+| 16384, first three quarters | makes a 128 | 20,186 | +2 ± 6 | 225 | +1,504 | -33 | -1,603 |
+| 16384, first three quarters | makes a 256 | 10,084 | +11 ± 8 | 283 | +354 | -1,414 | +809 |
+| 16384, first three quarters | the reading changes | 217 | +20,320 ± 250 | 20,320 | +13,846 | +3,804 | +2,663 |
+| 16384, first three quarters | from an afterstate reading no small table | 120 | +3,556 ± 1,494 | 11,369 | +2,673 | +382 | +333 |
+| 16384, first three quarters | reading 1 to 8 | 277,063 | +18 ± 4 | 352 | -5 | -28 | +16 |
+| 16384, first three quarters | reading 9 to 24 | 881,524 | +5 ± 1 | 127 | -19 | +7 | -5 |
+| 16384, first three quarters | reading 25 or more | 16,509 | +7 ± 4 | 202 | -49 | +27 | +17 |
+| 16384, first three quarters | the move after one with fewer read | 21,485 | +141 ± 14 | 504 | -71 | -525 | +598 |
+| 16384, first three quarters | the move after one with more read | 13,921 | +95 ± 15 | 560 | -2,375 | +782 | +1,233 |
+| 16384, first three quarters | the move after one making a 128 | 20,186 | +20 ± 5 | 241 | -610 | -280 | +812 |
+| 16384, first three quarters | the move after one making a 256 | 10,084 | +264 ± 15 | 702 | -1,696 | +645 | +1,080 |
+| 16384, first three quarters | the move after the reading changes | 217 | +301 ± 79 | 655 | -2,925 | +1,675 | +1,545 |
+| 16384, last quarter | all | 342,488 | +0 ± 7 | 706 | -32 | -6 | -2 |
+| 16384, last quarter | no change in the small tables read | 331,086 | +16 ± 6 | 629 | -1 | -18 | +21 |
+| 16384, last quarter | fewer read | 6,592 | -644 ± 120 | 1,501 | -36 | +622 | -1,375 |
+| 16384, last quarter | more read | 4,704 | -1,691 ± 163 | 3,590 | -2,923 | -1 | +255 |
+| 16384, last quarter | makes a 128 | 5,810 | -19 ± 23 | 582 | +542 | +933 | -1,627 |
+| 16384, last quarter | makes a 256 | 2,875 | -16 ± 39 | 857 | -71 | -525 | +320 |
+| 16384, last quarter | the reading changes | 106 | +64,271 ± 1,904 | 64,271 | +31,072 | -489 | +917 |
+| 16384, last quarter | from an afterstate reading no small table | 1,116 | -908 ± 388 | 6,420 | -1,227 | +133 | +65 |
+| 16384, last quarter | reading 1 to 8 | 225,011 | -28 ± 10 | 908 | -42 | -17 | +2 |
+| 16384, last quarter | reading 9 to 24 | 116,255 | +4 ± 3 | 203 | -30 | +14 | -12 |
+| 16384, last quarter | the move after one with fewer read | 6,578 | +94 ± 56 | 1,196 | -9 | -385 | +372 |
+| 16384, last quarter | the move after one with more read | 4,640 | -2,231 ± 167 | 3,704 | -3,656 | +139 | +778 |
+| 16384, last quarter | the move after one making a 128 | 5,809 | +40 ± 35 | 735 | -1 | -405 | +346 |
+| 16384, last quarter | the move after one making a 256 | 2,875 | -3,815 ± 267 | 5,104 | -4,614 | +8 | +571 |
+| after the 32768 | all | 926,992 | -11 ± 3 | 387 | -34 | -2 | -0 |
+| after the 32768 | no change in the small tables read | 898,046 | +9 ± 2 | 347 | -17 | -5 | +16 |
+| after the 32768 | fewer read | 17,336 | -426 ± 60 | 1,057 | +247 | +332 | -1,153 |
+| after the 32768 | more read | 11,515 | -378 ± 73 | 1,977 | -1,222 | -307 | +444 |
+| after the 32768 | makes a 128 | 15,868 | +28 ± 12 | 408 | +1,067 | +348 | -1,521 |
+| after the 32768 | makes a 256 | 7,901 | +0 ± 18 | 537 | +261 | -1,169 | +647 |
+| after the 32768 | the reading changes | 95 | -65,329 ± 6,735 | 65,831 | -66,478 | +727 | +414 |
+| after the 32768 | from an afterstate reading no small table | 2,107 | -517 ± 270 | 6,624 | -767 | +127 | +49 |
+| after the 32768 | reading 1 to 8 | 350,130 | -16 ± 7 | 716 | -31 | -22 | +8 |
+| after the 32768 | reading 9 to 24 | 567,573 | +4 ± 1 | 152 | -21 | +9 | -6 |
+| after the 32768 | reading 25 or more | 7,087 | +16 ± 10 | 271 | -69 | +47 | +26 |
+| after the 32768 | the move after one with fewer read | 17,319 | +145 ± 27 | 854 | +32 | -508 | +489 |
+| after the 32768 | the move after one with more read | 11,574 | -741 ± 68 | 1,791 | -2,908 | +572 | +1,143 |
+| after the 32768 | the move after one making a 128 | 15,867 | +40 ± 13 | 440 | -329 | -354 | +625 |
+| after the 32768 | the move after one making a 256 | 7,899 | -1,120 ± 101 | 2,220 | -2,611 | +404 | +860 |
+| after the 32768 | the move after the reading changes | 201 | +1,092 ± 322 | 1,965 | -1,061 | +1,157 | +990 |
+
+On branches of the depth 3 tree: each legal move, each spawn, the best next move by reward plus value
+| Part of the game | Transition | n | Mean residual (± 1 se) | Mean \|residual\| | Tuples' sum, mean change | Strips' | Shapes' |
+|---|---|---:|---:|---:|---:|---:|---:|
+| before the first 16384 | all | 34,726 | +24,291 ± 407 | 26,289 | +22,906 | +682 | +683 |
+| before the first 16384 | no change in the small tables read | 25,342 | +2,217 ± 161 | 3,633 | +2,255 | -15 | -35 |
+| before the first 16384 | fewer read | 451 | +645 ± 2,418 | 16,559 | +1,943 | -192 | -1,248 |
+| before the first 16384 | more read | 8,933 | +92,085 ± 1,065 | 95,118 | +86,270 | +2,831 | +2,947 |
+| before the first 16384 | makes a 128 | 395 | +3,726 ± 1,407 | 6,161 | +6,016 | -341 | -2,086 |
+| before the first 16384 | makes a 256 | 225 | +11,593 ± 1,933 | 12,534 | +11,928 | -935 | +336 |
+| before the first 16384 | from an afterstate reading no small table | 3,986 | +85,615 ± 1,512 | 88,233 | +80,627 | +2,754 | +2,218 |
+| before the first 16384 | reading 1 to 8 | 7,186 | +52,140 ± 1,193 | 57,376 | +49,092 | +1,344 | +1,679 |
+| before the first 16384 | reading 9 to 24 | 22,133 | +4,296 ± 213 | 5,018 | +4,053 | +115 | +110 |
+| before the first 16384 | reading 25 or more | 1,421 | +4,587 ± 766 | 4,891 | +5,366 | +14 | -805 |
+| 16384, first three quarters | all | 33,459 | +21,398 ± 372 | 23,629 | +19,995 | +785 | +600 |
+| 16384, first three quarters | no change in the small tables read | 24,494 | +2,849 ± 176 | 4,381 | +2,775 | +28 | +34 |
+| 16384, first three quarters | fewer read | 387 | -8,212 ± 3,212 | 17,127 | -7,014 | +1,715 | -3,040 |
+| 16384, first three quarters | more read | 8,578 | +81,245 ± 997 | 84,572 | +75,530 | +3,129 | +2,559 |
+| 16384, first three quarters | makes a 128 | 323 | +3,973 ± 1,920 | 6,970 | +4,647 | +980 | -1,789 |
+| 16384, first three quarters | makes a 256 | 193 | +5,985 ± 1,142 | 7,752 | +7,414 | -1,472 | -217 |
+| 16384, first three quarters | from an afterstate reading no small table | 5,036 | +80,989 ± 1,261 | 84,505 | +76,029 | +2,932 | +2,024 |
+| 16384, first three quarters | reading 1 to 8 | 8,119 | +30,435 ± 881 | 34,775 | +27,963 | +1,304 | +1,146 |
+| 16384, first three quarters | reading 9 to 24 | 19,926 | +2,954 ± 175 | 3,853 | +2,931 | +2 | +3 |
+| 16384, first three quarters | reading 25 or more | 378 | +1,256 ± 236 | 1,371 | -383 | +2,142 | -512 |
+| 16384, last quarter | all | 27,251 | +9,797 ± 259 | 14,058 | +9,030 | +395 | +350 |
+| 16384, last quarter | no change in the small tables read | 21,325 | +3,307 ± 219 | 7,069 | +3,359 | -130 | +66 |
+| 16384, last quarter | fewer read | 419 | -11,342 ± 3,658 | 18,196 | -10,964 | +1,317 | -1,821 |
+| 16384, last quarter | more read | 5,507 | +41,504 ± 788 | 45,880 | +36,865 | +2,737 | +1,846 |
+| 16384, last quarter | makes a 128 | 401 | +6,088 ± 1,794 | 8,885 | +6,080 | +1,186 | -1,311 |
+| 16384, last quarter | makes a 256 | 298 | +9,528 ± 1,437 | 13,568 | +9,141 | +21 | +103 |
+| 16384, last quarter | from an afterstate reading no small table | 6,093 | +32,924 ± 781 | 38,697 | +30,113 | +1,764 | +1,033 |
+| 16384, last quarter | reading 1 to 8 | 13,856 | +4,974 ± 317 | 10,140 | +4,598 | +95 | +252 |
+| 16384, last quarter | reading 9 to 24 | 7,302 | +748 ± 155 | 1,550 | +863 | -104 | -21 |
+| after the 32768 | all | 31,369 | +17,727 ± 337 | 20,390 | +16,604 | +559 | +546 |
+| after the 32768 | no change in the small tables read | 23,428 | +3,322 ± 199 | 5,625 | +3,358 | -64 | +15 |
+| after the 32768 | fewer read | 472 | -3,466 ± 2,176 | 11,186 | -2,784 | +789 | -1,595 |
+| after the 32768 | more read | 7,469 | +70,873 ± 994 | 74,044 | +65,468 | +2,780 | +2,593 |
+| after the 32768 | makes a 128 | 473 | -45 ± 781 | 4,746 | +1,433 | +75 | -1,687 |
+| after the 32768 | makes a 256 | 248 | +6,084 ± 903 | 7,077 | +5,718 | -194 | +300 |
+| after the 32768 | from an afterstate reading no small table | 5,482 | +59,919 ± 1,163 | 64,483 | +56,005 | +2,267 | +1,632 |
+| after the 32768 | reading 1 to 8 | 10,049 | +17,299 ± 606 | 21,630 | +16,059 | +526 | +696 |
+| after the 32768 | reading 9 to 24 | 15,578 | +3,043 ± 179 | 3,610 | +3,074 | -35 | -16 |
+| after the 32768 | reading 25 or more | 260 | +2,887 ± 640 | 3,324 | -2,389 | +1,081 | +4,182 |
+
+== a change of the root's gap after the 32768: the same real afterstate valued halved above the old gap and above the new
+| Games | Old gap | New gap | n | Value above the old gap | above the new | Difference (± 1 se) | The halved board's potential, difference |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| depth 3 | all | all | 12 | 305,988 | 235,340 | -70,648 ± 25,835 | -76,800 |
+| greedy | all | all | 95 | 301,038 | 267,538 | -33,500 ± 6,869 | -73,261 |
+| greedy | 16384 | 8192 | 46 | 281,375 | 294,796 | +13,421 ± 5,516 | -114,688 |
+| greedy | 8192 | 4096 | 24 | 333,764 | 272,197 | -61,566 ± 3,515 | -53,248 |
+| greedy | 4096 | 2048 | 13 | 318,982 | 217,637 | -101,345 ± 20,415 | -24,576 |
+nice -n 10 uv run python experiments/audit/a4.py 24  640.44s user 3.97s system 274% cpu 3:54.54 total

@@ -1,0 +1,10 @@
+93,784 boards after the 32768 in 10 reference games (seeds 100 on) in 31 s, and the 788 roots of a3_fills.py
+every board after the 32768: 93,784 roots in 474 s, 421 (0.45%) searched by the real tree
+  REAL (B): values unlike the search with no table and no test at 0 roots; best move unlike the reference's at 24 (0.026%)
+  REAL + FRESH (C): values unlike the search with no table and no test at 0 roots; best move unlike the reference's at 35 (0.037%)
+  REAL + FRESH + REAL_REWARDS (D): values unlike the search with no table and no test at 0 roots; best move unlike the reference's at 35 (0.037%)
+a3_fills.py's roots: 788 roots in 6 s, 788 (100.00%) searched by the real tree
+  REAL (B): values unlike the search with no table and no test at 0 roots; best move unlike the reference's at 103 (13.071%)
+  REAL + FRESH (C): values unlike the search with no table and no test at 0 roots; best move unlike the reference's at 188 (23.858%)
+  REAL + FRESH + REAL_REWARDS (D): values unlike the search with no table and no test at 0 roots; best move unlike the reference's at 188 (23.858%)
+uv run python experiments/audit/a3_check.py 10  724.63s user 5.85s system 139% cpu 8:45.13 total

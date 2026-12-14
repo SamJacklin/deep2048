@@ -1,0 +1,149 @@
+40 greedy whole games of the 6.6M checkpoint (seeds 0 on) in 25 s: 1,500 states with largest tile 1024 or less, 1,500 states with 2048 to 8192, 1,500 states with 16384, 1,500 states with 32768
+
+== games_500000: 500,000 games, rate 0.02, 18.9% of the weights updated since the coherence sums were last reset (24 s)
+| Board | Afterstate | n | Reads | Different weights | Sum of m² | Mean coherence, tuples | small tables | Reads of weights never updated | Mean error | Mean \|error\| | Step, first order: median (5% to 95%) | Exact step over first order, median | Step at full coherence |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| largest tile 1024 or less | played | 1,500 | 82.1 | 81.6 | 83.6 | 0.020 | 0.018 | 0.0% | +132 | 351 | 0.026 (0.014 to 0.074) | 1.000 | 1.672 |
+| largest tile 1024 or less | not played | 3,902 | 78.6 | 78.1 | 80.2 | 0.109 | 0.192 | 3.4% | +28,462 | 29,016 | 0.063 (0.017 to 0.606) | 1.000 | 1.603 |
+| 2048 to 8192 | played | 1,500 | 77.3 | 77.1 | 77.8 | 0.014 | 0.014 | 0.0% | +64 | 256 | 0.017 (0.010 to 0.046) | 1.000 | 1.555 |
+| 2048 to 8192 | not played | 3,841 | 73.4 | 73.2 | 73.6 | 0.097 | 0.156 | 2.1% | +21,647 | 22,884 | 0.046 (0.012 to 0.477) | 1.000 | 1.473 |
+| 16384 | played | 1,500 | 74.9 | 74.8 | 75.3 | 0.016 | 0.018 | 0.1% | +117 | 464 | 0.016 (0.009 to 0.059) | 1.000 | 1.505 |
+| 16384 | not played | 3,848 | 71.6 | 71.5 | 71.7 | 0.100 | 0.148 | 2.1% | +18,450 | 19,736 | 0.052 (0.011 to 0.471) | 1.000 | 1.435 |
+| 32768 | played | 1,500 | 74.4 | 74.3 | 74.7 | 0.043 | 0.024 | 0.5% | +322 | 1,013 | 0.038 (0.014 to 0.173) | 1.000 | 1.493 |
+| 32768 | not played | 3,792 | 71.2 | 71.1 | 71.4 | 0.162 | 0.175 | 5.5% | +19,484 | 21,124 | 0.117 (0.018 to 0.648) | 1.000 | 1.428 |
+By the small-table weights read (all afterstates): n, sum of m², step's median (5% to 95%)
+  0 to 0: 2,604, 64.0, 0.349 (0.151 to 0.661)
+  1 to 8: 5,776, 68.5, 0.107 (0.011 to 0.541)
+  9 to 24: 12,005, 78.7, 0.027 (0.012 to 0.234)
+  25 to 40: 998, 102.9, 0.054 (0.020 to 0.472)
+One update of the played afterstate (TD(0)): its value moves 48.4 on average; another move's value from the same board shares 7.9% of its reads with it and moves 4.9 (+1.8 signed)
+Every legal afterstate updated (first order, each by its error before any): the played value moves 90.3 (+57.3 signed) against 48.4 from its own update; a move not played moves 9,152.7 (+8,920.2 signed)
+The step's spread, played: 95th over 5th percentile 9.3; above 0.25 at 0.68%, above 0.5 at 0.12%, above 1 at 0.000%. Sum of m²: 5th to 95th percentile 68 to 91, largest 294; mean coherence weighted by m²: 0.0069 to 0.0632. Correlation of the step's logarithm with that of the sum of m² +0.10, with that of the coherence +0.99
+The step's spread, not played: 95th over 5th percentile 43.5; above 0.25 at 29.21%, above 0.5 at 8.11%, above 1 at 0.078%. Sum of m²: 5th to 95th percentile 64 to 88, largest 336; mean coherence weighted by m²: 0.0086 to 0.4201. Correlation of the step's logarithm with that of the sum of m² -0.44, with that of the coherence +1.00
+
+== games_1000000: 1,000,000 games, rate 0.02, 23.3% of the weights updated since the coherence sums were last reset (12 s)
+| Board | Afterstate | n | Reads | Different weights | Sum of m² | Mean coherence, tuples | small tables | Reads of weights never updated | Mean error | Mean \|error\| | Step, first order: median (5% to 95%) | Exact step over first order, median | Step at full coherence |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| largest tile 1024 or less | played | 1,500 | 82.1 | 81.6 | 83.5 | 0.014 | 0.012 | 0.0% | +60 | 266 | 0.018 (0.010 to 0.052) | 1.000 | 1.669 |
+| largest tile 1024 or less | not played | 3,902 | 78.6 | 78.1 | 80.2 | 0.087 | 0.164 | 2.6% | +33,961 | 34,591 | 0.046 (0.012 to 0.518) | 1.000 | 1.604 |
+| 2048 to 8192 | played | 1,500 | 77.3 | 77.1 | 77.7 | 0.009 | 0.009 | 0.0% | +26 | 203 | 0.011 (0.006 to 0.029) | 1.000 | 1.553 |
+| 2048 to 8192 | not played | 3,841 | 73.4 | 73.2 | 73.7 | 0.072 | 0.121 | 1.3% | +24,163 | 25,700 | 0.030 (0.008 to 0.383) | 1.000 | 1.474 |
+| 16384 | played | 1,500 | 74.9 | 74.8 | 75.3 | 0.010 | 0.010 | 0.0% | +59 | 339 | 0.011 (0.006 to 0.038) | 1.000 | 1.505 |
+| 16384 | not played | 3,848 | 71.6 | 71.5 | 71.7 | 0.075 | 0.114 | 1.3% | +21,086 | 22,739 | 0.033 (0.007 to 0.380) | 1.000 | 1.435 |
+| 32768 | played | 1,500 | 74.4 | 74.3 | 74.7 | 0.024 | 0.016 | 0.1% | +202 | 816 | 0.022 (0.009 to 0.100) | 1.000 | 1.493 |
+| 32768 | not played | 3,792 | 71.2 | 71.1 | 71.4 | 0.108 | 0.143 | 2.5% | +19,825 | 21,733 | 0.070 (0.011 to 0.477) | 1.000 | 1.428 |
+By the small-table weights read (all afterstates): n, sum of m², step's median (5% to 95%)
+  0 to 0: 2,604, 64.0, 0.254 (0.106 to 0.527)
+  1 to 8: 5,776, 68.5, 0.068 (0.006 to 0.423)
+  9 to 24: 12,005, 78.7, 0.018 (0.008 to 0.165)
+  25 to 40: 998, 102.9, 0.041 (0.015 to 0.378)
+One update of the played afterstate (TD(0)): its value moves 24.5 on average; another move's value from the same board shares 7.9% of its reads with it and moves 2.5 (+0.6 signed)
+Every legal afterstate updated (first order, each by its error before any): the played value moves 48.5 (+27.3 signed) against 24.5 from its own update; a move not played moves 8,114.2 (+7,892.1 signed)
+The step's spread, played: 95th over 5th percentile 8.4; above 0.25 at 0.12%, above 0.5 at 0.02%, above 1 at 0.000%. Sum of m²: 5th to 95th percentile 68 to 91, largest 294; mean coherence weighted by m²: 0.0046 to 0.0372. Correlation of the step's logarithm with that of the sum of m² +0.18, with that of the coherence +0.99
+The step's spread, not played: 95th over 5th percentile 52.1; above 0.25 at 19.53%, above 0.5 at 3.07%, above 1 at 0.026%. Sum of m²: 5th to 95th percentile 64 to 88, largest 336; mean coherence weighted by m²: 0.0057 to 0.3304. Correlation of the step's logarithm with that of the sum of m² -0.43, with that of the coherence +1.00
+
+== games_2000000: 2,000,000 games, rate 0.02, 27.4% of the weights updated since the coherence sums were last reset (12 s)
+| Board | Afterstate | n | Reads | Different weights | Sum of m² | Mean coherence, tuples | small tables | Reads of weights never updated | Mean error | Mean \|error\| | Step, first order: median (5% to 95%) | Exact step over first order, median | Step at full coherence |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| largest tile 1024 or less | played | 1,500 | 82.1 | 81.6 | 83.4 | 0.009 | 0.008 | 0.0% | +3 | 168 | 0.011 (0.006 to 0.033) | 1.000 | 1.669 |
+| largest tile 1024 or less | not played | 3,902 | 78.6 | 78.1 | 80.2 | 0.065 | 0.134 | 1.9% | +37,912 | 38,605 | 0.028 (0.008 to 0.429) | 1.000 | 1.604 |
+| 2048 to 8192 | played | 1,500 | 77.3 | 77.1 | 77.7 | 0.006 | 0.005 | 0.0% | +16 | 175 | 0.008 (0.004 to 0.018) | 1.000 | 1.553 |
+| 2048 to 8192 | not played | 3,841 | 73.4 | 73.2 | 73.7 | 0.053 | 0.095 | 0.8% | +26,936 | 28,520 | 0.019 (0.005 to 0.290) | 1.000 | 1.474 |
+| 16384 | played | 1,500 | 74.9 | 74.8 | 75.2 | 0.007 | 0.007 | 0.0% | +59 | 289 | 0.007 (0.004 to 0.025) | 1.000 | 1.505 |
+| 16384 | not played | 3,848 | 71.6 | 71.5 | 71.8 | 0.055 | 0.089 | 0.8% | +23,495 | 25,352 | 0.020 (0.004 to 0.290) | 1.000 | 1.435 |
+| 32768 | played | 1,500 | 74.4 | 74.3 | 74.6 | 0.016 | 0.010 | 0.0% | +95 | 622 | 0.015 (0.006 to 0.063) | 1.000 | 1.493 |
+| 32768 | not played | 3,792 | 71.2 | 71.1 | 71.4 | 0.073 | 0.112 | 1.1% | +19,441 | 21,251 | 0.043 (0.008 to 0.342) | 1.000 | 1.428 |
+By the small-table weights read (all afterstates): n, sum of m², step's median (5% to 95%)
+  0 to 0: 2,604, 64.0, 0.182 (0.073 to 0.428)
+  1 to 8: 5,776, 68.5, 0.047 (0.004 to 0.318)
+  9 to 24: 12,005, 78.7, 0.011 (0.005 to 0.110)
+  25 to 40: 998, 102.9, 0.024 (0.010 to 0.249)
+One update of the played afterstate (TD(0)): its value moves 11.7 on average; another move's value from the same board shares 8.0% of its reads with it and moves 1.2 (+0.1 signed)
+Every legal afterstate updated (first order, each by its error before any): the played value moves 26.6 (+14.6 signed) against 11.7 from its own update; a move not played moves 6,711.8 (+6,543.4 signed)
+The step's spread, played: 95th over 5th percentile 8.8; above 0.25 at 0.07%, above 0.5 at 0.00%, above 1 at 0.000%. Sum of m²: 5th to 95th percentile 68 to 91, largest 294; mean coherence weighted by m²: 0.0029 to 0.0244. Correlation of the step's logarithm with that of the sum of m² +0.20, with that of the coherence +0.99
+The step's spread, not played: 95th over 5th percentile 62.2; above 0.25 at 10.79%, above 0.5 at 0.93%, above 1 at 0.013%. Sum of m²: 5th to 95th percentile 64 to 88, largest 336; mean coherence weighted by m²: 0.0037 to 0.2541. Correlation of the step's logarithm with that of the sum of m² -0.43, with that of the coherence +1.00
+
+== stall_3300000: 3,300,000 games, rate 0.02, 30.1% of the weights updated since the coherence sums were last reset (12 s)
+| Board | Afterstate | n | Reads | Different weights | Sum of m² | Mean coherence, tuples | small tables | Reads of weights never updated | Mean error | Mean \|error\| | Step, first order: median (5% to 95%) | Exact step over first order, median | Step at full coherence |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| largest tile 1024 or less | played | 1,500 | 82.1 | 81.6 | 83.4 | 0.006 | 0.006 | 0.0% | +1 | 131 | 0.008 (0.005 to 0.026) | 1.000 | 1.669 |
+| largest tile 1024 or less | not played | 3,902 | 78.6 | 78.1 | 80.2 | 0.053 | 0.114 | 1.4% | +40,203 | 40,963 | 0.020 (0.006 to 0.363) | 1.000 | 1.604 |
+| 2048 to 8192 | played | 1,500 | 77.3 | 77.1 | 77.7 | 0.004 | 0.004 | 0.0% | +6 | 164 | 0.005 (0.003 to 0.013) | 1.000 | 1.554 |
+| 2048 to 8192 | not played | 3,841 | 73.4 | 73.2 | 73.7 | 0.042 | 0.079 | 0.5% | +28,953 | 30,539 | 0.013 (0.003 to 0.235) | 1.000 | 1.474 |
+| 16384 | played | 1,500 | 74.9 | 74.8 | 75.2 | 0.005 | 0.005 | 0.0% | +46 | 241 | 0.005 (0.002 to 0.017) | 1.000 | 1.505 |
+| 16384 | not played | 3,848 | 71.6 | 71.5 | 71.8 | 0.045 | 0.073 | 0.6% | +24,883 | 26,701 | 0.013 (0.003 to 0.242) | 1.000 | 1.435 |
+| 32768 | played | 1,500 | 74.4 | 74.3 | 74.7 | 0.012 | 0.007 | 0.0% | -6 | 503 | 0.011 (0.005 to 0.049) | 1.000 | 1.493 |
+| 32768 | not played | 3,792 | 71.2 | 71.1 | 71.4 | 0.058 | 0.090 | 0.7% | +19,583 | 21,090 | 0.033 (0.006 to 0.278) | 1.000 | 1.428 |
+By the small-table weights read (all afterstates): n, sum of m², step's median (5% to 95%)
+  0 to 0: 2,604, 64.0, 0.146 (0.059 to 0.366)
+  1 to 8: 5,776, 68.5, 0.036 (0.003 to 0.258)
+  9 to 24: 12,005, 78.7, 0.008 (0.004 to 0.083)
+  25 to 40: 998, 102.9, 0.018 (0.007 to 0.197)
+One update of the played afterstate (TD(0)): its value moves 7.8 on average; another move's value from the same board shares 8.0% of its reads with it and moves 0.9 (-0.1 signed)
+Every legal afterstate updated (first order, each by its error before any): the played value moves 17.9 (+9.0 signed) against 7.8 from its own update; a move not played moves 5,826.9 (+5,701.5 signed)
+The step's spread, played: 95th over 5th percentile 10.4; above 0.25 at 0.03%, above 0.5 at 0.00%, above 1 at 0.000%. Sum of m²: 5th to 95th percentile 68 to 91, largest 294; mean coherence weighted by m²: 0.0020 to 0.0188. Correlation of the step's logarithm with that of the sum of m² +0.22, with that of the coherence +0.99
+The step's spread, not played: 95th over 5th percentile 74.9; above 0.25 at 6.80%, above 0.5 at 0.38%, above 1 at 0.007%. Sum of m²: 5th to 95th percentile 64 to 88, largest 336; mean coherence weighted by m²: 0.0025 to 0.2117. Correlation of the step's logarithm with that of the sum of m² -0.43, with that of the coherence +1.00
+
+== stall_4600000: 4,600,000 games, rate 0.02, 24.5% of the weights updated since the coherence sums were last reset (12 s)
+| Board | Afterstate | n | Reads | Different weights | Sum of m² | Mean coherence, tuples | small tables | Reads of weights never updated | Mean error | Mean \|error\| | Step, first order: median (5% to 95%) | Exact step over first order, median | Step at full coherence |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| largest tile 1024 or less | played | 1,500 | 82.1 | 81.6 | 83.4 | 0.004 | 0.006 | 0.0% | -8 | 105 | 0.006 (0.004 to 0.022) | 1.000 | 1.669 |
+| largest tile 1024 or less | not played | 3,902 | 78.6 | 78.1 | 80.2 | 0.060 | 0.118 | 2.0% | +41,883 | 42,623 | 0.016 (0.004 to 0.399) | 1.000 | 1.604 |
+| 2048 to 8192 | played | 1,500 | 77.3 | 77.1 | 77.7 | 0.003 | 0.004 | 0.0% | -1 | 141 | 0.004 (0.002 to 0.010) | 1.000 | 1.553 |
+| 2048 to 8192 | not played | 3,841 | 73.4 | 73.2 | 73.7 | 0.050 | 0.077 | 0.9% | +30,570 | 32,119 | 0.010 (0.003 to 0.283) | 1.000 | 1.474 |
+| 16384 | played | 1,500 | 74.9 | 74.8 | 75.3 | 0.004 | 0.005 | 0.0% | +5 | 209 | 0.004 (0.002 to 0.014) | 1.000 | 1.505 |
+| 16384 | not played | 3,848 | 71.6 | 71.5 | 71.7 | 0.054 | 0.074 | 1.0% | +26,189 | 27,953 | 0.012 (0.002 to 0.304) | 1.000 | 1.435 |
+| 32768 | played | 1,500 | 74.4 | 74.3 | 74.6 | 0.010 | 0.006 | 0.0% | +4 | 426 | 0.009 (0.004 to 0.042) | 1.000 | 1.493 |
+| 32768 | not played | 3,792 | 71.2 | 71.1 | 71.4 | 0.064 | 0.093 | 1.1% | +20,160 | 21,462 | 0.029 (0.005 to 0.319) | 1.000 | 1.428 |
+By the small-table weights read (all afterstates): n, sum of m², step's median (5% to 95%)
+  0 to 0: 2,604, 64.0, 0.185 (0.069 to 0.436)
+  1 to 8: 5,776, 68.5, 0.032 (0.002 to 0.299)
+  9 to 24: 12,005, 78.7, 0.006 (0.003 to 0.075)
+  25 to 40: 998, 102.9, 0.016 (0.006 to 0.202)
+One update of the played afterstate (TD(0)): its value moves 6.7 on average; another move's value from the same board shares 8.1% of its reads with it and moves 0.9 (+0.1 signed)
+Every legal afterstate updated (first order, each by its error before any): the played value moves 14.1 (+7.3 signed) against 6.7 from its own update; a move not played moves 7,053.9 (+6,922.9 signed)
+The step's spread, played: 95th over 5th percentile 10.4; above 0.25 at 0.02%, above 0.5 at 0.00%, above 1 at 0.000%. Sum of m²: 5th to 95th percentile 68 to 91, largest 294; mean coherence weighted by m²: 0.0016 to 0.0158. Correlation of the step's logarithm with that of the sum of m² +0.20, with that of the coherence +0.99
+The step's spread, not played: 95th over 5th percentile 107.5; above 0.25 at 9.98%, above 0.5 at 0.74%, above 1 at 0.007%. Sum of m²: 5th to 95th percentile 64 to 88, largest 336; mean coherence weighted by m²: 0.0020 to 0.2456. Correlation of the step's logarithm with that of the sum of m² -0.45, with that of the coherence +1.00
+
+== stall_5600000: 5,600,000 games, rate 0.005, 27.3% of the weights updated since the coherence sums were last reset (13 s)
+| Board | Afterstate | n | Reads | Different weights | Sum of m² | Mean coherence, tuples | small tables | Reads of weights never updated | Mean error | Mean \|error\| | Step, first order: median (5% to 95%) | Exact step over first order, median | Step at full coherence |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| largest tile 1024 or less | played | 1,500 | 82.1 | 81.6 | 83.5 | 0.005 | 0.006 | 0.0% | -4 | 98 | 0.002 (0.001 to 0.005) | 1.000 | 0.418 |
+| largest tile 1024 or less | not played | 3,902 | 78.6 | 78.1 | 80.2 | 0.052 | 0.108 | 1.5% | +42,184 | 42,912 | 0.004 (0.001 to 0.089) | 1.000 | 0.401 |
+| 2048 to 8192 | played | 1,500 | 77.3 | 77.1 | 77.6 | 0.003 | 0.004 | 0.0% | +4 | 129 | 0.001 (0.001 to 0.003) | 1.000 | 0.388 |
+| 2048 to 8192 | not played | 3,841 | 73.4 | 73.2 | 73.7 | 0.043 | 0.070 | 0.6% | +30,846 | 32,407 | 0.002 (0.001 to 0.062) | 1.000 | 0.368 |
+| 16384 | played | 1,500 | 74.9 | 74.8 | 75.2 | 0.004 | 0.005 | 0.0% | -1 | 188 | 0.001 (0.001 to 0.004) | 1.000 | 0.376 |
+| 16384 | not played | 3,848 | 71.6 | 71.5 | 71.8 | 0.046 | 0.066 | 0.7% | +26,372 | 28,134 | 0.003 (0.001 to 0.065) | 1.000 | 0.359 |
+| 32768 | played | 1,500 | 74.4 | 74.3 | 74.6 | 0.010 | 0.006 | 0.0% | -8 | 390 | 0.002 (0.001 to 0.010) | 1.000 | 0.373 |
+| 32768 | not played | 3,792 | 71.2 | 71.1 | 71.4 | 0.056 | 0.082 | 0.7% | +20,122 | 21,390 | 0.007 (0.001 to 0.069) | 1.000 | 0.357 |
+By the small-table weights read (all afterstates): n, sum of m², step's median (5% to 95%)
+  0 to 0: 2,604, 64.0, 0.039 (0.015 to 0.098)
+  1 to 8: 5,776, 68.5, 0.007 (0.001 to 0.064)
+  9 to 24: 12,005, 78.7, 0.002 (0.001 to 0.017)
+  25 to 40: 998, 102.9, 0.004 (0.001 to 0.048)
+One update of the played afterstate (TD(0)): its value moves 1.5 on average; another move's value from the same board shares 8.0% of its reads with it and moves 0.2 (+0.0 signed)
+Every legal afterstate updated (first order, each by its error before any): the played value moves 3.3 (+1.8 signed) against 1.5 from its own update; a move not played moves 1,545.9 (+1,517.1 signed)
+The step's spread, played: 95th over 5th percentile 9.3; above 0.25 at 0.00%, above 0.5 at 0.00%, above 1 at 0.000%. Sum of m²: 5th to 95th percentile 68 to 91, largest 294; mean coherence weighted by m²: 0.0017 to 0.0150. Correlation of the step's logarithm with that of the sum of m² +0.22, with that of the coherence +0.99
+The step's spread, not played: 95th over 5th percentile 88.8; above 0.25 at 0.00%, above 0.5 at 0.00%, above 1 at 0.000%. Sum of m²: 5th to 95th percentile 64 to 88, largest 336; mean coherence weighted by m²: 0.0022 to 0.2137. Correlation of the step's logarithm with that of the sum of m² -0.44, with that of the coherence +1.00
+
+== stall_6600000: 6,600,000 games, rate 0.00125, 29.1% of the weights updated since the coherence sums were last reset (12 s)
+| Board | Afterstate | n | Reads | Different weights | Sum of m² | Mean coherence, tuples | small tables | Reads of weights never updated | Mean error | Mean \|error\| | Step, first order: median (5% to 95%) | Exact step over first order, median | Step at full coherence |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| largest tile 1024 or less | played | 1,500 | 82.1 | 81.6 | 83.4 | 0.005 | 0.008 | 0.0% | +6 | 91 | 0.001 (0.000 to 0.002) | 1.000 | 0.104 |
+| largest tile 1024 or less | not played | 3,902 | 78.6 | 78.1 | 80.2 | 0.050 | 0.103 | 1.3% | +42,061 | 42,796 | 0.001 (0.000 to 0.021) | 1.000 | 0.100 |
+| 2048 to 8192 | played | 1,500 | 77.3 | 77.1 | 77.7 | 0.004 | 0.006 | 0.0% | +3 | 126 | 0.000 (0.000 to 0.001) | 1.000 | 0.097 |
+| 2048 to 8192 | not played | 3,841 | 73.4 | 73.2 | 73.7 | 0.041 | 0.068 | 0.5% | +30,716 | 32,274 | 0.001 (0.000 to 0.014) | 1.000 | 0.092 |
+| 16384 | played | 1,500 | 74.9 | 74.8 | 75.3 | 0.005 | 0.006 | 0.0% | +6 | 186 | 0.000 (0.000 to 0.001) | 1.000 | 0.094 |
+| 16384 | not played | 3,848 | 71.6 | 71.5 | 71.7 | 0.044 | 0.064 | 0.5% | +26,256 | 28,020 | 0.001 (0.000 to 0.015) | 1.000 | 0.090 |
+| 32768 | played | 1,500 | 74.4 | 74.3 | 74.7 | 0.011 | 0.007 | 0.0% | -9 | 382 | 0.001 (0.000 to 0.002) | 1.000 | 0.093 |
+| 32768 | not played | 3,792 | 71.2 | 71.1 | 71.4 | 0.052 | 0.078 | 0.6% | +19,978 | 21,232 | 0.002 (0.000 to 0.016) | 1.000 | 0.089 |
+By the small-table weights read (all afterstates): n, sum of m², step's median (5% to 95%)
+  0 to 0: 2,604, 64.0, 0.009 (0.004 to 0.023)
+  1 to 8: 5,776, 68.5, 0.002 (0.000 to 0.015)
+  9 to 24: 12,005, 78.7, 0.001 (0.000 to 0.004)
+  25 to 40: 998, 102.9, 0.001 (0.000 to 0.011)
+One update of the played afterstate (TD(0)): its value moves 0.4 on average; another move's value from the same board shares 8.1% of its reads with it and moves 0.0 (+0.0 signed)
+Every legal afterstate updated (first order, each by its error before any): the played value moves 0.9 (+0.5 signed) against 0.4 from its own update; a move not played moves 357.1 (+350.4 signed)
+The step's spread, played: 95th over 5th percentile 6.9; above 0.25 at 0.00%, above 0.5 at 0.00%, above 1 at 0.000%. Sum of m²: 5th to 95th percentile 68 to 91, largest 294; mean coherence weighted by m²: 0.0025 to 0.0162. Correlation of the step's logarithm with that of the sum of m² +0.25, with that of the coherence +0.99
+The step's spread, not played: 95th over 5th percentile 59.9; above 0.25 at 0.00%, above 0.5 at 0.00%, above 1 at 0.000%. Sum of m²: 5th to 95th percentile 64 to 88, largest 336; mean coherence weighted by m²: 0.0030 to 0.1980. Correlation of the step's logarithm with that of the sum of m² -0.44, with that of the coherence +1.00
+nice -n 5 uv run python experiments/audit/a5.py 40 1500  33.15s user 9.38s system 34% cpu 2:04.70 total
