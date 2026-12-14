@@ -7,6 +7,7 @@ reflections of the board using the same table. Cells are numbered 4 * row + col.
 
 import json
 import warnings
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal, NamedTuple, get_args
 
@@ -118,6 +119,8 @@ class TupleLayout(NamedTuple):
         small_shapes: tuple[tuple[tuple[int, ...], int], ...] = (),
         downgrade_rule: str = "gap",
         lap_tile: int | None = None,
+        lap_tables: tuple[int, ...] | None = None,
+        global_features: bool = False,
     ) -> "TupleLayout":
         max_runs = max(len(t) for t in tuples)
         offsets = np.zeros(len(tuples), dtype=np.int64)
@@ -169,12 +172,23 @@ class TupleLayout(NamedTuple):
         stage_size = table_start if stage_tile is not None else 0
         table_start += stage_size
         # A lap's own copy of the tuple tables follows everything else; the small-tile tables are not copied
-        lap_offset = 0
+        lap_offset, lap_offsets = 0, _no_lap_offsets(len(tuples))
+        if lap_tables is not None and (lap_tile is None or not lap_tables or list(lap_tables) != sorted(set(lap_tables)) or not all(0 <= t < len(tuples) for t in lap_tables)):
+            raise ValueError(f"lap_tables needs lap_tile and is tuple tables' places in rising order, not {lap_tables}")
         if lap_tile is not None:
             if stage_tile is not None or scale_feature or lap_tile < 2 or lap_tile & (lap_tile - 1):
                 raise ValueError(f"lap_tile is a power of two and can't be combined with stage_tile or the scale feature, not {lap_tile}")
-            lap_offset = table_start
-            table_start += sum(16 ** len(cells) for cells in tuples)
+            lap_offset, lap_offsets = table_start, lap_offsets.copy()
+            for t in range(len(tuples)) if lap_tables is None else lap_tables:
+                lap_offsets[t] = table_start - offsets[t]
+                table_start += 16 ** len(tuples[t])
+        # The whole-board tables come last of all
+        global_offset = -1
+        if global_features:
+            if stage_tile is not None or scale_feature:
+                raise ValueError("global_features can't be combined with stage_tile or the scale feature")
+            global_offset = table_start
+            table_start += GLOBAL_WEIGHTS
         sharing = None
         if stage_downgrade_tile is not None and stage_tile is None:
             raise ValueError("stage_downgrade_tile needs a second stage (stage_tile)")
@@ -191,7 +205,7 @@ class TupleLayout(NamedTuple):
         if small_tables and scale_feature:
             raise ValueError("small_tables can't be combined with the scale feature")
         n_weights = table_start + (SCALE_WEIGHTS if scale_feature else 0)
-        if downgrade_tile is not None or scale_feature or stage_tile is not None or small_tables or lap_tile is not None:
+        if downgrade_tile is not None or scale_feature or stage_tile is not None or small_tables or lap_tile is not None or global_features:
             downgrade_exponent = 0 if downgrade_tile is None else downgrade_tile.bit_length() - 1
             sharing = ScaleSharing(
                 downgrade_exponent=downgrade_exponent,
@@ -219,6 +233,8 @@ class TupleLayout(NamedTuple):
                 downgrade_rule=bb.DOWNGRADE_RULES.index(downgrade_rule),
                 lap_exponent=0 if lap_tile is None else lap_tile.bit_length() - 1,
                 lap_offset=lap_offset,
+                lap_offsets=lap_offsets,
+                global_offset=global_offset,
             )
         return cls(
             offsets=offsets,
@@ -234,6 +250,37 @@ class TupleLayout(NamedTuple):
 # A layout without small-tile shapes
 _NO_CELLS = np.zeros((0, 1), dtype=np.int64)
 _NO_SHAPES = np.zeros(0, dtype=np.int64)
+
+# The whole-board tables (global_indices()): large-tile cells, chain, distances, inventory, each for two stages
+GLOBAL_SIZES = (2 * 65536, 2 * 16 * 16, 2 * 7 * 7, 2 * 17 * 17)
+GLOBAL_TABLES, GLOBAL_WEIGHTS = len(GLOBAL_SIZES), sum(GLOBAL_SIZES)
+GLOBAL_LARGE_EXPONENT, GLOBAL_STAGE_EXPONENT = 9, 14
+_GLOBAL_STARTS = tuple(sum(GLOBAL_SIZES[:k]) for k in range(GLOBAL_TABLES))
+_FIRST_COLUMN, _LAST_COLUMN = np.uint64(0x0001000100010001), np.uint64(0x1000100010001000)
+
+
+def _canonical_masks() -> np.ndarray:
+    """For every set of cells as 16 bits (bit 4 * row + col), the smallest of its eight symmetries' sets."""
+    cells = np.arange(16).reshape(4, 4)
+    best = np.full(1 << 16, 1 << 16, dtype=np.int64)
+    masks = np.arange(1 << 16)
+    for flipped in (cells, cells.T):
+        for turns in range(4):
+            moved = np.rot90(flipped, turns).ravel()  # cell moved[i] of the board lands on cell i
+            image = np.zeros(1 << 16, dtype=np.int64)
+            for target, source in enumerate(moved):
+                image |= ((masks >> source) & 1) << target
+            best = np.minimum(best, image)
+    return best.astype(np.uint16)
+
+
+_CANONICAL_MASKS = _canonical_masks()
+
+
+@lru_cache
+def _no_lap_offsets(n_tuples: int) -> np.ndarray:
+    """ScaleSharing.lap_offsets of a layout without lap copies: one array for each size, so such layouts compare equal."""
+    return np.zeros(n_tuples, dtype=np.int64)
 
 
 class ScaleSharing(NamedTuple):
@@ -305,12 +352,16 @@ class ScaleSharing(NamedTuple):
     # How boards with a 2**downgrade_exponent tile or larger are read, as a place in bb.DOWNGRADE_RULES: halved above
     # the largest gap (0), by bb.anchored() (1) or by bb.halved() (2). The last two leave a missing tile missing
     downgrade_rule: int = 0
-    # An afterstate whose own largest tile is 2**lap_exponent or more reads a second copy of the tuple tables,
-    # lap_offset weights on (0: none). The small-tile tables are not copied: every lap reads the same ones. The lap is
-    # the evaluated board's, not that of the board the move was made from, so with lap_exponent at downgrade_exponent
-    # the second copy holds exactly the entries read downgraded
+    # An afterstate whose own largest tile is 2**lap_exponent or more reads a second copy of the tuple tables, which
+    # start lap_offset weights on (0: none). The small-tile tables are not copied: every lap reads the same ones. The
+    # lap is the evaluated board's, not that of the board the move was made from, so with lap_exponent at
+    # downgrade_exponent the second copy holds exactly the entries read downgraded
     lap_exponent: int = 0
     lap_offset: int = 0
+    # How far past tuple table t its second copy is: 0 for a table every lap shares (all of them without lap_exponent)
+    lap_offsets: np.ndarray = _NO_SHAPES
+    # From 0 up, the four whole-board tables start there: every board reads one weight from each (global_indices())
+    global_offset: int = -1
 
 
 @njit
@@ -445,22 +496,32 @@ def _stage_offset_overload(layout, board):  # type: ignore[no-untyped-def]
     return stage_offset
 
 
-def _lap_offset(layout: TupleLayout, board: np.uint64) -> int:
-    """Return where the tuple tables of the evaluated board's lap start, past its stage's. Numba only."""
+def _in_lap(layout: TupleLayout, board: np.uint64) -> int:
+    """Return 1 if the evaluated board reads its lap's own copies of the tuple tables, else 0. Numba only."""
+    raise NotImplementedError
+
+
+@overload(_in_lap, inline="always")
+def _in_lap_overload(layout, board):  # type: ignore[no-untyped-def]
+    if not _has_sharing(layout):
+        return lambda layout, board: 0
+
+    def in_lap(layout, board):  # type: ignore[no-untyped-def]
+        return int(layout.sharing.lap_exponent != 0 and bb.max_exponent(board) >= layout.sharing.lap_exponent)
+
+    return in_lap
+
+
+def _lap_offset(layout: TupleLayout, t: int, lap: int) -> int:
+    """Return how far past tuple table t the copy a board of this lap (_in_lap) reads is. Numba only."""
     raise NotImplementedError
 
 
 @overload(_lap_offset, inline="always")
-def _lap_offset_overload(layout, board):  # type: ignore[no-untyped-def]
+def _lap_offset_overload(layout, t, lap):  # type: ignore[no-untyped-def]
     if not _has_sharing(layout):
-        return lambda layout, board: 0
-
-    def lap_offset(layout, board):  # type: ignore[no-untyped-def]
-        if layout.sharing.lap_exponent == 0 or bb.max_exponent(board) < layout.sharing.lap_exponent:
-            return 0
-        return layout.sharing.lap_offset
-
-    return lap_offset
+        return lambda layout, t, lap: 0
+    return lambda layout, t, lap: lap * layout.sharing.lap_offsets[t]
 
 
 class ResidualLayout(NamedTuple):
@@ -599,6 +660,97 @@ def small_index(board: np.uint64, overflow: int, limit: int = 7) -> int:
 def _small_offset(layout: TupleLayout) -> int:
     """Where the layout's small-tile tables start, or -1 without them. Numba only."""
     raise NotImplementedError
+
+
+def _global_offset(layout: TupleLayout) -> int:
+    """Where the layout's whole-board tables start, or -1 without them. Numba only."""
+    raise NotImplementedError
+
+
+@overload(_global_offset, inline="always")
+def _global_offset_overload(layout):  # type: ignore[no-untyped-def]
+    if not _has_sharing(layout):
+        return lambda layout: -1
+    return lambda layout: layout.sharing.global_offset
+
+
+@njit(inline="always")
+def _cells_holding(board: np.uint64, exponent: int) -> np.uint64:
+    """A mask with the lowest bit of every cell holding 2**exponent set."""
+    other = board ^ (np.uint64(exponent) * bb._LOW_BIT_OF_EACH_CELL)
+    other |= other >> np.uint64(1)
+    other |= other >> np.uint64(2)
+    return ~other & bb._LOW_BIT_OF_EACH_CELL
+
+
+@njit(inline="always")
+def _cells_beside(cells: np.uint64) -> np.uint64:
+    """The cells next to any cell of a mask from _cells_holding()."""
+    return ((cells << np.uint64(4)) & ~_FIRST_COLUMN) | ((cells >> np.uint64(4)) & ~_LAST_COLUMN) | (cells << np.uint64(16)) | (cells >> np.uint64(16))
+
+
+@njit(inline="always")
+def _cells_apart(cells: np.uint64, others: np.uint64) -> int:
+    """The fewest steps between a cell of one mask and a cell of the other, 6 if either is empty. The two share no cell."""
+    if cells == 0 or others == 0:
+        return 6
+    steps = 0
+    while (cells & others) == 0:
+        cells |= _cells_beside(cells)
+        steps += 1
+    return steps
+
+
+@njit
+def global_indices(board: np.uint64) -> tuple[int, int, int, int]:
+    """Where the board's four whole-board weights are, counted from the start of the whole-board tables. Each table is
+    indexed with the board's stage (a 16384 or more on it, or not) and, where a large tile is a 512 or more:
+
+    - which cells hold large tiles, the same entry for all eight symmetries of the board;
+    - how many sizes below the largest tile are present without a gap, down to 512, and how many of those links
+      are adjacent on the board without a break from the top;
+    - the fewest steps from the largest tile to one of half its size, and from that size to the next;
+    - how many cells hold large tiles and how many are empty.
+    """
+    top = bb.max_exponent(board)
+    stage = int(top >= GLOBAL_STAGE_EXPONENT)
+    filled = board | (board >> np.uint64(1)) | (board >> np.uint64(2))
+    large = (board >> np.uint64(3)) & filled & bb._LOW_BIT_OF_EACH_CELL
+    # Each row's four cells, 4 bits apart, drawn together into its lowest 4 bits, then the rows into 16 bits
+    rows = large | (large >> np.uint64(3)) | (large >> np.uint64(6)) | (large >> np.uint64(9))
+    mask = (rows & np.uint64(0xF)) | ((rows >> np.uint64(12)) & np.uint64(0xF0)) | ((rows >> np.uint64(24)) & np.uint64(0xF00)) | ((rows >> np.uint64(36)) & np.uint64(0xF000))
+    present, links, linked = 0, 0, True
+    upper = _cells_holding(board, top)
+    for exponent in range(top - 1, GLOBAL_LARGE_EXPONENT - 1, -1):
+        lower = _cells_holding(board, exponent)
+        if lower == 0:
+            break
+        present += 1
+        linked = linked and (_cells_beside(upper) & lower) != 0
+        links += int(linked)
+        upper = lower
+    first = _cells_apart(_cells_holding(board, top), _cells_holding(board, top - 1)) if top > 1 else 6
+    second = _cells_apart(_cells_holding(board, top - 1), _cells_holding(board, top - 2)) if top > 2 else 6
+    return (
+        stage * 65536 + int(_CANONICAL_MASKS[int(np.int64(mask))]),
+        _GLOBAL_STARTS[1] + (stage * 16 + present) * 16 + links,
+        _GLOBAL_STARTS[2] + (stage * 7 + first) * 7 + second,
+        _GLOBAL_STARTS[3] + (stage * 17 + bb._count_cells(large)) * 17 + bb.count_empty(board),
+    )
+
+
+@njit
+def _global_value(weights: np.ndarray, offset: int, board: np.uint64) -> float:
+    """The sum of the four whole-board weights the board reads. A call rather than inlined, as _small_value is."""
+    first, second, third, fourth = global_indices(board)
+    return weights[offset + first] + weights[offset + second] + weights[offset + third] + weights[offset + fourth]
+
+
+@njit
+def _global_update_coherent(weights: np.ndarray, traces: "CoherenceTraces", offset: int, board: np.uint64, learning_rate: float, error: float) -> None:
+    """update_coherent() for the four whole-board weights the board reads."""
+    for index in global_indices(board):
+        _update_coherent_weight(weights, traces, offset + index, learning_rate, error)
 
 
 @overload(_small_offset, inline="always")
@@ -771,8 +923,8 @@ def _area_value(weights: np.ndarray, layout: AreaLayout, board: np.uint64, state
 
 
 def fill_indices(layout: "TupleLayout | AreaLayout", board: np.uint64, state: np.uint64, indices: np.ndarray) -> int:
-    """Every weight evaluate() reads, for either layout: the tuples', then the stage's small-tile weights, then an
-    AreaLayout's work-area weights. Numba only."""
+    """Every weight evaluate() reads, for either layout: the tuples', then the stage's small-tile weights, then the
+    whole-board weights, then an AreaLayout's work-area weights. Numba only."""
     raise NotImplementedError
 
 
@@ -782,6 +934,11 @@ def _fill_with_small(layout: TupleLayout, board: np.uint64, state: np.uint64, in
     small = _small_offset(layout)
     if small >= 0:
         k = fill_small_indices(_stage_offset(layout, state) + small, board, indices, k, _small_spec(layout), _small_shapes(layout))
+    whole = _global_offset(layout)
+    if whole >= 0:
+        for index in global_indices(board):
+            indices[k] = whole + index
+            k += 1
     return k
 
 
@@ -835,10 +992,11 @@ def _tuple_value(weights: np.ndarray, layout: TupleLayout, board: np.uint64, sta
     """Sum the weights each tuple reads from each symmetry of the board, plus the scale weight if any."""
     stage = _stage_offset(layout, state)
     tuple_board = _stage_tuple_board(layout, board, stage)
-    tables = stage + _lap_offset(layout, board)
+    lap = _in_lap(layout, board)
     boards = bb.symmetries(tuple_board)
     total = 0.0
     for t in range(len(layout.offsets)):
+        tables = stage + _lap_offset(layout, t, lap)
         for symmetric_board in boards:
             total += weights[tables + _weight_index(layout, t, symmetric_board)]
     scale = _scale_index(layout, board, tuple_board, state)
@@ -847,18 +1005,17 @@ def _tuple_value(weights: np.ndarray, layout: TupleLayout, board: np.uint64, sta
     small = _small_offset(layout)
     if small >= 0:
         total += _small_value(weights, stage + small, board, _small_spec(layout), _small_shapes(layout))
+    whole = _global_offset(layout)
+    if whole >= 0:
+        total += _global_value(weights, whole, board)
     return total
 
 
 @njit
 def weight_indices(layout: TupleLayout, board: np.uint64, state: np.uint64) -> np.ndarray:
     """Return the index of every weight evaluate() reads for this board, repeats included, as an update touches them."""
-    indices = np.empty((len(layout.offsets) + SMALL_TABLES + 1 + len(_small_shapes(layout)[1])) * bb.NUM_SYMMETRIES + 1, dtype=np.int64)
-    k = fill_weight_indices(layout, board, state, indices)
-    small = _small_offset(layout)
-    if small >= 0:
-        k = fill_small_indices(_stage_offset(layout, state) + small, board, indices, k, _small_spec(layout), _small_shapes(layout))
-    return indices[:k]
+    indices = np.empty((len(layout.offsets) + SMALL_TABLES + 1 + len(_small_shapes(layout)[1])) * bb.NUM_SYMMETRIES + 1 + GLOBAL_TABLES, dtype=np.int64)
+    return indices[: _fill_with_small(layout, board, state, indices)]
 
 
 @njit(inline="always")
@@ -867,10 +1024,11 @@ def fill_weight_indices(layout: TupleLayout, board: np.uint64, state: np.uint64,
     are. The small-tile tables' weights aren't among them: fill_small_indices() adds those, as weight_indices() does."""
     stage = _stage_offset(layout, state)
     tuple_board = _stage_tuple_board(layout, board, stage)
-    tables = stage + _lap_offset(layout, board)
+    lap = _in_lap(layout, board)
     boards = bb.symmetries(tuple_board)
     k = 0
     for t in range(len(layout.offsets)):
+        tables = stage + _lap_offset(layout, t, lap)
         for symmetric_board in boards:
             indices[k] = tables + _weight_index(layout, t, symmetric_board)
             k += 1
@@ -886,9 +1044,10 @@ def update(weights: np.ndarray, layout: TupleLayout, board: np.uint64, state: np
     """Add delta to every weight read for this board."""
     stage = _stage_offset(layout, state)
     tuple_board = _stage_tuple_board(layout, board, stage)
-    tables = stage + _lap_offset(layout, board)
+    lap = _in_lap(layout, board)
     boards = bb.symmetries(tuple_board)
     for t in range(len(layout.offsets)):
+        tables = stage + _lap_offset(layout, t, lap)
         for symmetric_board in boards:
             weights[tables + _weight_index(layout, t, symmetric_board)] += delta
     scale = _scale_index(layout, board, tuple_board, state)
@@ -897,6 +1056,10 @@ def update(weights: np.ndarray, layout: TupleLayout, board: np.uint64, state: np
     small = _small_offset(layout)
     if small >= 0:
         _small_update(weights, stage + small, board, delta, _small_spec(layout), _small_shapes(layout))
+    whole = _global_offset(layout)
+    if whole >= 0:
+        for index in global_indices(board):
+            weights[whole + index] += delta
 
 
 @njit(inline="always")
@@ -956,9 +1119,10 @@ def update_coherent(weights: np.ndarray, traces: CoherenceTraces, layout: TupleL
     """
     stage = _stage_offset(layout, state)
     tuple_board = _stage_tuple_board(layout, board, stage)
-    tables = stage + _lap_offset(layout, board)
+    lap = _in_lap(layout, board)
     boards = bb.symmetries(tuple_board)
     for t in range(len(layout.offsets)):
+        tables = stage + _lap_offset(layout, t, lap)
         for symmetric_board in boards:
             _update_coherent_weight(weights, traces, tables + _weight_index(layout, t, symmetric_board), learning_rate, error)
     scale = _scale_index(layout, board, tuple_board, state)
@@ -967,6 +1131,9 @@ def update_coherent(weights: np.ndarray, traces: CoherenceTraces, layout: TupleL
     small = _small_offset(layout)
     if small >= 0:
         _small_update_coherent(weights, traces, stage + small, board, learning_rate, error, _small_spec(layout), _small_shapes(layout))
+    whole = _global_offset(layout)
+    if whole >= 0:
+        _global_update_coherent(weights, traces, whole, board, learning_rate, error)
 
 
 @njit(inline="always")
@@ -1017,6 +1184,8 @@ class NTupleNetwork:
         small_shapes: tuple[tuple[tuple[int, ...], int], ...] = (),
         downgrade_rule: str = "gap",
         lap_tile: int | None = None,
+        lap_tables: tuple[int, ...] | list[int] | None = None,
+        global_features: bool = False,
     ) -> None:
         self.tuples = tuples
         self.downgrade_tile = downgrade_tile
@@ -1038,9 +1207,11 @@ class NTupleNetwork:
         self.small_shapes = tuple((tuple(cells), int(tile)) for cells, tile in small_shapes)  # lists, from a checkpoint
         self.downgrade_rule = downgrade_rule
         self.lap_tile = lap_tile
+        self.lap_tables = None if lap_tables is None else tuple(int(t) for t in lap_tables)  # a list, from a checkpoint
+        self.global_features = global_features
         self.layout = TupleLayout.build(tuples, downgrade_tile, scale_feature, scale_when_downgraded, stage_tile, stage_downgrade_tile, scale_rate, scale_skip_empty,
                                         scale_below_tile, scale_by_state, downgrade_repeat, small_tables, small_overflow, small_limit_tile, small_contexts, small_ninth, small_overflow_rate,
-                                        self.small_shapes, downgrade_rule, lap_tile)
+                                        self.small_shapes, downgrade_rule, lap_tile, self.lap_tables, global_features)
         self.weights = np.zeros(self.layout.n_weights, dtype=np.float32) if weights is None else weights
 
     @property
@@ -1059,7 +1230,8 @@ class NTupleNetwork:
           | ({} if self.small_contexts == 1 else {"small_contexts": self.small_contexts}) | ({"small_ninth": True} if self.small_ninth else {}) \
           | ({} if self.small_overflow_rate == 1.0 else {"small_overflow_rate": self.small_overflow_rate}) \
           | ({"small_shapes": [[list(cells), tile] for cells, tile in self.small_shapes]} if self.small_shapes else {}) \
-          | ({} if self.downgrade_rule == "gap" else {"downgrade_rule": self.downgrade_rule}) | ({} if self.lap_tile is None else {"lap_tile": self.lap_tile})
+          | ({} if self.downgrade_rule == "gap" else {"downgrade_rule": self.downgrade_rule}) | ({} if self.lap_tile is None else {"lap_tile": self.lap_tile}) \
+          | ({} if self.lap_tables is None else {"lap_tables": list(self.lap_tables)}) | ({"global_features": True} if self.global_features else {})
 
     @property
     def n_features(self) -> int:

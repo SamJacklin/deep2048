@@ -99,6 +99,10 @@ class NTupleSettings(Settings):
     # A second copy of the tuple tables alone for afterstates whose own largest tile is LAP_TILE or more, the small-tile
     # tables shared (experiments/stream-e/add_lap.py starts it as a copy of a trained network's). Not with STAGE_TILE
     LAP_TILE: int | None = None
+    # Which tuple tables get that second copy, as their places in the network joined by commas ("1,5"); None: all
+    LAP_TABLES: str | None = None
+    # Four small whole-board tables every board reads one weight from each (network.global_indices), trained as any weight
+    GLOBAL_FEATURES: bool = False
     # The second stage's own downgrading tile (0: none), instead of DOWNGRADE_TILE: the first stage can share across
     # scales from 16384 while the late game reads real 16384s and shares only from 32768
     STAGE_DOWNGRADE_TILE: int | None = None

@@ -682,6 +682,7 @@ def _load_or_create(resume_from: str | Path | None, settings: NTupleSettings) ->
         raise ValueError(f"STAGE_TILE must be a power of two, not {settings.STAGE_TILE}")
     if settings.STAGE_DOWNGRADE_TILE is not None and settings.STAGE_TILE is None:
         raise ValueError("STAGE_DOWNGRADE_TILE needs STAGE_TILE")
+    lap_tables = None if settings.LAP_TABLES is None else tuple(int(t) for t in settings.LAP_TABLES.split(","))
     features = {
         "downgrade_tile": settings.DOWNGRADE_TILE,
         "scale_feature": settings.SCALE_FEATURE,
@@ -695,7 +696,8 @@ def _load_or_create(resume_from: str | Path | None, settings: NTupleSettings) ->
       | ({} if settings.SMALL_CONTEXTS == 1 else {"small_contexts": settings.SMALL_CONTEXTS}) | ({"small_ninth": True} if settings.SMALL_NINTH else {}) \
       | ({} if settings.SMALL_OVERFLOW_RATE == 1.0 else {"small_overflow_rate": settings.SMALL_OVERFLOW_RATE}) \
       | ({"small_shapes": [[list(cells), tile] for cells, tile in parse_shapes(settings.SMALL_SHAPES)]} if settings.SMALL_SHAPES else {}) \
-      | ({} if settings.DOWNGRADE_RULE == "gap" else {"downgrade_rule": settings.DOWNGRADE_RULE}) | ({} if settings.LAP_TILE is None else {"lap_tile": settings.LAP_TILE})
+      | ({} if settings.DOWNGRADE_RULE == "gap" else {"downgrade_rule": settings.DOWNGRADE_RULE}) | ({} if settings.LAP_TILE is None else {"lap_tile": settings.LAP_TILE}) \
+      | ({} if lap_tables is None else {"lap_tables": list(lap_tables)}) | ({"global_features": True} if settings.GLOBAL_FEATURES else {})
     if resume_from is None:
         network = NTupleNetwork(
             NETWORKS[settings.NETWORK],
@@ -718,6 +720,8 @@ def _load_or_create(resume_from: str | Path | None, settings: NTupleSettings) ->
             small_shapes=parse_shapes(settings.SMALL_SHAPES),
             downgrade_rule=settings.DOWNGRADE_RULE,
             lap_tile=settings.LAP_TILE,
+            lap_tables=lap_tables,
+            global_features=settings.GLOBAL_FEATURES,
         )
         return network, CheckpointMetadata(games_played=0, moves_played=0, **learning)
 

@@ -1,0 +1,24 @@
+== 14 Dec 15:51 reference checkpoints
+73007d74400bb4cec3ea21eb7c201649fcd53f9751a2334d9f88072b5681739a  checkpoints/ntuple/small-three-nolate/latest.npz
+a9668d825c2f3b7d6c0f44a57ed6c8afe261014712da57b036a74ed26cda5118  checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz
+4e401469e46937559c4b512e5dda3bd5dbed307ba835a47cf543fe43807abb5b  checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/games_500000.npz
+bbda914240bcc43293e533d2844b2e3450a00011a32c82c6d394658ba670788f  checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/games_1000000.npz
+81b590e93d7205ac34265c462894daccd163fae2b4e53296b3bd67bedd5f36d0  checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/games_2000000.npz
+7d173d6eb558cc22b9db6e36a34fcfbefea9d27103326ef7654d6df44eccc9ad  checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_3300000.npz
+== settings and starting networks
+control: 56 original settings compared, 0 differ; 5 settings added since, switched on: none
+    288,832,981 weights, every one 0; coherence sums 288,832,981 + 288,832,981 (float64), every one 0; games played 0, moves 0
+    tuple tables 0 to 134,217,728; small tables from 134,217,728; later-stage copies none; whole-board tables none
+    features saved with a checkpoint: {"downgrade_tile": 16384, "scale_feature": false, "scale_when_downgraded": false, "stage_tile": null, "small_tables": true, "small_shapes": [[[0, 1, 2, 3, 4, 5, 6, 7, 8], 64], [[0, 1, 2, 3, 4, 5, 6, 7, 9], 64], [[0, 1, 2, 4, 5, 6, 8, 9, 10], 64]], "downgrade_rule": "split512"}
+partial: 56 original settings compared, 0 differ; 5 settings added since, switched on: {'LAP_TILE': 16384, 'LAP_TABLES': '1,5'}
+    322,387,413 weights, every one 0; coherence sums 322,387,413 + 322,387,413 (float64), every one 0; games played 0, moves 0
+    tuple tables 0 to 134,217,728; small tables from 134,217,728; later-stage copies table 1 at 288,832,981, table 5 at 305,610,197; whole-board tables none
+    features saved with a checkpoint: {"downgrade_tile": 16384, "scale_feature": false, "scale_when_downgraded": false, "stage_tile": null, "small_tables": true, "small_shapes": [[[0, 1, 2, 3, 4, 5, 6, 7, 8], 64], [[0, 1, 2, 3, 4, 5, 6, 7, 9], 64], [[0, 1, 2, 4, 5, 6, 8, 9, 10], 64]], "downgrade_rule": "split512", "lap_tile": 16384, "lap_tables": [1, 5]}
+full: 56 original settings compared, 0 differ; 5 settings added since, switched on: {'LAP_TILE': 16384}
+    423,050,709 weights, every one 0; coherence sums 423,050,709 + 423,050,709 (float64), every one 0; games played 0, moves 0
+    tuple tables 0 to 134,217,728; small tables from 134,217,728; later-stage copies table 0 at 288,832,981, table 1 at 305,610,197, table 2 at 322,387,413, table 3 at 339,164,629, table 4 at 355,941,845, table 5 at 372,719,061, table 6 at 389,496,277, table 7 at 406,273,493; whole-board tables none
+    features saved with a checkpoint: {"downgrade_tile": 16384, "scale_feature": false, "scale_when_downgraded": false, "stage_tile": null, "small_tables": true, "small_shapes": [[[0, 1, 2, 3, 4, 5, 6, 7, 8], 64], [[0, 1, 2, 3, 4, 5, 6, 7, 9], 64], [[0, 1, 2, 4, 5, 6, 8, 9, 10], 64]], "downgrade_rule": "split512", "lap_tile": 16384}
+global: 56 original settings compared, 0 differ; 5 settings added since, switched on: {'GLOBAL_FEATURES': True}
+    288,965,241 weights, every one 0; coherence sums 288,965,241 + 288,965,241 (float64), every one 0; games played 0, moves 0
+    tuple tables 0 to 134,217,728; small tables from 134,217,728; later-stage copies none; whole-board tables from 288,832,981
+    features saved with a checkpoint: {"downgrade_tile": 16384, "scale_feature": false, "scale_when_downgraded": false, "stage_tile": null, "small_tables": true, "small_shapes": [[[0, 1, 2, 3, 4, 5, 6, 7, 8], 64], [[0, 1, 2, 3, 4, 5, 6, 7, 9], 64], [[0, 1, 2, 4, 5, 6, 8, 9, 10], 64]], "downgrade_rule": "split512", "global_features": true}
