@@ -1,0 +1,18 @@
+5,000 roots in 2 s. The walk without a table gives the player's values with a table exactly: reference True, with terminal leaves at 0 True
+1 roots are the last board of their game and are left out
+largest terminal leaf value 342,673; roots where any move's value changes 43 of 4,999
+
+| Part of the game | Roots | Leaves a root | Terminal leaves, share of all | Roots with one | Mean value the network gives them | Leaves with one spawn of two ending it, share | Their mean value |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| before the first 16384 | 1,250 | 2,974 | 0.1621% | 40.6% | 62,810 | 0.3632% | 94,591 |
+| 16384, first three quarters | 1,250 | 2,740 | 0.2069% | 44.0% | 54,161 | 0.4465% | 85,548 |
+| 16384, last quarter | 1,249 | 1,752 | 0.5122% | 60.2% | 6,879 | 1.0258% | 44,644 |
+| after the 32768 (halved root) | 1,250 | 2,386 | 0.2865% | 50.6% | 34,858 | 0.6033% | 68,844 |
+
+| Part of the game | Last decisions whose chosen leaf is terminal, share | Chance the played move's line ends on one (mean) | Roots where it is above 0 | Played move's value, mean change | Largest change of any move | Roots whose best move changes | Reference value given up there (mean) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| before the first 16384 | 0.0580% | 0.00000% | 0.0% | +0.0 | -2,135 | 0 of 1,250 | 0 |
+| 16384, first three quarters | 0.0845% | 0.00000% | 0.0% | +0.0 | -14,700 | 0 of 1,250 | 0 |
+| 16384, last quarter | 0.2457% | 0.00000% | 0.0% | +0.0 | -1,881 | 0 of 1,249 | 0 |
+| after the 32768 (halved root) | 0.1304% | 0.00600% | 0.2% | -0.3 | -7,067 | 0 of 1,250 | 0 |
+uv run python experiments/audit/a1.py  34.72s user 1.21s system 203% cpu 17.643 total

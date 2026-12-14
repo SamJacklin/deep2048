@@ -1,0 +1,20 @@
+== the experimental player (flags 0) against the original code, 7,749 roots
+all four move values bit for bit the same at 7,749 of 7,749 roots
+== exact ties and near ties between the best two moves (original code)
+roots with two or more legal moves 7,748: exact ties 3, within 1e-6 3, within 1 point 93, within 100 points 3844; median gap 102
+== move values under the board's 8 symmetries (experimental player, flags 0)
+2,800 symmetric images of 400 roots: the sorted move values agree to a relative 6.3e-16
+== the slow reference against the optimised search, 100 roots a part
+before the first 16384: 100 of 100 roots agree on every move's value (largest relative difference 7.6e-16), legal moves the same at 100; 6 s so far
+16384, first three quarters: 100 of 100 roots agree on every move's value (largest relative difference 5.2e-16), legal moves the same at 100; 11 s so far
+16384, last quarter: 100 of 100 roots agree on every move's value (largest relative difference 5.0e-16), legal moves the same at 100; 14 s so far
+after the 32768: 100 of 100 roots agree on every move's value (largest relative difference 4.5e-16), legal moves the same at 100; 20 s so far
+== terminal leaves at 0: the slow reference against the experimental player, at the roots where a1.py found a value changes
+43 of 43 roots agree on every move's value
+== the first 32768 made on the first, second or third move of the search (synthetic boards)
+32768 on move 1: slow ['117,841.65', '117,252.29', '136,121.19', '131,937.35'], optimised ['117,841.65', '117,252.29', '136,121.19', '131,937.35'], original code the same as optimised True, agree True
+32768 on move 2: slow ['118,919.24', '108,549.45', '186,257.05', '172,073.06'], optimised ['118,919.24', '108,549.45', '186,257.05', '172,073.06'], original code the same as optimised True, agree True
+32768 on move 3: slow ['73,905.26', '91,588.36', '165,995.10', '198,478.59'], optimised ['73,905.26', '91,588.36', '165,995.10', '198,478.59'], original code the same as optimised True, agree True
+== rewards against the potential, 20 whole reference games (seeds 0 to 19)
+score equals the potential gained less 4 a spawned 4 in 20 of 20 games; moves whose reward is not the potential they add: 0
+uv run python experiments/audit/a2.py 100  564.62s user 3.26s system 489% cpu 1:55.91 total

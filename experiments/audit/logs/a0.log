@@ -1,0 +1,31 @@
+== checkpoints
+checkpoints/ntuple/small-three-nolate/latest.npz
+  sha256 73007d74400bb4cec3ea21eb7c201649fcd53f9751a2334d9f88072b5681739a
+  weights 288,832,981  features {"downgrade_tile": 16384, "scale_feature": false, "scale_when_downgraded": false, "stage_tile": null, "small_tables": true, "small_shapes": [[[0, 1, 2, 3, 4, 5, 6, 7, 8], 64], [[0, 1, 2, 3, 4, 5, 6, 7, 9], 64], [[0, 1, 2, 4, 5, 6, 8, 9, 10], 64]]}
+  metadata {"games_played":4800000,"moves_played":63662095595,"learning_rate":0.005,"temporal_coherence":true,"optimizer":"tc"}
+checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz
+  sha256 a9668d825c2f3b7d6c0f44a57ed6c8afe261014712da57b036a74ed26cda5118
+  weights 288,832,981  features {"downgrade_tile": 16384, "scale_feature": false, "scale_when_downgraded": false, "stage_tile": null, "small_tables": true, "small_shapes": [[[0, 1, 2, 3, 4, 5, 6, 7, 8], 64], [[0, 1, 2, 3, 4, 5, 6, 7, 9], 64], [[0, 1, 2, 4, 5, 6, 8, 9, 10], 64]], "downgrade_rule": "split512"}
+  metadata {"games_played":6600000,"moves_played":88595242007,"learning_rate":0.00125,"temporal_coherence":true,"optimizer":"tc"}
+== cached prefixes and arrivals
+experiments/paired-games/games/prefix-main-d3-4000-from0.pkl
+  {"early": "checkpoints/ntuple/small-three-nolate/latest.npz", "sha256": "73007d74400bb4cec3ea21eb7c201649fcd53f9751a2334d9f88072b5681739a", "depth": 3, "chain": 15}
+  early checkpoint is the reference main network, unchanged: True; late checkpoint is the reference split512, unchanged: True
+experiments/paired-games/games/arrivals-q4-d3-4000-from0.pkl
+  {"early": "checkpoints/ntuple/small-three-nolate/latest.npz", "sha256": "73007d74400bb4cec3ea21eb7c201649fcd53f9751a2334d9f88072b5681739a", "depth": 3, "chain": 15, "late": "checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split64/latest.npz", "late_sha256": "9655030b3c080611bf169c474bc7619213a27fdabe68438f40d6e84af06c2955", "until": 12, "from": "experiments/paired-games/games/prefix-main-d3-4000-from0.pkl"}
+  early checkpoint is the reference main network, unchanged: True; late checkpoint is the reference split512, unchanged: False
+experiments/paired-games/games/arrivals-q4b-split512-d3-4000-from300000.pkl
+  {"early": "checkpoints/ntuple/small-three-nolate/latest.npz", "sha256": "73007d74400bb4cec3ea21eb7c201649fcd53f9751a2334d9f88072b5681739a", "depth": 3, "chain": 15, "late": "checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz", "late_sha256": "a9668d825c2f3b7d6c0f44a57ed6c8afe261014712da57b036a74ed26cda5118", "until": 12, "from": null}
+  early checkpoint is the reference main network, unchanged: True; late checkpoint is the reference split512, unchanged: True
+experiments/paired-games/games/post32-q4-split512-beta0-boundary-to32-d3-4000.pkl
+  source experiments/paired-games/games/q4-split512-beta0-boundary-to32-d3-4000.npy
+== benchmark figures from the files
+q4-split512-beta0-boundary-to32-d3-4000.npy: 3,585 arrivals of 4,000, makes the 32768 64.5% ± 0.8%
+q4b-split512-beta0-boundary-to32-d3-4000-from300000.npy: 3,626 arrivals of 4,000, makes the 32768 65.0% ± 0.8%
+post32-split512-beta0-boundary-d3-4000.npy: 2,313 boards at the first 32768, added after it 262,827 ± 1,756
+== saved games replayed with the reference configuration (main to the first 16384, split512, BOUNDARY, depth 3)
+whole games, seeds 0 to 19: 20 of 20 score and largest tile as saved, 20 of 20 handover boards as the cached prefix, 67 s
+quarter, first 200 seeds (186 carried on): 200 of 200 as saved, 55 s
+second quarter set, first 200 seeds (178 carried on): 200 of 200 as saved, 49 s
+after the 32768, first 100 seeds (58 carried on): 100 of 100 as saved, 131 s
+uv run python experiments/audit/a0.py 20 200 100  2803.85s user 7.46s system 831% cpu 5:38.07 total
