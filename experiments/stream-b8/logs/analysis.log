@@ -1,0 +1,24 @@
+
+## chain: 3,303 arrivals; reference makes the 32768 71.4%, mean score 433,825, moves to the stop 456
+| Policy | P | Makes 32768 | Difference (points ± se) | Score difference (± se) | Eligible a game | Overrides a game | Games with an override | Difference on those games (points; score) | First override: median move (share of reference's moves) | Overrides with a real 512 | Wall s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| once | 0.05 | 71.0% | -0.33 ± 0.63 | -208 ± 425 | 12.9 | 0.63 | 62.6% | -0.53 ± 1.01; -332 ± 678 | 97 (21%) | 18% | 153 |
+
+  once, by the first override's position (share of the reference's moves to its stop): 0%-25%: 1151 games -1.1 ± 1.4 pts; 25%-50%: 423 games -1.4 ± 2.4 pts; 50%-75%: 252 games +0.4 ± 3.1 pts; 75%-100%: 242 games +2.9 ± 1.5 pts; 
+  once, by whether a real 512 was on the board at the override: 512: 368 games -2.7 ± 2.1 pts; no 512: 1700 games -0.1 ± 1.1 pts
+
+| sparse | 0.05 | 70.5% | -0.85 ± 0.69 | -554 ± 459 | 20.9 | 1.02 | 62.6% | -1.35 ± 1.10; -885 ± 733 | 97 (21%) | 26% | 212 |
+| all | 1 | 69.6% | -1.79 ± 1.06 | -1,236 ± 710 | 19.7 | 19.70 | 100.0% | -1.79 ± 1.06; -1,236 ± 710 | 12 (3%) | 24% | 206 |
+  overrides per game (sparse): 0: 1235, 1: 1146, 2: 631, 3: 215, 4: 61, 5: 11, 6: 4
+
+## chain512: 3,129 arrivals; reference makes the 32768 75.3%, mean score 436,652, moves to the stop 235
+| Policy | P | Makes 32768 | Difference (points ± se) | Score difference (± se) | Eligible a game | Overrides a game | Games with an override | Difference on those games (points; score) | First override: median move (share of reference's moves) | Overrides with a real 512 | Wall s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| once | 0.05 | 75.3% | -0.03 ± 0.40 | -31 ± 264 | 6.5 | 0.32 | 32.0% | -0.10 ± 1.24; -96 ± 824 | 106 (46%) | 71% | 90 |
+
+  once, by the first override's position (share of the reference's moves to its stop): 0%-25%: 377 games -1.1 ± 2.5 pts; 25%-50%: 144 games +4.9 ± 4.1 pts; 50%-75%: 85 games -9.4 ± 4.3 pts; 75%-100%: 396 games +1.0 ± 1.0 pts; 
+  once, by whether a real 512 was on the board at the override: 512: 708 games -0.1 ± 1.8 pts; no 512: 294 games +0.0 ± 0.0 pts
+
+| sparse | 0.05 | 74.8% | -0.48 ± 0.41 | -328 ± 274 | 8.1 | 0.41 | 32.0% | -1.50 ± 1.29; -1,025 ± 855 | 106 (46%) | 66% | 104 |
+| all | 1 | 73.5% | -1.82 ± 0.98 | -1,245 ± 651 | 7.1 | 7.13 | 99.1% | -1.84 ± 0.99; -1,257 ± 657 | 13 (5%) | 72% | 99 |
+  overrides per game (sparse): 0: 2127, 1: 777, 2: 188, 3: 29, 4: 8

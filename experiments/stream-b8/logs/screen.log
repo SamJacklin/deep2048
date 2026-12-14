@@ -1,0 +1,20 @@
+== 2026-12-14 18:53:34 chain
+experiments/stream-b8/games/chain-ref.npz: 3,303 arrivals in 72 s wall, 1,020 s CPU; makes the 32768 71.4%; mean score 433,825; eligible a game 0.0; overrides a game 0.00; games with one 0.0%
+  CHECK against experiments/paired-games/games/chain-split512-beta0-boundary-to32-d3-4000-from300000.npy: 3303 of 3303 scores identical
+experiments/stream-b8/games/chain-once.npz: 3,303 arrivals in 153 s wall, 2,378 s CPU; makes the 32768 71.0%; mean score 433,617; eligible a game 12.9; overrides a game 0.63; games with one 62.6%
+experiments/stream-b8/games/chain-sparse.npz: 3,303 arrivals in 212 s wall, 3,278 s CPU; makes the 32768 70.5%; mean score 433,270; eligible a game 20.9; overrides a game 1.02; games with one 62.6%
+experiments/stream-b8/games/chain-all.npz: 3,303 arrivals in 206 s wall, 3,236 s CPU; makes the 32768 69.6%; mean score 432,589; eligible a game 19.7; overrides a game 19.70; games with one 100.0%
+	Command being timed: "uv run python experiments/stream-b8/sparse.py experiments/paired-games/games/arrivals-chain-split512-d3-4000-from300000.pkl chain checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed43/stall_6400000.npz checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed44/stall_6600000.npz ref once sparse all"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:03.13
+	Maximum resident set size (kbytes): 3831516
+== 2026-12-14 19:04:37 chain512
+experiments/stream-b8/games/chain512-ref.npz: 3,129 arrivals in 42 s wall, 511 s CPU; makes the 32768 75.3%; mean score 436,652; eligible a game 0.0; overrides a game 0.00; games with one 0.0%
+  CHECK against experiments/paired-games/games/chain512-split512-beta0-boundary-to32-d3-4000-from300000.npy: 3129 of 3129 scores identical
+experiments/stream-b8/games/chain512-once.npz: 3,129 arrivals in 90 s wall, 1,350 s CPU; makes the 32768 75.3%; mean score 436,621; eligible a game 6.5; overrides a game 0.32; games with one 32.0%
+experiments/stream-b8/games/chain512-sparse.npz: 3,129 arrivals in 104 s wall, 1,549 s CPU; makes the 32768 74.8%; mean score 436,323; eligible a game 8.1; overrides a game 0.41; games with one 32.0%
+experiments/stream-b8/games/chain512-all.npz: 3,129 arrivals in 99 s wall, 1,527 s CPU; makes the 32768 73.5%; mean score 435,406; eligible a game 7.1; overrides a game 7.13; games with one 99.1%
+	Command being timed: "uv run python experiments/stream-b8/sparse.py experiments/paired-games/games/arrivals-chain512-split512-d3-4000-from300000.pkl chain512 checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed43/stall_6400000.npz checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed44/stall_6600000.npz ref once sparse all"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:22.52
+	Maximum resident set size (kbytes): 3837568
+== 2026-12-14 19:11:00 B8 screen done
+exit 0

@@ -1,0 +1,29 @@
+# experiments/stream-c/data/q4ref42-d3.npz: 1068 rows, 499 source games; split rows [648, 224, 196] (train, validation, held out)
+kappa (training): a made 32768 is worth 330,961 more than a continuation that dies; mean y_score +5,492, mean y_conversion +0.017; median per-row se of y_score 82,609
+free-slope diagnostic (training): y_score on gap slope 1.06, y_conv(points) on gap 1.01
+
+## Target: score (Huber delta 110,507)
+| Model | Weighting | lambda | Held-out loss vs M0 (± se) | Held-out sign agrees (M0) | Rows flipped (held out) | Flipped rows' realised score gap (± se) | Their conversion gap (points ± se) | Validation loss vs M0 |
+|---|---|---|---|---|---|---|---|---|
+held-out rows: all 196, realised score gap +7,091 ± 7,051, conversion gap +2.2 ± 2.0 points (flipping every row)
+| M1 | ordinary | 1 | -0.0017 ± 0.0015 | 57.1% (49.7%) | 83 of 196 | +16,848 ± 10,193 (minus unflipped +16,924 ± 13,451) | +5.1 ± 3.0 | +0.0032 |
+| M2 | ordinary | 0.01 | +0.0041 ± 0.0025 | 48.7% (49.7%) | 94 of 196 | -200 ± 9,808 (minus unflipped -14,009 ± 14,736) | +0.0 ± 3.0 | -0.0042 |
+|  | largest scaled weights: g.chain_distance +19,496, g.top_edge -9,257, g.work_regions -8,688, g.chain_len -8,621, g.mid_tiles -5,905 | | | | | | | |
+| M12 | ordinary | 1 | -0.0006 ± 0.0017 | 56.0% (49.7%) | 92 of 196 | +13,432 ± 8,903 (minus unflipped +11,951 ± 14,252) | +4.1 ± 2.7 | +0.0012 |
+| M1 | uncertainty | 1 | +0.0014 ± 0.0014 | 51.8% (49.7%) | 76 of 196 | +11,905 ± 9,388 (minus unflipped +7,864 ± 13,943) | +3.6 ± 2.9 | +0.0050 |
+| M2 | uncertainty | 0.001 | +0.0102 ± 0.0080 | 55.0% (49.7%) | 77 of 196 | +17,240 ± 10,728 (minus unflipped +16,717 ± 13,716) | +5.2 ± 3.2 | -0.0055 |
+| M12 | uncertainty | 1 | +0.0020 ± 0.0014 | 49.7% (49.7%) | 82 of 196 | +9,907 ± 9,543 (minus unflipped +4,843 ± 14,421) | +3.0 ± 2.8 | +0.0027 |
+
+## Target: conversion (Huber delta 111,227)
+| Model | Weighting | lambda | Held-out loss vs M0 (± se) | Held-out sign agrees (M0) | Rows flipped (held out) | Flipped rows' realised score gap (± se) | Their conversion gap (points ± se) | Validation loss vs M0 |
+|---|---|---|---|---|---|---|---|---|
+held-out rows: all 196, realised score gap +7,091 ± 6,707, conversion gap +2.2 ± 2.0 points (flipping every row)
+| M1 | ordinary | 1 | -0.0016 ± 0.0014 | 55.2% (45.6%) | 83 of 196 | +16,848 ± 10,005 (minus unflipped +16,924 ± 13,451) | +5.1 ± 2.9 | +0.0032 |
+| M2 | ordinary | 0.01 | +0.0041 ± 0.0025 | 48.8% (45.6%) | 94 of 196 | +3,410 ± 8,958 (minus unflipped -7,072 ± 13,348) | +1.1 ± 2.7 | -0.0045 |
+|  | largest scaled weights: g.chain_distance +20,287, g.top_edge -9,271, g.work_regions -8,769, g.chain_len -8,611, g.mid_tiles -5,923 | | | | | | | |
+| M12 | ordinary | 1 | -0.0006 ± 0.0016 | 55.2% (45.6%) | 93 of 196 | +14,176 ± 8,863 (minus unflipped +13,482 ± 14,383) | +4.3 ± 2.7 | +0.0010 |
+| M1 | uncertainty | 1 | +0.0017 ± 0.0014 | 50.4% (45.6%) | 75 of 196 | +10,930 ± 9,987 (minus unflipped +6,219 ± 13,981) | +3.3 ± 3.0 | +0.0052 |
+| M2 | uncertainty | 0.001 | +0.0097 ± 0.0074 | 52.8% (45.6%) | 76 of 196 | +19,639 ± 10,622 (minus unflipped +20,496 ± 13,672) | +5.9 ± 3.2 | -0.0061 |
+| M12 | uncertainty | 1 | +0.0020 ± 0.0014 | 49.6% (45.6%) | 82 of 196 | +10,909 ± 9,439 (minus unflipped +6,565 ± 14,546) | +3.4 ± 2.9 | +0.0029 |
+
+wrote experiments/stream-c/data/theta-q4ref42.npz (theta in points per raw feature unit; M2 thetas are the residual's coefficients)

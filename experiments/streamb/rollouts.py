@@ -18,6 +18,7 @@ import numpy as np
 sys.path.insert(0, ".")
 from deep_2048.agents.ntuple import NTupleNetwork
 from deep_2048.game import bitboard as bb
+from deep_2048.agents.ntuple.search import has_two_top_tiles
 from experiments.streamb.core import play_on
 
 roots_path, out, cont_path = sys.argv[1:4]
@@ -66,6 +67,10 @@ def run(task):
     rng = np.random.default_rng([int(i), int(seeds[i]), r, 20261214])
     start = np.uint64(bb.spawn_tile_seeded(np.uint64(after), rng))
     pre32 = stage[i] <= 1
+    if (pre32 and not full and bb.max_exponent(np.uint64(after)) >= 15) or has_two_top_tiles(np.uint64(after)):
+        # the forced move itself made the milestone (Stream B8.0: play_on tests only after a move of its own; no saved
+        # row was affected)
+        return i, a, r, reward + (post if pre32 and not full else 0.0), reward, True, 0, 1 if pre32 else 2, start
     score, last, moves, ended = play_on(main.weights, main.layout, cont.weights, cont.layout, start, 0, depth,
                                         pre32 and not full, 0 if pre32 else maxmoves, rng)
     last = np.uint64(last)

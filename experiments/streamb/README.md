@@ -15,13 +15,16 @@ CPUs 0-7 carried the `goal260k` training run (user-requested earlier) until it e
 - **Main's opening is not shown to matter for seed 42 (B2).** Seed 42 alone scores about the same as Main then seed
   42 (+3.3k ± 6.2k for the handover over 2,000 paired seeds); for seed 44 the handover helps (+20.6k ± 8.7k), through conversion of the
   16384, not through reaching it.
-- **The last quarter decides the game (B3).** 95.8% reach a 16384; 32.6% of those then die in the last quarter at
-  full lap mass, and each point of 16384-to-32768 conversion is worth about 3,300 a game.
+- **Most lost games end in the last quarter (B3).** 95.8% reach a 16384; 32.6% of those then die in the last quarter at
+  full lap mass, and each point of 16384-to-32768 conversion is worth about 3,300 a game. This locates where games end,
+  not where the decisions that lose them were made: those may lie earlier (amended in Stream B8.0).
 - **Network disagreements are near-ties and coin flips (B4).** Seeds 42, 43 and 44 choose different depth 3 moves at
   12-22% of positions, almost always where all of them see a gap of ~100 points; played out, the other network's
   move is neither better nor worse at any stage reliably, except in a larger last-quarter sample where it looked
   better one move at a time (+5.9k ± 3.7k, +8.2k ± 3.5k), a gain B5 shows no player can collect.
-- **Cheap board features cannot tell the better move (B6):** out-of-sample r ≤ 0.1.
+- **Cheap board features cannot reliably tell the better move (B6):** out-of-sample r ≤ 0.1 in the first four runs and
+  0.118-0.167 in the larger last-quarter run, with the sign right 50-51% of the time (majority 50%): weak, not a decision
+  rule (amended in Stream B8.0; the summary first said r ≤ 0.1 throughout).
 - **No combination helps (B5).** Seed 43 switched in just after the 32768: −870 ± 2,400. A last-quarter majority
   vote of the three networks: −2.6 ± 1.1 points of conversion, although B4's one-move rollouts had favoured the
   other networks' last-quarter moves (+6-8k a disagreement). **B7 was not applicable.**
@@ -161,8 +164,8 @@ Sensitivities (each alone; not forecasts): +1 point of 16384 reach is worth +4,2
 on every 32768 game +2,961 / +5,923.
 
 **Reading.** 16384 reach is at 95.8% and B2 shows no network reaches it more often; the stage before the 16384 has
-little headroom (at most ~4 points × 4,200 ≈ 17k, and nothing reached any of it). The last quarter decides the game:
-one third of the games that make a 16384 are lost there, at full mass, and each point of conversion is worth about
+little headroom (at most ~4 points × 4,200 ≈ 17k, and nothing reached any of it). The last quarter is where most lost
+games end: one third of the games that make a 16384 die there (this says where they end, not which decisions lost them), at full mass, and each point of conversion is worth about
 3,300. After the 32768 the remaining spread between networks is ~2-5k (B1). The three places a better player could
 gain are, in order of size: last-quarter conversion, then after-32768 play, then 16384 reach.
 
@@ -276,9 +279,12 @@ reference's margin and how many networks agree, on even source seeds, and scores
 | ref 44, depth 3 | 118 | +0.050 / +0.022 / −0.005 | 50-53% | 55% |
 | ref 42, greedy | 625 | +0.098 / +0.054 / +0.036 | 50-53% | 52% |
 | ref 42, depth 3 | 174 | +0.055 / +0.069 / +0.094 | 54-55% | 50% |
+| ref 42, last quarter, depth 3 | 627 | +0.160 / +0.167 / +0.118 | 50-51% | 50% |
 
 The largest weights change from run to run (chain adjacency, chain length, working area, merges, monotonicity).
-Nothing a cheap feature sees separates the better move from the worse at these near-ties: the information is not in
+The last-quarter run (added in Stream B8.0; earlier text said r ≤ 0.1 for every run) reaches r 0.12-0.17 but gets the
+sign right no more often than always picking the majority: weak evidence, not a decision rule.
+Nothing a cheap feature sees reliably separates the better move from the worse at these near-ties: the information is not in
 global board shape at this resolution, and a search-aware correction trained on such features would have nothing to
 learn from these data.
 
@@ -299,7 +305,7 @@ Not run: there was no candidate to confirm on the MacBook.
 | B4 | Last quarter, extended | 936 disagreements at depth 3 | other networks' moves +5.9k ± 3.7k / +8.2k ± 3.5k one at a time | `b4-q4ref42-analysis-d3.log` |
 | B5 | Seed 43 just after the 32768 | 2,313 boards | −870 ± 2,400 | `b5-switch.log` |
 | B5 | Last-quarter vote of three | 3,626 arrivals | −2.6 ± 1.1 points | `b5-vote.log` |
-| B6 | Features predicting the better move | the B4 disagreements | out-of-sample r ≤ 0.1 | in the B4 logs |
+| B6 | Features predicting the better move | the B4 disagreements | out-of-sample r ≤ 0.1 (0.12-0.17 in the last-quarter run, sign 50-51%) | in the B4 logs |
 | B7 | MacBook candidate | — | not applicable | — |
 
 ## Future learning recommendation

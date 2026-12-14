@@ -1,0 +1,64 @@
+# experiments/streamb/b4/roll-q4ref42-d3.npz (roots experiments/streamb/b4/roots-q4ref42.npz): 8,416 continuations, depth 3, reps 4
+  continuation network checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz (reference = network 0: True); POST 262,827; FULL False; MAXMOVES 0
+  illegal forced moves: 0
+  rows before the 32768: 8,416; termination codes [2808, 5608, 0, 0] (0 death, 1 first 32768, 2 cap, 3 move limit)
+  rows after the 32768: 0; termination codes [0, 0, 0, 0]
+  truncated rows (code 3): 0
+  ret = rewards + POST·made: 8,416 of 8,416
+  rewards ≥ forced move's reward: 8,416 of 8,416
+  pre-32768 `made` agrees with last board's 32768: 8,416 of 8,416
+  forced move makes the first 32768: 0 continuations at 0 roots (moves after it: [])
+  forced move makes a second 32768 (after the 32768): 0 continuations
+  wrote experiments/stream-b8/roll-q4ref42-d3-corrected.npz with 0 rows corrected
+# experiments/streamb/b4/roll-ref42-d3.npz (roots experiments/streamb/b4/roots-ref42.npz): 2,448 continuations, depth 3, reps 4
+  continuation network checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz (reference = network 0: True); POST 262,827; FULL False; MAXMOVES 0
+  illegal forced moves: 0
+  rows before the 32768: 1,224; termination codes [459, 765, 0, 0] (0 death, 1 first 32768, 2 cap, 3 move limit)
+  rows after the 32768: 1,224; termination codes [1224, 0, 0, 0]
+  truncated rows (code 3): 0
+  ret = rewards + POST·made: 2,448 of 2,448
+  rewards ≥ forced move's reward: 2,448 of 2,448
+  pre-32768 `made` agrees with last board's 32768: 1,224 of 1,224
+  forced move makes the first 32768: 0 continuations at 0 roots (moves after it: [])
+  forced move makes a second 32768 (after the 32768): 0 continuations
+  wrote experiments/stream-b8/roll-ref42-d3-corrected.npz with 0 rows corrected
+# experiments/streamb/b4/roll-ref42-d1.npz (roots experiments/streamb/b4/roots-ref42.npz): 18,992 continuations, depth 1, reps 8
+  continuation network checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz (reference = network 0: True); POST 262,827; FULL False; MAXMOVES 0
+  illegal forced moves: 0
+  rows before the 32768: 9,976; termination codes [4744, 5232, 0, 0] (0 death, 1 first 32768, 2 cap, 3 move limit)
+  rows after the 32768: 9,016; termination codes [9016, 0, 0, 0]
+  truncated rows (code 3): 0
+  ret = rewards + POST·made: 18,992 of 18,992
+  rewards ≥ forced move's reward: 18,992 of 18,992
+  pre-32768 `made` agrees with last board's 32768: 9,976 of 9,976
+  forced move makes the first 32768: 0 continuations at 0 roots (moves after it: [])
+  forced move makes a second 32768 (after the 32768): 0 continuations
+  wrote experiments/stream-b8/roll-ref42-d1-corrected.npz with 0 rows corrected
+# experiments/streamb/b4/roll-ref44-d3.npz (roots experiments/streamb/b4/roots-ref44.npz): 2,400 continuations, depth 3, reps 4
+  continuation network checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed44/stall_6600000.npz (reference = network 0: True); POST 262,827; FULL False; MAXMOVES 0
+  illegal forced moves: 0
+  rows before the 32768: 1,200; termination codes [482, 718, 0, 0] (0 death, 1 first 32768, 2 cap, 3 move limit)
+  rows after the 32768: 1,200; termination codes [1200, 0, 0, 0]
+  truncated rows (code 3): 0
+  ret = rewards + POST·made: 2,400 of 2,400
+  rewards ≥ forced move's reward: 2,400 of 2,400
+  pre-32768 `made` agrees with last board's 32768: 1,200 of 1,200
+  forced move makes the first 32768: 0 continuations at 0 roots (moves after it: [])
+  forced move makes a second 32768 (after the 32768): 0 continuations
+  wrote experiments/stream-b8/roll-ref44-d3-corrected.npz with 0 rows corrected
+# experiments/streamb/b4/roll-ref44-d1.npz (roots experiments/streamb/b4/roots-ref44.npz): 16,416 continuations, depth 1, reps 8
+  continuation network checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512-seed44/stall_6600000.npz (reference = network 0: True); POST 262,827; FULL False; MAXMOVES 0
+  illegal forced moves: 0
+  rows before the 32768: 8,848; termination codes [4412, 4436, 0, 0] (0 death, 1 first 32768, 2 cap, 3 move limit)
+  rows after the 32768: 7,568; termination codes [7567, 0, 1, 0]
+  truncated rows (code 3): 0
+  ret = rewards + POST·made: 16,416 of 16,416
+  rewards ≥ forced move's reward: 16,416 of 16,416
+  pre-32768 `made` agrees with last board's 32768: 8,848 of 8,848
+  forced move makes the first 32768: 0 continuations at 0 roots (moves after it: [])
+  forced move makes a second 32768 (after the 32768): 0 continuations
+  wrote experiments/stream-b8/roll-ref44-d1-corrected.npz with 0 rows corrected
+experiments/streamb/b4/roll-q4ref42-d3.npz: 48 of 48 replayed continuations identical (ret, moves, last board)
+q4ref42 4481 pre-32768 roots 4481 with two 16384s 0 where some move makes 32768 0
+ref42 4109 pre-32768 roots 2479 with two 16384s 0 where some move makes 32768 0
+ref44 4267 pre-32768 roots 2465 with two 16384s 1 where some move makes 32768 1

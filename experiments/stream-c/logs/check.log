@@ -1,0 +1,8 @@
+1. parity, last quarter: 200 of 200 roots' values bit for bit equal to the saved late_values; use=True with theta=0 identical at 200 of 200
+1. parity, after the 32768: 200 of 200 roots' values bit for bit equal to the saved late_values; use=True with theta=0 identical at 200 of 200
+2. gradients: 924 of 924 (root, move, feature) derivatives within 1e-6 (relative) of g where no maximising choice changed (worst 6.80e-10); 0 of 280 (root, feature) perturbations changed a choice
+3. plain uncached search with a random residual: values agree at 3 of 3 roots, g at 3 of 3
+4. late_values: 1,324.4 root decisions a second, one thread
+4. horizon, no residual: 1,109.0 root decisions a second, one thread
+4. horizon, residual on: 1,156.7 root decisions a second, one thread
+	Maximum resident set size (kbytes): 1500424
