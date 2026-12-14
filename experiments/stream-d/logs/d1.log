@@ -1,0 +1,101 @@
+checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz: 6,600,000 games, rate 0.00125; 18,000 roots
+17,998 roots with a choice, 44,984 alternatives, 15 s
+
+== 1. Errors and steps. Step: the share of its own error one update at the checkpoint's rate removes (rate * K(x, x)).
+| Roots | Alternatives | Chosen: mean error | mean \|error\| | step, median (5% to 95%) | Alternative: mean error | mean \|error\| | step | margin to the chosen, median | error above the margin |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| train, before the 16384 | 5,100 | +84 | 197 | 0.000 (0.000 to 0.001) | +32,124 | 33,675 | 0.001 (0.000 to 0.015) | 2,655 | 9.3% |
+| train, 16384, first three quarters | 5,102 | -39 | 136 | 0.000 (0.000 to 0.001) | +29,867 | 31,492 | 0.001 (0.000 to 0.015) | 2,628 | 9.1% |
+| train, last quarter before the full chain | 5,022 | -15 | 181 | 0.000 (0.000 to 0.001) | +13,237 | 16,089 | 0.001 (0.000 to 0.012) | 6,598 | 9.1% |
+| train, full chain | 4,758 | -131 | 632 | 0.000 (0.000 to 0.001) | +11,423 | 16,254 | 0.001 (0.000 to 0.009) | 25,383 | 6.6% |
+| train, after the 32768 | 5,065 | -20 | 381 | 0.001 (0.000 to 0.002) | +20,168 | 21,397 | 0.002 (0.000 to 0.015) | 4,925 | 11.0% |
+| d3, 16384, first three quarters | 5,097 | -28 | 184 | 0.000 (0.000 to 0.001) | +29,415 | 32,021 | 0.001 (0.000 to 0.015) | 4,134 | 10.6% |
+| d3, last quarter before the full chain | 4,977 | +1 | 247 | 0.000 (0.000 to 0.001) | +12,950 | 16,761 | 0.001 (0.000 to 0.012) | 7,671 | 10.6% |
+| d3, full chain | 4,803 | -152 | 879 | 0.000 (0.000 to 0.001) | +12,047 | 17,856 | 0.001 (0.000 to 0.009) | 27,422 | 6.9% |
+| d3, after the 32768 | 5,060 | -3 | 213 | 0.000 (0.000 to 0.001) | +23,582 | 26,409 | 0.001 (0.000 to 0.014) | 6,156 | 10.6% |
+
+== 2. Overlap. Of an alternative's own change, the share the chosen afterstate receives (K(chosen, x) / K(x, x)), the other alternatives receive, and the alternative receives of the chosen afterstate's own update.
+| Roots | Cosine of the reads, chosen and alternative | Chosen receives: median (5% to 95%) | Other alternatives receive | Alternative receives of the chosen's update | Shared weights | Share of K(chosen, x) from its largest weight | from its five largest | from the small tables |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| train, before the 16384 | 0.078 | 0.013 (0.000 to 0.284) | 0.003 (0.000 to 0.136) | 0.027 (0.000 to 0.319) | 6.0 | 41.8% | 81.8% | 2.3% |
+| train, 16384, first three quarters | 0.080 | 0.014 (0.000 to 0.300) | 0.002 (0.000 to 0.147) | 0.031 (0.000 to 0.329) | 6.0 | 41.9% | 82.1% | 1.6% |
+| train, last quarter before the full chain | 0.092 | 0.020 (0.000 to 0.322) | 0.003 (0.000 to 0.164) | 0.049 (0.000 to 0.356) | 6.6 | 37.7% | 80.7% | 1.2% |
+| train, full chain | 0.112 | 0.022 (0.000 to 0.342) | 0.004 (0.000 to 0.161) | 0.062 (0.000 to 0.383) | 7.6 | 33.0% | 75.7% | 0.3% |
+| train, after the 32768 | 0.089 | 0.025 (0.000 to 0.431) | 0.004 (0.000 to 0.212) | 0.050 (0.000 to 0.460) | 6.6 | 39.7% | 82.7% | 1.0% |
+| d3, 16384, first three quarters | 0.076 | 0.010 (0.000 to 0.270) | 0.002 (0.000 to 0.147) | 0.026 (0.000 to 0.297) | 5.7 | 41.8% | 82.6% | 2.0% |
+| d3, last quarter before the full chain | 0.090 | 0.015 (0.000 to 0.320) | 0.004 (0.000 to 0.173) | 0.043 (0.000 to 0.341) | 6.4 | 39.4% | 81.6% | 0.9% |
+| d3, full chain | 0.114 | 0.023 (0.000 to 0.331) | 0.005 (0.000 to 0.177) | 0.064 (0.000 to 0.374) | 7.7 | 31.8% | 74.8% | 0.3% |
+| d3, after the 32768 | 0.087 | 0.014 (0.000 to 0.312) | 0.003 (0.000 to 0.165) | 0.035 (0.000 to 0.346) | 6.4 | 39.3% | 80.5% | 1.5% |
+By the alternative's rank (all roots): chosen receives, median (5% to 95%); cosine; margin, median; error, mean
+  rank 2: 17,998 alternatives, 0.087 (0.000 to 0.393); 0.139; 458; +2,215
+  rank 3: 16,579 alternatives, 0.013 (0.000 to 0.287); 0.084; 12,566; +19,118
+  rank 4: 10,407 alternatives, 0.000 (0.000 to 0.007); 0.017; 225,764; +55,149
+
+== 3. The preferred action after an update of one alternative alone. f is the share of the alternative's own error removed; 'direct' counts the alternative's own change only, as if no other value moved.
+| Roots | One update at the rate: margin change over the margin, median | preferred action changes | f=0.1: changes | direct alone | differ by the overlap | to a third action | f=0.5: changes | direct alone | differ by the overlap | to a third action | f=1.0: changes | direct alone | differ by the overlap | to a third action |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| train, before the 16384 | -0.0005 | 0.04% | 0.9% | 0.5% | 0.43% | 0.41% | 4.8% | 3.0% | 2.80% | 2.29% | 10.9% | 9.3% | 4.90% | 3.33% |
+| train, 16384, first three quarters | -0.0004 | 0.02% | 0.7% | 0.3% | 0.47% | 0.41% | 3.6% | 2.3% | 2.14% | 1.76% | 9.7% | 9.1% | 5.53% | 3.14% |
+| train, last quarter before the full chain | -0.0003 | 0.00% | 0.9% | 0.5% | 0.66% | 0.56% | 3.8% | 2.4% | 2.13% | 1.77% | 9.2% | 9.1% | 5.18% | 2.81% |
+| train, full chain | -0.0001 | 0.00% | 0.5% | 0.3% | 0.29% | 0.27% | 2.4% | 1.7% | 1.43% | 1.05% | 5.9% | 6.6% | 3.91% | 1.74% |
+| train, after the 32768 | -0.0007 | 0.00% | 0.6% | 0.4% | 0.43% | 0.34% | 4.2% | 3.1% | 2.37% | 1.70% | 10.5% | 11.0% | 5.69% | 2.84% |
+| d3, 16384, first three quarters | -0.0005 | 0.02% | 1.1% | 0.5% | 0.69% | 0.63% | 4.1% | 2.8% | 2.55% | 1.92% | 11.1% | 10.6% | 5.32% | 3.16% |
+| d3, last quarter before the full chain | -0.0003 | 0.02% | 0.7% | 0.4% | 0.50% | 0.40% | 3.7% | 2.9% | 1.83% | 1.31% | 9.9% | 10.6% | 5.06% | 2.35% |
+| d3, full chain | -0.0002 | 0.00% | 0.4% | 0.1% | 0.29% | 0.27% | 2.1% | 1.5% | 1.23% | 0.94% | 6.4% | 6.9% | 3.46% | 1.69% |
+| d3, after the 32768 | -0.0004 | 0.00% | 0.9% | 0.4% | 0.59% | 0.57% | 4.0% | 2.7% | 2.17% | 1.78% | 10.3% | 10.6% | 5.24% | 2.77% |
+
+== 4. Boards that get no update: of the alternative's own change, what the board's best afterstate receives, and whether its preferred action changes when the alternative's whole error is removed (f=1).
+| Roots | 1 later: best receives, median (95th) | margin, median | preferred changes | 4 later: best receives, median (95th) | margin, median | preferred changes | 16 later: best receives, median (95th) | margin, median | preferred changes | 64 later: best receives, median (95th) | margin, median | preferred changes | unrelated: best receives, median (95th) | margin, median | preferred changes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| train, before the 16384 | 0.008 (0.374) | 198 | 3.39% | 0.000 (0.147) | 213 | 1.51% | 0.000 (0.032) | 191 | 0.78% | 0.000 (0.013) | 206 | 0.39% | 0.000 (0.005) | 212 | 0.24% |
+| train, 16384, first three quarters | 0.008 (0.369) | 198 | 3.41% | 0.000 (0.156) | 200 | 1.71% | 0.000 (0.038) | 181 | 0.45% | 0.000 (0.015) | 179 | 0.51% | 0.000 (0.003) | 235 | 0.25% |
+| train, last quarter before the full chain | 0.012 (0.406) | 332 | 3.11% | 0.002 (0.192) | 316 | 1.41% | 0.000 (0.053) | 371 | 0.34% | 0.000 (0.018) | 342 | 0.18% | 0.000 (0.010) | 346 | 0.14% |
+| train, full chain | 0.015 (0.422) | 1,799 | 1.74% | 0.007 (0.194) | 1,835 | 1.12% | 0.000 (0.100) | 2,294 | 0.41% | 0.000 (0.025) | 2,518 | 0.02% | 0.000 (0.020) | 2,393 | 0.17% |
+| train, after the 32768 | 0.015 (0.495) | 441 | 3.30% | 0.001 (0.261) | 453 | 1.46% | 0.000 (0.066) | 486 | 0.59% | 0.000 (0.010) | 498 | 0.20% | 0.000 (0.000) | 476 | 0.06% |
+| d3, 16384, first three quarters | 0.006 (0.387) | 223 | 3.88% | 0.000 (0.163) | 233 | 1.33% | 0.000 (0.035) | 224 | 0.55% | 0.000 (0.015) | 205 | 0.39% | 0.000 (0.003) | 225 | 0.22% |
+| d3, last quarter before the full chain | 0.010 (0.422) | 483 | 2.97% | 0.001 (0.188) | 442 | 1.51% | 0.000 (0.053) | 534 | 0.46% | 0.000 (0.016) | 565 | 0.16% | 0.000 (0.008) | 564 | 0.16% |
+| d3, full chain | 0.016 (0.407) | 2,142 | 2.35% | 0.007 (0.195) | 2,460 | 0.92% | 0.000 (0.100) | 2,710 | 0.36% | 0.000 (0.025) | 2,692 | 0.11% | 0.000 (0.025) | 2,755 | 0.19% |
+| d3, after the 32768 | 0.009 (0.408) | 325 | 2.81% | 0.000 (0.168) | 355 | 1.34% | 0.000 (0.041) | 341 | 0.49% | 0.000 (0.017) | 329 | 0.22% | 0.000 (0.000) | 338 | 0.12% |
+
+== 5. The prediction against train._learn on the real weights and sums, 2,000 updates of an alternative
+  the alternative itself: 2,000 values; actual change over predicted, where the prediction is above 1 point (1,155): median 1.0000, 5% to 95% 0.9998 to 1.0002; largest difference 3.43 points (weights are float32)
+  the other afterstates of the root: 4,982 values; actual change over predicted, where the prediction is above 1 point (200): median 1.0000, 5% to 95% 0.9992 to 1.0005; largest difference 0.69 points (weights are float32)
+
+== 6. Depth 3 values of the root (the reference search) after an update of one afterstate alone, coherence frozen, weights put back; up to 250 d3 roots a part
+| Roots | Afterstate updated | f | n | Its own change, mean | Depth 3 values move, as a share of that: median (95th) | Spread of the moves across the root's actions, median | Depth 3 margin, median | margin change, mean \|.\| | Depth 3 preferred action changes |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 16384, first three quarters | chosen | 0.1 | 250 | +4 | 0.096 (0.257) | 1 | 77 | 2 | 0.4% |
+| 16384, first three quarters | chosen | 1.0 | 250 | +36 | 0.096 (0.257) | 5 | 77 | 22 | 1.2% |
+| 16384, first three quarters | alternative | 0.1 | 633 | +2,974 | 0.017 (0.164) | 3 | 70 | 7 | 0.8% |
+| 16384, first three quarters | alternative | 1.0 | 633 | +29,736 | 0.020 (0.174) | 30 | 70 | 84 | 5.5% |
+| last quarter before the full chain | chosen | 0.1 | 250 | -2 | 0.097 (0.247) | 1 | 143 | 3 | 0.4% |
+| last quarter before the full chain | chosen | 1.0 | 250 | -25 | 0.097 (0.247) | 7 | 143 | 32 | 1.6% |
+| last quarter before the full chain | alternative | 0.1 | 607 | +1,274 | 0.019 (0.170) | 5 | 96 | 8 | 0.5% |
+| last quarter before the full chain | alternative | 1.0 | 607 | +12,744 | 0.021 (0.178) | 58 | 96 | 95 | 4.1% |
+| full chain | chosen | 0.1 | 250 | -43 | 0.130 (0.330) | 3 | 840 | 12 | 0.4% |
+| full chain | chosen | 1.0 | 250 | -427 | 0.129 (0.330) | 29 | 840 | 122 | 1.2% |
+| full chain | alternative | 0.1 | 607 | +1,317 | 0.034 (0.208) | 19 | 609 | 19 | 0.8% |
+| full chain | alternative | 1.0 | 607 | +13,172 | 0.040 (0.213) | 211 | 609 | 192 | 3.1% |
+| after the 32768 | chosen | 0.1 | 250 | -5 | 0.111 (0.219) | 1 | 120 | 2 | 0.0% |
+| after the 32768 | chosen | 1.0 | 250 | -51 | 0.112 (0.218) | 7 | 120 | 15 | 2.0% |
+| after the 32768 | alternative | 0.1 | 639 | +2,531 | 0.019 (0.172) | 4 | 84 | 6 | 1.3% |
+| after the 32768 | alternative | 1.0 | 639 | +25,313 | 0.021 (0.175) | 49 | 84 | 68 | 5.2% |
+greedy and depth 3 prefer the same action at 70.6% of these roots
+       38.98 real        34.43 user         3.39 sys
+          3402874880  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2022620  page reclaims
+                 275  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+                 722  voluntary context switches
+               27239  involuntary context switches
+           128049749  instructions retired
+            46193370  cycles elapsed
+            11338352  peak memory footprint

@@ -1,0 +1,108 @@
+
+== games_500000.npz: 500,000 games, rate 0.02 (14 s)
+| Boards | Afterstate | n | Step, median (95th; largest) | Cap acts | Multiplier where it acts, mean | Own change one update, mean \|.\| | with the cap | Change from the root's other updates, mean \|.\| | with the cap | Preferred action changes after one sweep | with the cap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| before the 16384 | chosen | 2,000 | 0.0187 (0.0533; 0.256) | 0.00% | nan | 17.6 | 17.6 | 24.4 | 24.3 | 0.90% | 0.90% |
+| before the 16384 | not chosen | 5,100 | 0.0537 (0.4864; 1.187) | 4.51% | 0.853 | 8,156.6 | 7,681.3 | 15.3 | 15.1 | 1.02% | 1.02% |
+| 16384, first three quarters | chosen | 2,000 | 0.0167 (0.0445; 0.322) | 0.00% | nan | 13.1 | 13.1 | 22.6 | 22.5 | 0.60% | 0.60% |
+| 16384, first three quarters | not chosen | 5,102 | 0.0473 (0.4799; 0.755) | 4.12% | 0.873 | 7,245.4 | 6,968.9 | 10.2 | 10.1 | 0.63% | 0.63% |
+| last quarter before the full chain | chosen | 2,000 | 0.0143 (0.0425; 0.351) | 0.00% | nan | 24.7 | 24.7 | 22.7 | 22.7 | 0.35% | 0.35% |
+| last quarter before the full chain | not chosen | 5,022 | 0.0472 (0.4110; 0.778) | 1.99% | 0.886 | 3,543.2 | 3,479.8 | 14.6 | 14.6 | 0.40% | 0.40% |
+| full chain | chosen | 2,000 | 0.0139 (0.0544; 0.374) | 0.00% | nan | 52.4 | 52.4 | 32.1 | 32.0 | 0.50% | 0.50% |
+| full chain | not chosen | 4,758 | 0.0582 (0.3445; 0.684) | 1.01% | 0.900 | 2,054.8 | 2,038.4 | 18.5 | 18.4 | 0.50% | 0.50% |
+| after the 32768 | chosen | 1,999 | 0.0385 (0.1730; 0.513) | 0.10% | 0.981 | 135.5 | 135.3 | 126.6 | 123.8 | 1.55% | 1.55% |
+| after the 32768 | not chosen | 5,065 | 0.1131 (0.6205; 0.951) | 13.07% | 0.833 | 9,230.7 | 8,301.1 | 71.9 | 71.0 | 1.76% | 1.76% |
+all unchosen afterstates: the cap acts on 4.99%; all chosen: 0.020%. Sum of |change from other updates| on chosen afterstates: 98.6% of the uncapped
+
+== games_2000000.npz: 2,000,000 games, rate 0.02 (7 s)
+| Boards | Afterstate | n | Step, median (95th; largest) | Cap acts | Multiplier where it acts, mean | Own change one update, mean \|.\| | with the cap | Change from the root's other updates, mean \|.\| | with the cap | Preferred action changes after one sweep | with the cap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| before the 16384 | chosen | 2,000 | 0.0082 (0.0214; 0.090) | 0.00% | nan | 4.6 | 4.6 | 10.6 | 10.6 | 0.75% | 0.75% |
+| before the 16384 | not chosen | 5,100 | 0.0209 (0.3082; 0.940) | 0.47% | 0.837 | 6,325.9 | 6,240.5 | 5.8 | 5.8 | 0.86% | 0.86% |
+| 16384, first three quarters | chosen | 2,000 | 0.0072 (0.0180; 0.151) | 0.00% | nan | 3.6 | 3.6 | 10.1 | 10.1 | 0.45% | 0.45% |
+| 16384, first three quarters | not chosen | 5,102 | 0.0188 (0.2943; 0.610) | 0.29% | 0.925 | 5,762.7 | 5,749.0 | 4.5 | 4.5 | 0.53% | 0.53% |
+| last quarter before the full chain | chosen | 2,000 | 0.0053 (0.0161; 0.165) | 0.00% | nan | 6.6 | 6.6 | 10.3 | 10.3 | 0.45% | 0.45% |
+| last quarter before the full chain | not chosen | 5,022 | 0.0168 (0.2385; 0.577) | 0.06% | 0.927 | 2,178.9 | 2,176.8 | 5.4 | 5.4 | 0.52% | 0.52% |
+| full chain | chosen | 2,000 | 0.0047 (0.0226; 0.215) | 0.00% | nan | 15.9 | 15.9 | 15.5 | 15.5 | 0.15% | 0.15% |
+| full chain | not chosen | 4,758 | 0.0235 (0.1880; 0.518) | 0.02% | 0.966 | 1,548.6 | 1,548.5 | 6.6 | 6.6 | 0.15% | 0.15% |
+| after the 32768 | chosen | 1,999 | 0.0149 (0.0629; 0.320) | 0.00% | nan | 35.9 | 35.9 | 40.9 | 40.9 | 0.75% | 0.75% |
+| after the 32768 | not chosen | 5,065 | 0.0410 (0.3266; 0.671) | 0.38% | 0.899 | 4,581.5 | 4,562.2 | 21.9 | 21.9 | 0.83% | 0.83% |
+all unchosen afterstates: the cap acts on 0.25%; all chosen: 0.000%. Sum of |change from other updates| on chosen afterstates: 100.0% of the uncapped
+
+== stall_3300000.npz: 3,300,000 games, rate 0.02 (7 s)
+| Boards | Afterstate | n | Step, median (95th; largest) | Cap acts | Multiplier where it acts, mean | Own change one update, mean \|.\| | with the cap | Change from the root's other updates, mean \|.\| | with the cap | Preferred action changes after one sweep | with the cap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| before the 16384 | chosen | 2,000 | 0.0059 (0.0153; 0.105) | 0.00% | nan | 2.4 | 2.4 | 8.1 | 8.1 | 0.70% | 0.70% |
+| before the 16384 | not chosen | 5,100 | 0.0148 (0.2602; 0.780) | 0.24% | 0.848 | 5,595.7 | 5,555.6 | 3.4 | 3.4 | 0.76% | 0.76% |
+| 16384, first three quarters | chosen | 2,000 | 0.0049 (0.0126; 0.130) | 0.00% | nan | 2.3 | 2.3 | 6.9 | 6.9 | 0.70% | 0.70% |
+| 16384, first three quarters | not chosen | 5,102 | 0.0127 (0.2475; 0.587) | 0.08% | 0.915 | 5,079.7 | 5,076.0 | 3.1 | 3.1 | 0.76% | 0.76% |
+| last quarter before the full chain | chosen | 2,000 | 0.0036 (0.0112; 0.141) | 0.00% | nan | 3.6 | 3.6 | 7.6 | 7.6 | 0.15% | 0.15% |
+| last quarter before the full chain | not chosen | 5,022 | 0.0116 (0.1910; 0.496) | 0.00% | nan | 1,838.4 | 1,838.4 | 3.6 | 3.6 | 0.14% | 0.14% |
+| full chain | chosen | 2,000 | 0.0031 (0.0145; 0.189) | 0.00% | nan | 11.9 | 11.9 | 10.0 | 10.0 | 0.15% | 0.15% |
+| full chain | not chosen | 4,758 | 0.0160 (0.1483; 0.446) | 0.00% | nan | 1,361.3 | 1,361.3 | 4.8 | 4.8 | 0.17% | 0.17% |
+| after the 32768 | chosen | 1,999 | 0.0115 (0.0462; 0.322) | 0.00% | nan | 19.4 | 19.4 | 29.9 | 29.9 | 0.75% | 0.75% |
+| after the 32768 | not chosen | 5,065 | 0.0317 (0.2611; 0.613) | 0.12% | 0.901 | 3,649.1 | 3,642.6 | 15.3 | 15.3 | 0.79% | 0.79% |
+all unchosen afterstates: the cap acts on 0.09%; all chosen: 0.000%. Sum of |change from other updates| on chosen afterstates: 100.0% of the uncapped
+
+== stall_4600000.npz: 4,600,000 games, rate 0.02 (7 s)
+| Boards | Afterstate | n | Step, median (95th; largest) | Cap acts | Multiplier where it acts, mean | Own change one update, mean \|.\| | with the cap | Change from the root's other updates, mean \|.\| | with the cap | Preferred action changes after one sweep | with the cap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| before the 16384 | chosen | 2,000 | 0.0044 (0.0115; 0.091) | 0.00% | nan | 2.2 | 2.2 | 6.3 | 6.3 | 0.40% | 0.40% |
+| before the 16384 | not chosen | 5,100 | 0.0117 (0.3002; 0.771) | 0.47% | 0.897 | 6,926.0 | 6,875.3 | 2.4 | 2.4 | 0.47% | 0.47% |
+| 16384, first three quarters | chosen | 2,000 | 0.0040 (0.0104; 0.158) | 0.00% | nan | 1.8 | 1.8 | 5.7 | 5.7 | 0.50% | 0.50% |
+| 16384, first three quarters | not chosen | 5,102 | 0.0101 (0.3049; 0.637) | 0.47% | 0.922 | 6,498.4 | 6,474.3 | 2.4 | 2.4 | 0.55% | 0.55% |
+| last quarter before the full chain | chosen | 2,000 | 0.0032 (0.0099; 0.243) | 0.00% | nan | 3.9 | 3.9 | 9.9 | 9.9 | 0.35% | 0.35% |
+| last quarter before the full chain | not chosen | 5,022 | 0.0099 (0.2410; 0.608) | 0.18% | 0.942 | 2,330.0 | 2,326.0 | 4.9 | 4.9 | 0.38% | 0.38% |
+| full chain | chosen | 2,000 | 0.0032 (0.0121; 0.292) | 0.00% | nan | 11.8 | 11.8 | 10.6 | 10.6 | 0.10% | 0.10% |
+| full chain | not chosen | 4,758 | 0.0143 (0.1897; 0.568) | 0.15% | 0.948 | 1,746.6 | 1,745.0 | 4.8 | 4.8 | 0.08% | 0.08% |
+| after the 32768 | chosen | 1,999 | 0.0091 (0.0413; 0.344) | 0.00% | nan | 17.5 | 17.5 | 25.6 | 25.6 | 0.60% | 0.60% |
+| after the 32768 | not chosen | 5,065 | 0.0270 (0.3008; 0.726) | 0.47% | 0.909 | 4,285.5 | 4,261.9 | 12.3 | 12.3 | 0.65% | 0.65% |
+all unchosen afterstates: the cap acts on 0.35%; all chosen: 0.000%. Sum of |change from other updates| on chosen afterstates: 100.0% of the uncapped
+
+== stall_5600000.npz: 5,600,000 games, rate 0.005 (7 s)
+| Boards | Afterstate | n | Step, median (95th; largest) | Cap acts | Multiplier where it acts, mean | Own change one update, mean \|.\| | with the cap | Change from the root's other updates, mean \|.\| | with the cap | Preferred action changes after one sweep | with the cap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| before the 16384 | chosen | 2,000 | 0.0012 (0.0029; 0.032) | 0.00% | nan | 0.5 | 0.5 | 1.7 | 1.7 | 0.05% | 0.05% |
+| before the 16384 | not chosen | 5,100 | 0.0028 (0.0665; 0.180) | 0.00% | nan | 1,510.5 | 1,510.5 | 0.7 | 0.7 | 0.06% | 0.06% |
+| 16384, first three quarters | chosen | 2,000 | 0.0010 (0.0027; 0.033) | 0.00% | nan | 0.3 | 0.3 | 1.4 | 1.4 | 0.10% | 0.10% |
+| 16384, first three quarters | not chosen | 5,102 | 0.0025 (0.0663; 0.141) | 0.00% | nan | 1,405.8 | 1,405.8 | 0.6 | 0.6 | 0.12% | 0.12% |
+| last quarter before the full chain | chosen | 2,000 | 0.0008 (0.0025; 0.052) | 0.00% | nan | 0.8 | 0.8 | 2.1 | 2.1 | 0.10% | 0.10% |
+| last quarter before the full chain | not chosen | 5,022 | 0.0024 (0.0517; 0.139) | 0.00% | nan | 506.5 | 506.5 | 1.0 | 1.0 | 0.10% | 0.10% |
+| full chain | chosen | 2,000 | 0.0008 (0.0028; 0.064) | 0.00% | nan | 2.7 | 2.7 | 2.4 | 2.4 | 0.05% | 0.05% |
+| full chain | not chosen | 4,758 | 0.0033 (0.0407; 0.123) | 0.00% | nan | 377.3 | 377.3 | 1.1 | 1.1 | 0.06% | 0.06% |
+| after the 32768 | chosen | 1,999 | 0.0023 (0.0097; 0.077) | 0.00% | nan | 3.6 | 3.6 | 6.1 | 6.1 | 0.25% | 0.25% |
+| after the 32768 | not chosen | 5,065 | 0.0064 (0.0644; 0.160) | 0.00% | nan | 923.1 | 923.1 | 2.7 | 2.7 | 0.30% | 0.30% |
+all unchosen afterstates: the cap acts on 0.00%; all chosen: 0.000%. Sum of |change from other updates| on chosen afterstates: 100.0% of the uncapped
+
+== stall_6600000.npz: 6,600,000 games, rate 0.00125 (7 s)
+| Boards | Afterstate | n | Step, median (95th; largest) | Cap acts | Multiplier where it acts, mean | Own change one update, mean \|.\| | with the cap | Change from the root's other updates, mean \|.\| | with the cap | Preferred action changes after one sweep | with the cap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| before the 16384 | chosen | 2,000 | 0.0004 (0.0009; 0.008) | 0.00% | nan | 0.1 | 0.1 | 0.5 | 0.5 | 0.10% | 0.10% |
+| before the 16384 | not chosen | 5,100 | 0.0008 (0.0153; 0.044) | 0.00% | nan | 349.4 | 349.4 | 0.2 | 0.2 | 0.12% | 0.12% |
+| 16384, first three quarters | chosen | 2,000 | 0.0004 (0.0008; 0.008) | 0.00% | nan | 0.1 | 0.1 | 0.4 | 0.4 | 0.00% | 0.00% |
+| 16384, first three quarters | not chosen | 5,102 | 0.0007 (0.0151; 0.032) | 0.00% | nan | 322.7 | 322.7 | 0.2 | 0.2 | 0.00% | 0.00% |
+| last quarter before the full chain | chosen | 2,000 | 0.0003 (0.0007; 0.012) | 0.00% | nan | 0.2 | 0.2 | 0.6 | 0.6 | 0.00% | 0.00% |
+| last quarter before the full chain | not chosen | 5,022 | 0.0007 (0.0118; 0.032) | 0.00% | nan | 116.1 | 116.1 | 0.3 | 0.3 | 0.00% | 0.00% |
+| full chain | chosen | 2,000 | 0.0003 (0.0007; 0.014) | 0.00% | nan | 0.6 | 0.6 | 0.7 | 0.7 | 0.05% | 0.05% |
+| full chain | not chosen | 4,758 | 0.0009 (0.0093; 0.028) | 0.00% | nan | 88.8 | 88.8 | 0.3 | 0.3 | 0.06% | 0.06% |
+| after the 32768 | chosen | 1,999 | 0.0007 (0.0024; 0.020) | 0.00% | nan | 0.9 | 0.9 | 1.6 | 1.6 | 0.00% | 0.00% |
+| after the 32768 | not chosen | 5,065 | 0.0017 (0.0148; 0.036) | 0.00% | nan | 213.1 | 213.1 | 0.7 | 0.7 | 0.00% | 0.00% |
+all unchosen afterstates: the cap acts on 0.00%; all chosen: 0.000%. Sum of |change from other updates| on chosen afterstates: 100.0% of the uncapped
+       50.06 real        33.10 user        10.96 sys
+          3427352576  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             6086771  page reclaims
+                1360  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+                1393  voluntary context switches
+              134233  involuntary context switches
+           135931499  instructions retired
+            52285083  cycles elapsed
+            11207256  peak memory footprint

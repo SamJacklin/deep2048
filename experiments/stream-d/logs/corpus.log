@@ -1,0 +1,12 @@
+source 0: 120 games, 1,822,147 boards in 1 s
+  before the 16384: 885,663 boards in 120 games, 2,000 kept
+  16384, first three quarters: 571,167 boards in 105 games, 2,000 kept
+  last quarter before the full chain: 122,719 boards in 91 games, 2,000 kept
+  full chain: 30,378 boards in 74 games, 2,000 kept
+  after the 32768: 212,220 boards in 41 games, 2,000 kept
+source 1: 60 games, 1,222,930 boards in 195 s
+  16384, first three quarters: 309,527 boards in 57 games, 2,000 kept
+  last quarter before the full chain: 73,508 boards in 53 games, 2,000 kept
+  full chain: 21,747 boards in 48 games, 2,000 kept
+  after the 32768: 375,451 boards in 36 games, 2,000 kept
+uv run python experiments/stream-d/corpus.py  1796.26s user 8.46s system 838% cpu 3:35.17 total
