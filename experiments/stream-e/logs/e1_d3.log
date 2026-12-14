@@ -1,0 +1,13 @@
+600 roots from 53 depth-3 games, 9,600 depth-3 continuations in 489 s
+
+The reference player's first choice at depth 3 less its second, both played on at depth 3 to the first 32768 or the end (± over roots)
+| Roots | n | Margin at depth 3 (median) | First choice makes the 32768 | Second | Difference, points | Rewards to there, first less second |
+|---|---:|---:|---:|---:|---:|---:|
+| last quarter before the full chain | 300 | 145 | 67.1% | 60.6% | +6.46 ± 1.39 | +5,185 ± 1,061 |
+| full chain | 300 | 1,137 | 76.5% | 67.5% | +9.00 ± 1.49 | +6,205 ± 1,011 |
+| all | 600 | 404 | 71.8% | 64.0% | +7.73 ± 1.02 | +5,695 ± 733 |
+| neither move leaves a 512 | 294 | 189 | 69.6% | 62.7% | +6.93 ± 1.41 | +5,248 ± 1,015 |
+| both leave a 512 | 305 | 841 | 73.9% | 65.3% | +8.52 ± 1.47 | +6,145 ± 1,059 |
+
+Where one move leaves a 512 and the other none (1 roots): the player takes the 512 move at 100.0%; 512 move less the other: depth-3 value few, the afterstates' own values with rewards few, making the 32768 few points, rewards few
+uv run python experiments/stream-e/e1_d3.py 300 8  4791.04s user 6.96s system 937% cpu 8:31.76 total

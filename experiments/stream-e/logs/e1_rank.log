@@ -1,0 +1,49 @@
+lap 1, an 8192: 148,251 sampled roots, 2,000 kept
+lap 2, no move leaves a 512: 115,446 sampled roots, 2,000 kept
+lap 2, every move leaves a 512: 110,192 sampled roots, 2,000 kept
+lap 2, a move that leaves a 512 against one that leaves none: 1,211 sampled roots, 1,211 kept
+230,752 continuations, 1,629,417,685 moves, in 752 s
+
+First move less second: what the network expects and what play collects (± over roots)
+| Roots | n | Margin in value (mean, median) | Rewards to the end of the game | Making the next largest tile, points | First move the better in rewards (noisy) |
+|---|---:|---:|---:|---:|---:|
+| lap 1, an 8192 | 2,000 | 11,822, 210 | +9,086 ± 1,220 | +2.81 ± 0.34 | 51.8% |
+| lap 2, no move leaves a 512 | 2,000 | 12,722, 223 | +4,796 ± 865 | +1.21 ± 0.36 | 51.4% |
+| lap 2, every move leaves a 512 | 2,000 | 19,202, 313 | +9,562 ± 928 | +3.03 ± 0.37 | 53.8% |
+| lap 2, a move that leaves a 512 against one that leaves none | 1,211 | 39,797, 2,534 | +13,124 ± 1,290 | +4.21 ± 0.53 | 57.1% |
+
+By the margin between the two moves' values
+| Roots | Third | Median margin | Rewards to the end of the game, first less second | Making the next largest tile, points |
+|---|---|---:|---:|---:|
+| lap 1, an 8192 | closest | 41 | -1,834 ± 1,481 | -0.52 ± 0.28 |
+| lap 1, an 8192 | middle | 210 | +2,122 ± 1,481 | +0.37 ± 0.31 |
+| lap 1, an 8192 | widest | 2,707 | +26,997 ± 2,881 | +8.61 ± 0.89 |
+| lap 2, no move leaves a 512 | closest | 46 | -598 ± 1,169 | -0.23 ± 0.52 |
+| lap 2, no move leaves a 512 | middle | 223 | -181 ± 1,203 | -0.23 ± 0.55 |
+| lap 2, no move leaves a 512 | widest | 2,994 | +15,182 ± 1,921 | +4.11 ± 0.75 |
+| lap 2, every move leaves a 512 | closest | 47 | +1,946 ± 1,096 | +0.82 ± 0.50 |
+| lap 2, every move leaves a 512 | middle | 313 | -441 ± 1,086 | -0.33 ± 0.51 |
+| lap 2, every move leaves a 512 | widest | 7,092 | +27,207 ± 2,162 | +8.62 ± 0.82 |
+| lap 2, a move that leaves a 512 against one that leaves none | closest | 313 | +1,784 ± 1,444 | +0.67 ± 0.67 |
+| lap 2, a move that leaves a 512 against one that leaves none | middle | 2,535 | +996 ± 1,506 | +0.39 ± 0.69 |
+| lap 2, a move that leaves a 512 against one that leaves none | widest | 104,643 | +36,651 ± 2,934 | +11.60 ± 1.20 |
+
+The move that leaves a 512 against the one that leaves none, 1,211 lap 2 roots: the network takes the 512 move at 56.5%
+  value, 512 move less the other: -4,502 ± 2,335; rewards to the end of the game: -1,167 ± 1,343; making the 32768, points: -0.68 ± 0.55
+  where the network takes the 512 move (684): its choice less the other, value +31,245 ± 2,473, rewards +10,585 ± 1,748, making the 32768 +3.12 ± 0.71
+  where it takes the other (527): its choice less the other, value +50,897 ± 3,358, rewards +16,421 ± 1,899, making the 32768 +5.62 ± 0.79
+
+The pull of the entries shared with lap 1 (lap 1's mean error less lap 2's, summed over a move's reads, first move less second)
+| Roots | Third of margin | Lowest third of pull: rewards, first less second | Highest third of pull | Lowest third: making the next tile, points | Highest third |
+|---|---|---:|---:|---:|---:|
+| lap 2, no move leaves a 512 | closest | +552 ± 2,078 | -622 ± 1,927 | +0.37 ± 0.90 | -0.37 ± 0.87 |
+| lap 2, no move leaves a 512 | middle | +1,981 ± 2,195 | -919 ± 2,053 | +0.20 ± 1.00 | +0.31 ± 0.95 |
+| lap 2, no move leaves a 512 | widest | +10,596 ± 3,124 | +20,273 ± 3,476 | +2.45 ± 1.21 | +6.22 ± 1.36 |
+| lap 2, every move leaves a 512 | closest | +3,356 ± 1,919 | +1,519 ± 1,831 | +1.27 ± 0.85 | +0.73 ± 0.85 |
+| lap 2, every move leaves a 512 | middle | -1,993 ± 2,002 | +1,680 ± 1,677 | -0.76 ± 0.93 | +0.51 ± 0.81 |
+| lap 2, every move leaves a 512 | widest | +23,649 ± 3,678 | +28,742 ± 3,766 | +7.04 ± 1.32 | +9.60 ± 1.50 |
+| lap 2, a move that leaves a 512 against one that leaves none | closest | +4,961 ± 2,450 | +1,486 ± 2,443 | +2.05 ± 1.19 | +0.75 ± 1.08 |
+| lap 2, a move that leaves a 512 against one that leaves none | middle | +897 ± 2,550 | +1,237 ± 2,628 | +0.79 ± 1.27 | +0.05 ± 1.12 |
+| lap 2, a move that leaves a 512 against one that leaves none | widest | +29,904 ± 5,150 | +42,847 ± 4,955 | +8.49 ± 2.04 | +14.04 ± 2.11 |
+
+Lap 2 roots, rewards (first less second) on margin and pull, each in standard deviations: margin +24,554 ± 739, pull +549 ± 384; correlation of margin and pull -0.035

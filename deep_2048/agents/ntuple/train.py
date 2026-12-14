@@ -695,7 +695,7 @@ def _load_or_create(resume_from: str | Path | None, settings: NTupleSettings) ->
       | ({} if settings.SMALL_CONTEXTS == 1 else {"small_contexts": settings.SMALL_CONTEXTS}) | ({"small_ninth": True} if settings.SMALL_NINTH else {}) \
       | ({} if settings.SMALL_OVERFLOW_RATE == 1.0 else {"small_overflow_rate": settings.SMALL_OVERFLOW_RATE}) \
       | ({"small_shapes": [[list(cells), tile] for cells, tile in parse_shapes(settings.SMALL_SHAPES)]} if settings.SMALL_SHAPES else {}) \
-      | ({} if settings.DOWNGRADE_RULE == "gap" else {"downgrade_rule": settings.DOWNGRADE_RULE})
+      | ({} if settings.DOWNGRADE_RULE == "gap" else {"downgrade_rule": settings.DOWNGRADE_RULE}) | ({} if settings.LAP_TILE is None else {"lap_tile": settings.LAP_TILE})
     if resume_from is None:
         network = NTupleNetwork(
             NETWORKS[settings.NETWORK],
@@ -717,6 +717,7 @@ def _load_or_create(resume_from: str | Path | None, settings: NTupleSettings) ->
             small_overflow_rate=settings.SMALL_OVERFLOW_RATE,
             small_shapes=parse_shapes(settings.SMALL_SHAPES),
             downgrade_rule=settings.DOWNGRADE_RULE,
+            lap_tile=settings.LAP_TILE,
         )
         return network, CheckpointMetadata(games_played=0, moves_played=0, **learning)
 

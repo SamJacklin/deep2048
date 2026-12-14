@@ -1,0 +1,27 @@
+E3.3: 216,161 afterstates from the first 8192 on, 1,953 source games, 48 features; ridge 10, 5 folds by source game
+Control: the value, the cell of the game (lap, 512, full chain), empty cells, small-tile mass, share of the lap done, largest missing size, tile sum.
+| Target and afterstates | n | Root mean square of the target | Control: squared error removed | Adding occupancy | Adding merges | Adding chain | Adding inventory | Adding all four |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| to the end of the lap, all | 216,161 | 150,324 | +16.59 ± 1.26% | +0.02 ± 0.01% | -0.02 ± 0.01% | +0.10 ± 0.05% | +0.06 ± 0.02% | +0.12 ± 0.05% |
+| to the end of the lap, lap 1 with an 8192 | 74,141 | 135,506 | +0.60 ± 0.15% | -0.09 ± 0.06% | -0.00 ± 0.03% | +0.04 ± 0.12% | -0.04 ± 0.02% | -0.12 ± 0.14% |
+| to the end of the lap, lap 2 | 113,441 | 154,670 | +0.89 ± 0.12% | +0.01 ± 0.02% | -0.05 ± 0.01% | +0.04 ± 0.03% | -0.02 ± 0.02% | -0.04 ± 0.04% |
+| to the end of the lap, lap 2, full chain | 4,554 | 146,458 | +2.64 ± 0.45% | -0.58 ± 0.15% | -0.49 ± 0.17% | -0.94 ± 0.37% | -0.48 ± 0.27% | -2.47 ± 0.57% |
+| to the end of the lap, lap 3 | 28,579 | 30,282 | +20.54 ± 1.30% | +0.21 ± 0.16% | -0.14 ± 0.06% | +0.10 ± 0.07% | +1.14 ± 0.21% | +1.14 ± 0.29% |
+| to the end of the game, all | 216,161 | 121,544 | +14.30 ± 0.89% | +0.01 ± 0.01% | -0.01 ± 0.01% | +0.07 ± 0.04% | +0.02 ± 0.01% | +0.07 ± 0.04% |
+| to the end of the game, lap 1 with an 8192 | 74,141 | 142,255 | +0.28 ± 0.07% | -0.01 ± 0.03% | -0.01 ± 0.02% | +0.03 ± 0.07% | -0.04 ± 0.02% | -0.06 ± 0.08% |
+| to the end of the game, lap 2 | 113,441 | 104,815 | +2.63 ± 0.24% | +0.02 ± 0.02% | -0.04 ± 0.01% | +0.05 ± 0.03% | -0.02 ± 0.02% | -0.03 ± 0.04% |
+| to the end of the game, lap 2, full chain | 4,554 | 98,030 | +8.82 ± 0.87% | -0.50 ± 0.13% | -0.56 ± 0.18% | -0.94 ± 0.45% | -0.45 ± 0.27% | -2.38 ± 0.67% |
+| to the end of the game, lap 3 | 28,579 | 30,282 | +20.54 ± 1.30% | +0.21 ± 0.16% | -0.14 ± 0.06% | +0.10 ± 0.07% | +1.14 ± 0.21% | +1.14 ± 0.29% |
+
+E3.4: 7,211 pairs of competing afterstates (e1_rank.py), first less second; the control is the margin in value, its signed logarithm, the difference in reward and the kind of root
+| Target and roots | n | Root mean square of the target | Control: squared error removed | Adding occupancy | Adding merges | Adding chain | Adding inventory | Adding all four |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| rewards to the end of the game, all roots | 7,211 | 45,427 | +33.46 ± 1.54% | +2.87 ± 0.89% | -0.04 ± 0.37% | +2.22 ± 0.75% | +0.38 ± 0.42% | +2.18 ± 1.15% |
+| rewards to the end of the game, lap 2 roots | 5,211 | 41,395 | +35.25 ± 1.79% | +2.28 ± 0.99% | -0.50 ± 0.44% | +2.71 ± 0.90% | +0.37 ± 0.48% | +1.23 ± 1.30% |
+| rewards to the end of the lap, all roots | 7,211 | 19,289 | +41.85 ± 1.54% | +3.01 ± 1.14% | -0.23 ± 0.42% | +4.87 ± 1.23% | -0.19 ± 0.25% | +4.73 ± 1.72% |
+| rewards to the end of the lap, lap 2 roots | 5,211 | 22,172 | +42.96 ± 1.71% | +3.40 ± 1.24% | -0.17 ± 0.53% | +3.66 ± 1.23% | -0.55 ± 0.28% | +3.48 ± 1.78% |
+| making the next largest tile, points, all roots | 7,211 | 16 | +27.27 ± 1.63% | +1.49 ± 0.86% | -0.32 ± 0.31% | +5.30 ± 0.97% | +1.88 ± 0.61% | +4.65 ± 1.26% |
+| making the next largest tile, points, lap 2 roots | 5,211 | 17 | +21.93 ± 1.66% | +0.08 ± 0.79% | -1.01 ± 0.35% | +4.48 ± 0.97% | +1.63 ± 0.62% | +2.12 ± 1.18% |
+  switching to the second move where the held-out model (control alone) predicts it better: 2,846 of 7,211 roots, rewards gained on those -178 ± 560 a root
+  switching to the second move where the held-out model (control and all four families) predicts it better: 2,849 of 7,211 roots, rewards gained on those -741 ± 580 a root
+uv run python experiments/stream-e/e3.py  17.24s user 1.52s system 97% cpu 19.242 total

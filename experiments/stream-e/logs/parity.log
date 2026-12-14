@@ -1,0 +1,24 @@
+checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz: 288,832,981 weights; with the second copy 423,050,709 (134,217,728 more), second copy from 288,832,981, small tables from 134,217,728 in both
+| Boards | n | Values that differ |
+|---|---:|---:|
+| afterstates of lap 1, as training reads them | 315,973 | 0 |
+| afterstates of lap 2, as training reads them | 226,894 | 0 |
+| afterstates of lap 3, as training reads them | 57,133 | 0 |
+| boards where the chosen move makes the first 16384: every move's value at depth 1 | 352 | 0 |
+| boards where the chosen move makes the first 16384: every move's value at depth 3 | 352 | 0 |
+| boards where the chosen move makes the first 32768: every move's value at depth 1 | 149 | 0 |
+| boards where the chosen move makes the first 32768: every move's value at depth 3 | 149 | 0 |
+| boards of lap 2 full chain without a 512: every move's value at depth 3 | 2,000 | 0 |
+| boards of lap 2 full chain with a 512: every move's value at depth 3 | 2,000 | 0 |
+| boards of lap 3: every move's value at depth 3 | 2,000 | 0 |
+| the reference player's boards, 16384, first three quarters: its depth-3 move values | 1,000 | 0 |
+| the reference player's boards, last quarter before the full chain: its depth-3 move values | 1,000 | 0 |
+| the reference player's boards, full chain: its depth-3 move values | 1,000 | 0 |
+| the reference player's boards, after the 32768: its depth-3 move values | 1,000 | 0 |
+one update of a lap 2 afterstate: 71 weights changed, 0 in the first copy, 7 in the small tables, 64 in the second copy; it reads 71 different weights
+one update of a lap 1 afterstate: 71 weights changed, 64 in the first copy, 7 in the small tables, 0 in the second copy; it reads 71 different weights
+greedy play, one thread, copied from: 423,716 moves in 30 games, 424,188 a second
+greedy play, one thread, with the second copy: 423,716 moves in 30 games, 529,893 a second
+greedy play, one thread, copied from: 423,716 moves in 30 games, 560,903 a second
+greedy play, one thread, with the second copy: 423,716 moves in 30 games, 513,939 a second
+uv run python experiments/stream-e/parity.py  48.63s user 4.71s system 94% cpu 56.331 total

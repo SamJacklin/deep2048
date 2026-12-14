@@ -1,0 +1,61 @@
+main: 1000 greedy whole games, seeds 520,000 to 520,999, 15,418,276 afterstates in 7 s; score 419,919 ± 4,397; games with a 16384 91.2%, with a 32768 34.0%
+
+Calibration: the value less the rewards the game collects afterwards (each game's mean, ± over games), and the mean TD error an update
+| Afterstates | Share of updates | Games | Value | Rewards collected afterwards | Value less rewards | Mean TD error | Mean absolute TD error | Slope of rewards on value |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| lap 1, largest below 4096 | 12.5% | 1,000 | 392,521 | 402,217 | -9,696 ± 4,399 | +1.74 | 152.0 | 0.52 |
+| lap 1, a 4096 | 11.6% | 994 | 363,757 | 359,501 | +4,257 ± 4,298 | +8.47 | 157.4 | 0.66 |
+| lap 1, an 8192, not the chain to 512 | 22.2% | 986 | 312,191 | 291,017 | +21,174 ± 4,186 | +17.85 | 149.5 | 1.15 |
+| lap 1, 8192 to 512 (mirror of the full chain) | 1.4% | 957 | 284,650 | 257,625 | +27,025 ± 4,035 | +96.83 | 886.4 | 0.24 |
+| lap 2, no 512, before the full chain | 20.6% | 912 | 303,429 | 162,704 | +140,725 ± 3,568 | -12.17 | 210.4 | 1.31 |
+| lap 2, no 512, full chain 16384 to 1024 | 0.9% | 647 | 268,998 | 109,926 | +159,072 ± 3,995 | -57.73 | 1099.7 | 0.56 |
+| lap 2, a 512, before the full chain | 17.7% | 912 | 299,723 | 155,964 | +143,759 ± 3,536 | +15.48 | 351.3 | 1.10 |
+| lap 2, a 512, full chain | 0.8% | 594 | 256,176 | 115,805 | +140,371 ± 3,821 | -423.98 | 3082.9 | 0.55 |
+| lap 3 (a 32768) | 12.2% | 340 | 176,444 | 69,885 | +106,559 ± 1,623 | -18.07 | 565.1 | 0.81 |
+
+Value less rewards at like values (each game's mean, ± over games)
+| Value between | lap 1, 8192 to 512 (mirror of the full chain) | lap 2, no 512, full chain 16384 to 1024 | lap 2, a 512, full chain |
+|---|---:|---:|---:|
+| -24,358 to 287,410 | +18,630 ± 4,017 (957 games) | +151,655 ± 3,944 (647 games) | +114,555 ± 3,462 (594 games) |
+| 287,410 to 287,843 | +28,224 ± 4,076 (934 games) | +167,603 ± 4,264 (579 games) | +156,585 ± 4,972 (405 games) |
+| 287,843 to 290,090 | +30,349 ± 4,073 (932 games) | +169,764 ± 4,265 (578 games) | +160,979 ± 4,392 (523 games) |
+| 290,090 to 336,094 | +36,906 ± 4,048 (916 games) | +173,982 ± 4,265 (568 games) | +169,300 ± 4,370 (519 games) |
+
+Exact collisions of the board the tuples read (smallest symmetry)
+  lap 1: 7,355,398 afterstates, 2,861,187 different boards read
+  lap 2: 6,179,686 afterstates, 1,831,975 different boards read
+  lap 3: 1,883,192 afterstates, 1,452,897 different boards read
+  laps 1 and 2: 732,184 boards read in both; 2,889,029 of lap 1's afterstates (39.2777%) and 4,701,526 of lap 2's (76.0803%)
+    on those: lap 1 value 310,361, rewards afterwards 289,960; lap 2 value 302,801, rewards afterwards 167,679
+  laps 2 and 3: 0 boards read in both; 0 of lap 2's afterstates (0.0000%) and 0 of lap 3's (0.0000%)
+
+Weights visited, 288,832,981 in all, 134,217,728 in the tuple tables (10 s)
+| Laps | Weights both visit | at least 20 times each | Share of the earlier lap's reads on them | Share of the later lap's reads on them | Tuple tables alone: earlier | later |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 and 2 | 1,585,091 | 561,893 | 92.3% | 97.8% | 92.0% | 98.1% |
+| 2 and 3 | 1,589,066 | 410,466 | 91.2% | 68.8% | 91.5% | 66.3% |
+| 1 and 3 | 1,564,989 | 416,489 | 88.6% | 68.9% | 89.0% | 66.3% |
+  lap 1: 2,574,365 weights visited, 570,136,479 reads
+  lap 2: 2,456,598 weights visited, 463,414,071 reads
+  lap 3: 3,685,679 weights visited, 141,041,290 reads
+
+Reads of lap 2 afterstates on weights lap 1 visits at least 20 times, by afterstate
+| Lap 2 afterstates | Tuple reads on such weights | Small-table reads a board | of them on such weights |
+|---|---:|---:|---:|
+| lap 2, no 512, before the full chain | 98.6% | 13.2 | 96.8% |
+| lap 2, no 512, full chain 16384 to 1024 | 95.1% | 4.5 | 93.1% |
+| lap 2, a 512, before the full chain | 98.5% | 9.1 | 97.1% |
+| lap 2, a 512, full chain | 92.0% | 3.0 | 82.6% |
+
+TD errors on the 600,460 weights two laps visit at least 20 times each
+  lap 1: 7,355,398 updates, mean error +13.68, mean absolute 173.9
+  lap 2: 6,179,686 updates, mean error -9.44, mean absolute 352.1
+  lap 3: 1,883,192 updates, mean error -18.07, mean absolute 565.1
+  laps 1 and 2, all: 560,755 weights; later lap's visits on weights whose laps' errors oppose (same signs in both halves) 17.7%, agree 27.1% (noise alone 12.5% each); error sums cancelling 37.1%; correlation of the laps' mean errors across halves -0.302, within a lap +0.449 and +0.426, noise removed -0.69
+  laps 1 and 2, tuple tables: 345,465 weights; later lap's visits on weights whose laps' errors oppose (same signs in both halves) 17.9%, agree 26.1% (noise alone 12.5% each); error sums cancelling 38.0%; correlation of the laps' mean errors across halves -0.317, within a lap +0.458 and +0.459, noise removed -0.69
+  laps 1 and 2, small tables: 215,290 weights; later lap's visits on weights whose laps' errors oppose (same signs in both halves) 16.2%, agree 33.1% (noise alone 12.5% each); error sums cancelling 32.4%; correlation of the laps' mean errors across halves -0.108, within a lap +0.277 and +0.100, noise removed -0.65
+  laps 2 and 3, all: 409,196 weights; later lap's visits on weights whose laps' errors oppose (same signs in both halves) 17.6%, agree 19.5% (noise alone 12.5% each); error sums cancelling 20.5%; correlation of the laps' mean errors across halves -0.006, within a lap +0.086 and +0.049, noise removed not measurable
+  laps 2 and 3, tuple tables: 272,969 weights; later lap's visits on weights whose laps' errors oppose (same signs in both halves) 17.2%, agree 19.4% (noise alone 12.5% each); error sums cancelling 19.9%; correlation of the laps' mean errors across halves -0.008, within a lap +0.080 and +0.044, noise removed not measurable
+  laps 2 and 3, small tables: 136,227 weights; later lap's visits on weights whose laps' errors oppose (same signs in both halves) 19.5%, agree 20.1% (noise alone 12.5% each); error sums cancelling 23.4%; correlation of the laps' mean errors across halves +0.007, within a lap +0.145 and +0.074, noise removed not measurable
+
+saved 300,000 sampled afterstates; 36 s for the weights

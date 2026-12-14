@@ -117,6 +117,7 @@ class TupleLayout(NamedTuple):
         small_overflow_rate: float = 1.0,
         small_shapes: tuple[tuple[tuple[int, ...], int], ...] = (),
         downgrade_rule: str = "gap",
+        lap_tile: int | None = None,
     ) -> "TupleLayout":
         max_runs = max(len(t) for t in tuples)
         offsets = np.zeros(len(tuples), dtype=np.int64)
@@ -167,6 +168,13 @@ class TupleLayout(NamedTuple):
         table_start += small_weights(small_overflow, small_limit, small_contexts, small_ninth) if small_tables else 0
         stage_size = table_start if stage_tile is not None else 0
         table_start += stage_size
+        # A lap's own copy of the tuple tables follows everything else; the small-tile tables are not copied
+        lap_offset = 0
+        if lap_tile is not None:
+            if stage_tile is not None or scale_feature or lap_tile < 2 or lap_tile & (lap_tile - 1):
+                raise ValueError(f"lap_tile is a power of two and can't be combined with stage_tile or the scale feature, not {lap_tile}")
+            lap_offset = table_start
+            table_start += sum(16 ** len(cells) for cells in tuples)
         sharing = None
         if stage_downgrade_tile is not None and stage_tile is None:
             raise ValueError("stage_downgrade_tile needs a second stage (stage_tile)")
@@ -183,7 +191,7 @@ class TupleLayout(NamedTuple):
         if small_tables and scale_feature:
             raise ValueError("small_tables can't be combined with the scale feature")
         n_weights = table_start + (SCALE_WEIGHTS if scale_feature else 0)
-        if downgrade_tile is not None or scale_feature or stage_tile is not None or small_tables:
+        if downgrade_tile is not None or scale_feature or stage_tile is not None or small_tables or lap_tile is not None:
             downgrade_exponent = 0 if downgrade_tile is None else downgrade_tile.bit_length() - 1
             sharing = ScaleSharing(
                 downgrade_exponent=downgrade_exponent,
@@ -209,6 +217,8 @@ class TupleLayout(NamedTuple):
                 shape_limits=shape_limits,
                 shape_offsets=shape_offsets,
                 downgrade_rule=bb.DOWNGRADE_RULES.index(downgrade_rule),
+                lap_exponent=0 if lap_tile is None else lap_tile.bit_length() - 1,
+                lap_offset=lap_offset,
             )
         return cls(
             offsets=offsets,
@@ -295,6 +305,12 @@ class ScaleSharing(NamedTuple):
     # How boards with a 2**downgrade_exponent tile or larger are read, as a place in bb.DOWNGRADE_RULES: halved above
     # the largest gap (0), by bb.anchored() (1) or by bb.halved() (2). The last two leave a missing tile missing
     downgrade_rule: int = 0
+    # An afterstate whose own largest tile is 2**lap_exponent or more reads a second copy of the tuple tables,
+    # lap_offset weights on (0: none). The small-tile tables are not copied: every lap reads the same ones. The lap is
+    # the evaluated board's, not that of the board the move was made from, so with lap_exponent at downgrade_exponent
+    # the second copy holds exactly the entries read downgraded
+    lap_exponent: int = 0
+    lap_offset: int = 0
 
 
 @njit
@@ -427,6 +443,24 @@ def _stage_offset_overload(layout, board):  # type: ignore[no-untyped-def]
         return layout.sharing.stage_size
 
     return stage_offset
+
+
+def _lap_offset(layout: TupleLayout, board: np.uint64) -> int:
+    """Return where the tuple tables of the evaluated board's lap start, past its stage's. Numba only."""
+    raise NotImplementedError
+
+
+@overload(_lap_offset, inline="always")
+def _lap_offset_overload(layout, board):  # type: ignore[no-untyped-def]
+    if not _has_sharing(layout):
+        return lambda layout, board: 0
+
+    def lap_offset(layout, board):  # type: ignore[no-untyped-def]
+        if layout.sharing.lap_exponent == 0 or bb.max_exponent(board) < layout.sharing.lap_exponent:
+            return 0
+        return layout.sharing.lap_offset
+
+    return lap_offset
 
 
 class ResidualLayout(NamedTuple):
@@ -801,11 +835,12 @@ def _tuple_value(weights: np.ndarray, layout: TupleLayout, board: np.uint64, sta
     """Sum the weights each tuple reads from each symmetry of the board, plus the scale weight if any."""
     stage = _stage_offset(layout, state)
     tuple_board = _stage_tuple_board(layout, board, stage)
+    tables = stage + _lap_offset(layout, board)
     boards = bb.symmetries(tuple_board)
     total = 0.0
     for t in range(len(layout.offsets)):
         for symmetric_board in boards:
-            total += weights[stage + _weight_index(layout, t, symmetric_board)]
+            total += weights[tables + _weight_index(layout, t, symmetric_board)]
     scale = _scale_index(layout, board, tuple_board, state)
     if scale >= 0:
         total += weights[scale]
@@ -832,11 +867,12 @@ def fill_weight_indices(layout: TupleLayout, board: np.uint64, state: np.uint64,
     are. The small-tile tables' weights aren't among them: fill_small_indices() adds those, as weight_indices() does."""
     stage = _stage_offset(layout, state)
     tuple_board = _stage_tuple_board(layout, board, stage)
+    tables = stage + _lap_offset(layout, board)
     boards = bb.symmetries(tuple_board)
     k = 0
     for t in range(len(layout.offsets)):
         for symmetric_board in boards:
-            indices[k] = stage + _weight_index(layout, t, symmetric_board)
+            indices[k] = tables + _weight_index(layout, t, symmetric_board)
             k += 1
     scale = _scale_index(layout, board, tuple_board, state)
     if scale >= 0:
@@ -850,10 +886,11 @@ def update(weights: np.ndarray, layout: TupleLayout, board: np.uint64, state: np
     """Add delta to every weight read for this board."""
     stage = _stage_offset(layout, state)
     tuple_board = _stage_tuple_board(layout, board, stage)
+    tables = stage + _lap_offset(layout, board)
     boards = bb.symmetries(tuple_board)
     for t in range(len(layout.offsets)):
         for symmetric_board in boards:
-            weights[stage + _weight_index(layout, t, symmetric_board)] += delta
+            weights[tables + _weight_index(layout, t, symmetric_board)] += delta
     scale = _scale_index(layout, board, tuple_board, state)
     if scale >= 0:
         weights[scale] += delta * _scale_rate(layout)
@@ -919,10 +956,11 @@ def update_coherent(weights: np.ndarray, traces: CoherenceTraces, layout: TupleL
     """
     stage = _stage_offset(layout, state)
     tuple_board = _stage_tuple_board(layout, board, stage)
+    tables = stage + _lap_offset(layout, board)
     boards = bb.symmetries(tuple_board)
     for t in range(len(layout.offsets)):
         for symmetric_board in boards:
-            _update_coherent_weight(weights, traces, stage + _weight_index(layout, t, symmetric_board), learning_rate, error)
+            _update_coherent_weight(weights, traces, tables + _weight_index(layout, t, symmetric_board), learning_rate, error)
     scale = _scale_index(layout, board, tuple_board, state)
     if scale >= 0:
         _update_coherent_weight(weights, traces, scale, learning_rate * _scale_rate(layout), error)
@@ -978,6 +1016,7 @@ class NTupleNetwork:
         small_overflow_rate: float = 1.0,
         small_shapes: tuple[tuple[tuple[int, ...], int], ...] = (),
         downgrade_rule: str = "gap",
+        lap_tile: int | None = None,
     ) -> None:
         self.tuples = tuples
         self.downgrade_tile = downgrade_tile
@@ -998,8 +1037,10 @@ class NTupleNetwork:
         self.small_overflow_rate = small_overflow_rate
         self.small_shapes = tuple((tuple(cells), int(tile)) for cells, tile in small_shapes)  # lists, from a checkpoint
         self.downgrade_rule = downgrade_rule
+        self.lap_tile = lap_tile
         self.layout = TupleLayout.build(tuples, downgrade_tile, scale_feature, scale_when_downgraded, stage_tile, stage_downgrade_tile, scale_rate, scale_skip_empty,
-                                        scale_below_tile, scale_by_state, downgrade_repeat, small_tables, small_overflow, small_limit_tile, small_contexts, small_ninth, small_overflow_rate, self.small_shapes, downgrade_rule)
+                                        scale_below_tile, scale_by_state, downgrade_repeat, small_tables, small_overflow, small_limit_tile, small_contexts, small_ninth, small_overflow_rate,
+                                        self.small_shapes, downgrade_rule, lap_tile)
         self.weights = np.zeros(self.layout.n_weights, dtype=np.float32) if weights is None else weights
 
     @property
@@ -1018,7 +1059,7 @@ class NTupleNetwork:
           | ({} if self.small_contexts == 1 else {"small_contexts": self.small_contexts}) | ({"small_ninth": True} if self.small_ninth else {}) \
           | ({} if self.small_overflow_rate == 1.0 else {"small_overflow_rate": self.small_overflow_rate}) \
           | ({"small_shapes": [[list(cells), tile] for cells, tile in self.small_shapes]} if self.small_shapes else {}) \
-          | ({} if self.downgrade_rule == "gap" else {"downgrade_rule": self.downgrade_rule})
+          | ({} if self.downgrade_rule == "gap" else {"downgrade_rule": self.downgrade_rule}) | ({} if self.lap_tile is None else {"lap_tile": self.lap_tile})
 
     @property
     def n_features(self) -> int:

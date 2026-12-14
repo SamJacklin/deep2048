@@ -1,0 +1,21 @@
+lap 1, an 8192, not the chain to 512: 1,500 genuine afterstates from 1,025 games; each constructed pair reads the same weights and has the same value
+lap 1, 8192 to 512 (mirror of the full chain): 1,500 genuine afterstates from 1,014 games; each constructed pair reads the same weights and has the same value
+lap 2, no 512, before the full chain: 1,500 genuine afterstates from 991 games; each constructed pair reads the same weights and has the same value
+lap 2, no 512, full chain 16384 to 1024: 1,500 genuine afterstates from 885 games; each constructed pair reads the same weights and has the same value
+96,000 continuations, 698,013,143 moves, in 305 s
+
+Rewards collected to the end of the game from two boards of one value (± over source games)
+| Genuine member | Pairs | Value of both | Lap 1 member collects | Lap 2 member collects | Lap 1 less lap 2 | Value less lap 1 | Value less lap 2 | Lap 1 member makes the 16384 | Lap 2 member makes the 32768 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| lap 1, an 8192, not the chain to 512 | 1,500 | 314,013 | 300,262 | 179,454 | +121,137 ± 1,736 | +14,064 ± 1,302 | +135,202 ± 1,173 | 91.7% | 43.7% |
+| lap 1, 8192 to 512 (mirror of the full chain) | 1,500 | 287,406 | 272,624 | 124,047 | +147,851 ± 1,524 | +15,257 ± 1,284 | +163,108 ± 1,078 | 96.0% | 57.5% |
+| lap 2, no 512, before the full chain | 1,500 | 312,987 | 295,407 | 178,913 | +116,699 ± 1,880 | +16,564 ± 1,478 | +133,263 ± 1,217 | 89.7% | 43.2% |
+| lap 2, no 512, full chain 16384 to 1024 | 1,500 | 284,070 | 270,812 | 122,776 | +147,268 ± 1,546 | +13,724 ± 1,412 | +160,992 ± 1,150 | 95.3% | 57.0% |
+
+Does one constant per lap account for it? Each member's rewards against the shared value, over pairs (the halves are the even and odd repetitions)
+| Genuine member | Slope of lap 1's rewards on value | Slope of lap 2's | Correlation of value with lap 1's rewards | with lap 2's | Lap 1's rewards with lap 2's | Reliability of lap 1's mean | of lap 2's | SD over pairs of (lap 1 less lap 2) | of which noise |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| lap 1, an 8192, not the chain to 512 | 0.82 | 1.40 | +0.455 | +0.716 | +0.341 | +0.117 | +0.381 | 62,064 | 60,483 |
+| lap 1, 8192 to 512 (mirror of the full chain) | 0.58 | 0.56 | +0.387 | +0.443 | +0.241 | +0.077 | +0.151 | 53,408 | 51,875 |
+| lap 2, no 512, before the full chain | 1.12 | 1.23 | +0.596 | +0.724 | +0.462 | +0.335 | +0.427 | 66,052 | 59,727 |
+| lap 2, no 512, full chain 16384 to 1024 | 0.73 | 0.56 | +0.539 | +0.556 | +0.390 | +0.265 | +0.176 | 53,989 | 51,603 |

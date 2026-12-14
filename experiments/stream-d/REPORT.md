@@ -151,7 +151,7 @@ Read from `deep_2048/agents/ntuple/train.py` and `network.py` at this commit, an
   |---|---:|---:|
   | The alternative's own corrected value overtakes | 1,940 | 58.0% |
   | Only through the overlap, to a third action | 499 | 35.9% |
-  | No change (all other alternatives) | 17,997 | 7.5% |
+  | The alternative's own corrected value does not overtake (all other alternatives) | 17,997 | 7.5% |
 
   The correction carries information (58% against a base rate of 12.4%) and is still against the search 42% of the
   time, for a mean lead of +196 points at depth 3. The changes that come through shared weights are against the
@@ -250,7 +250,7 @@ few weights. Stream E takes the second.
     uv run python experiments/stream-d/d3.py                34 s; data/d3.npz
 
 - Peak memory 11.2 GB (the weights and the coherence sums as float64, as training holds them).
-- Wall-clock for Stream D: about 20 minutes of the 4 hours. Training games: 0. Simulation: 120 greedy and 60 depth 3
+- Wall-clock for Stream D: about 15 minutes of the 4 hours (10:38 to 10:52). Training games: 0. Simulation: 120 greedy and 60 depth 3
   whole games.
 - Limits: one network; the roots are the mature network's boards, so the earlier checkpoints in D2 are measured off
   their own distribution; first order throughout (checked exact for one update, not for a sequence); depth 3 is the
