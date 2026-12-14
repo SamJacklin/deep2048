@@ -56,6 +56,7 @@ CHECKPOINT_NAME = "latest.npz"
 HISTORY_NAME = "training_history.csv"
 GUIDE_HISTORY_NAME = "guide_history.csv"
 OPTIMIZER_HISTORY_NAME = "optimizer_history.csv"
+CATEGORY_HISTORY_NAME = "category_history.csv"
 OPTIMIZER_STATS_DIR = "optimizer_stats"
 # Every this-many-th weight is read for the step sizes logged with each batch
 RATE_SAMPLE_EVERY = 997
@@ -196,6 +197,7 @@ def play_game(
     goal: Goal | None = None,
     expected_empty: int = 0,
     start_state: np.uint64 = np.uint64(0),
+    quarter_out: np.ndarray | None = None,
 ) -> tuple[int, int, int, np.uint64]:
     """Play one greedy game, learning from it if `learn`, and return (score, max exponent, moves, harvested).
 
@@ -206,6 +208,8 @@ def play_game(
     also what the move before learns from. An afterstate with at most `expected_empty` empty cells (if positive)
     learns towards expected_target rather than the spawn that happened. With a `start_state`, `start` is the afterstate
     of a move made from it: a tile spawns on it and it learns from the first move, its own reward left out of the score.
+    With `quarter_out` (Stream G2), its first element is set to the game's first board (after its tile) holding the
+    16384, 8192 and 4096 and no 32768, if it has none yet.
     """
     board = bb.initial_board() if start == np.uint64(0) else start
     # Only guided games search, so unguided ones get a one-entry table rather than allocating a full one per game
@@ -252,6 +256,76 @@ def play_game(
         # Only a merge scoring at least the harvest tile can make it, so most moves skip the board scan
         if harvest_reward > 0 and harvested == np.uint64(0) and best_reward >= harvest_reward and bb.max_exponent(board) >= harvest_exponent:
             harvested = board
+        if quarter_out is not None and quarter_out[0] == np.uint64(0) and is_quarter_arrival(board):
+            quarter_out[0] = board
+
+
+@njit
+def is_quarter_arrival(board: np.uint64) -> bool:
+    """The board holds a 16384, an 8192 and a 4096 and no 32768 or larger (Stream G2's genuine restart boards)."""
+    has = 0
+    for i in range(bb.NUM_CELLS):
+        e = (board >> np.uint64(4 * i)) & np.uint64(15)
+        if e >= 15:
+            return False
+        if e >= 12:
+            has |= 1 << (int(e) - 12)
+    return has == 7
+
+
+@njit(nogil=True)
+def play_games_quarter(n: int, weights: np.ndarray, traces: CoherenceTraces | None, layout: TupleLayout, learning_rate: float, late_starts: LateStarts,
+                       quarter_pool: np.ndarray, quarter_fraction: float) -> tuple[GameResults, np.ndarray, np.ndarray, np.ndarray]:
+    """Stream G2: play n learning games (plain TD(0) or TC), each starting from exactly one of: a synthetic late start
+    (one uniform draw below late_starts.fraction, if that pool has boards), a genuine quarter arrival from quarter_pool
+    (below late_starts.fraction + quarter_fraction, if quarter_pool has boards: the caller passes an empty pool until it
+    is large enough), or a fresh board. An unavailable pool means a fresh board. Only fresh-board games donate: the
+    synthetic harvest and their first quarter arrival. A quarter restart is the stored board as it is: no tile spawns
+    first, the score counts from 0, and it learns from its first move with the run's own tile generator.
+    Returns (results, category per game: 0 ordinary, 1 synthetic, 2 quarter; quarter arrival donated per game (0 if
+    none); the quarter pool index each restart used, else -1)."""
+    scores = np.zeros(n, np.int64)
+    max_exponents = np.zeros(n, np.int64)
+    moves = np.zeros(n, np.int64)
+    synthetic = np.zeros(n, np.bool_)
+    harvested = np.zeros(n, np.uint64)
+    category = np.zeros(n, np.int64)
+    donated = np.zeros(n, np.uint64)
+    used = np.full(n, -1, np.int64)
+    quarter_out = np.zeros(1, np.uint64)
+    for i in range(n):
+        start = np.uint64(0)
+        harvest_exponent = late_starts.harvest_exponent
+        u = np.random.random()
+        if u < late_starts.fraction:
+            if late_starts.pool.size > 0:
+                start = late_starts.pool[np.random.randint(late_starts.pool.size)]
+                category[i] = 1
+        elif u < late_starts.fraction + quarter_fraction:
+            if quarter_pool.size > 0:
+                used[i] = np.random.randint(quarter_pool.size)
+                start = quarter_pool[used[i]]
+                category[i] = 2
+        if category[i] == 0:
+            quarter_out[0] = np.uint64(0)
+            game = play_game(weights, traces, layout, learning_rate, True, start, harvest_exponent, None, None, 0, np.uint64(0), quarter_out)
+            donated[i] = quarter_out[0]
+        else:
+            synthetic[i] = True
+            game = play_game(weights, traces, layout, learning_rate, True, start, 0, None, None, 0, np.uint64(0), None)
+        scores[i], max_exponents[i], moves[i], harvested[i] = game
+    results = GameResults(scores, max_exponents, moves, synthetic, harvested, np.zeros(len(autotidbd.STATS)), np.zeros(n, np.bool_))
+    return results, category, donated, used
+
+
+def play_games_quarter_threaded(n: int, weights: np.ndarray, traces: CoherenceTraces | None, layout: TupleLayout, learning_rate: float, late_starts: LateStarts,
+                                quarter_pool: np.ndarray, quarter_fraction: float, threads: int) -> tuple[GameResults, np.ndarray, np.ndarray, np.ndarray]:
+    """play_games_quarter split across threads as play_games_threaded splits play_games."""
+    shares = [len(games) for games in np.array_split(np.arange(n), 8 * threads)]
+    with ThreadPoolExecutor(max_workers=threads) as pool:
+        parts = list(pool.map(lambda share: play_games_quarter(share, weights, traces, layout, learning_rate, late_starts, quarter_pool, quarter_fraction), shares))
+    results = GameResults(*(np.concatenate(field) for field in zip(*(p[0] for p in parts))))
+    return results, np.concatenate([p[1] for p in parts]), np.concatenate([p[2] for p in parts]), np.concatenate([p[3] for p in parts])
 
 
 @njit
@@ -572,6 +646,16 @@ def _train(
             rule += f", mean normaliser with decay {tidbd.mean_decay:g}"
     print(f"Training {settings.NETWORK} n-tuple network ({network.weights.size:,} weights) to {total_games:,} games, {rule}{threads}")
     late_starts = _late_starts(settings)
+    quarter = settings.QUARTER_START_FRACTION > 0
+    if quarter:
+        if late_starts is None:
+            late_starts = LateStarts(np.zeros(0, dtype=np.uint64), 0.0, 0)
+        # The genuine quarter pool (Stream G2): boards and, per board, the donor game's number, the games played when it
+        # was donated and how often a restart has used it. Not checkpointed: every session starts it empty.
+        quarter_pool = {"boards": np.zeros(0, np.uint64), "donor": np.zeros(0, np.int64), "age": np.zeros(0, np.int64), "reuse": np.zeros(0, np.int64)}
+        quarter_evicted, quarter_retired = 0, []
+        print(f"{settings.QUARTER_START_FRACTION:.0%} of the games restart from genuine quarter arrivals of this run's own ordinary games "
+              f"(pool of {settings.QUARTER_POOL:,}, used from {settings.QUARTER_MIN_POOL:,}), one draw a game with {late_starts.fraction:.0%} synthetic starts")
     td_lambda = _td_lambda(settings)
     guide = _search_guide(settings, network)
     if guide is not None:
@@ -618,7 +702,25 @@ def _train(
                 np.copyto(frozen, network.weights)
                 synced_at = progress.games_played
             started = time.monotonic()
-            if threaded:
+            if quarter:
+                active = quarter_pool["boards"] if quarter_pool["boards"].size >= settings.QUARTER_MIN_POOL else np.zeros(0, np.uint64)
+                if threaded:
+                    results, category, donated, used = play_games_quarter_threaded(batch, network.weights, traces, network.layout, progress.learning_rate, late_starts,
+                                                                                   active, settings.QUARTER_START_FRACTION, settings.THREADS)
+                else:
+                    results, category, donated, used = play_games_quarter(batch, network.weights, traces, network.layout, progress.learning_rate, late_starts,
+                                                                          active, settings.QUARTER_START_FRACTION)
+                np.add.at(quarter_pool["reuse"], used[used >= 0], 1)
+                new = np.flatnonzero((category == 0) & (donated != 0))
+                size_before = quarter_pool["boards"].size + new.size
+                overflow = max(0, size_before - settings.QUARTER_POOL)
+                quarter_retired.extend(quarter_pool["reuse"][:overflow].tolist())  # how often each evicted board was used
+                for key, values in (("boards", donated[new]), ("donor", progress.games_played + new), ("age", np.full(new.size, progress.games_played)), ("reuse", np.zeros(new.size, np.int64))):
+                    quarter_pool[key] = np.concatenate([quarter_pool[key], values.astype(quarter_pool[key].dtype)])[-settings.QUARTER_POOL:]
+                quarter_evicted += size_before - quarter_pool["boards"].size
+                _append_category_history(output_dir / CATEGORY_HISTORY_NAME, progress.games_played + batch, results, category,
+                                         (quarter_pool["boards"].size, new.size, size_before - quarter_pool["boards"].size, active.size > 0))
+            elif threaded:
                 results = play_games_threaded(
                     batch, network.weights, traces, network.layout, progress.learning_rate, True, late_starts, settings.THREADS, td_lambda, guide, tidbd, goal, expected, afterstate_starts, update_all, frozen
                 )
@@ -631,6 +733,8 @@ def _train(
                     raise FloatingPointError(f"{int(batch_stats[autotidbd.NON_FINITE])} updates had a non-finite TD error in the batch after {progress.games_played:,} games")
                 tidbd_totals[:] = autotidbd.combine_stats(np.stack([tidbd_totals, batch_stats]))
             if late_starts is not None and settings.START_POOL is None:
+                if not quarter:
+                    _append_category_history(output_dir / CATEGORY_HISTORY_NAME, progress.games_played + batch, results, results.synthetic.astype(np.int64), None)
                 late_starts = late_starts._replace(pool=_grow_pool(late_starts.pool, results, settings.LATE_START_POOL))
             progress.games_played += batch
             progress.moves_played += int(results.moves.sum())
@@ -658,6 +762,9 @@ def _train(
 
     extra = None if tidbd is None else autotidbd.checkpoint_arrays(tidbd, settings.TIDBD_INITIAL_ALPHA, tidbd_totals)
     _save_checkpoint(network, checkpoint_path, progress, traces, extra)
+    if quarter:
+        # A record of the session's pool as it ended (never reloaded: the next session starts it empty)
+        np.savez(output_dir / f"quarter_pool_{progress.games_played}.npz", evicted=quarter_evicted, retired_reuse=np.array(quarter_retired, np.int64), **quarter_pool)
     session.finished_at, session.finished_with, session.interrupted = now(), _counts(progress), interrupted
     session.cpu_seconds = time.process_time() - cpu_start
     session.peak_memory_gb = _peak_memory_gb()
@@ -922,6 +1029,24 @@ def _grow_pool(pool: np.ndarray, results: GameResults, size: int) -> np.ndarray:
     """Add upgraded versions of the batch's donated positions to the pool, keeping the newest `size`."""
     donated = results.harvested[(results.harvested != 0) & ~results.synthetic]
     return np.concatenate([pool, upgrade_all(donated)])[-size:]
+
+
+def _append_category_history(path: Path, games: int, results: GameResults, category: np.ndarray, pool: tuple[int, int, int, bool] | None) -> None:
+    """One row per start category (0 ordinary, 1 synthetic, 2 genuine quarter restart) for the batch ending at `games`:
+    games, moves (environment transitions), mean rewards after the start, and how many reached 16384 and 32768. With
+    `pool` (Stream G2): the quarter pool's size after the batch, boards added and evicted, and whether it was in use."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    is_new = not path.exists()
+    with path.open("a", newline="") as f:
+        writer = csv.writer(f)
+        if is_new:
+            writer.writerow(["games", "category", "n", "moves", "score_sum", "reach_16384", "reach_32768", "pool_size", "pool_added", "pool_evicted", "pool_active"])
+        for c in range(3):
+            m = category == c
+            if c == 2 and pool is None:
+                continue
+            writer.writerow([games, c, int(m.sum()), int(results.moves[m].sum()), int(results.scores[m].sum()), int((results.max_exponents[m] >= 14).sum()),
+                             int((results.max_exponents[m] >= 15).sum()), *(("", "", "", "") if pool is None else (pool[0], pool[1], pool[2], int(pool[3])))])
 
 
 def _counts(progress: CheckpointMetadata) -> dict[str, int]:

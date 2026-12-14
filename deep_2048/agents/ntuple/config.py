@@ -54,6 +54,15 @@ class NTupleSettings(Settings):
     # was the earlier game's). The other games start as the settings above have them. Plain TD(0) or TC only.
     AFTERSTATE_POOL: str | None = None
     AFTERSTATE_POOL_FRACTION: float = 0.0
+    # Stream G2 (experimental, opt-in): this share of training games restarts from a genuine quarter arrival, the first
+    # board (after its tile) of an ordinary training game holding the 16384, 8192 and 4096 and no 32768, unaltered. Each
+    # ordinary game donates at most one; synthetic and restarted games donate none. Uniform draws from a pool of the
+    # newest QUARTER_POOL, used once it holds QUARTER_MIN_POOL; until then such games start ordinarily. The pool is not
+    # checkpointed (as the synthetic one is not). With it on, each game's start is one draw: synthetic below
+    # LATE_START_FRACTION, quarter below that plus this, ordinary otherwise; with it 0 the trainer is unchanged.
+    QUARTER_START_FRACTION: float = 0.0
+    QUARTER_POOL: int = 10_000
+    QUARTER_MIN_POOL: int = 256
     # Share late-game knowledge across tile scales: the tuples read boards with this tile or larger
     # with their tiles above the largest gap halved, and SCALE_FEATURE adds a large-tile count term,
     # for every board or, with SCALE_WHEN_DOWNGRADED, only for boards that were downgraded
@@ -154,6 +163,18 @@ class NTupleSettings(Settings):
             raise ValueError("SCALE_RATE works with plain TD(0) or TC only")
         if not self.SCALE_RATE > 0:
             raise ValueError(f"SCALE_RATE must be positive, not {self.SCALE_RATE}")
+        return self
+
+    @model_validator(mode="after")
+    def _quarter_starts_fit(self) -> "NTupleSettings":
+        if self.QUARTER_START_FRACTION > 0:
+            if self.OPTIMIZER == "autotidbd" or self.LAMBDA > 0 or self.GUIDE_DEPTH > 0 or self.GOAL_TILE is not None or self.UPDATE_ALL \
+                    or self.EXPECTED_BACKUP_EMPTY > 0 or self.START_POOL is not None or self.AFTERSTATE_POOL is not None:
+                raise ValueError("QUARTER_START_FRACTION works with plain TD(0) or TC and the original late starts only")
+            if not 0 < self.QUARTER_START_FRACTION + self.LATE_START_FRACTION <= 1:
+                raise ValueError("QUARTER_START_FRACTION + LATE_START_FRACTION must be at most 1")
+            if self.QUARTER_MIN_POOL < 1 or self.QUARTER_POOL < self.QUARTER_MIN_POOL:
+                raise ValueError("need 1 <= QUARTER_MIN_POOL <= QUARTER_POOL")
         return self
 
     @model_validator(mode="after")
