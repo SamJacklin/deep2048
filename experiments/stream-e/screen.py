@@ -1,8 +1,9 @@
 """Stream E, E5: a candidate second network in the reference player (main network to the first 16384, the candidate
 after, BOUNDARY, depth 3) on the audit's benchmarks, against the reference's saved games and against any other
 candidate already screened, game for game. From the repository root:
-    uv run python experiments/stream-e/screen.py CHECKPOINT NAME [KIND ...] [--against NAME ...]
-KIND defaults to chain chain512 (the last-stretch boards; they and quarter-b share source games, seeds 300,000 on).
+    uv run python experiments/stream-e/screen.py CHECKPOINT NAME [KIND ...] [--games N] [--against NAME ...]
+KIND defaults to chain chain512 (the last-stretch boards; they and quarter-b share source games, seeds 300,000 on);
+quarter, post32 and whole (whole games, seeds 0 on, 1,000 unless --games) are bench.py's others.
 Writes experiments/stream-e/data/screen-KIND-NAME.npy (score, largest tile) for each."""
 import sys, time
 import numpy as np
@@ -25,12 +26,14 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     against = args[args.index("--against") + 1:] if "--against" in args else []
     args = args[: args.index("--against")] if "--against" in args else args
+    games = int(args.pop(args.index("--games") + 1)) if "--games" in args else None
+    args = [a for a in args if a != "--games"]
     path, name, kinds = args[0], args[1], args[2:] or ["chain", "chain512"]
     e, a = NTupleNetwork.load(ref.MAIN)[0], NTupleNetwork.load(path)[0]
     none = np.zeros(0, np.uint64)
     player.game(e.weights, e.layout, a.weights, a.layout, 0, 3, False, DEAD_BOARD, 0, np.random.default_rng(0), none, np.zeros(0, np.int64))
     for kind in kinds:
-        seeds, prefix, played, seconds = bench.run(kind, 0, {"whole": 1000}.get(kind, 4000), e, a)
+        seeds, prefix, played, seconds = bench.run(kind, 0, games or {"whole": 1000}.get(kind, 4000), e, a)
         x = np.array([g[:2] for g in played], float)
         np.save(f"experiments/stream-e/data/screen-{kind}-{name}.npy", x)
         made, gained = outcome(kind, seeds, prefix, x)

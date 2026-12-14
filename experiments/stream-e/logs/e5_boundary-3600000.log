@@ -1,0 +1,35 @@
+original-3300000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_3300000.npz)
+| Boundary | Roots with a move on each side | Takes the move that leaves the 512 or makes the tile | Its value less the best other move's (mean) | (median) |
+|---|---:|---:|---:|---:|
+| 512: the root holds none, a move makes one | 525 | 91.8% | +41,617 ± 3,133 | +3,462 |
+| 512: the root holds one, a move merges it away | 686 | 30.5% | -38,599 ± 2,703 | -503 |
+| the first 16384 | 352 | 99.4% | +79,768 ± 1,100 | +82,177 |
+| the first 32768 | 149 | 79.9% | +21,776 ± 2,145 | +14,839 |
+control-3400000 (checkpoints/ntuple/stream-e-control-from3.3M/games_3400000.npz)
+| Boundary | Roots with a move on each side | Takes the move that leaves the 512 or makes the tile | Its value less the best other move's (mean) | (median) |
+|---|---:|---:|---:|---:|
+| 512: the root holds none, a move makes one | 525 | 90.5% | +39,378 ± 2,981 | +4,037 |
+| 512: the root holds one, a move merges it away | 686 | 28.3% | -36,600 ± 2,581 | -673 |
+| the first 16384 | 352 | 99.4% | +79,170 ± 1,107 | +81,048 |
+| the first 32768 | 149 | 83.9% | +21,290 ± 2,028 | +13,115 |
+lap-3400000 (checkpoints/ntuple/stream-e-lap-from3.3M/games_3400000.npz)
+| Boundary | Roots with a move on each side | Takes the move that leaves the 512 or makes the tile | Its value less the best other move's (mean) | (median) |
+|---|---:|---:|---:|---:|
+| 512: the root holds none, a move makes one | 525 | 71.6% | +24,526 ± 2,015 | +1,471 |
+| 512: the root holds one, a move merges it away | 686 | 39.5% | -19,795 ± 1,665 | -716 |
+| the first 16384 | 352 | 73.0% | +8,894 ± 862 | +9,471 |
+| the first 32768 | 149 | 89.9% | +25,640 ± 1,561 | +25,385 |
+lap-3600000 (checkpoints/ntuple/stream-e-lap-from3.3M/games_3600000.npz)
+| Boundary | Roots with a move on each side | Takes the move that leaves the 512 or makes the tile | Its value less the best other move's (mean) | (median) |
+|---|---:|---:|---:|---:|
+| 512: the root holds none, a move makes one | 525 | 60.8% | +16,083 ± 1,658 | +479 |
+| 512: the root holds one, a move merges it away | 686 | 40.8% | -13,116 ± 1,366 | -669 |
+| the first 16384 | 352 | 51.1% | +468 ± 783 | +231 |
+| the first 32768 | 149 | 77.9% | +15,669 ± 1,632 | +15,900 |
+Value of 56,724 lap 2 afterstates of the reference's games, by fifth of the lap done (mean share 0.09, 0.26, 0.45, 0.65, 0.87)
+| Checkpoint | First fifth | Second | Third | Fourth | Last |
+|---|---:|---:|---:|---:|---:|
+| original-3300000 | 348,114 | 331,258 | 313,931 | 296,098 | 281,858 |
+| control-3400000 | 337,249 | 318,096 | 300,321 | 279,283 | 273,852 |
+| lap-3400000 | 261,775 | 225,672 | 196,061 | 140,905 | 60,935 |
+| lap-3600000 | 186,799 | 154,814 | 132,437 | 82,313 | 11,388 |

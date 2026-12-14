@@ -1,0 +1,85 @@
+reference (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz), 288,832,981 weights
+training policy: 4,000 greedy games alone, seeds 600,000 on, 1,190,151 moves a second on 10 threads: score 421,392 ± 2,325, a 16384 in 88.2%, a 32768 in 35.9%
+| Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|
+| lap 1, largest below 4096 | 396,964 | 403,946 | -6,518 ± 2,324 | +1.61 | 174.2 |
+| lap 1, a 4096 | 373,235 | 361,771 | +12,538 ± 2,271 | +14.14 | 241.0 |
+| lap 1, an 8192, not the chain to 512 | 314,367 | 300,343 | +17,724 ± 2,170 | +6.17 | 198.3 |
+| lap 1, 8192 to 512 (mirror of the full chain) | 289,034 | 272,694 | +17,911 ± 1,984 | +237.06 | 936.4 |
+| lap 2, no 512, before the full chain | 312,783 | 176,593 | +144,498 ± 1,778 | -8.32 | 244.4 |
+| lap 2, no 512, full chain 16384 to 1024 | 284,461 | 121,174 | +162,252 ± 1,890 | -265.35 | 1020.3 |
+| lap 2, a 512, before the full chain | 310,297 | 173,081 | +145,888 ± 1,772 | +0.48 | 307.3 |
+| lap 2, a 512, full chain | 262,835 | 140,078 | +123,918 ± 1,773 | +15.76 | 2709.8 |
+| lap 3 (a 32768) | 165,826 | 72,198 | +100,106 ± 841 | -17.70 | 557.4 |
+| lap 1 | 349,929 | 342,027 | +15,260 ± 2,284 | +13.65 | 223.9 |
+| lap 2 | 309,954 | 172,906 | +147,205 ± 1,753 | -9.82 | 341.2 |
+  lap 1 reads 2,755,467 weights of the first copy of the tuple tables, 2,411,096 of the small tables, 0 of the second copy
+  lap 2 reads 3,841,355 weights of the first copy of the tuple tables, 1,637,917 of the small tables, 0 of the second copy
+  lap 3 reads 5,351,666 weights of the first copy of the tuple tables, 1,773,421 of the small tables, 0 of the second copy
+lap alias: 639,467 lap 2 afterstates without a 512, value less the value of the lap 1 board they mirror: mean +0, sd 0, median +0
+reference player, greedy, 4,000 games: score 477,660 ± 3,095, a 16384 in 90.6%, a 32768 in 42.6%
+original-3300000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_3300000.npz), 288,832,981 weights
+training policy: 4,000 greedy games alone, seeds 600,000 on, 1,186,616 moves a second on 10 threads: score 412,791 ± 2,435, a 16384 in 86.6%, a 32768 in 36.7%
+| Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|
+| lap 1, largest below 4096 | 391,020 | 395,685 | -3,860 ± 2,431 | +4.02 | 228.7 |
+| lap 1, a 4096 | 372,650 | 354,996 | +18,990 ± 2,369 | +15.98 | 306.1 |
+| lap 1, an 8192, not the chain to 512 | 317,295 | 294,406 | +27,409 ± 2,258 | +4.69 | 252.8 |
+| lap 1, 8192 to 512 (mirror of the full chain) | 297,065 | 268,443 | +30,394 ± 2,083 | +240.93 | 1055.1 |
+| lap 2, no 512, before the full chain | 317,699 | 179,578 | +148,153 ± 1,873 | -5.92 | 267.7 |
+| lap 2, no 512, full chain 16384 to 1024 | 292,915 | 126,827 | +164,774 ± 1,978 | -283.19 | 1131.1 |
+| lap 2, a 512, before the full chain | 315,176 | 176,239 | +149,473 ± 1,862 | -0.08 | 344.8 |
+| lap 2, a 512, full chain | 269,102 | 146,865 | +122,763 ± 1,837 | +24.57 | 2970.0 |
+| lap 3 (a 32768) | 190,855 | 72,854 | +125,289 ± 826 | -22.15 | 624.3 |
+| lap 1 | 349,922 | 335,488 | +23,367 ± 2,379 | +14.11 | 282.7 |
+| lap 2 | 314,979 | 176,132 | +150,971 ± 1,841 | -9.10 | 377.3 |
+  lap 1 reads 3,080,608 weights of the first copy of the tuple tables, 2,478,479 of the small tables, 0 of the second copy
+  lap 2 reads 3,845,146 weights of the first copy of the tuple tables, 1,550,835 of the small tables, 0 of the second copy
+  lap 3 reads 5,326,742 weights of the first copy of the tuple tables, 1,724,201 of the small tables, 0 of the second copy
+lap alias: 601,395 lap 2 afterstates without a 512, value less the value of the lap 1 board they mirror: mean +0, sd 0, median +0
+reference player, greedy, 4,000 games: score 452,728 ± 2,948, a 16384 in 90.6%, a 32768 in 36.6%
+    against reference: alone -8,602 ± 3,359; in the reference player -24,932 ± 3,505
+original-4600000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_4600000.npz), 288,832,981 weights
+training policy: 4,000 greedy games alone, seeds 600,000 on, 1,316,033 moves a second on 10 threads: score 419,819 ± 2,338, a 16384 in 88.4%, a 32768 in 36.8%
+| Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|
+| lap 1, largest below 4096 | 396,942 | 402,579 | -4,964 ± 2,337 | +2.70 | 191.8 |
+| lap 1, a 4096 | 371,981 | 360,993 | +12,289 ± 2,280 | +12.42 | 258.9 |
+| lap 1, an 8192, not the chain to 512 | 314,831 | 299,003 | +19,184 ± 2,175 | +7.17 | 215.3 |
+| lap 1, 8192 to 512 (mirror of the full chain) | 291,559 | 270,599 | +22,526 ± 2,022 | +229.61 | 991.1 |
+| lap 2, no 512, before the full chain | 314,221 | 177,771 | +145,630 ± 1,811 | -7.40 | 250.7 |
+| lap 2, no 512, full chain 16384 to 1024 | 287,151 | 123,336 | +162,462 ± 1,924 | -268.28 | 1068.7 |
+| lap 2, a 512, before the full chain | 311,624 | 174,040 | +147,052 ± 1,800 | +0.36 | 329.7 |
+| lap 2, a 512, full chain | 263,667 | 141,982 | +122,699 ± 1,780 | +5.50 | 2844.5 |
+| lap 3 (a 32768) | 171,787 | 71,917 | +107,314 ± 841 | -18.87 | 576.2 |
+| lap 1 | 349,894 | 340,785 | +16,770 ± 2,296 | +13.78 | 242.5 |
+| lap 2 | 311,359 | 174,023 | +148,401 ± 1,782 | -9.66 | 358.6 |
+  lap 1 reads 2,788,260 weights of the first copy of the tuple tables, 2,346,549 of the small tables, 0 of the second copy
+  lap 2 reads 3,967,207 weights of the first copy of the tuple tables, 1,580,475 of the small tables, 0 of the second copy
+  lap 3 reads 5,400,918 weights of the first copy of the tuple tables, 1,743,242 of the small tables, 0 of the second copy
+lap alias: 624,109 lap 2 afterstates without a 512, value less the value of the lap 1 board they mirror: mean +0, sd 0, median +0
+reference player, greedy, 4,000 games: score 471,912 ± 3,055, a 16384 in 90.6%, a 32768 in 41.1%
+    against reference: alone -1,573 ± 3,325; in the reference player -5,748 ± 3,591
+    against original-3300000: alone +7,028 ± 3,382; in the reference player +19,184 ± 3,514
+control-3400000 (checkpoints/ntuple/stream-e-control-from3.3M/games_3400000.npz), 288,832,981 weights
+training policy: 4,000 greedy games alone, seeds 600,000 on, 1,100,807 moves a second on 10 threads: score 396,198 ± 2,432, a 16384 in 84.5%, a 32768 in 32.6%
+| Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|
+| lap 1, largest below 4096 | 383,391 | 379,012 | +5,119 ± 2,428 | +5.00 | 264.4 |
+| lap 1, a 4096 | 365,460 | 338,976 | +28,162 ± 2,353 | +13.39 | 332.2 |
+| lap 1, an 8192, not the chain to 512 | 304,690 | 280,674 | +29,081 ± 2,247 | +4.00 | 310.2 |
+| lap 1, 8192 to 512 (mirror of the full chain) | 290,094 | 256,203 | +35,539 ± 2,073 | +231.99 | 1174.7 |
+| lap 2, no 512, before the full chain | 305,016 | 169,800 | +146,064 ± 1,845 | -8.00 | 332.3 |
+| lap 2, no 512, full chain 16384 to 1024 | 286,347 | 119,566 | +165,949 ± 2,046 | -309.98 | 1317.4 |
+| lap 2, a 512, before the full chain | 302,147 | 166,418 | +147,494 ± 1,836 | +0.51 | 422.1 |
+| lap 2, a 512, full chain | 258,961 | 141,611 | +118,991 ± 1,896 | +16.47 | 3232.5 |
+| lap 3 (a 32768) | 184,242 | 70,800 | +121,478 ± 888 | -22.32 | 708.3 |
+| lap 1 | 340,329 | 320,684 | +29,935 ± 2,373 | +13.07 | 328.0 |
+| lap 2 | 302,408 | 166,570 | +148,961 ± 1,812 | -10.41 | 449.8 |
+  lap 1 reads 3,210,123 weights of the first copy of the tuple tables, 2,703,363 of the small tables, 0 of the second copy
+  lap 2 reads 4,111,516 weights of the first copy of the tuple tables, 1,764,576 of the small tables, 0 of the second copy
+  lap 3 reads 5,133,555 weights of the first copy of the tuple tables, 1,781,112 of the small tables, 0 of the second copy
+lap alias: 582,156 lap 2 afterstates without a 512, value less the value of the lap 1 board they mirror: mean +0, sd 0, median +0
+reference player, greedy, 4,000 games: score 436,025 ± 2,785, a 16384 in 90.6%, a 32768 in 33.2%
+    against original-3300000: alone -16,593 ± 3,410; in the reference player -16,704 ± 3,365
+    against lap-3400000: alone +112,330 ± 2,778; in the reference player +128,863 ± 2,515
