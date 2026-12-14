@@ -98,7 +98,8 @@ by `chain.py` from the second quarter set's arrivals. Figures and limits are in 
 Each stop file is keyed by source seed: (score, largest tile, real board, real board, generator's state), or the game's
 result with board 0 if it ended before the stop. Beside the games each `.pkl` holds both checkpoints' paths and sha256,
 the source arrivals file and its sha256, `dual.py`'s sha256, the player's configuration, the stop rule, the commit and
-the time of the run.
+the time of the run. The commit they record is `1ec8662`, the tree the run started from: `chain.py` was written on top
+of it and first committed in `b8e3ffe`, unchanged since the run.
 
 | | `chain` | `chain512` |
 |---|---:|---:|
