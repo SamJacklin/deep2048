@@ -200,6 +200,20 @@ Fixed before any factorial arm trained (`logs/j5-select.log`, `choices.sh`). Sco
 | B, nine cells: the staircase | 0-1-2-5-6-7-9-10-11 | 1.67% | 5.32% |
 | B, eight cells: the staircase less cell 2 | 0-1-5-6-7-9-10-11 | 1.76% | 5.28% |
 
+How often a table's patterns recur, measured at the 16384 stage before the chain: of the confirmation half's reads, the share that land on an index the selection half's games also read. A higher share means fewer distinct patterns to learn and less that the table can tell apart.
+
+| Table | Weights | Reads landing on an index seen in the other half | In the full chain |
+|---|---:|---:|---:|
+| E8-A (to 128) | 16,777,216 | 91.8% | 87.6% |
+| N9-A, N9-B (to 64) | 40,353,607 | 83.5%, 84.4% | 62.9%, 59.1% |
+| N9-C = A9 to 64 | 40,353,607 | 75.8% | 39.4% |
+| A8 to 64, to 128 | 5,764,801, 16,777,216 | 84.6%, 82.3% | 50.9%, 56.6% |
+| B8 to 64, to 128 | 5,764,801, 16,777,216 | 76.6%, 74.1% | 37.5%, 45.4% |
+| B9 to 64, to 128 | 40,353,607, 134,217,728 | 70.0%, 66.4% | 31.4%, 38.2% |
+| A9 to 128 | 134,217,728 | 73.0% | 44.5% |
+
+Interpretation: geometry B sees more varied patterns than geometry A at every size and limit, so it has more to learn and each weight is visited less often. Coverage favours B; sample efficiency favours A. The factorial decides between them.
+
 B was chosen among 1,145 nested pairs as the one closest to the best score in all four cells at once (99.9% of the best on average). The confirmation half picks the same subset of A and the same pair for B.
 
 ## 3. The configurable trainer (J3)

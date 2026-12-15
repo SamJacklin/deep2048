@@ -192,6 +192,32 @@ if __name__ == "__main__":
                 moves, seconds, cpu, peak = trained[arm][g]
                 print(f"| {ARMS[arm][1]} | {g:,} | {moves:,} | {seconds / 3600:.2f} h | {cpu / 3600:.1f} h | {peak:.2f} GB | {moves / seconds:,.0f} | {g / seconds:,.1f} |")
 
+    learning = []
+    for name in ["control-1M"] + [f"{arm}-{g}" for arm in ARMS for g in MILESTONES]:
+        path = f"{DATA}j1-learning-{name}.json"
+        if not os.path.exists(path):
+            continue
+        j = json.load(open(path))
+        own, reads, boards = np.array(j["own"]), np.array(j["reads"], float), np.array(j["boards"], float)
+        small = [t for t, n in enumerate(j["tables"]) if not n.startswith("S6-")]
+        six = [t for t in range(len(j["tables"])) if t not in small]
+        written, weights, coherence = np.array(j["written"], float), np.array(j["weights"], float), np.array([c[0] for c in j["coherence"]])
+        learning.append({"name": name, "games": j["games_played"], "rate": j["rate"], "tables": len(j["tables"]),
+                         "reads_a_board": [round(float(reads[s].sum() / max(boards[s], 1)), 2) for s in range(4)], "step": [round(float(own[s].sum()), 4) for s in range(4)],
+                         "small_share_of_step": [round(float(own[s, small].sum() / own[s].sum()), 4) for s in range(4)],
+                         "coherence_six": round(float((coherence[six] * written[six]).sum() / written[six].sum()), 4),
+                         "coherence_small": round(float((coherence[small] * written[small]).sum() / max(written[small].sum(), 1)), 4) if small else None,
+                         "written_small": round(float(written[small].sum() / max(weights[small].sum(), 1)), 4) if small else None,
+                         "mean_abs_td_error": [round(e[3], 1) for e in j["errors"]]})
+    if learning:
+        print("\nLearning-step check (J7.1): the checkpoint's own greedy play, by stage (below 8192, 8192, 16384, after the 32768). The step is the sum over a board's weights of "
+              "multiplicity squared times coherence: the rate times it is the share of an error that one update moves the board's own value by.\n")
+        print("| Checkpoint | Tables | Reads a board | Step | Small-tile tables' share of the step | Mean coherence: six-cell, small-tile | Small-tile weights written | Mean size of a TD error |\n|---|---:|---|---|---|---:|---:|---|")
+        for r in learning:
+            four = lambda v, f: ", ".join(f.format(x) for x in v)
+            print(f"| {r['name']} | {r['tables']} | {four(r['reads_a_board'], '{:.1f}')} | {four(r['step'], '{:.3f}')} | {four([100 * x for x in r['small_share_of_step']], '{:.0f}%')} | "
+                  f"{r['coherence_six']:.3f}, {r['coherence_small'] if r['coherence_small'] is not None else float('nan'):.3f} | {100 * (r['written_small'] or 0):.1f}% | {four(r['mean_abs_td_error'], '{:.0f}')} |")
+
     if records:
         with open(DATA + "results.csv", "w", newline="") as f:
             out = csv.DictWriter(f, fieldnames=list(records[0]))
@@ -200,7 +226,7 @@ if __name__ == "__main__":
         with open(DATA + "contrasts.csv", "w", newline="") as f:
             out = csv.DictWriter(f, fieldnames=list(contrasts[0]))
             out.writeheader(); out.writerows(contrasts)
-    json.dump({"arms": {a: {"run": s[0], "what": s[1], "weights": s[2], "cell": s[3]} for a, s in ARMS.items()}, "results": records, "contrasts": contrasts}, open(DATA + "results.json", "w"), indent=1)
+    json.dump({"arms": {a: {"run": s[0], "what": s[1], "weights": s[2], "cell": s[3]} for a, s in ARMS.items()}, "results": records, "contrasts": contrasts, "learning": learning}, open(DATA + "results.json", "w"), indent=1)
 
     if "figures" in sys.argv[1:]:
         import matplotlib
