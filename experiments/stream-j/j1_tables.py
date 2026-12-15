@@ -183,7 +183,7 @@ if __name__ == "__main__":
     out, mismatch = np.zeros((len(z["boards"]), 2), np.uint64), np.zeros(1, np.int64)
     distinct = np.zeros((len(sources), T, 2), np.int64)
     # the mature Split512's typical error, for sizing its coherence sums: its mean absolute TD error in its own greedy games
-    typical = 2000.0
+    typical = 313.0
     for s, source in enumerate(sources):
         began = time.perf_counter()
         at = np.flatnonzero(z["source"] == s)

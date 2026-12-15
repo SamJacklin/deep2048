@@ -91,7 +91,7 @@ if __name__ == "__main__":
         if source != "control-1M":
             table("Reads on a weight with no coherence history since the 3.3M reset", "rare", lambda x: f"{100 * x:.3f}%", source, pick=lambda m: [row[0] for row in m],
                   note=". Later stages only: the mature Split512's sums")
-            table("Reads on a weight whose summed error sizes are under 10 typical errors (of 2,000)", "rare", lambda x: f"{100 * x:.2f}%", source, pick=lambda m: [row[1] for row in m])
+            table("Reads on a weight whose summed error sizes are under 10 typical errors (of 313, its mean absolute TD error)", "rare", lambda x: f"{100 * x:.2f}%", source, pick=lambda m: [row[1] for row in m])
         print("\nEight-cell reads holding a 128 (selection half): " + "; ".join(f"{s}: E8-A {pc(v[s]['eight_reads_with_128'][0])}, E8-B {pc(v[s]['eight_reads_with_128'][1])}" for s in v))
         print("\nCorrelation between tables of what each adds to the best move's lead, small-tile tables (selection half):")
         for s in v:
