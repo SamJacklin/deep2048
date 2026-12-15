@@ -1,0 +1,604 @@
+== 15 Dec 17:45:50 stream-j-r1-two-nines-seed42 to 100000 games at TC rate 0.02 from zero (35 GiB of disk free)
+Training 8x6 n-tuple network (248,479,374 weights) to 100,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games     1,000  moves      0.9M  avg score    14900  max   44780  ≥2048  13.8%  ≥4096   0.0%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  313.8 games/s
+  games     2,000  moves      2.3M  avg score    26706  max   76052  ≥2048  56.0%  ≥4096   3.9%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  215.9 games/s
+  games     3,000  moves      4.1M  avg score    34496  max   93080  ≥2048  74.3%  ≥4096  11.7%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  178.6 games/s
+  games     4,000  moves      6.1M  avg score    38990  max  126476  ≥2048  80.8%  ≥4096  19.4%  ≥8192   0.2%  ≥16384   0.0%  ≥32768  0.0%  |  163.3 games/s
+  games     5,000  moves      8.1M  avg score    44141  max  122280  ≥2048  85.2%  ≥4096  30.9%  ≥8192   0.4%  ≥16384   0.0%  ≥32768  0.0%  |  160.7 games/s
+  games     6,000  moves     10.2M  avg score    48070  max  146460  ≥2048  87.2%  ≥4096  38.0%  ≥8192   0.9%  ≥16384   0.0%  ≥32768  0.0%  |  151.1 games/s
+  games     7,000  moves     12.5M  avg score    52201  max  139028  ≥2048  89.2%  ≥4096  45.5%  ≥8192   2.1%  ≥16384   0.0%  ≥32768  0.0%  |  145.0 games/s
+  games     8,000  moves     14.8M  avg score    54519  max  151980  ≥2048  90.6%  ≥4096  47.5%  ≥8192   3.4%  ≥16384   0.0%  ≥32768  0.0%  |  140.8 games/s
+  games     9,000  moves     17.3M  avg score    57127  max  152992  ≥2048  91.7%  ≥4096  52.7%  ≥8192   3.9%  ≥16384   0.0%  ≥32768  0.0%  |  134.6 games/s
+  games    10,000  moves     19.8M  avg score    59364  max  153356  ≥2048  92.0%  ≥4096  53.2%  ≥8192   5.5%  ≥16384   0.0%  ≥32768  0.0%  |  130.6 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (10,000 games, 2.98 GB in 1.2 s)
+  games    11,000  moves     22.5M  avg score    65110  max  159712  ≥2048  94.9%  ≥4096  61.7%  ≥8192   7.5%  ≥16384   0.0%  ≥32768  0.0%  |  274.8 games/s
+  games    12,000  moves     25.2M  avg score    64403  max  177296  ≥2048  92.0%  ≥4096  59.7%  ≥8192   7.9%  ≥16384   0.0%  ≥32768  0.0%  |  247.3 games/s
+  games    13,000  moves     28.1M  avg score    67648  max  181972  ≥2048  94.0%  ≥4096  61.8%  ≥8192  10.8%  ≥16384   0.0%  ≥32768  0.0%  |  263.0 games/s
+  games    14,000  moves     31.0M  avg score    70927  max  169132  ≥2048  95.2%  ≥4096  63.7%  ≥8192  14.2%  ≥16384   0.0%  ≥32768  0.0%  |  302.8 games/s
+  games    15,000  moves     34.0M  avg score    71381  max  190428  ≥2048  93.4%  ≥4096  63.9%  ≥8192  14.4%  ≥16384   0.0%  ≥32768  0.0%  |  272.2 games/s
+  games    16,000  moves     37.0M  avg score    73040  max  195176  ≥2048  94.4%  ≥4096  67.4%  ≥8192  15.3%  ≥16384   0.0%  ≥32768  0.0%  |  257.1 games/s
+  games    17,000  moves     40.2M  avg score    77184  max  208452  ≥2048  96.0%  ≥4096  71.2%  ≥8192  18.3%  ≥16384   0.0%  ≥32768  0.0%  |  231.9 games/s
+  games    18,000  moves     43.5M  avg score    79486  max  201904  ≥2048  94.9%  ≥4096  70.0%  ≥8192  22.3%  ≥16384   0.0%  ≥32768  0.0%  |  253.9 games/s
+  games    19,000  moves     46.8M  avg score    79915  max  193176  ≥2048  95.6%  ≥4096  72.0%  ≥8192  21.4%  ≥16384   0.0%  ≥32768  0.0%  |  243.7 games/s
+  games    20,000  moves     50.1M  avg score    83725  max  210856  ≥2048  96.2%  ≥4096  72.7%  ≥8192  25.6%  ≥16384   0.0%  ≥32768  0.0%  |  217.2 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (20,000 games, 2.98 GB in 2.2 s)
+  games    21,000  moves     53.6M  avg score    86034  max  256516  ≥2048  96.4%  ≥4096  72.9%  ≥8192  28.9%  ≥16384   0.1%  ≥32768  0.0%  |  224.4 games/s
+  games    22,000  moves     57.1M  avg score    88572  max  301576  ≥2048  96.9%  ≥4096  75.4%  ≥8192  30.0%  ≥16384   0.3%  ≥32768  0.0%  |  235.7 games/s
+  games    23,000  moves     60.8M  avg score    90941  max  278504  ≥2048  95.9%  ≥4096  77.9%  ≥8192  32.1%  ≥16384   0.2%  ≥32768  0.0%  |  226.0 games/s
+  games    24,000  moves     64.4M  avg score    90705  max  288056  ≥2048  96.5%  ≥4096  79.2%  ≥8192  33.2%  ≥16384   0.2%  ≥32768  0.0%  |  226.1 games/s
+  games    25,000  moves     68.2M  avg score    93470  max  313796  ≥2048  96.6%  ≥4096  77.7%  ≥8192  35.5%  ≥16384   0.5%  ≥32768  0.0%  |  221.2 games/s
+  games    26,000  moves     72.0M  avg score    95870  max  262232  ≥2048  97.5%  ≥4096  78.3%  ≥8192  38.5%  ≥16384   0.1%  ≥32768  0.0%  |  200.5 games/s
+  games    27,000  moves     75.8M  avg score    95159  max  282512  ≥2048  97.6%  ≥4096  78.2%  ≥8192  35.4%  ≥16384   0.7%  ≥32768  0.0%  |  178.0 games/s
+  games    28,000  moves     79.7M  avg score    98689  max  299872  ≥2048  97.2%  ≥4096  78.1%  ≥8192  40.8%  ≥16384   0.8%  ≥32768  0.0%  |  204.9 games/s
+  games    29,000  moves     83.5M  avg score    98221  max  332948  ≥2048  97.5%  ≥4096  80.1%  ≥8192  37.8%  ≥16384   0.5%  ≥32768  0.0%  |  234.7 games/s
+  games    30,000  moves     87.6M  avg score   102204  max  330012  ≥2048  96.7%  ≥4096  81.9%  ≥8192  40.8%  ≥16384   0.9%  ≥32768  0.0%  |  194.6 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (30,000 games, 2.98 GB in 2.2 s)
+  games    31,000  moves     91.6M  avg score   101199  max  290524  ≥2048  98.0%  ≥4096  84.4%  ≥8192  39.0%  ≥16384   0.7%  ≥32768  0.0%  |  191.4 games/s
+  games    32,000  moves     95.6M  avg score   102248  max  276624  ≥2048  96.2%  ≥4096  83.0%  ≥8192  42.0%  ≥16384   0.5%  ≥32768  0.0%  |  202.8 games/s
+  games    33,000  moves     99.7M  avg score   105652  max  290668  ≥2048  97.6%  ≥4096  84.3%  ≥8192  45.2%  ≥16384   1.1%  ≥32768  0.0%  |  185.7 games/s
+  games    34,000  moves    103.9M  avg score   106696  max  352476  ≥2048  97.9%  ≥4096  85.5%  ≥8192  41.9%  ≥16384   1.5%  ≥32768  0.0%  |  228.5 games/s
+  games    35,000  moves    108.1M  avg score   107493  max  333628  ≥2048  97.5%  ≥4096  84.1%  ≥8192  45.4%  ≥16384   1.5%  ≥32768  0.0%  |  177.9 games/s
+  games    36,000  moves    112.5M  avg score   112364  max  330664  ≥2048  98.2%  ≥4096  85.2%  ≥8192  50.6%  ≥16384   1.3%  ≥32768  0.0%  |  173.2 games/s
+  games    37,000  moves    116.9M  avg score   112714  max  324664  ≥2048  99.0%  ≥4096  86.1%  ≥8192  50.3%  ≥16384   1.5%  ≥32768  0.0%  |  186.4 games/s
+  games    38,000  moves    121.2M  avg score   113134  max  340428  ≥2048  97.9%  ≥4096  85.9%  ≥8192  50.3%  ≥16384   1.8%  ≥32768  0.0%  |  203.4 games/s
+  games    39,000  moves    125.8M  avg score   119324  max  307028  ≥2048  98.3%  ≥4096  87.9%  ≥8192  56.0%  ≥16384   2.6%  ≥32768  0.0%  |  159.6 games/s
+  games    40,000  moves    130.1M  avg score   113369  max  321152  ≥2048  96.9%  ≥4096  84.5%  ≥8192  50.2%  ≥16384   2.0%  ≥32768  0.0%  |  214.7 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (40,000 games, 2.98 GB in 2.2 s)
+  games    41,000  moves    134.7M  avg score   118534  max  339524  ≥2048  98.5%  ≥4096  86.9%  ≥8192  53.9%  ≥16384   2.5%  ≥32768  0.0%  |  196.7 games/s
+  games    42,000  moves    139.3M  avg score   120421  max  339312  ≥2048  98.5%  ≥4096  86.2%  ≥8192  56.7%  ≥16384   3.3%  ≥32768  0.0%  |  156.4 games/s
+  games    43,000  moves    143.8M  avg score   117570  max  316020  ≥2048  97.7%  ≥4096  85.7%  ≥8192  53.7%  ≥16384   3.7%  ≥32768  0.0%  |  222.2 games/s
+  games    44,000  moves    148.7M  avg score   125849  max  338564  ≥2048  98.3%  ≥4096  89.7%  ≥8192  58.5%  ≥16384   4.1%  ≥32768  0.0%  |  197.4 games/s
+  games    45,000  moves    153.4M  avg score   121963  max  332488  ≥2048  99.0%  ≥4096  88.9%  ≥8192  56.7%  ≥16384   2.9%  ≥32768  0.0%  |  159.1 games/s
+  games    46,000  moves    158.3M  avg score   129046  max  330112  ≥2048  99.1%  ≥4096  90.4%  ≥8192  59.8%  ≥16384   5.3%  ≥32768  0.0%  |  164.5 games/s
+  games    47,000  moves    163.1M  avg score   124418  max  320364  ≥2048  97.4%  ≥4096  86.0%  ≥8192  57.5%  ≥16384   3.8%  ≥32768  0.0%  |  191.5 games/s
+  games    48,000  moves    168.0M  avg score   129699  max  375228  ≥2048  97.8%  ≥4096  89.8%  ≥8192  63.0%  ≥16384   4.7%  ≥32768  0.0%  |  185.4 games/s
+  games    49,000  moves    172.9M  avg score   128955  max  340628  ≥2048  97.5%  ≥4096  88.9%  ≥8192  61.2%  ≥16384   5.7%  ≥32768  0.0%  |  144.4 games/s
+  games    50,000  moves    178.0M  avg score   132855  max  362860  ≥2048  98.4%  ≥4096  88.4%  ≥8192  63.5%  ≥16384   7.0%  ≥32768  0.0%  |  182.7 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (50,000 games, 2.98 GB in 2.4 s)
+  games    51,000  moves    183.0M  avg score   132628  max  332960  ≥2048  97.7%  ≥4096  88.8%  ≥8192  63.5%  ≥16384   5.1%  ≥32768  0.0%  |  142.9 games/s
+  games    52,000  moves    188.0M  avg score   131019  max  340380  ≥2048  97.3%  ≥4096  89.9%  ≥8192  62.8%  ≥16384   5.3%  ≥32768  0.0%  |  169.0 games/s
+  games    53,000  moves    193.1M  avg score   133879  max  386176  ≥2048  97.6%  ≥4096  90.2%  ≥8192  63.5%  ≥16384   6.1%  ≥32768  0.0%  |  169.1 games/s
+  games    54,000  moves    198.1M  avg score   133555  max  359660  ≥2048  98.7%  ≥4096  90.0%  ≥8192  65.4%  ≥16384   5.2%  ≥32768  0.0%  |  152.6 games/s
+  games    55,000  moves    203.3M  avg score   137163  max  377316  ≥2048  98.5%  ≥4096  89.7%  ≥8192  67.5%  ≥16384   5.2%  ≥32768  0.0%  |  138.7 games/s
+  games    56,000  moves    208.6M  avg score   139976  max  365984  ≥2048  98.4%  ≥4096  91.8%  ≥8192  67.4%  ≥16384   7.7%  ≥32768  0.0%  |  158.8 games/s
+  games    57,000  moves    213.7M  avg score   136531  max  343896  ≥2048  98.7%  ≥4096  90.5%  ≥8192  66.2%  ≥16384   5.7%  ≥32768  0.0%  |  129.3 games/s
+  games    58,000  moves    219.1M  avg score   142473  max  355876  ≥2048  98.8%  ≥4096  91.0%  ≥8192  70.7%  ≥16384   8.0%  ≥32768  0.0%  |  143.9 games/s
+  games    59,000  moves    224.4M  avg score   139834  max  347332  ≥2048  98.7%  ≥4096  90.3%  ≥8192  67.9%  ≥16384   7.0%  ≥32768  0.0%  |  151.1 games/s
+  games    60,000  moves    229.7M  avg score   140437  max  366960  ≥2048  98.9%  ≥4096  91.3%  ≥8192  68.2%  ≥16384   7.2%  ≥32768  0.0%  |  163.0 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (60,000 games, 2.98 GB in 2.3 s)
+  games    61,000  moves    235.2M  avg score   147159  max  386736  ≥2048  98.7%  ≥4096  92.0%  ≥8192  70.3%  ≥16384   8.2%  ≥32768  0.0%  |  130.7 games/s
+  games    62,000  moves    240.8M  avg score   145847  max  384780  ≥2048  98.7%  ≥4096  90.7%  ≥8192  71.3%  ≥16384   8.8%  ≥32768  0.0%  |  160.5 games/s
+  games    63,000  moves    246.2M  avg score   143662  max  368892  ≥2048  98.4%  ≥4096  91.0%  ≥8192  69.6%  ≥16384   7.4%  ≥32768  0.0%  |  158.4 games/s
+  games    64,000  moves    251.7M  avg score   146444  max  366908  ≥2048  98.6%  ≥4096  90.9%  ≥8192  69.4%  ≥16384   9.0%  ≥32768  0.0%  |  143.4 games/s
+  games    65,000  moves    257.2M  avg score   148252  max  351660  ≥2048  98.7%  ≥4096  92.4%  ≥8192  72.0%  ≥16384  10.1%  ≥32768  0.0%  |  133.2 games/s
+  games    66,000  moves    262.9M  avg score   151422  max  386284  ≥2048  98.8%  ≥4096  91.6%  ≥8192  72.3%  ≥16384  12.0%  ≥32768  0.0%  |  143.7 games/s
+  games    67,000  moves    268.3M  avg score   144798  max  386456  ≥2048  98.9%  ≥4096  90.2%  ≥8192  70.1%  ≥16384   8.0%  ≥32768  0.0%  |  151.1 games/s
+  games    68,000  moves    273.9M  avg score   150706  max  386948  ≥2048  98.5%  ≥4096  89.6%  ≥8192  70.9%  ≥16384  12.3%  ≥32768  0.0%  |  162.3 games/s
+  games    69,000  moves    279.5M  avg score   149728  max  344524  ≥2048  98.3%  ≥4096  92.3%  ≥8192  71.2%  ≥16384  12.0%  ≥32768  0.0%  |  141.6 games/s
+  games    70,000  moves    285.2M  avg score   150967  max  367008  ≥2048  98.5%  ≥4096  91.5%  ≥8192  72.3%  ≥16384  11.6%  ≥32768  0.0%  |  135.8 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (70,000 games, 2.98 GB in 2.2 s)
+  games    71,000  moves    290.8M  avg score   150515  max  386808  ≥2048  98.6%  ≥4096  90.3%  ≥8192  73.0%  ≥16384  11.8%  ≥32768  0.0%  |  164.5 games/s
+  games    72,000  moves    296.4M  avg score   152182  max  383580  ≥2048  98.3%  ≥4096  92.1%  ≥8192  73.1%  ≥16384  12.5%  ≥32768  0.0%  |  138.2 games/s
+  games    73,000  moves    302.1M  avg score   153889  max  379780  ≥2048  99.3%  ≥4096  92.2%  ≥8192  75.0%  ≥16384  11.4%  ≥32768  0.0%  |  157.3 games/s
+  games    74,000  moves    307.8M  avg score   152479  max  356636  ≥2048  98.2%  ≥4096  91.7%  ≥8192  71.9%  ≥16384  12.2%  ≥32768  0.0%  |  160.1 games/s
+  games    75,000  moves    313.6M  avg score   156530  max  387044  ≥2048  98.9%  ≥4096  91.3%  ≥8192  76.0%  ≥16384  13.4%  ≥32768  0.0%  |  125.2 games/s
+  games    76,000  moves    319.5M  avg score   155845  max  387260  ≥2048  98.5%  ≥4096  93.1%  ≥8192  75.0%  ≥16384  12.3%  ≥32768  0.0%  |  134.4 games/s
+  games    77,000  moves    325.6M  avg score   165015  max  385172  ≥2048  99.0%  ≥4096  94.4%  ≥8192  76.8%  ≥16384  16.2%  ≥32768  0.0%  |  134.4 games/s
+  games    78,000  moves    331.4M  avg score   154766  max  387792  ≥2048  99.1%  ≥4096  93.2%  ≥8192  74.3%  ≥16384  11.9%  ≥32768  0.0%  |  141.5 games/s
+  games    79,000  moves    337.4M  avg score   162273  max  387308  ≥2048  99.2%  ≥4096  93.3%  ≥8192  76.2%  ≥16384  16.6%  ≥32768  0.0%  |  137.6 games/s
+  games    80,000  moves    343.3M  avg score   158876  max  386956  ≥2048  99.1%  ≥4096  93.1%  ≥8192  75.5%  ≥16384  13.6%  ≥32768  0.0%  |  138.6 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (80,000 games, 2.98 GB in 2.3 s)
+  games    81,000  moves    349.3M  avg score   161367  max  387300  ≥2048  98.8%  ≥4096  92.7%  ≥8192  77.5%  ≥16384  14.9%  ≥32768  0.0%  |  127.6 games/s
+  games    82,000  moves    355.3M  avg score   160672  max  385476  ≥2048  98.3%  ≥4096  92.1%  ≥8192  75.4%  ≥16384  17.4%  ≥32768  0.0%  |  127.5 games/s
+  games    83,000  moves    361.4M  avg score   164732  max  384116  ≥2048  98.9%  ≥4096  93.0%  ≥8192  77.0%  ≥16384  19.1%  ≥32768  0.0%  |  124.3 games/s
+  games    84,000  moves    367.3M  avg score   159765  max  386900  ≥2048  98.7%  ≥4096  93.0%  ≥8192  77.9%  ≥16384  14.6%  ≥32768  0.0%  |  133.7 games/s
+  games    85,000  moves    373.4M  avg score   164651  max  389600  ≥2048  98.7%  ≥4096  92.4%  ≥8192  78.3%  ≥16384  16.8%  ≥32768  0.0%  |  134.4 games/s
+  games    86,000  moves    379.6M  avg score   168274  max  499180  ≥2048  98.6%  ≥4096  94.1%  ≥8192  78.1%  ≥16384  20.0%  ≥32768  0.3%  |  122.5 games/s
+  games    87,000  moves    385.7M  avg score   165721  max  387012  ≥2048  99.4%  ≥4096  93.7%  ≥8192  76.4%  ≥16384  20.1%  ≥32768  0.0%  |  123.3 games/s
+  games    88,000  moves    392.0M  avg score   171670  max  490712  ≥2048  99.0%  ≥4096  92.7%  ≥8192  79.2%  ≥16384  21.3%  ≥32768  0.1%  |  124.0 games/s
+  games    89,000  moves    398.3M  avg score   171023  max  386844  ≥2048  98.5%  ≥4096  93.4%  ≥8192  80.9%  ≥16384  22.3%  ≥32768  0.0%  |  135.9 games/s
+  games    90,000  moves    404.6M  avg score   170740  max  389308  ≥2048  98.3%  ≥4096  91.7%  ≥8192  76.0%  ≥16384  25.7%  ≥32768  0.0%  |  129.6 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (90,000 games, 2.98 GB in 2.5 s)
+  games    91,000  moves    410.8M  avg score   168745  max  466116  ≥2048  98.4%  ≥4096  93.3%  ≥8192  78.2%  ≥16384  23.8%  ≥32768  0.1%  |  141.6 games/s
+  games    92,000  moves    417.3M  avg score   174286  max  387248  ≥2048  98.9%  ≥4096  93.6%  ≥8192  79.0%  ≥16384  25.4%  ≥32768  0.0%  |  143.1 games/s
+  games    93,000  moves    423.7M  avg score   176112  max  500128  ≥2048  98.6%  ≥4096  91.9%  ≥8192  77.7%  ≥16384  28.4%  ≥32768  0.1%  |  131.8 games/s
+  games    94,000  moves    430.3M  avg score   179016  max  522900  ≥2048  99.0%  ≥4096  93.8%  ≥8192  79.5%  ≥16384  28.1%  ≥32768  0.2%  |  123.0 games/s
+  games    95,000  moves    436.8M  avg score   176049  max  387184  ≥2048  98.9%  ≥4096  92.7%  ≥8192  81.2%  ≥16384  26.0%  ≥32768  0.0%  |  122.2 games/s
+  games    96,000  moves    443.4M  avg score   180528  max  387452  ≥2048  99.1%  ≥4096  93.3%  ≥8192  78.7%  ≥16384  30.2%  ≥32768  0.0%  |  130.7 games/s
+  games    97,000  moves    449.9M  avg score   179318  max  566344  ≥2048  99.0%  ≥4096  92.9%  ≥8192  79.7%  ≥16384  27.8%  ≥32768  0.1%  |  131.8 games/s
+  games    98,000  moves    456.7M  avg score   188583  max  483628  ≥2048  98.5%  ≥4096  93.8%  ≥8192  81.9%  ≥16384  32.4%  ≥32768  0.1%  |  127.5 games/s
+  games    99,000  moves    463.3M  avg score   182818  max  387292  ≥2048  97.9%  ≥4096  93.9%  ≥8192  80.6%  ≥16384  30.8%  ≥32768  0.0%  |  130.6 games/s
+  games   100,000  moves    469.9M  avg score   179581  max  509240  ≥2048  99.0%  ≥4096  93.4%  ≥8192  82.2%  ≥16384  27.1%  ≥32768  0.1%  |  109.8 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (100,000 games, 2.98 GB in 2.6 s)
+Training complete
+{
+}
+      651.68 real      4399.36 user        18.02 sys
+          7737180160  maximum resident set size
+                   0  average shared memory size
+            11256384  peak memory footprint
+kept checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_100000.npz: 100,000 games, 469,851,466 moves, 28,352,437 of 248,479,374 weights not zero, sha256 b16394fdcf605372118362497e1efaa121a2252b5c24986d22be60528b6b0abc
+== 15 Dec 17:56:48 stream-j-r1-two-nines-seed42 to 200000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (32 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz at 100,000 games
+Training 8x6 n-tuple network (248,479,374 weights) to 200,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   101,000  moves    477.3M  avg score   185237  max  531408  ≥2048  98.9%  ≥4096  94.7%  ≥8192  82.5%  ≥16384  29.0%  ≥32768  0.2%  |  187.5 games/s
+  games   102,000  moves    484.1M  avg score   184578  max  387396  ≥2048  99.4%  ≥4096  94.7%  ≥8192  81.6%  ≥16384  29.6%  ≥32768  0.0%  |  191.0 games/s
+  games   103,000  moves    491.0M  avg score   188783  max  387916  ≥2048  98.5%  ≥4096  94.4%  ≥8192  81.9%  ≥16384  33.4%  ≥32768  0.0%  |  189.7 games/s
+  games   104,000  moves    497.9M  avg score   187128  max  388536  ≥2048  99.2%  ≥4096  95.2%  ≥8192  83.0%  ≥16384  30.5%  ≥32768  0.0%  |  175.7 games/s
+  games   105,000  moves    504.5M  avg score   181206  max  385464  ≥2048  98.7%  ≥4096  94.8%  ≥8192  81.2%  ≥16384  28.1%  ≥32768  0.0%  |  190.2 games/s
+  games   106,000  moves    511.4M  avg score   188729  max  469440  ≥2048  99.1%  ≥4096  95.5%  ≥8192  82.6%  ≥16384  31.0%  ≥32768  0.1%  |  202.4 games/s
+  games   107,000  moves    517.8M  avg score   178399  max  387148  ≥2048  99.2%  ≥4096  94.3%  ≥8192  76.5%  ≥16384  28.7%  ≥32768  0.0%  |  188.4 games/s
+  games   108,000  moves    524.5M  avg score   186119  max  483960  ≥2048  98.6%  ≥4096  92.4%  ≥8192  81.4%  ≥16384  30.8%  ≥32768  0.1%  |  203.4 games/s
+  games   109,000  moves    531.3M  avg score   180998  max  387476  ≥2048  99.3%  ≥4096  93.8%  ≥8192  79.2%  ≥16384  27.2%  ≥32768  0.0%  |  216.3 games/s
+  games   110,000  moves    538.1M  avg score   190489  max  386844  ≥2048  98.9%  ≥4096  93.9%  ≥8192  83.0%  ≥16384  32.4%  ≥32768  0.0%  |  191.3 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (110,000 games, 2.98 GB in 2.4 s)
+  games   111,000  moves    545.0M  avg score   190524  max  481636  ≥2048  98.8%  ≥4096  94.5%  ≥8192  82.3%  ≥16384  32.1%  ≥32768  0.1%  |  191.8 games/s
+  games   112,000  moves    552.1M  avg score   194605  max  387528  ≥2048  99.0%  ≥4096  94.7%  ≥8192  82.7%  ≥16384  34.8%  ≥32768  0.0%  |  174.7 games/s
+  games   113,000  moves    559.1M  avg score   190828  max  487924  ≥2048  98.6%  ≥4096  93.9%  ≥8192  80.3%  ≥16384  32.9%  ≥32768  0.1%  |  184.5 games/s
+  games   114,000  moves    566.0M  avg score   188346  max  386980  ≥2048  99.0%  ≥4096  92.1%  ≥8192  80.3%  ≥16384  34.2%  ≥32768  0.0%  |  186.0 games/s
+  games   115,000  moves    573.0M  avg score   193461  max  387008  ≥2048  98.4%  ≥4096  94.0%  ≥8192  80.4%  ≥16384  35.8%  ≥32768  0.0%  |  174.3 games/s
+  games   116,000  moves    580.1M  avg score   197701  max  531112  ≥2048  99.1%  ≥4096  94.2%  ≥8192  81.3%  ≥16384  37.2%  ≥32768  0.1%  |  191.3 games/s
+  games   117,000  moves    587.1M  avg score   196110  max  386960  ≥2048  98.1%  ≥4096  93.5%  ≥8192  81.7%  ≥16384  37.3%  ≥32768  0.0%  |  178.1 games/s
+  games   118,000  moves    594.5M  avg score   202853  max  490156  ≥2048  99.3%  ≥4096  95.6%  ≥8192  85.0%  ≥16384  38.2%  ≥32768  0.1%  |  168.9 games/s
+  games   119,000  moves    601.5M  avg score   196010  max  387216  ≥2048  98.9%  ≥4096  93.7%  ≥8192  81.2%  ≥16384  36.3%  ≥32768  0.0%  |  176.1 games/s
+  games   120,000  moves    608.9M  avg score   202504  max  387280  ≥2048  99.8%  ≥4096  95.4%  ≥8192  84.9%  ≥16384  38.3%  ≥32768  0.0%  |  165.3 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (120,000 games, 2.98 GB in 2.1 s)
+  games   121,000  moves    616.0M  avg score   197065  max  386560  ≥2048  98.9%  ≥4096  94.6%  ≥8192  83.3%  ≥16384  35.6%  ≥32768  0.0%  |  174.3 games/s
+  games   122,000  moves    623.1M  avg score   197380  max  387164  ≥2048  99.2%  ≥4096  94.7%  ≥8192  81.4%  ≥16384  36.2%  ≥32768  0.0%  |  180.3 games/s
+  games   123,000  moves    630.4M  avg score   198449  max  386512  ≥2048  98.8%  ≥4096  94.6%  ≥8192  82.2%  ≥16384  36.4%  ≥32768  0.0%  |  166.6 games/s
+  games   124,000  moves    637.6M  avg score   199927  max  386844  ≥2048  98.8%  ≥4096  94.5%  ≥8192  82.8%  ≥16384  37.5%  ≥32768  0.0%  |  174.3 games/s
+  games   125,000  moves    645.0M  avg score   205346  max  387312  ≥2048  99.5%  ≥4096  96.0%  ≥8192  83.8%  ≥16384  38.4%  ≥32768  0.0%  |  167.7 games/s
+  games   126,000  moves    652.1M  avg score   195347  max  387312  ≥2048  99.3%  ≥4096  95.3%  ≥8192  81.3%  ≥16384  35.2%  ≥32768  0.0%  |  169.3 games/s
+  games   127,000  moves    659.5M  avg score   207086  max  387220  ≥2048  99.0%  ≥4096  94.9%  ≥8192  83.1%  ≥16384  41.3%  ≥32768  0.0%  |  161.6 games/s
+  games   128,000  moves    666.9M  avg score   203493  max  389240  ≥2048  99.5%  ≥4096  95.4%  ≥8192  85.1%  ≥16384  38.6%  ≥32768  0.0%  |  175.7 games/s
+  games   129,000  moves    674.5M  avg score   210342  max  388624  ≥2048  99.3%  ≥4096  95.0%  ≥8192  86.0%  ≥16384  41.3%  ≥32768  0.0%  |  156.8 games/s
+  games   130,000  moves    682.2M  avg score   215700  max  512584  ≥2048  99.3%  ≥4096  95.9%  ≥8192  86.0%  ≥16384  44.1%  ≥32768  0.2%  |  177.9 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (130,000 games, 2.98 GB in 2.2 s)
+  games   131,000  moves    689.9M  avg score   212231  max  388696  ≥2048  99.4%  ≥4096  94.7%  ≥8192  84.5%  ≥16384  44.2%  ≥32768  0.0%  |  144.2 games/s
+  games   132,000  moves    697.5M  avg score   212022  max  387152  ≥2048  99.0%  ≥4096  95.5%  ≥8192  84.4%  ≥16384  42.4%  ≥32768  0.0%  |  151.0 games/s
+  games   133,000  moves    705.1M  avg score   212510  max  386944  ≥2048  99.8%  ≥4096  95.1%  ≥8192  85.1%  ≥16384  43.1%  ≥32768  0.0%  |  176.2 games/s
+  games   134,000  moves    712.8M  avg score   210972  max  386868  ≥2048  98.8%  ≥4096  95.8%  ≥8192  85.4%  ≥16384  41.3%  ≥32768  0.0%  |  173.4 games/s
+  games   135,000  moves    720.4M  avg score   209138  max  386304  ≥2048  99.8%  ≥4096  96.0%  ≥8192  85.5%  ≥16384  39.7%  ≥32768  0.0%  |  183.4 games/s
+  games   136,000  moves    727.9M  avg score   210018  max  386820  ≥2048  99.4%  ≥4096  93.6%  ≥8192  84.2%  ≥16384  42.4%  ≥32768  0.0%  |  172.0 games/s
+  games   137,000  moves    735.4M  avg score   211797  max  386880  ≥2048  99.0%  ≥4096  94.0%  ≥8192  84.2%  ≥16384  42.5%  ≥32768  0.0%  |  174.6 games/s
+  games   138,000  moves    743.0M  avg score   213630  max  386860  ≥2048  99.6%  ≥4096  95.6%  ≥8192  83.4%  ≥16384  42.9%  ≥32768  0.0%  |  165.4 games/s
+  games   139,000  moves    750.7M  avg score   214288  max  386456  ≥2048  98.8%  ≥4096  95.9%  ≥8192  86.3%  ≥16384  43.8%  ≥32768  0.0%  |  138.3 games/s
+  games   140,000  moves    758.5M  avg score   215487  max  387240  ≥2048  99.2%  ≥4096  95.9%  ≥8192  86.4%  ≥16384  42.1%  ≥32768  0.0%  |  145.7 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (140,000 games, 2.98 GB in 2.3 s)
+  games   141,000  moves    766.3M  avg score   217184  max  390736  ≥2048  99.6%  ≥4096  96.5%  ≥8192  87.3%  ≥16384  42.7%  ≥32768  0.0%  |  170.5 games/s
+  games   142,000  moves    774.2M  avg score   222751  max  386628  ≥2048  99.5%  ≥4096  96.2%  ≥8192  86.1%  ≥16384  45.8%  ≥32768  0.0%  |  156.8 games/s
+  games   143,000  moves    781.9M  avg score   214010  max  387208  ≥2048  99.1%  ≥4096  95.4%  ≥8192  83.6%  ≥16384  42.2%  ≥32768  0.0%  |  179.9 games/s
+  games   144,000  moves    790.0M  avg score   223834  max  387072  ≥2048  99.3%  ≥4096  95.5%  ≥8192  87.2%  ≥16384  48.5%  ≥32768  0.0%  |  145.2 games/s
+  games   145,000  moves    797.8M  avg score   218817  max  499864  ≥2048  99.0%  ≥4096  94.8%  ≥8192  88.0%  ≥16384  44.3%  ≥32768  0.1%  |  176.1 games/s
+  games   146,000  moves    805.7M  avg score   217977  max  388464  ≥2048  99.1%  ≥4096  95.9%  ≥8192  84.9%  ≥16384  44.5%  ≥32768  0.0%  |  170.4 games/s
+  games   147,000  moves    813.6M  avg score   221218  max  389176  ≥2048  99.4%  ≥4096  96.3%  ≥8192  86.5%  ≥16384  44.5%  ≥32768  0.0%  |  173.3 games/s
+  games   148,000  moves    821.6M  avg score   221928  max  387136  ≥2048  99.8%  ≥4096  95.4%  ≥8192  86.8%  ≥16384  46.8%  ≥32768  0.0%  |  162.5 games/s
+  games   149,000  moves    829.7M  avg score   225402  max  513092  ≥2048  99.5%  ≥4096  95.5%  ≥8192  85.9%  ≥16384  48.9%  ≥32768  0.1%  |  168.4 games/s
+  games   150,000  moves    837.5M  avg score   219866  max  388804  ≥2048  99.1%  ≥4096  95.3%  ≥8192  85.4%  ≥16384  45.0%  ≥32768  0.0%  |  190.0 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (150,000 games, 2.98 GB in 1.9 s)
+  games   151,000  moves    845.5M  avg score   220113  max  388512  ≥2048  99.3%  ≥4096  95.9%  ≥8192  85.4%  ≥16384  45.1%  ≥32768  0.0%  |  156.4 games/s
+  games   152,000  moves    853.6M  avg score   225419  max  409472  ≥2048  99.4%  ≥4096  95.2%  ≥8192  86.7%  ≥16384  47.7%  ≥32768  0.0%  |  166.8 games/s
+  games   153,000  moves    861.7M  avg score   226790  max  389448  ≥2048  98.7%  ≥4096  94.4%  ≥8192  86.0%  ≥16384  49.2%  ≥32768  0.0%  |  158.8 games/s
+  games   154,000  moves    869.8M  avg score   226087  max  386364  ≥2048  98.7%  ≥4096  95.5%  ≥8192  87.0%  ≥16384  47.6%  ≥32768  0.0%  |  158.5 games/s
+  games   155,000  moves    877.5M  avg score   212857  max  386620  ≥2048  99.1%  ≥4096  95.0%  ≥8192  83.5%  ≥16384  42.2%  ≥32768  0.0%  |  163.6 games/s
+  games   156,000  moves    885.7M  avg score   228013  max  517100  ≥2048  99.4%  ≥4096  95.4%  ≥8192  85.9%  ≥16384  49.7%  ≥32768  0.1%  |  161.7 games/s
+  games   157,000  moves    893.8M  avg score   223802  max  387776  ≥2048  99.0%  ≥4096  96.4%  ≥8192  87.7%  ≥16384  46.3%  ≥32768  0.0%  |  142.6 games/s
+  games   158,000  moves    901.9M  avg score   227775  max  387344  ≥2048  99.4%  ≥4096  96.6%  ≥8192  88.3%  ≥16384  48.1%  ≥32768  0.0%  |  136.0 games/s
+  games   159,000  moves    910.1M  avg score   228064  max  391904  ≥2048  99.2%  ≥4096  95.6%  ≥8192  87.7%  ≥16384  49.3%  ≥32768  0.0%  |  157.7 games/s
+  games   160,000  moves    918.1M  avg score   227668  max  387472  ≥2048  98.8%  ≥4096  95.1%  ≥8192  87.8%  ≥16384  48.3%  ≥32768  0.0%  |  153.6 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (160,000 games, 2.98 GB in 2.4 s)
+  games   161,000  moves    926.2M  avg score   226427  max  404984  ≥2048  99.6%  ≥4096  95.8%  ≥8192  88.0%  ≥16384  47.1%  ≥32768  0.0%  |  155.9 games/s
+  games   162,000  moves    934.5M  avg score   233781  max  387268  ≥2048  99.1%  ≥4096  95.9%  ≥8192  88.0%  ≥16384  50.4%  ≥32768  0.0%  |  139.5 games/s
+  games   163,000  moves    942.7M  avg score   232845  max  386784  ≥2048  98.9%  ≥4096  96.1%  ≥8192  86.3%  ≥16384  51.3%  ≥32768  0.0%  |  171.8 games/s
+  games   164,000  moves    951.1M  avg score   233770  max  389308  ≥2048  99.6%  ≥4096  97.3%  ≥8192  87.9%  ≥16384  51.1%  ≥32768  0.0%  |  159.2 games/s
+  games   165,000  moves    959.3M  avg score   230658  max  389012  ≥2048  99.5%  ≥4096  97.0%  ≥8192  87.4%  ≥16384  49.2%  ≥32768  0.0%  |  155.2 games/s
+  games   166,000  moves    967.4M  avg score   228945  max  387132  ≥2048  99.6%  ≥4096  95.6%  ≥8192  85.9%  ≥16384  49.3%  ≥32768  0.0%  |  151.3 games/s
+  games   167,000  moves    975.6M  avg score   229920  max  403644  ≥2048  99.6%  ≥4096  96.2%  ≥8192  88.0%  ≥16384  48.2%  ≥32768  0.0%  |  156.3 games/s
+  games   168,000  moves    984.0M  avg score   235604  max  505980  ≥2048  99.7%  ≥4096  97.1%  ≥8192  87.8%  ≥16384  51.8%  ≥32768  0.1%  |  145.7 games/s
+  games   169,000  moves    992.1M  avg score   230215  max  386768  ≥2048  98.9%  ≥4096  95.2%  ≥8192  86.7%  ≥16384  51.5%  ≥32768  0.0%  |  154.3 games/s
+  games   170,000  moves   1000.5M  avg score   235742  max  560400  ≥2048  99.6%  ≥4096  97.2%  ≥8192  89.0%  ≥16384  51.6%  ≥32768  0.2%  |  139.3 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (170,000 games, 2.98 GB in 2.3 s)
+  games   171,000  moves   1008.9M  avg score   232996  max  511340  ≥2048  99.5%  ≥4096  96.7%  ≥8192  87.3%  ≥16384  50.6%  ≥32768  0.1%  |  162.0 games/s
+  games   172,000  moves   1017.3M  avg score   235681  max  387132  ≥2048  99.4%  ≥4096  95.5%  ≥8192  87.1%  ≥16384  52.3%  ≥32768  0.0%  |  145.3 games/s
+  games   173,000  moves   1025.6M  avg score   234298  max  471728  ≥2048  99.0%  ≥4096  96.0%  ≥8192  87.2%  ≥16384  49.3%  ≥32768  0.1%  |  136.9 games/s
+  games   174,000  moves   1033.8M  avg score   235625  max  387164  ≥2048  99.2%  ≥4096  94.3%  ≥8192  85.9%  ≥16384  51.9%  ≥32768  0.0%  |  155.9 games/s
+  games   175,000  moves   1042.2M  avg score   232578  max  392000  ≥2048  99.3%  ≥4096  95.0%  ≥8192  86.8%  ≥16384  49.7%  ≥32768  0.0%  |  152.9 games/s
+  games   176,000  moves   1050.7M  avg score   240871  max  496640  ≥2048  99.7%  ≥4096  96.7%  ≥8192  88.4%  ≥16384  53.2%  ≥32768  0.1%  |  146.0 games/s
+  games   177,000  moves   1059.1M  avg score   236466  max  414664  ≥2048  99.4%  ≥4096  95.2%  ≥8192  87.6%  ≥16384  51.0%  ≥32768  0.0%  |  157.7 games/s
+  games   178,000  moves   1067.8M  avg score   242250  max  512624  ≥2048  99.3%  ≥4096  96.3%  ≥8192  88.5%  ≥16384  53.5%  ≥32768  0.2%  |  138.2 games/s
+  games   179,000  moves   1076.2M  avg score   238750  max  387108  ≥2048  99.6%  ≥4096  96.5%  ≥8192  87.8%  ≥16384  52.1%  ≥32768  0.0%  |  140.4 games/s
+  games   180,000  moves   1084.7M  avg score   239342  max  386984  ≥2048  99.6%  ≥4096  95.8%  ≥8192  87.5%  ≥16384  54.0%  ≥32768  0.0%  |  166.4 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (180,000 games, 2.98 GB in 2.3 s)
+  games   181,000  moves   1092.9M  avg score   230930  max  387828  ≥2048  99.4%  ≥4096  95.9%  ≥8192  86.4%  ≥16384  49.2%  ≥32768  0.0%  |  149.9 games/s
+  games   182,000  moves   1101.3M  avg score   233074  max  477968  ≥2048  98.6%  ≥4096  94.5%  ≥8192  85.9%  ≥16384  51.2%  ≥32768  0.1%  |  153.0 games/s
+  games   183,000  moves   1109.9M  avg score   242086  max  522464  ≥2048  99.3%  ≥4096  96.8%  ≥8192  88.9%  ≥16384  54.8%  ≥32768  0.1%  |  135.2 games/s
+  games   184,000  moves   1118.3M  avg score   236131  max  508564  ≥2048  99.2%  ≥4096  95.7%  ≥8192  87.0%  ≥16384  50.9%  ≥32768  0.3%  |  143.8 games/s
+  games   185,000  moves   1126.9M  avg score   234682  max  387392  ≥2048  99.3%  ≥4096  95.7%  ≥8192  86.9%  ≥16384  52.6%  ≥32768  0.0%  |  146.0 games/s
+  games   186,000  moves   1135.3M  avg score   240718  max  490860  ≥2048  99.7%  ≥4096  96.4%  ≥8192  89.5%  ≥16384  54.1%  ≥32768  0.1%  |  152.5 games/s
+  games   187,000  moves   1143.9M  avg score   239468  max  499560  ≥2048  99.4%  ≥4096  95.2%  ≥8192  88.2%  ≥16384  53.4%  ≥32768  0.3%  |  131.7 games/s
+  games   188,000  moves   1152.5M  avg score   241335  max  388832  ≥2048  99.8%  ≥4096  95.8%  ≥8192  88.2%  ≥16384  52.2%  ≥32768  0.0%  |  149.4 games/s
+  games   189,000  moves   1161.1M  avg score   244119  max  387184  ≥2048  99.4%  ≥4096  96.4%  ≥8192  88.7%  ≥16384  55.8%  ≥32768  0.0%  |  133.4 games/s
+  games   190,000  moves   1169.9M  avg score   246353  max  388472  ≥2048  99.1%  ≥4096  96.0%  ≥8192  87.7%  ≥16384  56.8%  ≥32768  0.0%  |  132.4 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (190,000 games, 2.98 GB in 2.1 s)
+  games   191,000  moves   1178.3M  avg score   233765  max  550832  ≥2048  99.3%  ≥4096  96.4%  ≥8192  87.5%  ≥16384  50.2%  ≥32768  0.2%  |  127.9 games/s
+  games   192,000  moves   1186.8M  avg score   241871  max  389068  ≥2048  99.5%  ≥4096  96.3%  ≥8192  89.5%  ≥16384  52.9%  ≥32768  0.0%  |  123.0 games/s
+  games   193,000  moves   1195.6M  avg score   242988  max  390492  ≥2048  99.5%  ≥4096  96.0%  ≥8192  87.8%  ≥16384  54.9%  ≥32768  0.0%  |  133.8 games/s
+  games   194,000  moves   1204.3M  avg score   245333  max  387896  ≥2048  99.3%  ≥4096  95.6%  ≥8192  87.7%  ≥16384  55.4%  ≥32768  0.0%  |  143.3 games/s
+  games   195,000  moves   1213.0M  avg score   248694  max  411180  ≥2048  99.2%  ≥4096  96.3%  ≥8192  88.9%  ≥16384  55.9%  ≥32768  0.0%  |  142.5 games/s
+  games   196,000  moves   1221.6M  avg score   242055  max  388964  ≥2048  99.1%  ≥4096  96.3%  ≥8192  87.7%  ≥16384  54.1%  ≥32768  0.0%  |  155.3 games/s
+  games   197,000  moves   1230.2M  avg score   241420  max  527752  ≥2048  99.1%  ≥4096  96.9%  ≥8192  89.2%  ≥16384  52.8%  ≥32768  0.1%  |  132.5 games/s
+  games   198,000  moves   1238.9M  avg score   244240  max  504024  ≥2048  99.1%  ≥4096  96.6%  ≥8192  89.6%  ≥16384  53.6%  ≥32768  0.2%  |  131.0 games/s
+  games   199,000  moves   1247.5M  avg score   245748  max  571012  ≥2048  99.5%  ≥4096  96.4%  ≥8192  88.2%  ≥16384  55.9%  ≥32768  0.3%  |  147.9 games/s
+  games   200,000  moves   1256.2M  avg score   246158  max  387792  ≥2048  99.2%  ≥4096  96.8%  ≥8192  88.8%  ≥16384  56.5%  ≥32768  0.0%  |  144.0 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (200,000 games, 2.98 GB in 2.3 s)
+Training complete
+{
+}
+      663.96 real      4862.12 user        19.86 sys
+          7019839488  maximum resident set size
+                   0  average shared memory size
+            11223616  peak memory footprint
+== 15 Dec 18:07:52 stream-j-r1-two-nines-seed42 to 300000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (32 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz at 200,000 games
+Training 8x6 n-tuple network (248,479,374 weights) to 300,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   201,000  moves   1266.0M  avg score   252006  max  387216  ≥2048  99.5%  ≥4096  97.0%  ≥8192  90.1%  ≥16384  57.5%  ≥32768  0.0%  |  151.2 games/s
+  games   202,000  moves   1274.6M  avg score   239461  max  396460  ≥2048  99.1%  ≥4096  96.3%  ≥8192  87.6%  ≥16384  51.5%  ≥32768  0.0%  |  170.7 games/s
+  games   203,000  moves   1283.6M  avg score   250170  max  580592  ≥2048  99.3%  ≥4096  96.0%  ≥8192  90.2%  ≥16384  57.0%  ≥32768  0.1%  |  159.9 games/s
+  games   204,000  moves   1292.3M  avg score   243781  max  387440  ≥2048  99.4%  ≥4096  95.9%  ≥8192  88.1%  ≥16384  54.8%  ≥32768  0.0%  |  159.4 games/s
+  games   205,000  moves   1301.2M  avg score   251249  max  509140  ≥2048  99.5%  ≥4096  96.9%  ≥8192  90.5%  ≥16384  56.4%  ≥32768  0.1%  |  162.2 games/s
+  games   206,000  moves   1310.0M  avg score   249391  max  387304  ≥2048  99.6%  ≥4096  96.9%  ≥8192  89.7%  ≥16384  56.3%  ≥32768  0.0%  |  165.8 games/s
+  games   207,000  moves   1318.7M  avg score   245834  max  387544  ≥2048  99.1%  ≥4096  96.0%  ≥8192  88.1%  ≥16384  54.5%  ≥32768  0.0%  |  158.6 games/s
+  games   208,000  moves   1327.8M  avg score   253579  max  487008  ≥2048  99.5%  ≥4096  97.3%  ≥8192  89.1%  ≥16384  58.6%  ≥32768  0.1%  |  154.0 games/s
+  games   209,000  moves   1336.7M  avg score   249338  max  387420  ≥2048  99.0%  ≥4096  96.8%  ≥8192  88.8%  ≥16384  55.5%  ≥32768  0.0%  |  148.4 games/s
+  games   210,000  moves   1345.8M  avg score   249960  max  389328  ≥2048  99.6%  ≥4096  97.4%  ≥8192  89.2%  ≥16384  56.3%  ≥32768  0.0%  |  150.0 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (210,000 games, 2.98 GB in 2.3 s)
+  games   211,000  moves   1354.7M  avg score   253722  max  387348  ≥2048  99.5%  ≥4096  97.0%  ≥8192  89.9%  ≥16384  57.8%  ≥32768  0.0%  |  157.1 games/s
+  games   212,000  moves   1363.7M  avg score   255203  max  556480  ≥2048  99.5%  ≥4096  97.3%  ≥8192  90.0%  ≥16384  58.6%  ≥32768  0.1%  |  165.0 games/s
+  games   213,000  moves   1372.8M  avg score   254792  max  390668  ≥2048  99.1%  ≥4096  97.1%  ≥8192  90.4%  ≥16384  57.1%  ≥32768  0.0%  |  158.2 games/s
+  games   214,000  moves   1381.9M  avg score   257085  max  423256  ≥2048  99.4%  ≥4096  96.9%  ≥8192  90.0%  ≥16384  58.8%  ≥32768  0.0%  |  148.6 games/s
+  games   215,000  moves   1390.8M  avg score   255478  max  565816  ≥2048  99.1%  ≥4096  96.0%  ≥8192  90.8%  ≥16384  58.1%  ≥32768  0.3%  |  156.8 games/s
+  games   216,000  moves   1399.6M  avg score   248401  max  391736  ≥2048  99.7%  ≥4096  95.5%  ≥8192  88.3%  ≥16384  55.5%  ≥32768  0.0%  |  160.4 games/s
+  games   217,000  moves   1408.7M  avg score   254006  max  541704  ≥2048  99.5%  ≥4096  96.4%  ≥8192  90.0%  ≥16384  58.0%  ≥32768  0.2%  |  152.5 games/s
+  games   218,000  moves   1417.6M  avg score   252409  max  488628  ≥2048  98.9%  ≥4096  96.5%  ≥8192  89.1%  ≥16384  57.3%  ≥32768  0.1%  |  154.8 games/s
+  games   219,000  moves   1426.7M  avg score   254876  max  439912  ≥2048  99.5%  ≥4096  96.6%  ≥8192  89.8%  ≥16384  59.7%  ≥32768  0.0%  |  151.6 games/s
+  games   220,000  moves   1435.6M  avg score   252364  max  387336  ≥2048  99.4%  ≥4096  96.3%  ≥8192  88.6%  ≥16384  59.2%  ≥32768  0.0%  |  159.7 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (220,000 games, 2.98 GB in 2.4 s)
+  games   221,000  moves   1444.5M  avg score   254538  max  533004  ≥2048  99.1%  ≥4096  97.1%  ≥8192  89.4%  ≥16384  57.8%  ≥32768  0.4%  |  153.1 games/s
+  games   222,000  moves   1453.6M  avg score   256788  max  524120  ≥2048  99.4%  ≥4096  97.1%  ≥8192  89.8%  ≥16384  60.3%  ≥32768  0.4%  |  155.6 games/s
+  games   223,000  moves   1462.6M  avg score   252299  max  576752  ≥2048  98.9%  ≥4096  96.1%  ≥8192  87.1%  ≥16384  58.5%  ≥32768  0.5%  |  155.9 games/s
+  games   224,000  moves   1471.5M  avg score   251764  max  585404  ≥2048  98.8%  ≥4096  95.6%  ≥8192  88.4%  ≥16384  57.5%  ≥32768  0.8%  |  154.8 games/s
+  games   225,000  moves   1480.6M  avg score   258482  max  583716  ≥2048  99.4%  ≥4096  96.2%  ≥8192  89.1%  ≥16384  60.4%  ≥32768  0.6%  |  151.8 games/s
+  games   226,000  moves   1489.6M  avg score   253970  max  581176  ≥2048  99.1%  ≥4096  96.2%  ≥8192  90.4%  ≥16384  59.2%  ≥32768  0.4%  |  153.6 games/s
+  games   227,000  moves   1498.6M  avg score   249745  max  582544  ≥2048  99.4%  ≥4096  96.8%  ≥8192  88.1%  ≥16384  54.9%  ≥32768  1.1%  |  154.8 games/s
+  games   228,000  moves   1507.7M  avg score   258066  max  553164  ≥2048  99.4%  ≥4096  96.9%  ≥8192  90.8%  ≥16384  61.0%  ≥32768  1.0%  |  152.2 games/s
+  games   229,000  moves   1516.9M  avg score   255390  max  567112  ≥2048  99.2%  ≥4096  96.7%  ≥8192  90.0%  ≥16384  56.6%  ≥32768  1.4%  |  148.6 games/s
+  games   230,000  moves   1526.0M  avg score   257583  max  609916  ≥2048  99.7%  ≥4096  98.0%  ≥8192  91.6%  ≥16384  58.5%  ≥32768  0.6%  |  164.9 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (230,000 games, 2.98 GB in 2.2 s)
+  games   231,000  moves   1535.2M  avg score   260356  max  624808  ≥2048  99.6%  ≥4096  96.7%  ≥8192  90.5%  ≥16384  59.8%  ≥32768  1.5%  |  148.7 games/s
+  games   232,000  moves   1544.3M  avg score   257660  max  533232  ≥2048  99.2%  ≥4096  95.7%  ≥8192  87.8%  ≥16384  61.0%  ≥32768  0.6%  |  157.1 games/s
+  games   233,000  moves   1553.5M  avg score   258913  max  607872  ≥2048  99.8%  ≥4096  96.7%  ≥8192  90.5%  ≥16384  57.3%  ≥32768  1.8%  |  156.7 games/s
+  games   234,000  moves   1562.7M  avg score   261156  max  563024  ≥2048  99.5%  ≥4096  97.4%  ≥8192  91.1%  ≥16384  60.0%  ≥32768  1.3%  |  159.6 games/s
+  games   235,000  moves   1571.9M  avg score   263790  max  602068  ≥2048  99.2%  ≥4096  97.5%  ≥8192  91.3%  ≥16384  60.8%  ≥32768  2.3%  |  151.4 games/s
+  games   236,000  moves   1581.3M  avg score   262770  max  621888  ≥2048  99.0%  ≥4096  96.3%  ≥8192  90.4%  ≥16384  59.8%  ≥32768  2.3%  |  153.9 games/s
+  games   237,000  moves   1590.3M  avg score   257212  max  587232  ≥2048  99.1%  ≥4096  95.7%  ≥8192  89.0%  ≥16384  60.1%  ≥32768  1.8%  |  151.9 games/s
+  games   238,000  moves   1599.6M  avg score   265590  max  604104  ≥2048  99.5%  ≥4096  97.6%  ≥8192  91.5%  ≥16384  60.8%  ≥32768  3.2%  |  146.8 games/s
+  games   239,000  moves   1608.8M  avg score   260931  max  625448  ≥2048  99.5%  ≥4096  97.0%  ≥8192  90.4%  ≥16384  59.2%  ≥32768  3.1%  |  157.2 games/s
+  games   240,000  moves   1618.4M  avg score   270863  max  616940  ≥2048  99.5%  ≥4096  97.2%  ≥8192  90.5%  ≥16384  60.6%  ≥32768  5.1%  |  148.1 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (240,000 games, 2.98 GB in 2.2 s)
+  games   241,000  moves   1627.7M  avg score   260457  max  622208  ≥2048  99.4%  ≥4096  97.2%  ≥8192  90.0%  ≥16384  58.7%  ≥32768  2.2%  |  141.7 games/s
+  games   242,000  moves   1637.2M  avg score   266580  max  628368  ≥2048  99.6%  ≥4096  97.4%  ≥8192  91.2%  ≥16384  60.7%  ≥32768  4.6%  |  137.5 games/s
+  games   243,000  moves   1646.5M  avg score   265908  max  622860  ≥2048  99.6%  ≥4096  96.5%  ≥8192  89.8%  ≥16384  61.8%  ≥32768  3.5%  |  155.0 games/s
+  games   244,000  moves   1655.8M  avg score   263840  max  610876  ≥2048  99.6%  ≥4096  97.0%  ≥8192  90.3%  ≥16384  59.6%  ≥32768  3.5%  |  149.7 games/s
+  games   245,000  moves   1665.2M  avg score   267862  max  607780  ≥2048  99.5%  ≥4096  95.7%  ≥8192  90.3%  ≥16384  61.3%  ≥32768  4.3%  |  145.0 games/s
+  games   246,000  moves   1674.5M  avg score   266018  max  626104  ≥2048  99.7%  ≥4096  96.6%  ≥8192  90.7%  ≥16384  57.8%  ≥32768  5.4%  |  150.4 games/s
+  games   247,000  moves   1684.1M  avg score   274668  max  621036  ≥2048  99.5%  ≥4096  97.3%  ≥8192  91.4%  ≥16384  63.3%  ≥32768  4.4%  |  145.6 games/s
+  games   248,000  moves   1693.3M  avg score   262408  max  614448  ≥2048  99.2%  ≥4096  96.3%  ≥8192  90.1%  ≥16384  58.5%  ≥32768  3.6%  |  152.5 games/s
+  games   249,000  moves   1702.7M  avg score   268242  max  612100  ≥2048  99.5%  ≥4096  97.1%  ≥8192  89.9%  ≥16384  60.8%  ≥32768  5.5%  |  152.5 games/s
+  games   250,000  moves   1712.1M  avg score   267770  max  631280  ≥2048  99.2%  ≥4096  97.9%  ≥8192  91.2%  ≥16384  60.1%  ≥32768  4.9%  |  143.6 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (250,000 games, 2.98 GB in 2.4 s)
+  games   251,000  moves   1721.6M  avg score   270873  max  604120  ≥2048  99.5%  ≥4096  96.4%  ≥8192  91.7%  ≥16384  61.9%  ≥32768  5.0%  |  138.4 games/s
+  games   252,000  moves   1731.2M  avg score   275548  max  620536  ≥2048  99.5%  ≥4096  97.5%  ≥8192  92.4%  ≥16384  64.7%  ≥32768  3.8%  |  141.5 games/s
+  games   253,000  moves   1740.8M  avg score   271428  max  627856  ≥2048  99.2%  ≥4096  96.6%  ≥8192  90.0%  ≥16384  60.3%  ≥32768  5.5%  |  140.9 games/s
+  games   254,000  moves   1750.5M  avg score   280831  max  630012  ≥2048  99.6%  ≥4096  97.2%  ≥8192  90.8%  ≥16384  65.2%  ≥32768  6.5%  |  144.0 games/s
+  games   255,000  moves   1759.9M  avg score   264751  max  615332  ≥2048  99.4%  ≥4096  97.4%  ≥8192  90.6%  ≥16384  58.9%  ≥32768  4.1%  |  150.9 games/s
+  games   256,000  moves   1769.6M  avg score   276107  max  624128  ≥2048  99.6%  ≥4096  98.5%  ≥8192  91.4%  ≥16384  62.0%  ≥32768  6.1%  |  144.6 games/s
+  games   257,000  moves   1779.1M  avg score   271393  max  625964  ≥2048  99.8%  ≥4096  96.6%  ≥8192  90.9%  ≥16384  61.9%  ≥32768  5.0%  |  148.7 games/s
+  games   258,000  moves   1788.8M  avg score   277212  max  627764  ≥2048  99.3%  ≥4096  97.4%  ≥8192  91.1%  ≥16384  62.1%  ≥32768  6.1%  |  145.6 games/s
+  games   259,000  moves   1798.3M  avg score   269704  max  630132  ≥2048  99.9%  ≥4096  97.6%  ≥8192  89.9%  ≥16384  61.6%  ≥32768  5.6%  |  142.9 games/s
+  games   260,000  moves   1807.9M  avg score   273539  max  628116  ≥2048  99.5%  ≥4096  96.9%  ≥8192  92.1%  ≥16384  62.2%  ≥32768  5.3%  |  147.5 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (260,000 games, 2.98 GB in 2.2 s)
+  games   261,000  moves   1817.5M  avg score   275797  max  629300  ≥2048  99.6%  ≥4096  96.2%  ≥8192  91.0%  ≥16384  63.9%  ≥32768  5.5%  |  142.7 games/s
+  games   262,000  moves   1826.9M  avg score   273303  max  629908  ≥2048  99.5%  ≥4096  97.2%  ≥8192  90.5%  ≥16384  61.9%  ≥32768  5.7%  |  142.0 games/s
+  games   263,000  moves   1836.5M  avg score   271215  max  629820  ≥2048  99.5%  ≥4096  97.3%  ≥8192  90.1%  ≥16384  61.2%  ≥32768  5.6%  |  141.2 games/s
+  games   264,000  moves   1846.3M  avg score   275127  max  657256  ≥2048  99.3%  ≥4096  97.2%  ≥8192  91.0%  ≥16384  63.4%  ≥32768  6.3%  |  139.6 games/s
+  games   265,000  moves   1856.0M  avg score   276710  max  628496  ≥2048  99.4%  ≥4096  97.0%  ≥8192  90.6%  ≥16384  65.4%  ≥32768  5.1%  |  139.2 games/s
+  games   266,000  moves   1865.5M  avg score   269973  max  629628  ≥2048  99.6%  ≥4096  96.3%  ≥8192  89.5%  ≥16384  59.1%  ≥32768  5.8%  |  157.4 games/s
+  games   267,000  moves   1874.9M  avg score   268946  max  673320  ≥2048  99.2%  ≥4096  97.1%  ≥8192  90.2%  ≥16384  61.1%  ≥32768  5.0%  |  146.4 games/s
+  games   268,000  moves   1884.7M  avg score   279579  max  629088  ≥2048  99.1%  ≥4096  97.6%  ≥8192  91.7%  ≥16384  62.2%  ≥32768  7.2%  |  135.0 games/s
+  games   269,000  moves   1894.5M  avg score   280592  max  717520  ≥2048  99.5%  ≥4096  97.0%  ≥8192  92.1%  ≥16384  64.7%  ≥32768  5.8%  |  141.2 games/s
+  games   270,000  moves   1904.1M  avg score   273428  max  629096  ≥2048  99.6%  ≥4096  96.2%  ≥8192  89.9%  ≥16384  62.6%  ≥32768  5.6%  |  152.1 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (270,000 games, 2.98 GB in 2.3 s)
+  games   271,000  moves   1913.9M  avg score   277301  max  680612  ≥2048  99.3%  ≥4096  96.3%  ≥8192  90.3%  ≥16384  62.5%  ≥32768  7.2%  |  137.0 games/s
+  games   272,000  moves   1923.8M  avg score   287339  max  630224  ≥2048  99.4%  ≥4096  95.9%  ≥8192  91.2%  ≥16384  67.0%  ≥32768  8.0%  |  140.3 games/s
+  games   273,000  moves   1933.7M  avg score   285116  max  629112  ≥2048  99.4%  ≥4096  97.4%  ≥8192  91.8%  ≥16384  67.3%  ≥32768  8.1%  |  135.9 games/s
+  games   274,000  moves   1943.4M  avg score   275088  max  698720  ≥2048  99.8%  ≥4096  97.3%  ≥8192  90.8%  ≥16384  61.4%  ≥32768  7.1%  |  141.8 games/s
+  games   275,000  moves   1953.2M  avg score   279132  max  629864  ≥2048  99.6%  ≥4096  95.7%  ≥8192  89.0%  ≥16384  63.1%  ≥32768  6.5%  |  143.1 games/s
+  games   276,000  moves   1962.9M  avg score   273655  max  628684  ≥2048  99.8%  ≥4096  96.9%  ≥8192  91.6%  ≥16384  60.6%  ≥32768  5.6%  |  146.2 games/s
+  games   277,000  moves   1972.9M  avg score   287014  max  629616  ≥2048  99.3%  ≥4096  97.8%  ≥8192  91.7%  ≥16384  67.0%  ≥32768  7.7%  |  146.5 games/s
+  games   278,000  moves   1982.8M  avg score   281330  max  631924  ≥2048  99.1%  ≥4096  97.2%  ≥8192  91.5%  ≥16384  63.9%  ≥32768  8.0%  |  138.1 games/s
+  games   279,000  moves   1992.6M  avg score   280983  max  632400  ≥2048  99.6%  ≥4096  97.7%  ≥8192  93.0%  ≥16384  62.1%  ≥32768  7.5%  |  153.6 games/s
+  games   280,000  moves   2002.2M  avg score   270656  max  630000  ≥2048  99.1%  ≥4096  96.5%  ≥8192  90.0%  ≥16384  61.3%  ≥32768  4.5%  |  145.1 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (280,000 games, 2.98 GB in 2.3 s)
+  games   281,000  moves   2012.2M  avg score   282673  max  630248  ≥2048  99.8%  ≥4096  97.9%  ≥8192  91.3%  ≥16384  65.8%  ≥32768  7.4%  |  135.8 games/s
+  games   282,000  moves   2022.0M  avg score   283613  max  699444  ≥2048  99.0%  ≥4096  96.7%  ≥8192  91.8%  ≥16384  65.2%  ≥32768  7.2%  |  136.5 games/s
+  games   283,000  moves   2031.8M  avg score   283774  max  727736  ≥2048  99.9%  ≥4096  98.1%  ≥8192  91.6%  ≥16384  65.2%  ≥32768  7.4%  |  139.4 games/s
+  games   284,000  moves   2041.9M  avg score   283173  max  627948  ≥2048  99.5%  ≥4096  98.3%  ≥8192  91.4%  ≥16384  64.7%  ≥32768  6.7%  |  133.8 games/s
+  games   285,000  moves   2051.9M  avg score   285463  max  629676  ≥2048  99.9%  ≥4096  97.5%  ≥8192  92.8%  ≥16384  63.9%  ≥32768  8.1%  |  134.0 games/s
+  games   286,000  moves   2061.7M  avg score   283864  max  674784  ≥2048  99.5%  ≥4096  97.2%  ≥8192  90.7%  ≥16384  63.8%  ≥32768  8.5%  |  143.5 games/s
+  games   287,000  moves   2071.4M  avg score   274868  max  631032  ≥2048  99.4%  ≥4096  96.3%  ≥8192  90.4%  ≥16384  60.7%  ≥32768  6.7%  |  139.6 games/s
+  games   288,000  moves   2081.2M  avg score   282809  max  697432  ≥2048  99.6%  ≥4096  96.4%  ≥8192  90.9%  ≥16384  63.4%  ≥32768  7.5%  |  138.5 games/s
+  games   289,000  moves   2091.1M  avg score   282723  max  629740  ≥2048  99.0%  ≥4096  96.5%  ≥8192  91.3%  ≥16384  65.3%  ≥32768  6.3%  |  142.2 games/s
+  games   290,000  moves   2101.2M  avg score   288989  max  629292  ≥2048  99.5%  ≥4096  98.0%  ≥8192  92.0%  ≥16384  67.2%  ≥32768  7.4%  |  135.1 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (290,000 games, 2.98 GB in 2.2 s)
+  games   291,000  moves   2111.0M  avg score   278325  max  723220  ≥2048  99.5%  ≥4096  97.7%  ≥8192  92.3%  ≥16384  62.8%  ≥32768  6.9%  |  131.5 games/s
+  games   292,000  moves   2120.9M  avg score   277598  max  710288  ≥2048  99.6%  ≥4096  97.8%  ≥8192  93.0%  ≥16384  60.5%  ≥32768  7.0%  |  145.7 games/s
+  games   293,000  moves   2130.8M  avg score   278771  max  631588  ≥2048  99.4%  ≥4096  97.2%  ≥8192  90.9%  ≥16384  60.8%  ≥32768  8.5%  |  144.0 games/s
+  games   294,000  moves   2140.9M  avg score   289410  max  630140  ≥2048  99.5%  ≥4096  97.4%  ≥8192  93.3%  ≥16384  66.8%  ≥32768  7.7%  |  139.7 games/s
+  games   295,000  moves   2150.6M  avg score   279211  max  698620  ≥2048  99.4%  ≥4096  98.0%  ≥8192  90.6%  ≥16384  62.7%  ≥32768  7.4%  |  145.3 games/s
+  games   296,000  moves   2160.4M  avg score   283190  max  629152  ≥2048  99.9%  ≥4096  97.8%  ≥8192  90.3%  ≥16384  64.7%  ≥32768  7.5%  |  146.2 games/s
+  games   297,000  moves   2170.3M  avg score   286581  max  629932  ≥2048  99.0%  ≥4096  97.5%  ≥8192  91.8%  ≥16384  64.2%  ≥32768  9.2%  |  140.2 games/s
+  games   298,000  moves   2180.4M  avg score   290836  max  629996  ≥2048  99.4%  ≥4096  96.8%  ≥8192  92.6%  ≥16384  67.9%  ≥32768  7.8%  |  133.9 games/s
+  games   299,000  moves   2190.3M  avg score   281800  max  628944  ≥2048  99.0%  ≥4096  96.4%  ≥8192  89.0%  ≥16384  64.0%  ≥32768  7.9%  |  148.0 games/s
+  games   300,000  moves   2200.1M  avg score   279916  max  630216  ≥2048  99.7%  ≥4096  97.5%  ≥8192  91.1%  ≥16384  62.3%  ≥32768  7.1%  |  131.9 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (300,000 games, 2.98 GB in 2.4 s)
+Training complete
+{
+}
+      714.73 real      5231.26 user        21.90 sys
+          7081426944  maximum resident set size
+                   0  average shared memory size
+            11223616  peak memory footprint
+kept checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_300000.npz: 300,000 games, 2,200,109,519 moves, 43,110,414 of 248,479,374 weights not zero, sha256 a1f04a354d128e3e0498e47c14bf784f0e61630daf3940694c75e6b30cbf9e37
+== 15 Dec 18:19:56 stream-j-r1-two-nines-seed42 to 400000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (31 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz at 300,000 games
+Training 8x6 n-tuple network (248,479,374 weights) to 400,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   301,000  moves   2210.9M  avg score   280488  max  650532  ≥2048  99.5%  ≥4096  97.3%  ≥8192  92.0%  ≥16384  63.1%  ≥32768  7.0%  |   95.4 games/s
+  games   302,000  moves   2220.8M  avg score   281676  max  638592  ≥2048  99.4%  ≥4096  96.8%  ≥8192  89.7%  ≥16384  62.1%  ≥32768  8.3%  |  103.5 games/s
+  games   303,000  moves   2230.8M  avg score   285001  max  630968  ≥2048  99.0%  ≥4096  96.4%  ≥8192  90.8%  ≥16384  65.1%  ≥32768  7.7%  |   97.3 games/s
+  games   304,000  moves   2240.9M  avg score   288970  max  715540  ≥2048  99.4%  ≥4096  98.1%  ≥8192  92.6%  ≥16384  66.9%  ≥32768  7.2%  |  108.0 games/s
+  games   305,000  moves   2250.7M  avg score   276996  max  662480  ≥2048  99.1%  ≥4096  96.4%  ≥8192  91.1%  ≥16384  63.7%  ≥32768  6.2%  |  100.6 games/s
+  games   306,000  moves   2260.3M  avg score   273765  max  662448  ≥2048  99.4%  ≥4096  96.6%  ≥8192  90.9%  ≥16384  60.7%  ≥32768  6.4%  |  108.5 games/s
+  games   307,000  moves   2270.6M  avg score   295049  max  629904  ≥2048  99.5%  ≥4096  98.2%  ≥8192  93.6%  ≥16384  67.3%  ≥32768  8.9%  |  101.4 games/s
+  games   308,000  moves   2280.6M  avg score   285502  max  642456  ≥2048  99.3%  ≥4096  96.3%  ≥8192  92.4%  ≥16384  64.3%  ≥32768  7.6%  |  108.1 games/s
+  games   309,000  moves   2290.8M  avg score   291559  max  629484  ≥2048  99.6%  ≥4096  97.9%  ≥8192  91.9%  ≥16384  66.3%  ≥32768  8.3%  |   99.2 games/s
+  games   310,000  moves   2300.7M  avg score   285545  max  629644  ≥2048  99.2%  ≥4096  96.4%  ≥8192  91.2%  ≥16384  66.2%  ≥32768  8.0%  |   99.1 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (310,000 games, 2.98 GB in 2.4 s)
+  games   311,000  moves   2310.8M  avg score   283155  max  719260  ≥2048  99.9%  ≥4096  97.4%  ≥8192  92.5%  ≥16384  65.0%  ≥32768  6.4%  |   91.3 games/s
+  games   312,000  moves   2320.8M  avg score   288134  max  631424  ≥2048  99.9%  ≥4096  98.6%  ≥8192  91.9%  ≥16384  63.9%  ≥32768  8.6%  |   94.7 games/s
+  games   313,000  moves   2330.8M  avg score   290146  max  676512  ≥2048  99.2%  ≥4096  97.5%  ≥8192  92.6%  ≥16384  65.9%  ≥32768  8.5%  |  100.3 games/s
+  games   314,000  moves   2341.0M  avg score   287711  max  696296  ≥2048  99.0%  ≥4096  97.3%  ≥8192  91.8%  ≥16384  64.7%  ≥32768  8.8%  |   96.8 games/s
+  games   315,000  moves   2351.1M  avg score   287015  max  740336  ≥2048  99.4%  ≥4096  96.7%  ≥8192  91.7%  ≥16384  63.7%  ≥32768  9.3%  |   95.7 games/s
+  games   316,000  moves   2361.1M  avg score   285494  max  628924  ≥2048  99.4%  ≥4096  96.6%  ≥8192  91.8%  ≥16384  65.3%  ≥32768  7.2%  |   96.5 games/s
+  games   317,000  moves   2371.1M  avg score   285995  max  629748  ≥2048  99.9%  ≥4096  98.5%  ≥8192  92.2%  ≥16384  63.2%  ≥32768  8.4%  |  108.3 games/s
+  games   318,000  moves   2381.4M  avg score   292973  max  732748  ≥2048  99.6%  ≥4096  97.0%  ≥8192  91.6%  ≥16384  65.3%  ≥32768  9.5%  |   99.8 games/s
+  games   319,000  moves   2391.6M  avg score   288779  max  670592  ≥2048  99.4%  ≥4096  97.8%  ≥8192  92.8%  ≥16384  65.7%  ≥32768  8.5%  |  107.3 games/s
+  games   320,000  moves   2402.0M  avg score   296079  max  668192  ≥2048  99.4%  ≥4096  98.2%  ≥8192  93.6%  ≥16384  69.1%  ≥32768  8.1%  |  103.8 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (320,000 games, 2.98 GB in 2.4 s)
+  games   321,000  moves   2412.2M  avg score   287073  max  655512  ≥2048  99.3%  ≥4096  97.3%  ≥8192  90.7%  ≥16384  62.4%  ≥32768 10.0%  |   92.8 games/s
+  games   322,000  moves   2422.4M  avg score   292756  max  629932  ≥2048  99.6%  ≥4096  97.5%  ≥8192  91.9%  ≥16384  67.3%  ≥32768  8.5%  |   90.5 games/s
+  games   323,000  moves   2432.7M  avg score   293952  max  629728  ≥2048  99.6%  ≥4096  97.8%  ≥8192  93.0%  ≥16384  68.8%  ≥32768  7.3%  |  106.4 games/s
+  games   324,000  moves   2443.0M  avg score   293744  max  696900  ≥2048  99.8%  ≥4096  97.8%  ≥8192  92.7%  ≥16384  66.6%  ≥32768  8.6%  |   88.3 games/s
+  games   325,000  moves   2453.2M  avg score   290507  max  718992  ≥2048  99.1%  ≥4096  97.6%  ≥8192  91.3%  ≥16384  64.3%  ≥32768 10.5%  |  104.9 games/s
+  games   326,000  moves   2463.2M  avg score   288176  max  724552  ≥2048  99.5%  ≥4096  97.1%  ≥8192  90.6%  ≥16384  65.1%  ≥32768  9.0%  |  108.2 games/s
+  games   327,000  moves   2473.5M  avg score   294497  max  640808  ≥2048  99.5%  ≥4096  97.9%  ≥8192  91.5%  ≥16384  64.9%  ≥32768 10.6%  |   91.4 games/s
+  games   328,000  moves   2483.7M  avg score   292838  max  631620  ≥2048  99.6%  ≥4096  97.3%  ≥8192  92.1%  ≥16384  67.7%  ≥32768  9.1%  |   90.6 games/s
+  games   329,000  moves   2493.9M  avg score   295174  max  641720  ≥2048  99.5%  ≥4096  97.1%  ≥8192  91.3%  ≥16384  69.1%  ≥32768  9.0%  |  102.0 games/s
+  games   330,000  moves   2504.2M  avg score   297654  max  673008  ≥2048  99.5%  ≥4096  97.2%  ≥8192  91.9%  ≥16384  67.6%  ≥32768 11.0%  |   95.8 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (330,000 games, 2.98 GB in 2.4 s)
+  games   331,000  moves   2514.5M  avg score   295156  max  717408  ≥2048  99.8%  ≥4096  97.5%  ≥8192  92.0%  ≥16384  67.2%  ≥32768  8.7%  |   85.6 games/s
+  games   332,000  moves   2524.8M  avg score   289550  max  629184  ≥2048  99.5%  ≥4096  97.6%  ≥8192  92.3%  ≥16384  67.2%  ≥32768  7.2%  |   95.8 games/s
+  games   333,000  moves   2535.3M  avg score   305381  max  744548  ≥2048  99.7%  ≥4096  97.2%  ≥8192  93.6%  ≥16384  67.8%  ≥32768 11.6%  |   90.4 games/s
+  games   334,000  moves   2545.6M  avg score   292530  max  688728  ≥2048  99.8%  ≥4096  97.0%  ≥8192  91.4%  ≥16384  67.0%  ≥32768  8.5%  |  109.1 games/s
+  games   335,000  moves   2556.0M  avg score   299394  max  630028  ≥2048  99.9%  ≥4096  97.6%  ≥8192  92.5%  ≥16384  67.0%  ≥32768 10.8%  |  101.7 games/s
+  games   336,000  moves   2566.3M  avg score   295065  max  653688  ≥2048  99.0%  ≥4096  97.2%  ≥8192  90.4%  ≥16384  67.2%  ≥32768 10.2%  |   90.7 games/s
+  games   337,000  moves   2576.6M  avg score   295409  max  713796  ≥2048  99.4%  ≥4096  98.0%  ≥8192  93.5%  ≥16384  66.0%  ≥32768  9.6%  |  101.2 games/s
+  games   338,000  moves   2586.8M  avg score   293038  max  629920  ≥2048  99.0%  ≥4096  97.5%  ≥8192  91.9%  ≥16384  64.3%  ≥32768 11.0%  |   94.6 games/s
+  games   339,000  moves   2597.3M  avg score   303033  max  629744  ≥2048  99.3%  ≥4096  97.0%  ≥8192  91.5%  ≥16384  68.7%  ≥32768 12.1%  |   96.9 games/s
+  games   340,000  moves   2607.5M  avg score   293312  max  631944  ≥2048  99.4%  ≥4096  97.3%  ≥8192  92.1%  ≥16384  66.1%  ≥32768  8.8%  |   96.2 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (340,000 games, 2.98 GB in 2.2 s)
+  games   341,000  moves   2617.8M  avg score   295118  max  721420  ≥2048  99.4%  ≥4096  97.6%  ≥8192  92.0%  ≥16384  65.5%  ≥32768  9.9%  |   95.5 games/s
+  games   342,000  moves   2628.2M  avg score   301436  max  721412  ≥2048  99.5%  ≥4096  97.3%  ≥8192  92.1%  ≥16384  69.7%  ≥32768  9.7%  |  101.2 games/s
+  games   343,000  moves   2638.7M  avg score   301191  max  660404  ≥2048  99.6%  ≥4096  97.6%  ≥8192  92.7%  ≥16384  67.9%  ≥32768 10.0%  |  101.2 games/s
+  games   344,000  moves   2649.1M  avg score   296662  max  667564  ≥2048  99.3%  ≥4096  97.9%  ≥8192  92.9%  ≥16384  68.0%  ≥32768 10.1%  |  101.7 games/s
+  games   345,000  moves   2659.6M  avg score   302250  max  718688  ≥2048  99.5%  ≥4096  96.5%  ≥8192  93.1%  ≥16384  67.5%  ≥32768 11.5%  |  103.4 games/s
+  games   346,000  moves   2670.0M  avg score   298017  max  714308  ≥2048  99.5%  ≥4096  97.5%  ≥8192  91.3%  ≥16384  66.8%  ≥32768 10.6%  |   88.8 games/s
+  games   347,000  moves   2680.7M  avg score   304400  max  684068  ≥2048  99.8%  ≥4096  98.1%  ≥8192  92.0%  ≥16384  68.6%  ≥32768 11.9%  |   97.8 games/s
+  games   348,000  moves   2691.2M  avg score   301489  max  728800  ≥2048  99.5%  ≥4096  97.7%  ≥8192  91.8%  ≥16384  66.8%  ≥32768 11.6%  |   95.8 games/s
+  games   349,000  moves   2701.5M  avg score   297259  max  678324  ≥2048  99.2%  ≥4096  98.0%  ≥8192  92.6%  ≥16384  66.9%  ≥32768 10.0%  |  101.8 games/s
+  games   350,000  moves   2712.0M  avg score   299623  max  668832  ≥2048  99.8%  ≥4096  96.9%  ≥8192  91.4%  ≥16384  69.0%  ≥32768 10.0%  |   88.5 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (350,000 games, 2.98 GB in 2.3 s)
+  games   351,000  moves   2722.4M  avg score   294863  max  643752  ≥2048  99.5%  ≥4096  97.5%  ≥8192  93.0%  ≥16384  65.3%  ≥32768  9.3%  |   84.6 games/s
+  games   352,000  moves   2732.6M  avg score   293235  max  699092  ≥2048  99.0%  ≥4096  95.6%  ≥8192  91.2%  ≥16384  66.1%  ≥32768 10.0%  |   92.7 games/s
+  games   353,000  moves   2743.1M  avg score   302567  max  686288  ≥2048  99.7%  ≥4096  97.8%  ≥8192  92.6%  ≥16384  67.2%  ≥32768 11.6%  |   86.6 games/s
+  games   354,000  moves   2753.6M  avg score   302769  max  721036  ≥2048  99.6%  ≥4096  97.2%  ≥8192  92.1%  ≥16384  68.1%  ≥32768 11.3%  |  108.3 games/s
+  games   355,000  moves   2764.0M  avg score   298368  max  630240  ≥2048  99.5%  ≥4096  97.1%  ≥8192  91.9%  ≥16384  66.1%  ≥32768 10.4%  |   82.5 games/s
+  games   356,000  moves   2774.6M  avg score   303385  max  677736  ≥2048  99.8%  ≥4096  97.5%  ≥8192  92.3%  ≥16384  69.2%  ≥32768 10.7%  |  105.5 games/s
+  games   357,000  moves   2785.1M  avg score   301487  max  629828  ≥2048  99.5%  ≥4096  97.7%  ≥8192  93.1%  ≥16384  68.0%  ≥32768 11.0%  |  100.0 games/s
+  games   358,000  moves   2795.6M  avg score   300907  max  685792  ≥2048  99.6%  ≥4096  97.5%  ≥8192  92.5%  ≥16384  66.8%  ≥32768 11.3%  |  100.3 games/s
+  games   359,000  moves   2806.1M  avg score   296590  max  630196  ≥2048  99.6%  ≥4096  97.4%  ≥8192  92.1%  ≥16384  69.3%  ≥32768  8.4%  |   97.4 games/s
+  games   360,000  moves   2816.6M  avg score   301753  max  698156  ≥2048  99.4%  ≥4096  97.3%  ≥8192  92.1%  ≥16384  69.0%  ≥32768 10.0%  |  107.9 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (360,000 games, 2.98 GB in 2.5 s)
+  games   361,000  moves   2827.3M  avg score   304431  max  712404  ≥2048  99.4%  ≥4096  97.9%  ≥8192  93.8%  ≥16384  68.5%  ≥32768 11.2%  |   87.1 games/s
+  games   362,000  moves   2837.9M  avg score   307312  max  708984  ≥2048  99.2%  ≥4096  97.1%  ≥8192  92.3%  ≥16384  70.5%  ≥32768 11.4%  |   97.0 games/s
+  games   363,000  moves   2848.4M  avg score   300596  max  662732  ≥2048  99.6%  ≥4096  96.9%  ≥8192  92.3%  ≥16384  67.2%  ≥32768 10.8%  |   90.7 games/s
+  games   364,000  moves   2859.1M  avg score   309700  max  673320  ≥2048  99.7%  ≥4096  97.7%  ≥8192  93.5%  ≥16384  70.7%  ≥32768 11.2%  |  104.3 games/s
+  games   365,000  moves   2869.8M  avg score   303853  max  709920  ≥2048  99.2%  ≥4096  97.7%  ≥8192  93.4%  ≥16384  67.7%  ≥32768 10.7%  |   96.3 games/s
+  games   366,000  moves   2880.6M  avg score   308462  max  630144  ≥2048  99.8%  ≥4096  98.5%  ≥8192  92.8%  ≥16384  70.1%  ≥32768 12.2%  |   99.2 games/s
+  games   367,000  moves   2891.2M  avg score   307179  max  740712  ≥2048  99.4%  ≥4096  97.8%  ≥8192  92.0%  ≥16384  69.9%  ≥32768 11.7%  |  100.3 games/s
+  games   368,000  moves   2901.8M  avg score   299929  max  662280  ≥2048  99.0%  ≥4096  97.5%  ≥8192  93.7%  ≥16384  69.4%  ≥32768  9.1%  |   94.0 games/s
+  games   369,000  moves   2912.6M  avg score   311290  max  631304  ≥2048  99.5%  ≥4096  98.2%  ≥8192  92.4%  ≥16384  72.3%  ≥32768 10.9%  |   97.0 games/s
+  games   370,000  moves   2923.2M  avg score   299419  max  693936  ≥2048  99.4%  ≥4096  96.5%  ≥8192  91.4%  ≥16384  67.7%  ≥32768 11.1%  |   93.5 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (370,000 games, 2.98 GB in 1.9 s)
+  games   371,000  moves   2933.9M  avg score   311040  max  695672  ≥2048  99.1%  ≥4096  97.0%  ≥8192  92.5%  ≥16384  70.3%  ≥32768 13.1%  |   91.4 games/s
+  games   372,000  moves   2944.9M  avg score   314852  max  735788  ≥2048  99.5%  ≥4096  97.7%  ≥8192  93.0%  ≥16384  72.0%  ≥32768 11.4%  |   85.8 games/s
+  games   373,000  moves   2955.6M  avg score   305943  max  721628  ≥2048  99.6%  ≥4096  97.4%  ≥8192  92.2%  ≥16384  69.5%  ≥32768 11.8%  |   87.6 games/s
+  games   374,000  moves   2966.4M  avg score   308296  max  743388  ≥2048  99.6%  ≥4096  97.7%  ≥8192  91.4%  ≥16384  69.2%  ≥32768 13.9%  |   90.3 games/s
+  games   375,000  moves   2977.0M  avg score   301195  max  721576  ≥2048  99.1%  ≥4096  97.5%  ≥8192  93.3%  ≥16384  68.3%  ≥32768 10.3%  |   92.5 games/s
+  games   376,000  moves   2987.6M  avg score   303254  max  693204  ≥2048  99.9%  ≥4096  98.5%  ≥8192  93.1%  ≥16384  67.6%  ≥32768 11.4%  |   87.6 games/s
+  games   377,000  moves   2998.4M  avg score   309771  max  744260  ≥2048  98.9%  ≥4096  97.3%  ≥8192  90.8%  ≥16384  68.4%  ≥32768 13.8%  |   92.5 games/s
+  games   378,000  moves   3009.1M  avg score   310363  max  702576  ≥2048  99.5%  ≥4096  97.3%  ≥8192  93.3%  ≥16384  68.6%  ≥32768 14.0%  |   92.9 games/s
+  games   379,000  moves   3019.8M  avg score   309030  max  629920  ≥2048  99.6%  ≥4096  97.4%  ≥8192  92.4%  ≥16384  69.5%  ≥32768 13.2%  |   95.8 games/s
+  games   380,000  moves   3030.6M  avg score   311546  max  629600  ≥2048  99.5%  ≥4096  97.8%  ≥8192  93.8%  ≥16384  71.2%  ≥32768 11.8%  |   82.0 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (380,000 games, 2.98 GB in 2.7 s)
+  games   381,000  moves   3041.5M  avg score   314928  max  795068  ≥2048  99.8%  ≥4096  98.5%  ≥8192  95.3%  ≥16384  71.5%  ≥32768 11.8%  |   86.5 games/s
+  games   382,000  moves   3052.5M  avg score   316862  max  680640  ≥2048  99.5%  ≥4096  98.1%  ≥8192  93.9%  ≥16384  71.6%  ≥32768 13.9%  |   89.2 games/s
+  games   383,000  moves   3063.2M  avg score   308383  max  736088  ≥2048  99.9%  ≥4096  98.3%  ≥8192  93.1%  ≥16384  69.5%  ≥32768 12.0%  |   81.6 games/s
+  games   384,000  moves   3073.6M  avg score   303183  max  742664  ≥2048  99.5%  ≥4096  97.8%  ≥8192  92.5%  ≥16384  67.8%  ≥32768 10.9%  |   87.5 games/s
+  games   385,000  moves   3084.3M  avg score   307519  max  678904  ≥2048  99.5%  ≥4096  98.2%  ≥8192  92.6%  ≥16384  70.7%  ≥32768 10.7%  |  105.8 games/s
+  games   386,000  moves   3095.1M  avg score   311547  max  631840  ≥2048  99.4%  ≥4096  97.5%  ≥8192  92.0%  ≥16384  69.9%  ≥32768 13.2%  |   86.5 games/s
+  games   387,000  moves   3106.2M  avg score   317643  max  722708  ≥2048  99.6%  ≥4096  97.7%  ≥8192  93.0%  ≥16384  72.2%  ≥32768 13.6%  |   88.0 games/s
+  games   388,000  moves   3117.1M  avg score   314979  max  736532  ≥2048  99.4%  ≥4096  97.1%  ≥8192  93.3%  ≥16384  71.3%  ≥32768 13.7%  |   92.2 games/s
+  games   389,000  moves   3127.8M  avg score   310052  max  724848  ≥2048  99.7%  ≥4096  98.0%  ≥8192  93.5%  ≥16384  70.4%  ≥32768 11.4%  |   88.9 games/s
+  games   390,000  moves   3138.8M  avg score   316556  max  685716  ≥2048  99.4%  ≥4096  97.1%  ≥8192  92.5%  ≥16384  72.9%  ≥32768 12.7%  |   89.1 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (390,000 games, 2.98 GB in 2.7 s)
+  games   391,000  moves   3149.7M  avg score   315741  max  630044  ≥2048  99.6%  ≥4096  98.2%  ≥8192  92.9%  ≥16384  72.2%  ≥32768 13.0%  |  101.1 games/s
+  games   392,000  moves   3160.3M  avg score   307813  max  629676  ≥2048  99.2%  ≥4096  97.1%  ≥8192  91.6%  ≥16384  69.1%  ≥32768 12.7%  |   98.8 games/s
+  games   393,000  moves   3171.1M  avg score   309750  max  666968  ≥2048  99.9%  ≥4096  97.9%  ≥8192  93.1%  ≥16384  69.3%  ≥32768 12.0%  |   92.3 games/s
+  games   394,000  moves   3181.9M  avg score   310420  max  628496  ≥2048  99.5%  ≥4096  97.5%  ≥8192  92.7%  ≥16384  72.1%  ≥32768 11.9%  |   89.5 games/s
+  games   395,000  moves   3192.8M  avg score   315273  max  719448  ≥2048 100.0%  ≥4096  97.0%  ≥8192  92.1%  ≥16384  71.7%  ≥32768 13.4%  |   93.1 games/s
+  games   396,000  moves   3203.4M  avg score   305531  max  631292  ≥2048  99.4%  ≥4096  97.8%  ≥8192  92.6%  ≥16384  69.3%  ≥32768 11.5%  |  102.5 games/s
+  games   397,000  moves   3214.3M  avg score   317461  max  630096  ≥2048  99.9%  ≥4096  98.0%  ≥8192  93.5%  ≥16384  73.4%  ≥32768 13.4%  |  102.9 games/s
+  games   398,000  moves   3225.1M  avg score   313984  max  629596  ≥2048  99.7%  ≥4096  97.6%  ≥8192  93.3%  ≥16384  72.9%  ≥32768 11.5%  |  108.8 games/s
+  games   399,000  moves   3236.0M  avg score   311483  max  629136  ≥2048  99.4%  ≥4096  97.0%  ≥8192  92.5%  ≥16384  70.6%  ≥32768 12.1%  |  106.4 games/s
+  games   400,000  moves   3247.1M  avg score   322253  max  628576  ≥2048  99.4%  ≥4096  98.2%  ≥8192  94.4%  ≥16384  73.0%  ≥32768 13.9%  |   90.8 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (400,000 games, 2.98 GB in 2.4 s)
+Training complete
+{
+}
+     1081.51 real      8113.88 user        25.75 sys
+          6925058048  maximum resident set size
+                   0  average shared memory size
+            11305584  peak memory footprint
+== 15 Dec 18:37:57 stream-j-r1-two-nines-seed42 to 500000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (31 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz at 400,000 games
+Training 8x6 n-tuple network (248,479,374 weights) to 500,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   401,000  moves   3258.9M  avg score   308789  max  767172  ≥2048  99.7%  ≥4096  98.6%  ≥8192  93.9%  ≥16384  68.6%  ≥32768 12.2%  |   79.6 games/s
+  games   402,000  moves   3269.7M  avg score   313582  max  629988  ≥2048  99.5%  ≥4096  97.6%  ≥8192  92.8%  ≥16384  72.3%  ≥32768 12.1%  |   79.0 games/s
+  games   403,000  moves   3280.7M  avg score   316811  max  722348  ≥2048  99.4%  ≥4096  97.7%  ≥8192  93.5%  ≥16384  71.5%  ≥32768 14.0%  |   82.6 games/s
+  games   404,000  moves   3291.7M  avg score   317595  max  697976  ≥2048  99.6%  ≥4096  98.3%  ≥8192  94.3%  ≥16384  70.1%  ≥32768 14.9%  |   85.3 games/s
+  games   405,000  moves   3302.4M  avg score   304675  max  631264  ≥2048  99.4%  ≥4096  97.5%  ≥8192  92.0%  ≥16384  68.4%  ≥32768 12.2%  |   80.8 games/s
+  games   406,000  moves   3313.4M  avg score   323072  max  714840  ≥2048  99.5%  ≥4096  98.2%  ≥8192  94.1%  ≥16384  73.8%  ≥32768 13.5%  |   90.3 games/s
+  games   407,000  moves   3324.5M  avg score   322668  max  629004  ≥2048 100.0%  ≥4096  97.6%  ≥8192  93.5%  ≥16384  72.5%  ≥32768 14.9%  |   97.2 games/s
+  games   408,000  moves   3335.4M  avg score   314328  max  725020  ≥2048  99.3%  ≥4096  97.2%  ≥8192  92.5%  ≥16384  70.6%  ≥32768 13.7%  |   90.5 games/s
+  games   409,000  moves   3346.3M  avg score   314353  max  720800  ≥2048  99.4%  ≥4096  98.1%  ≥8192  94.7%  ≥16384  71.5%  ≥32768 12.2%  |   95.7 games/s
+  games   410,000  moves   3357.3M  avg score   316071  max  629188  ≥2048  99.0%  ≥4096  97.5%  ≥8192  94.4%  ≥16384  71.2%  ≥32768 13.9%  |   86.5 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (410,000 games, 2.98 GB in 2.6 s)
+  games   411,000  moves   3368.3M  avg score   317056  max  734116  ≥2048  99.5%  ≥4096  97.8%  ≥8192  92.7%  ≥16384  71.6%  ≥32768 12.9%  |   86.4 games/s
+  games   412,000  moves   3379.3M  avg score   317985  max  631324  ≥2048  99.5%  ≥4096  97.9%  ≥8192  94.1%  ≥16384  71.9%  ≥32768 13.0%  |   86.3 games/s
+  games   413,000  moves   3390.1M  avg score   310512  max  633848  ≥2048  99.6%  ≥4096  97.8%  ≥8192  90.7%  ≥16384  70.6%  ≥32768 12.9%  |   83.5 games/s
+  games   414,000  moves   3401.4M  avg score   322259  max  680608  ≥2048  99.5%  ≥4096  97.1%  ≥8192  93.6%  ≥16384  73.4%  ≥32768 13.8%  |   84.0 games/s
+  games   415,000  moves   3412.3M  avg score   318099  max  669592  ≥2048  99.5%  ≥4096  98.6%  ≥8192  94.6%  ≥16384  73.4%  ≥32768 12.0%  |   82.8 games/s
+  games   416,000  moves   3423.0M  avg score   305637  max  737692  ≥2048  99.2%  ≥4096  97.0%  ≥8192  92.7%  ≥16384  68.1%  ≥32768 12.3%  |   87.2 games/s
+  games   417,000  moves   3434.0M  avg score   322538  max  726328  ≥2048  99.6%  ≥4096  98.1%  ≥8192  92.9%  ≥16384  71.6%  ≥32768 15.4%  |   97.2 games/s
+  games   418,000  moves   3445.0M  avg score   321153  max  717500  ≥2048  99.6%  ≥4096  98.1%  ≥8192  93.3%  ≥16384  72.7%  ≥32768 14.0%  |   86.5 games/s
+  games   419,000  moves   3456.1M  avg score   322232  max  743092  ≥2048  99.4%  ≥4096  97.5%  ≥8192  93.5%  ≥16384  72.2%  ≥32768 15.1%  |   83.5 games/s
+  games   420,000  moves   3466.9M  avg score   316480  max  734152  ≥2048  99.6%  ≥4096  97.3%  ≥8192  92.7%  ≥16384  72.1%  ≥32768 12.5%  |   81.7 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (420,000 games, 2.98 GB in 2.6 s)
+  games   421,000  moves   3478.0M  avg score   320455  max  698876  ≥2048  99.8%  ≥4096  97.5%  ≥8192  94.9%  ≥16384  71.4%  ≥32768 14.5%  |   76.0 games/s
+  games   422,000  moves   3489.2M  avg score   320901  max  682852  ≥2048  99.9%  ≥4096  97.8%  ≥8192  94.2%  ≥16384  71.2%  ≥32768 14.1%  |   82.3 games/s
+  games   423,000  moves   3500.1M  avg score   317513  max  737444  ≥2048  99.9%  ≥4096  97.2%  ≥8192  92.4%  ≥16384  72.6%  ≥32768 14.2%  |   93.0 games/s
+  games   424,000  moves   3511.5M  avg score   329507  max  725092  ≥2048  99.6%  ≥4096  98.1%  ≥8192  94.3%  ≥16384  76.3%  ≥32768 14.2%  |   76.0 games/s
+  games   425,000  moves   3522.6M  avg score   319606  max  690168  ≥2048  99.8%  ≥4096  97.5%  ≥8192  93.7%  ≥16384  73.5%  ≥32768 13.0%  |   82.9 games/s
+  games   426,000  moves   3533.8M  avg score   320504  max  697432  ≥2048  99.6%  ≥4096  97.5%  ≥8192  93.4%  ≥16384  73.3%  ≥32768 14.0%  |   71.2 games/s
+  games   427,000  moves   3544.7M  avg score   315288  max  698976  ≥2048  99.8%  ≥4096  97.9%  ≥8192  94.0%  ≥16384  71.9%  ≥32768 12.3%  |   78.5 games/s
+  games   428,000  moves   3555.8M  avg score   324081  max  742788  ≥2048  99.2%  ≥4096  97.9%  ≥8192  92.8%  ≥16384  73.3%  ≥32768 16.3%  |   83.0 games/s
+  games   429,000  moves   3567.1M  avg score   326854  max  719944  ≥2048  99.6%  ≥4096  97.3%  ≥8192  94.4%  ≥16384  74.6%  ≥32768 14.0%  |   89.3 games/s
+  games   430,000  moves   3578.3M  avg score   323315  max  726668  ≥2048  99.6%  ≥4096  98.2%  ≥8192  95.2%  ≥16384  73.7%  ≥32768 13.1%  |   79.4 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (430,000 games, 2.98 GB in 2.4 s)
+  games   431,000  moves   3589.5M  avg score   323237  max  629996  ≥2048  99.0%  ≥4096  96.2%  ≥8192  92.0%  ≥16384  72.4%  ≥32768 16.2%  |   80.3 games/s
+  games   432,000  moves   3600.6M  avg score   322630  max  694980  ≥2048  99.7%  ≥4096  98.0%  ≥8192  94.0%  ≥16384  73.1%  ≥32768 14.7%  |   86.7 games/s
+  games   433,000  moves   3611.7M  avg score   319115  max  774304  ≥2048  99.5%  ≥4096  98.1%  ≥8192  92.8%  ≥16384  71.5%  ≥32768 14.5%  |   92.8 games/s
+  games   434,000  moves   3622.6M  avg score   312737  max  720692  ≥2048  99.3%  ≥4096  97.3%  ≥8192  93.7%  ≥16384  71.2%  ≥32768 11.9%  |   82.9 games/s
+  games   435,000  moves   3634.0M  avg score   332178  max  694456  ≥2048  99.5%  ≥4096  98.0%  ≥8192  94.7%  ≥16384  74.7%  ≥32768 15.6%  |   83.7 games/s
+  games   436,000  moves   3645.2M  avg score   324836  max  722104  ≥2048  99.6%  ≥4096  98.1%  ≥8192  94.2%  ≥16384  74.0%  ≥32768 13.8%  |   89.6 games/s
+  games   437,000  moves   3656.1M  avg score   316533  max  669804  ≥2048  99.6%  ≥4096  97.9%  ≥8192  94.3%  ≥16384  72.7%  ≥32768 13.4%  |   82.7 games/s
+  games   438,000  moves   3667.0M  avg score   314468  max  711880  ≥2048  99.4%  ≥4096  97.5%  ≥8192  93.9%  ≥16384  72.0%  ≥32768 12.1%  |   91.3 games/s
+  games   439,000  moves   3678.2M  avg score   324877  max  630160  ≥2048  99.5%  ≥4096  98.2%  ≥8192  92.6%  ≥16384  73.0%  ≥32768 14.8%  |   78.0 games/s
+  games   440,000  moves   3689.4M  avg score   324808  max  629416  ≥2048  99.1%  ≥4096  97.9%  ≥8192  93.4%  ≥16384  73.2%  ≥32768 14.9%  |   82.7 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (440,000 games, 2.98 GB in 2.5 s)
+  games   441,000  moves   3700.9M  avg score   328241  max  630032  ≥2048  99.5%  ≥4096  98.2%  ≥8192  94.0%  ≥16384  74.9%  ≥32768 14.3%  |   82.4 games/s
+  games   442,000  moves   3712.2M  avg score   326773  max  740640  ≥2048  99.4%  ≥4096  96.9%  ≥8192  92.7%  ≥16384  73.1%  ≥32768 15.9%  |   81.6 games/s
+  games   443,000  moves   3723.3M  avg score   320911  max  629948  ≥2048  99.5%  ≥4096  97.9%  ≥8192  94.3%  ≥16384  72.1%  ≥32768 12.8%  |   84.3 games/s
+  games   444,000  moves   3734.6M  avg score   324483  max  692052  ≥2048  99.6%  ≥4096  98.0%  ≥8192  92.9%  ≥16384  72.6%  ≥32768 15.4%  |   90.8 games/s
+  games   445,000  moves   3745.9M  avg score   329223  max  723088  ≥2048  99.4%  ≥4096  98.0%  ≥8192  94.0%  ≥16384  75.0%  ≥32768 15.4%  |   87.3 games/s
+  games   446,000  moves   3756.8M  avg score   313773  max  629772  ≥2048  99.5%  ≥4096  97.5%  ≥8192  91.7%  ≥16384  70.3%  ≥32768 14.0%  |   83.8 games/s
+  games   447,000  moves   3767.9M  avg score   323220  max  742604  ≥2048  99.5%  ≥4096  97.6%  ≥8192  92.8%  ≥16384  72.9%  ≥32768 15.1%  |   77.2 games/s
+  games   448,000  moves   3779.1M  avg score   323067  max  709888  ≥2048  99.6%  ≥4096  98.4%  ≥8192  94.4%  ≥16384  74.2%  ≥32768 13.7%  |   87.5 games/s
+  games   449,000  moves   3790.3M  avg score   324695  max  700512  ≥2048  99.8%  ≥4096  97.0%  ≥8192  91.3%  ≥16384  72.0%  ≥32768 15.5%  |   76.6 games/s
+  games   450,000  moves   3801.1M  avg score   314018  max  737384  ≥2048  99.2%  ≥4096  97.6%  ≥8192  94.1%  ≥16384  71.9%  ≥32768 12.8%  |   90.8 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (450,000 games, 2.98 GB in 2.6 s)
+  games   451,000  moves   3812.5M  avg score   328178  max  709444  ≥2048  99.0%  ≥4096  97.9%  ≥8192  93.6%  ≥16384  75.8%  ≥32768 14.0%  |   87.3 games/s
+  games   452,000  moves   3824.0M  avg score   332541  max  718376  ≥2048  99.8%  ≥4096  98.3%  ≥8192  93.6%  ≥16384  73.1%  ≥32768 17.3%  |   89.9 games/s
+  games   453,000  moves   3834.9M  avg score   317745  max  714560  ≥2048  99.4%  ≥4096  97.2%  ≥8192  93.2%  ≥16384  71.0%  ≥32768 13.4%  |   75.4 games/s
+  games   454,000  moves   3846.1M  avg score   325426  max  654340  ≥2048  99.5%  ≥4096  97.1%  ≥8192  92.8%  ≥16384  72.6%  ≥32768 15.6%  |   77.9 games/s
+  games   455,000  moves   3857.1M  avg score   321094  max  714008  ≥2048  99.3%  ≥4096  97.8%  ≥8192  93.9%  ≥16384  73.7%  ≥32768 13.9%  |   93.9 games/s
+  games   456,000  moves   3868.2M  avg score   319167  max  630128  ≥2048  99.6%  ≥4096  97.7%  ≥8192  93.1%  ≥16384  72.6%  ≥32768 14.2%  |   81.2 games/s
+  games   457,000  moves   3879.4M  avg score   327583  max  730244  ≥2048  99.7%  ≥4096  97.8%  ≥8192  93.5%  ≥16384  73.9%  ≥32768 15.7%  |   88.0 games/s
+  games   458,000  moves   3890.6M  avg score   323774  max  629228  ≥2048  99.6%  ≥4096  97.9%  ≥8192  92.7%  ≥16384  74.6%  ≥32768 14.3%  |   78.9 games/s
+  games   459,000  moves   3901.7M  avg score   323867  max  629972  ≥2048  99.5%  ≥4096  97.6%  ≥8192  93.6%  ≥16384  73.2%  ≥32768 14.6%  |   74.9 games/s
+  games   460,000  moves   3913.2M  avg score   331471  max  732464  ≥2048  99.2%  ≥4096  97.4%  ≥8192  92.5%  ≥16384  75.1%  ≥32768 16.3%  |   85.8 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (460,000 games, 2.98 GB in 3.0 s)
+  games   461,000  moves   3924.3M  avg score   321786  max  631528  ≥2048  99.5%  ≥4096  98.0%  ≥8192  91.4%  ≥16384  71.6%  ≥32768 15.8%  |   80.5 games/s
+  games   462,000  moves   3935.4M  avg score   322504  max  740396  ≥2048  98.7%  ≥4096  97.1%  ≥8192  93.6%  ≥16384  72.6%  ≥32768 14.2%  |   89.0 games/s
+  games   463,000  moves   3946.5M  avg score   318086  max  674412  ≥2048  99.0%  ≥4096  97.0%  ≥8192  92.8%  ≥16384  72.5%  ≥32768 13.7%  |   98.8 games/s
+  games   464,000  moves   3958.0M  avg score   330371  max  683628  ≥2048  99.4%  ≥4096  96.9%  ≥8192  92.2%  ≥16384  74.8%  ≥32768 16.6%  |   82.8 games/s
+  games   465,000  moves   3969.1M  avg score   326955  max  725388  ≥2048  99.6%  ≥4096  97.5%  ≥8192  92.9%  ≥16384  74.0%  ≥32768 15.1%  |   84.3 games/s
+  games   466,000  moves   3980.5M  avg score   329850  max  656000  ≥2048  99.5%  ≥4096  97.7%  ≥8192  93.7%  ≥16384  72.4%  ≥32768 16.9%  |   81.7 games/s
+  games   467,000  moves   3991.8M  avg score   323966  max  653024  ≥2048  99.6%  ≥4096  97.3%  ≥8192  92.8%  ≥16384  72.4%  ≥32768 14.4%  |   73.2 games/s
+  games   468,000  moves   4003.2M  avg score   330894  max  700584  ≥2048  99.1%  ≥4096  97.2%  ≥8192  93.8%  ≥16384  74.7%  ≥32768 16.0%  |   79.5 games/s
+  games   469,000  moves   4014.4M  avg score   326344  max  742280  ≥2048  99.9%  ≥4096  98.9%  ≥8192  94.7%  ≥16384  71.6%  ≥32768 15.3%  |   88.1 games/s
+  games   470,000  moves   4026.0M  avg score   336039  max  630288  ≥2048  99.8%  ≥4096  97.9%  ≥8192  95.7%  ≥16384  76.5%  ≥32768 15.2%  |   81.7 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (470,000 games, 2.98 GB in 2.4 s)
+  games   471,000  moves   4037.3M  avg score   330825  max  630460  ≥2048  99.2%  ≥4096  98.0%  ≥8192  93.5%  ≥16384  74.9%  ≥32768 15.9%  |   84.5 games/s
+  games   472,000  moves   4048.7M  avg score   328286  max  671588  ≥2048  99.5%  ≥4096  98.6%  ≥8192  94.7%  ≥16384  74.1%  ≥32768 14.6%  |   75.7 games/s
+  games   473,000  moves   4059.9M  avg score   325433  max  717832  ≥2048  99.5%  ≥4096  97.7%  ≥8192  93.4%  ≥16384  74.1%  ≥32768 14.4%  |   91.2 games/s
+  games   474,000  moves   4071.3M  avg score   329816  max  678776  ≥2048  99.1%  ≥4096  97.1%  ≥8192  93.7%  ≥16384  73.8%  ≥32768 15.1%  |   76.5 games/s
+  games   475,000  moves   4082.7M  avg score   330931  max  654212  ≥2048  99.6%  ≥4096  97.5%  ≥8192  93.0%  ≥16384  74.4%  ≥32768 16.9%  |   90.5 games/s
+  games   476,000  moves   4094.1M  avg score   333165  max  744392  ≥2048  99.6%  ≥4096  97.9%  ≥8192  93.8%  ≥16384  75.2%  ≥32768 16.1%  |   81.6 games/s
+  games   477,000  moves   4105.7M  avg score   336585  max  718392  ≥2048  99.6%  ≥4096  97.3%  ≥8192  93.9%  ≥16384  76.6%  ≥32768 16.8%  |   89.5 games/s
+  games   478,000  moves   4116.9M  avg score   324038  max  736776  ≥2048  99.9%  ≥4096  98.1%  ≥8192  94.1%  ≥16384  74.0%  ≥32768 12.9%  |   77.3 games/s
+  games   479,000  moves   4127.9M  avg score   321120  max  693824  ≥2048  99.2%  ≥4096  96.5%  ≥8192  91.9%  ≥16384  72.1%  ≥32768 14.2%  |   76.2 games/s
+  games   480,000  moves   4139.6M  avg score   336939  max  698996  ≥2048  99.3%  ≥4096  98.0%  ≥8192  93.5%  ≥16384  75.7%  ≥32768 17.4%  |   77.7 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (480,000 games, 2.98 GB in 2.6 s)
+  games   481,000  moves   4151.0M  avg score   329749  max  629720  ≥2048  99.3%  ≥4096  97.5%  ≥8192  94.0%  ≥16384  74.7%  ≥32768 15.3%  |   85.4 games/s
+  games   482,000  moves   4162.4M  avg score   329579  max  742444  ≥2048  99.7%  ≥4096  96.9%  ≥8192  93.7%  ≥16384  73.6%  ≥32768 16.5%  |   77.9 games/s
+  games   483,000  moves   4173.9M  avg score   336058  max  787580  ≥2048  99.1%  ≥4096  97.3%  ≥8192  93.9%  ≥16384  76.7%  ≥32768 17.4%  |   77.7 games/s
+  games   484,000  moves   4185.5M  avg score   335485  max  629648  ≥2048  99.5%  ≥4096  97.8%  ≥8192  94.3%  ≥16384  77.2%  ≥32768 15.8%  |   77.0 games/s
+  games   485,000  moves   4197.1M  avg score   342403  max  692000  ≥2048  99.5%  ≥4096  97.2%  ≥8192  94.1%  ≥16384  77.3%  ≥32768 17.4%  |   88.2 games/s
+  games   486,000  moves   4208.4M  avg score   326251  max  737584  ≥2048  99.4%  ≥4096  98.0%  ≥8192  94.3%  ≥16384  70.8%  ≥32768 16.9%  |   75.9 games/s
+  games   487,000  moves   4219.9M  avg score   330685  max  629996  ≥2048  99.8%  ≥4096  97.8%  ≥8192  92.6%  ≥16384  73.9%  ≥32768 16.1%  |   78.7 games/s
+  games   488,000  moves   4231.5M  avg score   336726  max  630232  ≥2048  99.6%  ≥4096  97.8%  ≥8192  93.6%  ≥16384  76.4%  ≥32768 16.5%  |   94.0 games/s
+  games   489,000  moves   4243.1M  avg score   338643  max  696892  ≥2048  99.7%  ≥4096  97.9%  ≥8192  95.1%  ≥16384  76.0%  ≥32768 17.5%  |   78.3 games/s
+  games   490,000  moves   4254.8M  avg score   337180  max  730264  ≥2048  99.8%  ≥4096  98.4%  ≥8192  94.9%  ≥16384  74.3%  ≥32768 18.1%  |   85.6 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (490,000 games, 2.98 GB in 2.3 s)
+  games   491,000  moves   4266.2M  avg score   326637  max  632840  ≥2048  99.1%  ≥4096  97.3%  ≥8192  92.9%  ≥16384  73.6%  ≥32768 15.5%  |   77.4 games/s
+  games   492,000  moves   4277.4M  avg score   325860  max  650048  ≥2048  99.6%  ≥4096  97.6%  ≥8192  94.2%  ≥16384  73.1%  ≥32768 14.4%  |   78.7 games/s
+  games   493,000  moves   4288.9M  avg score   332966  max  629828  ≥2048  99.8%  ≥4096  98.5%  ≥8192  95.3%  ≥16384  74.2%  ≥32768 17.0%  |   95.1 games/s
+  games   494,000  moves   4300.3M  avg score   327449  max  629648  ≥2048  99.2%  ≥4096  97.6%  ≥8192  93.5%  ≥16384  72.2%  ≥32768 16.6%  |   82.7 games/s
+  games   495,000  moves   4311.9M  avg score   330670  max  627300  ≥2048  99.3%  ≥4096  97.0%  ≥8192  93.0%  ≥16384  74.9%  ≥32768 16.2%  |   85.6 games/s
+  games   496,000  moves   4323.5M  avg score   335134  max  698736  ≥2048  99.6%  ≥4096  98.1%  ≥8192  93.7%  ≥16384  74.6%  ≥32768 17.0%  |   72.0 games/s
+  games   497,000  moves   4334.9M  avg score   331608  max  698684  ≥2048  99.4%  ≥4096  97.7%  ≥8192  94.0%  ≥16384  76.0%  ≥32768 16.0%  |   86.6 games/s
+  games   498,000  moves   4346.3M  avg score   330308  max  660392  ≥2048  99.8%  ≥4096  97.6%  ≥8192  92.8%  ≥16384  74.9%  ≥32768 15.7%  |   85.3 games/s
+  games   499,000  moves   4357.8M  avg score   328485  max  629892  ≥2048  99.6%  ≥4096  97.6%  ≥8192  93.5%  ≥16384  73.4%  ≥32768 16.4%  |   84.2 games/s
+  games   500,000  moves   4369.2M  avg score   333841  max  688948  ≥2048  99.5%  ≥4096  98.1%  ≥8192  93.9%  ≥16384  76.7%  ≥32768 15.6%  |   85.2 games/s
+  saved checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz (500,000 games, 2.98 GB in 2.5 s)
+Training complete
+{
+}
+     1239.11 real      9329.00 user        27.69 sys
+          6757646336  maximum resident set size
+                   0  average shared memory size
+            11141696  peak memory footprint
+kept checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_500000.npz: 500,000 games, 4,369,188,730 moves, 51,703,756 of 248,479,374 weights not zero, sha256 a8c978b366ec2854a37b51c990fc82e26ce56558e791745074ea007da6613f26
+parked checkpoints/ntuple/stream-j-r1-two-nines-seed42/latest.npz: 2.98 GB to 0.68 GB, every array equal, sha256 69626dbbc651a13ba3251a98cd594697c244afe471a88fa38914c3bd97faa45a
+== 15 Dec 18:59:17 stream-j-r1-two-nines-seed42 at 500000 games
