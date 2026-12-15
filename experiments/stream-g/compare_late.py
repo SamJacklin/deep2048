@@ -32,7 +32,7 @@ for age in sys.argv[1:]:
     print(f"\n## {age}: quarter conversions (points) and after-32768 score")
     print("| Arm | Quarter | vs control | vs reference | Independent quarter | vs control | vs reference | After 32768 (2,313) | vs control | vs reference |")
     print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
-    for arm in ("control", "quarter20", "ref"):
+    for arm in ("control", "late40", "quarter20", "ref"):
         x = REF if arm == "ref" else load(f"{arm}-{age}")
         if x is None:
             continue

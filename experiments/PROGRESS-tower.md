@@ -3,9 +3,7 @@
 Branch: exp/tower-b8-c-g (from streamb/gameplay-tower 7e8deda). Started 2026-12-14 18:49 GMT.
 Budget: B8+C 4 h initial (used ~0.4 h, closed), G 24 h from 19:12.
 
-## Current (07:50 15 Dec: training finished; last late benchmarks running)
-All training done: control and quarter20 at 2M, late40 at 1M. Running: eval-late control-2000k (CPUs 0-7, task bzpkyf9zo),
-eval-late late40-1000k (CPUs 8-15, task bgclxgzmt). Then: fill REPORT late table, commit, push exp/tower-b8-c-g, stop.
+## Current (08:55 15 Dec: Stream G complete; pushed; no processes running)
 Resume rule: g.sh FROM TARGET skips sessions already done (train.sh reads latest.npz's games_played).
 
 ## Completed
@@ -22,10 +20,10 @@ Resume rule: g.sh FROM TARGET skips sessions already done (train.sh reads latest
 - G3: seed 44 has no checkpoints below 3.3M -> fresh matched seed 42 control (G0) on the tower.
 
 ## Remaining
-Late tables (2M; late40 1M) into stream-g/REPORT.md, commit, push.
+None. B8, C and G complete; reports pushed to origin/exp/tower-b8-c-g.
 
 ## Active processes
-eval-late control-2000k (bzpkyf9zo), eval-late late40-1000k (bgclxgzmt). No training.
+None.
 
 ## Decisions
 - B8: Outcome C, closed without extension (19:11).
@@ -50,3 +48,5 @@ eval-late control-2000k (bzpkyf9zo), eval-late late40-1000k (bgclxgzmt). No trai
   transition evidence at 500k was positive, +14.6k greedy, +4.6 chain vs control@400k, biased by 14% fewer control moves).
   2M late benchmarks running on CPUs 0-7 (logs/eval-late-*-2000k.log).
 - 07:40 late40@1M (logs/compare-1M-late40.log, compare-equal-transitions.log): -10.6k greedy, -2.0 ± 1.1 chain vs control@1M; vs control@900k (9.36B vs 9.34B) -6.9k, -1.0 ± 1.2. The 500k edge did not persist. Running eval-late late40-1000k (CPUs 8-15) for q4/q4b/post32.
+- 08:55 late40@1M late benchmarks (logs/compare-late-1M.log): q4 -1.1 ± 1.2, q4b -2.4 ± 1.2, post32 -5.4k ± 2.6k vs control@1M.
+  Stream G closed: no maturity run, no adoption.

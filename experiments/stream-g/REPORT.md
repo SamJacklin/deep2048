@@ -1,7 +1,7 @@
 # Stream G: from-scratch training distribution
 
 Branch `exp/tower-b8-c-g`. Trainer change in `f4ec6d0`; Stream B8/C in `596f503`. Run on the tower (AMD Ryzen 7 9850X3D,
-8 cores / 16 threads, 27 GB) from 14 December 2026, 19:12 to 15 December 2026, 08:39. ± is one standard error, paired
+8 cores / 16 threads, 27 GB) from 14 December 2026, 19:12 to 15 December 2026, 08:55. ± is one standard error, paired
 game for game (or arrival for arrival) on the same seeds. The reference player and the champion were not changed.
 No reference checkpoint was overwritten. No training used evaluation arrival boards. The final evaluation seeds
 200,000 to 209,999 were not touched. Nothing here is adopted as a new player.
@@ -12,7 +12,9 @@ No reference checkpoint was overwritten. No training used evaluation arrival boa
   control at every equal-games age. At 1M it is −10.6k ± 5.7k greedy alone and −2.0 ± 1.1 points on chain. At 500k it
   looked ahead at equal transitions: late40@500k against control@400k gave +14.6k ± 4.9k greedy and +4.6 ± 1.2 chain.
   That edge did not last. Late40@1M against control@900k (9.36B against 9.34B transitions) gives −6.9k ± 5.6k greedy and
-  −1.0 ± 1.2 chain. Its late benchmarks at 1M are pending (see the table below).
+  −1.0 ± 1.2 chain. Nor does it help late play, the thing it trains more of: at 1M it is −1.1 ± 1.2 and −2.4 ± 1.2 points on the two
+  quarters and −5.4k ± 2.6k after the 32768, at equal games. (Late benchmarks were not run for the control at 900k, so
+  there is no equal-transition late comparison.)
 - **Do genuine quarter restarts help? Not enough to matter.** Quarter20 (20% synthetic plus 20% restarts from real
   quarter arrivals) gains on the benchmark it is closest to, chain, at every age: +3.3, +4.2, +2.2 and +1.8 points at
   300k, 500k, 1M and 2M, at equal games, each ± 1.1 to 1.2. That gain does not carry over to:
@@ -139,7 +141,7 @@ Each benchmark is played by the checkpoint alone at depth 3:
 |---|---:|---:|---:|---:|---:|---:|---:|
 | control | 1M | 56.9% | | 57.2% | | 693,726 | |
 | quarter20 | 1M | 57.3% | +0.4 ± 1.2 | 56.6% | −0.7 ± 1.1 | 695,132 | +1,407 ± 2,552 |
-| late40 | 1M | pending | | pending | | pending | |
+| late40 | 1M | 55.8% | −1.1 ± 1.2 | 54.9% | −2.4 ± 1.2 | 688,375 | −5,351 ± 2,583 |
 | control | 2M | 61.3% | | 61.0% | | 705,514 | |
 | quarter20 | 2M | 60.3% | −1.0 ± 1.1 | 61.6% | +0.6 ± 1.1 | 705,536 | +23 ± 2,528 |
 | reference 6.6M | | 64.5% | | 65.0% | | 715,878 | |
@@ -213,7 +215,8 @@ reference used for scale is Split512 seed 42 at 6.6M games (its own lineage).
   one bounded check of its 500k equal-transition edge. The edge did not persist. Its late benchmarks were run at 1M.
 - **No G8 maturity run**, because no arm separated at 2M.
 - **No paired whole-game (1,000 game) evaluation at 2M**, because there was no candidate to separate.
-- **Late benchmarks** were run at 1M and 2M only, and for late40 at 1M only. They were not run at 300k or 500k.
+- **Late benchmarks** were run at 1M and 2M only, and for late40 at 1M only. They were not run at 300k or 500k, or for
+  the control at 900k.
 - **No arm beyond 2M**, and no other seeds. Every arm is seed 42 only, so these are single-seed comparisons: an arm
   difference includes seed-path variation that a second seed would be needed to separate.
 - **The control's first session (0 to 100,000) is dirty.** It ran from an uncommitted working tree on base `7e8deda`
