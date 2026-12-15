@@ -70,7 +70,7 @@ def test_the_residual_reads_its_own_small_tile_tables(base_path) -> None:
     early = board_of([8192, 2048, 2, 0], [4, 2, 0, 0], [0] * 4, [0] * 4)
     indices = np.empty(64, dtype=np.int64)
     sharing = residual.sharing
-    spec = (sharing.small_overflow, sharing.small_limit, sharing.small_contexts, sharing.small_ninth, sharing.small_overflow_rate)
+    spec = (sharing.small_overflow, sharing.small_limit, sharing.small_contexts, sharing.small_ninth, sharing.small_overflow_rate, sharing.small_strips)
     reads = fill_small_indices(small, late, indices, 0, spec, (sharing.shape_cells, sharing.shape_sizes, sharing.shape_limits, sharing.shape_offsets))
     assert reads > 0 and small <= indices[:reads].min() and indices[:reads].max() < corrected.weights.size - 1
     for board, shift in ((late, reads), (early, 0)):

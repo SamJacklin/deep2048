@@ -68,6 +68,9 @@ class NTupleSettings(Settings):
     # Two more tables of 8 cells each, for cells holding nothing above 128: the top two rows and the middle two, read
     # from the real board for every symmetry that qualifies (a single stage; not with autotidbd or search guidance)
     SMALL_TABLES: bool = False
+    # Which of those two tables the network has: "both", "top" (the top two rows only), "middle" or "none" (the tables of
+    # SMALL_NINTH and SMALL_SHAPES alone). Not something to change on resuming
+    SMALL_STRIPS: Literal["both", "top", "middle", "none"] = "both"
     # How many of a strip's 8 cells may hold a tile above 128 and still be read, by where it sits and not what it is
     # (0, 1 or 2; two also read whether they are equal). Each count has its own part of the table
     SMALL_OVERFLOW: int = 0

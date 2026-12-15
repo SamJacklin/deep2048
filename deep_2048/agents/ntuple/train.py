@@ -697,7 +697,8 @@ def _load_or_create(resume_from: str | Path | None, settings: NTupleSettings) ->
       | ({} if settings.SMALL_OVERFLOW_RATE == 1.0 else {"small_overflow_rate": settings.SMALL_OVERFLOW_RATE}) \
       | ({"small_shapes": [[list(cells), tile] for cells, tile in parse_shapes(settings.SMALL_SHAPES)]} if settings.SMALL_SHAPES else {}) \
       | ({} if settings.DOWNGRADE_RULE == "gap" else {"downgrade_rule": settings.DOWNGRADE_RULE}) | ({} if settings.LAP_TILE is None else {"lap_tile": settings.LAP_TILE}) \
-      | ({} if lap_tables is None else {"lap_tables": list(lap_tables)}) | ({"global_features": True} if settings.GLOBAL_FEATURES else {})
+      | ({} if lap_tables is None else {"lap_tables": list(lap_tables)}) | ({"global_features": True} if settings.GLOBAL_FEATURES else {}) \
+      | ({} if settings.SMALL_STRIPS == "both" else {"small_strips": settings.SMALL_STRIPS})
     if resume_from is None:
         network = NTupleNetwork(
             NETWORKS[settings.NETWORK],
@@ -722,6 +723,7 @@ def _load_or_create(resume_from: str | Path | None, settings: NTupleSettings) ->
             lap_tile=settings.LAP_TILE,
             lap_tables=lap_tables,
             global_features=settings.GLOBAL_FEATURES,
+            small_strips=settings.SMALL_STRIPS,
         )
         return network, CheckpointMetadata(games_played=0, moves_played=0, **learning)
 
