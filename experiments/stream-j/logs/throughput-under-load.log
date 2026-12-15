@@ -1,0 +1,18 @@
+Run at 17:01 to 17:12 on 15 December beside R2's training on 8 of the 10 cores. The control, timed first and last, gives 872 and 1,189 decisions a second, so rows of this run are not comparable: a single thread lands on a fast or a slow core by chance. To be repeated with nothing else running.
+
+| Architecture | Weights | Tables | Afterstate values a second, one thread | Depth-3 decisions a second, one thread |
+|---|---:|---:|---:|---:|
+| control | 288,832,981 | 13 | 0.85M | 872.3 |
+| control, strips as general shapes | 288,832,981 | 13 | 0.79M | 847.7 |
+| r1 | 248,479,374 | 12 | 1.92M | 1,223.1 |
+| r2 | 272,055,765 | 12 | 0.93M | 1,012.9 |
+| r3 | 272,055,765 | 12 | 0.85M | 970.2 |
+| r4 | 255,278,549 | 11 | 0.94M | 939.5 |
+| f1 | 254,244,175 | 13 | 1.71M | 1,083.1 |
+| f2 | 254,244,175 | 13 | 1.15M | 901.3 |
+| f3 | 265,256,590 | 13 | 0.86M | 917.9 |
+| f4 | 265,256,590 | 13 | 0.87M | 861.0 |
+| f6 | 288,832,981 | 13 | 0.87M | 904.0 |
+| f7 | 382,697,102 | 13 | 0.84M | 845.9 |
+| f8 | 382,697,102 | 13 | 1.37M | 1,275.5 |
+| control | 288,832,981 | 13 | 1.51M | 1,189.1 |
