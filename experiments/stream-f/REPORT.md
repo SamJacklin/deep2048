@@ -17,7 +17,7 @@ greedy** is the reference player at depth 1: the main network to the first 16384
 ## Summary
 
 **No scratch-trained representation improves on Split512. Nothing is promoted, and the champion is unchanged.**
-Stream F ran from 15:40 on 14 December to 00:45 on 15 December, 9 of the 24 hours allowed; Phases III and IV
+Stream F ran from 15:40 on 14 December to 00:36 on 15 December, 9 of the 24 hours allowed; Phases III and IV
 were not needed.
 
 | Arm, at its last checkpoint | Games | Greedy alone, less the control | Composite greedy, less the control | Chain, points | Chain512, points | Outcome |
