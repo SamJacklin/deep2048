@@ -255,7 +255,7 @@ def upgrade(board: np.uint64) -> np.uint64:
     return shift_above(board, gap, 1)
 
 
-DOWNGRADE_RULES = ("gap", "anchored", "whole", "from64", "split32", "both15", "split64", "split128", "split256", "split512")  # downgrade()'s `rule`, by position
+DOWNGRADE_RULES = ("gap", "anchored", "whole", "from64", "split32", "both15", "split64", "split128", "split256", "split512", "split1024")  # downgrade()'s `rule`, by position
 
 
 @njit
@@ -268,7 +268,7 @@ def downgrade(board: np.uint64, min_exponent: int, repeat: bool = False, rule: i
     That is rule 0 of DOWNGRADE_RULES. Rule 1 reads the board by anchored(), rule 2 by halved() and rule 3 by halved() with 32 and smaller left alone,
     rule 4 the same with the 32 read as a symbol of its own,
     rule 5 with the 32 and the 64 both read as that symbol, and rule 6 with the 64 alone read as it; none fills a gap.
-    Rules 7 to 9 are rule 6 a size up each time: the 128, the 256 or the 512 reads as that symbol, smaller tiles are
+    Rules 7 to 10 are rule 6 a size up each time: the 128, 256, 512 or 1024 reads as that symbol, smaller tiles are
     left alone and larger ones halved, so no two sizes read alike under any of them.
     """
     if rule == 1:

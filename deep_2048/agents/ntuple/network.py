@@ -178,7 +178,7 @@ class TupleLayout(NamedTuple):
             raise ValueError("downgrade_repeat needs downgrade_tile")
         if downgrade_rule not in bb.DOWNGRADE_RULES or (downgrade_rule != "gap" and downgrade_tile is None):
             raise ValueError(f"downgrade_rule is one of {bb.DOWNGRADE_RULES} and any but the first needs downgrade_tile, not {downgrade_rule}")
-        if downgrade_rule in ("split32", "both15", "split64", "split128", "split256", "split512") and downgrade_repeat:
+        if downgrade_rule in ("split32", "both15", "split64", "split128", "split256", "split512", "split1024") and downgrade_repeat:
             raise ValueError("split32, both15 and the split rules above them have one spare symbol, for boards halved once: not with downgrade_repeat")
         if small_tables and scale_feature:
             raise ValueError("small_tables can't be combined with the scale feature")

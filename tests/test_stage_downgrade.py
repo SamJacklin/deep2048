@@ -192,7 +192,7 @@ def test_the_whole_rule_halves_every_tile_and_fills_in_no_missing_one(tmp_path) 
         NTupleNetwork(SMALL_TUPLES, downgrade_rule="whole")
 
 
-SPLIT_RULES = {"split64": 6, "split128": 7, "split256": 8, "split512": 9}  # the exponent each reads as 15
+SPLIT_RULES = {"split64": 6, "split128": 7, "split256": 8, "split512": 9, "split1024": 10}  # the exponent each reads as 15
 
 
 @pytest.mark.parametrize("rule", SPLIT_RULES)
