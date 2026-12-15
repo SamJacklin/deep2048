@@ -1,0 +1,49 @@
+# s256-3300k: checkpoints/ntuple/stream-h-split256-42/games_3300000.npz (rule split256), 2,000 greedy games from seed 700,000, 31,986,758 moves in 27 s; mean score 436,043
+late moves 54.6% of all
+
+## Reads holding symbol 15 (of 64 main-tuple reads of the chosen afterstate)
+early: mean 0.00 reads (0.0%); afterstates with any 0.0%
+late: mean 10.92 reads (17.1%); afterstates with any 47.3%
+
+## Moves that create a tile: count, mean margin (best - second, points), median margin, mean value of the afterstate, by stage
+| Tile | Stage | Moves | Mean margin | Median margin | Margin < 1% of value | Mean value |
+|---|---|---:|---:|---:|---:|---:|
+| 256 | early | 124,272 | 17,449 | 4,009 | 48.9% | 345,935 |
+| 256 | late | 148,961 | 12,929 | 3,070 | 50.1% | 307,855 |
+| 512 | early | 62,028 | 19,586 | 1,733 | 55.9% | 346,265 |
+| 512 | late | 73,825 | 16,752 | 2,378 | 52.6% | 309,282 |
+| 1024 | early | 30,911 | 20,167 | 2,489 | 53.7% | 346,291 |
+| 1024 | late | 36,251 | 16,132 | 1,411 | 60.6% | 309,809 |
+| 2048 | early | 15,334 | 17,475 | 4,058 | 47.2% | 345,396 |
+| 2048 | late | 17,469 | 16,133 | 1,441 | 61.6% | 310,674 |
+| 4096 | early | 7,538 | 12,146 | 2,273 | 56.0% | 345,764 |
+| 4096 | late | 8,041 | 11,415 | 2,184 | 60.2% | 312,301 |
+| 8192 | early | 3,649 | 15,132 | 4,526 | 45.2% | 348,235 |
+| 8192 | late | 3,316 | 9,520 | 3,744 | 34.9% | 316,073 |
+| 16384 | early | 1,709 | 24,238 | 22,255 | 13.5% | 352,138 |
+| 16384 | late | 980 | 20,243 | 11,186 | 24.1% | 333,251 |
+| 32768 | late | 696 | 22,863 | 20,736 | 14.8% | 351,783 |
+| all moves | early | 14,534,423 | 12,896 | 271 | 84.4% | 345,651 |
+| all moves | late | 17,451,329 | 14,738 | 306 | 79.8% | 307,564 |
+
+## The move that makes the first 16384
+1,709 games: V(previous afterstate) 341,073 (realised 292,010); reward 16,389; V(new afterstate, downgraded) 352,138 (realised 275,621); TD error mean +27,454, mean |TD| 27,668, sd 13,952
+
+## Late-stage value against realised rewards to go
+| Segment | Moves | Mean V | Mean realised | V - realised | Corr |
+|---|---:|---:|---:|---:|---:|
+| 16384 to the last-quarter arrival | 9,122,392 | 317,504 | 221,469 | +96,034 | 0.208 |
+| last quarter to the 32768 | 2,413,106 | 279,084 | 168,493 | +110,591 | 0.194 |
+| after the 32768 | 5,916,310 | 303,841 | 125,304 | +178,538 | 0.473 |
+| early (below 16384) | 14,534,950 | 345,647 | 359,189 | -13,542 | 0.241 |
+
+## Cross-stage weight visitation (weights read when valuing the chosen afterstates)
+weights read: early 4,270,154, late 5,556,932, both 2,650,801 (47.7% of the late-read weights); late reads landing on early-read weights 78.7% of 1,307,989,362
+
+## Greedy against depth 3 on late boards (core.late_values, BOUNDARY=1, halved root after a 32768)
+16384 to the last-quarter arrival: 69.0% agree (1,548 boards)
+last quarter to the 32768: 70.8% agree (435 boards)
+after the 32768: 71.0% agree (1,017 boards)
+all late: 69.9% agree (3,000 boards)
+
+saved experiments/stream-h-split256/anatomy/s256-3300k.npz in 123 s
