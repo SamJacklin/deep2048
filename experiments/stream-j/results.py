@@ -100,24 +100,33 @@ def factorial(at, cells, outcome):
     """Effects on one outcome over the factorial cells that exist: (design, effect, mean, se, n)."""
     x = lambda g, l, n: at[cells[g, l, n]].get(outcome) if (g, l, n) in cells else None
     rows = []
+    place = lambda g=None, l=None, n=None: ", ".join(w for w in (g and f"geometry {g}", n and f"{'eight' if n == 8 else 'nine'} cells", l and f"to {l}") if w)
+
+    for l in (64, 128):
+        for n in (8, 9):
+            rows.append(("one factor changed", f"geometry, B less A: {place(l=l, n=n)}", contrast([(1, x("B", l, n)), (-1, x("A", l, n))])))
+    for g in "AB":
+        for n in (8, 9):
+            rows.append(("one factor changed", f"tile limit, 128 less 64: {place(g=g, n=n)}", contrast([(1, x(g, 128, n)), (-1, x(g, 64, n))])))
+    for g in "AB":
+        for l in (64, 128):
+            rows.append(("one factor changed", f"length, 9 less 8 cells: {place(g=g, l=l)}", contrast([(1, x(g, l, 9)), (-1, x(g, l, 8))])))
 
     def two_by_two(design, a, b, c, d, first, second):
         # cells a, b (second factor low; first factor low, high) and c, d (second factor high)
-        rows.append((design, f"{first}, at the lower {second}", contrast([(1, b), (-1, a)])))
-        rows.append((design, f"{first}, at the higher {second}", contrast([(1, d), (-1, c)])))
         rows.append((design, f"{first}, averaged", contrast([(.5, b), (-.5, a), (.5, d), (-.5, c)])))
-        rows.append((design, f"{second}, averaged over {first.split(':')[0]}", contrast([(.5, c), (.5, d), (-.5, a), (-.5, b)])))
-        rows.append((design, f"interaction: the {first.split(':')[0]} effect at the higher {second} less at the lower", contrast([(1, d), (-1, c), (-1, b), (1, a)])))
+        rows.append((design, f"{second}, averaged", contrast([(.5, c), (.5, d), (-.5, a), (-.5, b)])))
+        rows.append((design, f"interaction: the {first.split(',')[0]} difference at the higher {second.split(',')[0]} less at the lower", contrast([(1, d), (-1, c), (-1, b), (1, a)])))
 
-    two_by_two("eight cells: geometry by tile limit", x("A", 64, 8), x("B", 64, 8), x("A", 128, 8), x("B", 128, 8), "geometry: B less A", "tile limit: 128 less 64")
-    two_by_two("to 64: geometry by length", x("A", 64, 8), x("B", 64, 8), x("A", 64, 9), x("B", 64, 9), "geometry: B less A", "length: 9 less 8 cells")
-    two_by_two("nine cells: geometry by tile limit", x("A", 64, 9), x("B", 64, 9), x("A", 128, 9), x("B", 128, 9), "geometry: B less A", "tile limit: 128 less 64")
-    two_by_two("to 128: geometry by length", x("A", 128, 8), x("B", 128, 8), x("A", 128, 9), x("B", 128, 9), "geometry: B less A", "length: 9 less 8 cells")
-    two_by_two("geometry A: tile limit by length", x("A", 64, 8), x("A", 128, 8), x("A", 64, 9), x("A", 128, 9), "tile limit: 128 less 64", "length: 9 less 8 cells")
-    two_by_two("geometry B: tile limit by length", x("B", 64, 8), x("B", 128, 8), x("B", 64, 9), x("B", 128, 9), "tile limit: 128 less 64", "length: 9 less 8 cells")
+    two_by_two("eight cells: geometry by tile limit", x("A", 64, 8), x("B", 64, 8), x("A", 128, 8), x("B", 128, 8), "geometry, B less A", "tile limit, 128 less 64")
+    two_by_two("to 64: geometry by length", x("A", 64, 8), x("B", 64, 8), x("A", 64, 9), x("B", 64, 9), "geometry, B less A", "length, 9 less 8 cells")
+    two_by_two("nine cells: geometry by tile limit", x("A", 64, 9), x("B", 64, 9), x("A", 128, 9), x("B", 128, 9), "geometry, B less A", "tile limit, 128 less 64")
+    two_by_two("to 128: geometry by length", x("A", 128, 8), x("B", 128, 8), x("A", 128, 9), x("B", 128, 9), "geometry, B less A", "length, 9 less 8 cells")
+    two_by_two("geometry A: tile limit by length", x("A", 64, 8), x("A", 128, 8), x("A", 64, 9), x("A", 128, 9), "tile limit, 128 less 64", "length, 9 less 8 cells")
+    two_by_two("geometry B: tile limit by length", x("B", 64, 8), x("B", 128, 8), x("B", 64, 9), x("B", 128, 9), "tile limit, 128 less 64", "length, 9 less 8 cells")
     every = [(g, l, n) for g in "AB" for l in (64, 128) for n in (8, 9)]
     sign = lambda cell, which: [1 if cell[0] == "B" else -1, 1 if cell[1] == 128 else -1, 1 if cell[2] == 9 else -1][which]
-    for label, which in (("geometry: B less A", (0,)), ("tile limit: 128 less 64", (1,)), ("length: 9 less 8 cells", (2,)), ("geometry by tile limit", (0, 1)),
+    for label, which in (("geometry, B less A", (0,)), ("tile limit, 128 less 64", (1,)), ("length, 9 less 8 cells", (2,)), ("geometry by tile limit", (0, 1)),
                          ("geometry by length", (0, 2)), ("tile limit by length", (1, 2)), ("geometry by tile limit by length", (0, 1, 2))):
         rows.append(("all eight cells", label, contrast([(np.prod([sign(c, w) for w in which]) / 4, x(*c)) for c in every])))
     return [(design, effect, *c) for design, effect, c in rows if c is not None]
@@ -158,6 +167,16 @@ if __name__ == "__main__":
             interval = lambda k: f"{c[k][0] - 1.96 * c[k][1]:+,.0f} to {c[k][0] + 1.96 * c[k][1]:+,.0f}" if c[k] else ""
             print(f"| {ARMS[arm][1]} | {g:,} | {shown(c['greedy alone'], 0)} | {interval('greedy alone')} | {shown(c['greedy in the reference player'], 0)} | {interval('greedy in the reference player')} | "
                   f"{shown(c['chain conversion'], 2)} | {shown(c['chain512 conversion'], 2)} |")
+
+    print("\nYardstick: the control less the original Split512 run of the same age. The two share architecture, recipe and seed and differ only in how eight unlocked threads interleaved, "
+          "so this is the least two trainings of one architecture differ by.\n\n| Games | Greedy alone | Greedy in the reference player | Chain, points | Chain512, points |\n|---:|---:|---:|---:|---:|")
+    repeats = []
+    for g in MILESTONES:
+        if (o := outcomes("historical", g)) is None or ("control", g) not in at:
+            continue
+        c = {k: contrast([(1, at["control", g].get(k)), (-1, o.get(k))]) for k in OUTCOMES}
+        repeats.append({"games": g, **{k: [round(v, 3) for v in c[k][:2]] for k in OUTCOMES if c[k]}})
+        print(f"| {g:,} | " + " | ".join(shown(c[k], 2 if "conversion" in k else 0) for k in OUTCOMES) + " |")
 
     contrasts = []
     for g in MILESTONES:
@@ -226,7 +245,7 @@ if __name__ == "__main__":
         with open(DATA + "contrasts.csv", "w", newline="") as f:
             out = csv.DictWriter(f, fieldnames=list(contrasts[0]))
             out.writeheader(); out.writerows(contrasts)
-    json.dump({"arms": {a: {"run": s[0], "what": s[1], "weights": s[2], "cell": s[3]} for a, s in ARMS.items()}, "results": records, "contrasts": contrasts, "learning": learning}, open(DATA + "results.json", "w"), indent=1)
+    json.dump({"arms": {a: {"run": s[0], "what": s[1], "weights": s[2], "cell": s[3]} for a, s in ARMS.items()}, "results": records, "control_less_original_run": repeats, "contrasts": contrasts, "learning": learning}, open(DATA + "results.json", "w"), indent=1)
 
     if "figures" in sys.argv[1:]:
         import matplotlib
