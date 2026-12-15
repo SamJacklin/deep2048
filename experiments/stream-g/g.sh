@@ -1,13 +1,13 @@
 #!/bin/bash
 # Stream G orchestrator, round robin by 100,000-game sessions: control, late40, quarter20 to TARGET (default 500,000).
-# Evaluations (eval.sh) at 300,000 and 500,000 run in the background on CPUs 8-15 and are waited for at the end.
+# Evaluations (eval.sh) at 300,000, 500,000, 1M and 2M run in the background on CPUs 8-15 and are waited for at the end.
 # From the repository root: bash experiments/stream-g/g.sh [FROM] [TARGET] > experiments/stream-g/logs/g.log 2>&1
 set -u
 FROM=${1:-100000}; TARGET=${2:-500000}
 mkdir -p experiments/stream-g/logs
 EVALS=()
 for T in $(seq $FROM 100000 $TARGET); do
-  for ARM in control late40 quarter20; do
+  for ARM in ${ARMS:-control late40 quarter20}; do
     bash experiments/stream-g/train.sh $ARM $T >> experiments/stream-g/logs/train-$ARM.log 2>&1 || { echo "$(date '+%F %T') $ARM to $T FAILED"; exit 3; }
     echo "$(date '+%F %T') $ARM at $T"
     if [ $T -eq 300000 ] || [ $T -eq 500000 ] || [ $T -eq 1000000 ] || [ $T -eq 2000000 ]; then

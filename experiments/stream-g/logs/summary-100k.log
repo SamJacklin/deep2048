@@ -1,0 +1,32 @@
+
+## control
+| Games | Category | Games | Share | Transitions | Share of transitions | Mean rewards after start | Moves a game | Reach 16384 | Reach 32768 | Pool end | Pool added | Evicted |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 100,000 | ordinary | 81,001 | 81.0% | 420.4M | 89.0% | 122,413 | 5,191 | 8.6% | 0.0% | | | |
+| 100,000 | synthetic | 18,999 | 19.0% | 51.7M | 11.0% | 59,500 | 2,724 | 100.0% | 0.1% | | | |
+| Session | Games | Transitions | Wall | CPU s | Peak GB | Commit (dirty) |
+|---|---|---:|---|---:|---:|---|
+| 0-100,000 | | 472M | 9.3 min | 2,946 | 8.19 | 7e8deda (True) |
+| 100,000-0 | | -472M | nan min | 0 | 0.00 | f4ec6d0 (False) |
+visitation at 100,000: 30,069,952 of 288,832,981 weights not zero (10.41%)
+
+## late40
+| Games | Category | Games | Share | Transitions | Share of transitions | Mean rewards after start | Moves a game | Reach 16384 | Reach 32768 | Pool end | Pool added | Evicted |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 100,000 | ordinary | 61,730 | 61.7% | 291.8M | 74.7% | 109,627 | 4,728 | 4.5% | 0.0% | | | |
+| 100,000 | synthetic | 38,270 | 38.3% | 99.0M | 25.3% | 55,698 | 2,586 | 100.0% | 0.0% | | | |
+| Session | Games | Transitions | Wall | CPU s | Peak GB | Commit (dirty) |
+|---|---|---:|---|---:|---:|---|
+| 0-100,000 | | 391M | 7.0 min | 2,232 | 8.19 | f4ec6d0 (False) |
+visitation at 100,000: 29,982,410 of 288,832,981 weights not zero (10.38%)
+
+## quarter20
+| Games | Category | Games | Share | Transitions | Share of transitions | Mean rewards after start | Moves a game | Reach 16384 | Reach 32768 | Pool end | Pool added | Evicted |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 100,000 | ordinary | 77,768 | 77.8% | 396.8M | 87.8% | 119,942 | 5,103 | 7.4% | 0.0% | | | |
+| 100,000 | synthetic | 19,237 | 19.2% | 51.6M | 11.4% | 58,612 | 2,684 | 100.0% | 0.0% | | | |
+| 100,000 | quarter | 2,995 | 3.0% | 3.3M | 0.7% | 21,597 | 1,112 | 100.0% | 0.7% | 566 | 566 | 0 |
+| Session | Games | Transitions | Wall | CPU s | Peak GB | Commit (dirty) |
+|---|---|---:|---|---:|---:|---|
+| 0-100,000 | | 452M | 7.2 min | 2,380 | 8.23 | f4ec6d0 (False) |
+visitation at 100,000: 29,919,572 of 288,832,981 weights not zero (10.36%)
