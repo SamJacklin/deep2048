@@ -1,0 +1,244 @@
+# Stream J: systematic n-tuple architecture optimisation
+
+Status at 17:10 GMT on 15 December 2026, 1 hour 16 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. The first removal arm is training; no trained arm has been evaluated yet, so every answer below that depends on training is marked pending. Nothing is promoted and the reference player is unchanged.
+
+Three kinds of statement are kept apart throughout:
+
+- **Measured**: a number read off the existing weights, the boards or a trained arm.
+- **Interpretation**: what I take the measurements to mean.
+- **Open**: a hypothesis the measurements suggest and do not test.
+
+## Verdict so far
+
+- The 13 tables are what the assignment says they are: 288,832,981 weights, checked in code, in both reference checkpoints and in the original manifests.
+- The eight six-cell tables carry the player. The five small-tile tables together supply about 3% of a board's value, and leaving all five out changes fewer moves than leaving out one six-cell table.
+- Among the small-tile tables the outer eight (E8-A) matters most and the 3x3 square nine (N9-C) and the central eight (E8-B) matter least, on every measure, at greedy and at depth 3. N9-C is the nine removed in arm R1.
+- The outer eight is not redundant with the two nines that contain it. In the last stretch before a 32768 it is the only small-tile table read on 21% to 30% of boards, because the nines' ninth cell holds a tile above 64 there.
+- Which new shape covers most depends on the tile limit between 64 and 128 and not between 32 and 64. At a limit of 64 the present five tables leave almost nothing uncovered: the best new table adds 1.5% of late cell pairs, against 4.8% at a limit of 128.
+- Coverage is a screen. Whether any of this changes playing strength is what the training arms measure, and none has reported yet.
+
+## The eleven questions
+
+| # | Question | Answer so far | Basis |
+|---|---|---|---|
+| 1 | Which existing tables are distinctive? | All eight six-cell tables, then E8-A, N9-A and N9-B. E8-B and N9-C are the least distinctive | Measured on the present weights (section 1.3 to 1.5) |
+| 2 | Are the eight-cell tables redundant? | E8-A is not: it is read where the nines are not. E8-B covers little that is its own and is unread in the final chain. Whether training without either costs strength: pending (R2, R3, R4) | Measured coverage; training pending |
+| 3 | Are the nine-cell tables redundant? | N9-A and N9-B are not (7.6% and 4.7% of late cell pairs are theirs alone). N9-C nearly is (0.65%). Whether training without N9-C costs strength: pending (R1) | Measured coverage; training pending |
+| 4 | How important is support for the 128 tile? | In the present weights, modest and early: the eight-cell reads that hold a 128 decide 13% of greedy moves below the 8192 and 0.1% in the final chain. For a new table the limit matters more than the shape: 128 roughly triples what it adds. Training: pending (F3, F4 against F1, F2) | Measured; training pending |
+| 5 | Does the best geometry depend on the tile limit? | In coverage, yes between 64 and 128 (rank correlation +0.61 and +0.69), no between 32 and 64 (+0.98 and +0.99). In training: pending (the geometry by limit interaction) | Measured coverage; training pending |
+| 6 | Does it depend on tuple length? | In coverage, partly: an eight-cell shape's rank and its best nine-cell extension's correlate +0.56 to +0.75. In training: pending (the geometry by length interaction) | Measured coverage; training pending |
+| 7 | Which new geometries are complementary? | The staircase family at both lengths, and at 128 the strip with a three-cell second row and a tail (0-1-2-3-4-5-6-9 and its nine-cell extension) | Measured coverage (section 2) |
+| 8 | Equivalent strength with fewer weights? | Pending (R1 to R4, F1, F2) | |
+| 9 | Stronger at similar memory? | Pending (F6 against the control; F3, F4) | |
+| 10 | Which architecture deserves maturity training? | Pending | |
+| 11 | Do the learning dynamics suggest a principled learning-rate experiment? | Not for these arms: removing or swapping one small-tile table moves the size of a board's update by 2% to 5%. One would be justified for a collection with many more small tables (section 1.6) | Measured; interpretation |
+
+## 1. The existing architecture (J1)
+
+### 1.1 The 13 tables
+
+![The 13 tables](figures/existing-tables.png)
+
+| Family | Tables | Cells each | Tiles read | Weights each | Weights |
+|---|---:|---:|---|---:|---:|
+| Six-cell | 8 | 6 | all, on Split512's board | 16,777,216 | 134,217,728 |
+| Eight-cell | 2 | 8 | to 128, else the placement is unread | 16,777,216 | 33,554,432 |
+| Nine-cell | 3 | 9 | to 64, else the placement is unread | 40,353,607 | 121,060,821 |
+| All | 13 | | | | 288,832,981 |
+
+Measured (`logs/j1-patterns.log`, `logs/j1-reading.log`):
+
+- The cells, limits, sizes and offsets in the code, in the main network's checkpoint, in the mature Split512's checkpoint and in both original manifests agree with the assignment.
+- The small-tile tables read the board the evaluator is given, not Split512's renamed board: on 3,000 of 3,000 boards holding a 16384 the indices read cell by cell from the input board equal the network's. Split512's rule only renames tiles of 512 and above, which no small-tile table reads.
+- The reference player halves the tiles above the gap once a 32768 is on the board. On 16,000 such boards that changed a cell a small-tile table can read on none.
+
+### 1.2 The boards
+
+399,528 decision boards from five players, up to 8,000 for each player and part of the game, split by source game into a selection half and a confirmation half (`logs/j1-data.log`).
+
+| Player | Games | Boards played | Boards kept |
+|---|---:|---:|---:|
+| Reference player, greedy | 400 | 6.84M | 83,260 |
+| Reference player, depth 3 | 64 | 1.23M | 80,660 |
+| Mature Split512 alone, greedy | Stream E's sample | 0.60M | 73,068 |
+| Control at 500,000 games, greedy | 300 | 3.79M | 80,920 |
+| Control at 1,000,000 games, greedy | 300 | 4.17M | 81,620 |
+
+The game is cut into 11 parts (below 2048; 2048 or 4096; 8192; four quarters of the 16384 stage; the full chain; the chain with a 512; the 20 moves before the 32768; after the 32768), reported as five stages. A stage's figure weights its parts by how many boards of each the games played. The selection and confirmation halves agree on every table below to within a point or two; the tables show the selection half.
+
+### 1.3 How much each table is used
+
+Measured on the reference player's greedy boards (`logs/j1-report.log`).
+
+| Table | Read at all: below 8192 | 8192 | 16384 before the chain | Full chain to the 32768 | After the 32768 | Placements active a board (of 8), 16384 | Mean size of its part of a value, 16384 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Six-cell, each | 100% | 100% | 100% | 100% | 100% | 8.00 | 19,984 to 73,009 |
+| E8-A | 100% | 99.9% | 99.9% | 99.3% | 99.7% | 2.29 | 3,896 |
+| E8-B | 92.8% | 80.3% | 70.5% | 0.7% | 62.1% | 2.92 | 993 |
+| N9-A | 100% | 99.8% | 99.7% | 88.8% | 98.8% | 1.68 | 1,888 |
+| N9-B | 99.7% | 97.4% | 95.9% | 53.9% | 92.7% | 1.89 | 1,673 |
+| N9-C | 88.9% | 80.1% | 77.8% | 14.0% | 71.9% | 2.68 | 1,249 |
+
+- A board's value at the 16384 stage is about 314,000; the five small-tile tables together are about 9,700 of it in size, 3%.
+- A table rarely reads the same weight twice for one board (under 0.5% of reads).
+- The reference player almost never reads a weight that training barely touched: 0.00% to 0.03% of reads land on a weight whose summed error sizes are under 10 typical errors.
+
+### 1.4 Redundancy
+
+![Redundancy](figures/redundancy.png)
+
+Measured (`logs/j1-redundancy.log`, `logs/j2-report.log`):
+
+| Table | Late cell pairs only it reads | Late decisions only it can tell apart | Boards where it is the only small-tile table read |
+|---|---:|---:|---:|
+| E8-A | 3.18% | 2.46% | 3.02% |
+| E8-B | 2.04% | 0.01% | 0.03% |
+| N9-A | 7.61% | 0.00% | 0.00% |
+| N9-B | 4.69% | 0.00% | 0.00% |
+| N9-C | 0.65% | 0.03% | 0.04% |
+
+A cell pair is two cells that both hold 128 or less; a table reads the pair when one of its active placements holds both. Late is the plain mean over the four stages from the 8192 on.
+
+- Each placement of E8-A lies inside the same placement of N9-A and of N9-B. Before the chain the nine is read on about three quarters of E8-A's active placements. In the chain with a 512 it is read on 40% (N9-A) and 15% (N9-B).
+- Where the nine is not read, the cause is almost always a tile above 64 in the ninth cell (60% and 84% of E8-A's placements in the chain with a 512), not a 128 among the shared eight cells (under 1% there).
+- In the chain with a 512 E8-A is the only small-tile table read on 20.9% of boards, and on 29.9% in the 20 moves before the 32768.
+
+Interpretation: the outer eight earns its place by being shorter, not by reading the 128. The nines fail where a large tile sits next to the strip, which is exactly the final chain.
+
+### 1.5 What each table decides
+
+![Sensitivity](figures/sensitivity.png)
+
+Leave-one-table-out on the present weights: the table's reads are dropped from every value and the move chosen again. Measured on about 16,000 greedy boards a stage and, at depth 3 with the inner decisions made again, on 200 to 800 boards a stage. The cost is what the full network thinks the new move loses, averaged over all decisions.
+
+| Left out | Greedy moves changed, 16384 before the chain | Cost a decision | In the full chain: moves changed | Cost | Depth 3, 16384: moves changed | Cost | Depth 3, chain: cost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| S6-A | 54.7% | 595 | 35.3% | 891 | 48.5% | 168 | 271 |
+| S6-C | 49.1% | 567 | 33.6% | 1,013 | 52.0% | 256 | 1,114 |
+| S6-H | 47.3% | 372 | 31.2% | 759 | 45.9% | 158 | 210 |
+| Other six-cell, each | 44.5% to 45.8% | 233 to 264 | 27.5% to 28.4% | 347 to 415 | 39.2% to 44.9% | 79 to 94 | 124 to 175 |
+| E8-A | 40.2% | 191 | 22.7% | 280 | 41.1% | 62 | 127 |
+| E8-B | 27.0% | 70 | 0.1% | 2 | 27.5% | 23 | 0 |
+| N9-A | 38.4% | 127 | 16.1% | 96 | 40.3% | 71 | 37 |
+| N9-B | 36.8% | 107 | 12.9% | 67 | 35.7% | 47 | 33 |
+| N9-C | 30.0% | 71 | 3.6% | 15 | 29.0% | 33 | 6 |
+| All five small-tile tables | 43.3% | 279 | 25.3% | 337 | 43.2% | 77 | 72 |
+| Eight-cell reads holding a 128 | 8.2% | 18 | 0.1% | 2 | 9.4% | 7 | 0 |
+
+- Depth 3 ranks the small-tile tables as greedy does. N9-C is the lowest nine and E8-B the lowest of all.
+- What each table adds to the best move's lead is nearly uncorrelated between small-tile tables (+0.03 to +0.28 before the chain), against +0.36 to +0.44 between six-cell tables.
+- The 128: eight-cell reads holding one are 6% (E8-A) and 23% (E8-B) of those tables' reads at the 16384 stage and under 1% in the chain. Leaving just those reads out costs 18 a decision at the 16384 stage, against 208 for leaving both eight-cell tables out.
+
+These are sensitivities of weights that were trained with every table present. A network trained without a table would move what that table knew into the others, so a large sensitivity does not show that removal costs strength, and a small one does not show it is free. The removal arms measure that.
+
+### 1.6 How the tables are being trained
+
+![Learning](figures/learning.png)
+
+Measured on checkpoints that hold their coherence sums (`logs/j1-learning-*.log`). Coherence is the size of a weight's summed errors over the sum of their sizes; the rate times it is the weight's effective learning rate.
+
+| Measure | Six-cell tables | E8-A | E8-B | Nine-cell tables |
+|---|---:|---:|---:|---:|
+| Weights ever written, control at 1M games | 36% to 43% | 10.6% | 15.0% | 5.4% to 7.3% |
+| Mean coherence of the written weights | 0.40 to 0.45 | 0.58 | 0.52 | 0.57 to 0.59 |
+| Coherence weighted by error size | 0.020 to 0.022 | 0.013 | 0.019 | 0.018 to 0.021 |
+| Reads a board | 8.00 | 2.43 | 3.26 | 1.81 to 2.97 |
+| Reads on a weight visited under 10 times in 600 games | 0.9% to 1.3% | 1.2% | 2.8% | 2.0% to 2.2% |
+
+| Board-level update, control at 1M games, rate 0.02 | Below 8192 | 8192 | 16384 | After the 32768 |
+|---|---:|---:|---:|---:|
+| Sum over a board's weights of multiplicity squared times coherence | 0.758 | 0.653 | 0.672 | 1.229 |
+| Share of one update's error that the board's own value moves by | 1.52% | 1.31% | 1.34% | 2.46% |
+| Small-tile tables' share of that sum | 18% | 16% | 13% | 10% |
+| Share carried to the next board of the game | 26% | 25% | 27% | 33% |
+| Mean size of a TD error | 268 | 351 | 442 | 646 |
+
+- The first-order sum matches the trainer's own update: ratio 1.000000 on 2,000 boards (0.999997 to 1.000002).
+- The mature Split512 at rate 0.00125 moves a board's value by 0.04% to 0.09% of its error; its mean absolute TD error is 205, 228, 343 and 540 by stage.
+- Coherence history exists only for checkpoints saved with their sums. None was made up for weights-only snapshots.
+
+Interpretation: one small-tile table is 2% to 5% of a board's update. Removing or swapping one changes the effective step by that much, so the removal and factorial comparisons at a common per-weight rate are not materially confounded by step size.
+
+Open: the step after the 32768 is nearly double the step before it, with errors more than twice as large. Whether a smaller rate there would help is a learning-rate question this stream was told not to test.
+
+## 2. Every connected shape (J2)
+
+Measured (`logs/j2-shapes.log`, `logs/j2-coverage.log`, `logs/j2-report.log`, `data/j2-rankings.csv`):
+
+- 1,474 orthogonally connected sets of eight cells fall into 195 classes under the board's eight symmetries; 2,032 sets of nine cells into 261. A brute-force count agrees.
+- Each of the 456 shapes was scored at largest tiles of 32, 64 and 128 on the same boards, with a 16-bit mask of eligible cells a board and limit. 7,200 activity counts were checked against a cell-by-cell reading; all equal.
+
+![Coverage by stage](figures/coverage-by-stage.png)
+
+![Tile limit](figures/tile-limit.png)
+
+| Finding | Figures |
+|---|---|
+| The selection half's ranking holds on the confirmation half | rank correlation +0.999 at every size and limit |
+| It holds on other players' boards | +0.96 to +0.995 against the mature Split512 alone and the control at 1M |
+| A ranking at 32 holds at 64 | +0.99 (eight cells), +0.98 (nine cells) |
+| A ranking at 64 does not hold at 128 | +0.61 (eight cells), +0.69 (nine cells); 0 or 1 of the ten leaders shared |
+| Length: an eight-cell shape's score against its best nine-cell extension's | +0.56, +0.61, +0.75 at 32, 64, 128 |
+| What the best new table adds to the present five | to 64: 1.48% (eight cells), 1.47% (nine); to 128: 4.75% and 4.81% |
+| Decisions a new table could tell apart that the five cannot | at most 0.1% for any shape |
+
+- Shapes that hold the board's four centre cells (the square, the staircase and their eight-cell subsets) are active on the same boards to within 0.1 of a point: 89%, 81%, 79%, 14% and 72% by stage at a limit of 64. They differ in which pairs of cells they add, not in how often they are read.
+- By family, staircases lead at both lengths at 32 and 64. At 128 the leaders are a strip with a second row of three and a tail (0-1-2-3-4-5-6-9, 4.75%) and its nine-cell extension (0-1-2-3-4-5-6-8-9, 4.81%).
+
+Interpretation: at a limit of 64 the present five tables already read nearly everything a small-tile table can. The room is at 128, where a tile of 128 next to the working region no longer switches a placement off.
+
+### The factorial's two geometries
+
+![Candidates](figures/candidate-tables.png)
+
+Fixed before any factorial arm trained (`logs/j5-select.log`, `choices.sh`). Scores are late cell pairs added to R1's collection (the two eights and the two strip-and-a-cell nines).
+
+| Geometry | Cells | To 64 | To 128 |
+|---|---|---:|---:|
+| A, nine cells: the 3x3 square (N9-C) | 0-1-2-4-5-6-8-9-10 | 0.65% | 2.99% |
+| A, eight cells: the square less cell 8 | 0-1-2-4-5-6-9-10 | 0.66% | 3.51% |
+| B, nine cells: the staircase | 0-1-2-5-6-7-9-10-11 | 1.67% | 5.32% |
+| B, eight cells: the staircase less cell 2 | 0-1-5-6-7-9-10-11 | 1.76% | 5.28% |
+
+B was chosen among 1,145 nested pairs as the one closest to the best score in all four cells at once (99.9% of the best on average). The confirmation half picks the same subset of A and the same pair for B.
+
+## 3. The configurable trainer (J3)
+
+- `NTUPLE_SMALL_STRIPS` (`both`, `top`, `middle`, `none`) removes either default eight-cell table independently. Arbitrary eight- and nine-cell shapes with their own tile limits already existed as `NTUPLE_SMALL_SHAPES`; nine-cell tables are removed by leaving them out of that list.
+- 12 new tests: the weight count of every architecture in the assignment, reads against an independent reference for each option, update multiplicities, the optimised strip against the same cells declared as a general shape (identical values and identical weights after updates), save and load, and the refusals. The whole suite passes (346).
+- Existing checkpoints load, play and save byte for byte as before: the new setting is recorded only when it is not `both`.
+- Preflight of all eleven arms: every weight count equals the assignment's, every weight and coherence sum starts at zero, and the only settings that differ from the original run's are the small-tile tables' own.
+- Smoke runs (2,000 games, save, resume to 3,000): R2, R3 and R4 pass; R1, F2 and F8 run at the head of the queue.
+
+Throughput: pending (`logs/throughput.log`, and the training logs).
+
+## 4. Removal arms (J4)
+
+Pending. R2 (outer eight removed) is at 350,000 of 500,000 games. Queued behind it, each to 500,000 games: R1, then the factorial's F1, F2, F3, F4 and F6, then R3 and R4.
+
+## 5. The factorial (J5)
+
+Pending. F5 is the control, already trained. F7 and F8 (nine cells to 128, 382,697,102 weights) are not queued until F8's smoke run shows what memory they need.
+
+## 6. Allocation candidates (J6)
+
+No candidate has been trained. The coverage measure names a table for each option (`logs/j2-collections.log`); it does not say any of them plays better.
+
+| Option | Start | Table the coverage measure adds | Late cell pairs added | Pairs held after (present five: 89.98%) |
+|---|---|---|---:|---:|
+| P1: N9-C replaced by two eights to 128 | two eights, N9-A, N9-B | 0-1-2-5-6-9-10-11@128, then 0-1-2-3-4-5-8-9@128 | 5.29%, then 2.21% | 96.82% |
+| P2: both eights replaced by a nine to 64 | three nines | 0-1-2-5-6-9-10-13-14@64 | 1.96% | 86.70% |
+| P3: the central eight's shape replaced | E8-A, three nines | 0-1-5-6-9-10-13-14@128 | 5.87% | 93.81% |
+| P3: the outer eight's shape replaced | E8-B, three nines | 0-1-2-3-4-5-6-9@128 | 5.72% | 92.51% |
+| P4: an eight to 128 added | the five | 0-1-2-3-4-5-6-9@128 | 4.75% | 94.72% |
+| P5: a nine to 64 added | the five | 0-1-2-4-5-9-13-14-15@64 | 1.47% | 91.45% |
+| P6: mixed limits, by pairs added per weight | none | ten tables: five eights to 32, three to 64, two to 128 | | 96.84% in 59,246,915 small-tile weights (present: 154,615,253) |
+
+Interpretation: the options that add an eight-cell table to 128 (P1, P3, P4) gain three to four times what the options that add a nine to 64 gain (P2, P5), at 40% of the weights. P6 says the pairs the present five hold could be held in under two fifths of their weights; it is the least tested claim here, since a pair held by a short table to 32 carries far less than the same pair held by a nine to 64.
+
+## 7. Not established
+
+- Every training-dependent answer: no arm has been evaluated.
+- Sensitivity on the present weights is not a training ablation (section 1.5).
+- Coverage counts which cells a table reads together. It does not weigh what a table learns from them, so a higher coverage score is a reason to train a candidate, not evidence that it is stronger.
+- Every arm trains on one seed. Differences between arms include that seed's luck, which the paired standard errors over evaluation games do not measure.

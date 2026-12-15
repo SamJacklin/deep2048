@@ -1,0 +1,101 @@
+# Stream J: manifest
+
+What was run, with what, and where its outputs are. Results are in `REPORT.md`; the running log is `PROGRESS.md`.
+
+## Branch and code
+
+| Item | Value |
+|---|---|
+| Branch | `exp/stream-j-tuple-optimisation`, made from `exp/stream-f-scratch-representations` at `0192344` |
+| Trainer change | `1e61cc7`: `NTUPLE_SMALL_STRIPS` (`both`, `top`, `middle`, `none`) chooses which of the two default eight-cell tables a network has. Existing checkpoints load and save unchanged |
+| Tests | `tests/test_small_strips.py` (12 tests); whole suite 346 passed (`logs/tests.log`) |
+| Machine | MacBook, Apple M4, 10 cores (4 performance, 6 efficiency), 16 GB; Python 3.11.13, numpy 2.4.3, numba 0.68.1 |
+| Budget | 24 hours from 15:54 GMT on 15 December 2026 |
+
+## Reference checkpoints (read only, never written)
+
+| Role | Path | Games | sha256 |
+|---|---|---:|---|
+| Main network | `checkpoints/ntuple/small-three-nolate/latest.npz` | 4.8M | `73007d74400bb4cec3ea21eb7c201649fcd53f9751a2334d9f88072b5681739a` |
+| Mature Split512 | `checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz` | 6.6M | `a9668d825c2f3b7d6c0f44a57ed6c8afe261014712da57b036a74ed26cda5118` |
+| Control (R0, F5) | `checkpoints/ntuple/stream-f-control-split512-seed42/games_{100000,300000,500000,1000000}.npz` | to 1M | Stream F's manifest |
+
+The reference player is the main network to the first 16384 and the second network after it, `BOUNDARY=1`, `BETA=0`, full-width fixed depth 3 (`experiments/audit/player.py`).
+
+## Seeds
+
+| Use | Seeds |
+|---|---|
+| Training, every arm | `NTUPLE_SEED=42`; each 100,000-game session seeds the spawns with 42 + games played and starts its late-start pool empty (the original run's convention) |
+| Greedy evaluation of a milestone (`monitor.py`) | 600,000 to 603,999, the same for every arm and for Stream F's control |
+| Chain and chain512 conversion (`screen.py`) | the audit's benchmark boards, from source games of seeds 300,000 on |
+| J1 decision boards (`j1_data.py`) | 700,000 on for new games; Stream E's saved sample (500,000 on) for the mature Split512 alone |
+| J1 learning-dynamics play (`j1_learning.py`) | 730,000 on |
+| Final evaluation seeds 200,000 to 209,999 | never used, nor any position derived from them |
+
+Selection and confirmation halves of the J1 boards are split by source game: even seeds select, odd seeds confirm.
+
+## Training recipe
+
+Every arm trains from zero with the original Split512 run's settings (`arms.sh`, `RECIPE`), which `preflight.py` compares key by key with session 0 of `experiments/methods-8x6-scratch-stall-small-three-split512/manifest.json`; only the small-tile tables' own settings differ (`logs/preflight.log`).
+
+| Setting | Value |
+|---|---|
+| Network | 8x6: eight six-cell tables on Split512's board (`DOWNGRADE_TILE=16384`, `DOWNGRADE_RULE=split512`, `DOWNGRADE_REPEAT=false`) |
+| Learning | afterstate TD(0), temporal coherence (`OPTIMIZER=tc`, `TC_DECAY=1.0`), rate 0.02, `LAMBDA=0`, zero initial weights |
+| Training distribution | `LATE_START_FRACTION=0.2`, `LATE_START_TILE=8192`, `LATE_START_POOL=10000` |
+| Threads | 8 from 10,000 games (`THREADS=8`, `THREADS_AFTER=10000`) |
+| Sessions | 100,000 games each, resumed from the last |
+| Not used | optimistic initialisation, solvers, tablebases, search-guided training, global features, branching, stage separation |
+
+## Arms
+
+Cells are numbered 4 x row + column. Six-cell tables read every tile; `@64` and `@128` are the largest tile a small-tile table reads.
+
+| Arm | Run | Small-tile tables | Weights | Settings added to the recipe |
+|---|---|---|---:|---|
+| R0 / F5 | `stream-f-control-split512-seed42` | E8-A, E8-B, N9-A, N9-B, N9-C | 288,832,981 | none (Stream F trained it) |
+| R1 | `stream-j-r1-two-nines-seed42` | E8-A, E8-B, N9-A, N9-B | 248,479,374 | `NTUPLE_SMALL_SHAPES=0-1-2-3-4-5-6-7-8@64,0-1-2-3-4-5-6-7-9@64` |
+| R2 | `stream-j-r2-no-outer-eight-seed42` | E8-B, three nines | 272,055,765 | `NTUPLE_SMALL_STRIPS=middle` |
+| R3 | `stream-j-r3-no-central-eight-seed42` | E8-A, three nines | 272,055,765 | `NTUPLE_SMALL_STRIPS=top` |
+| R4 | `stream-j-r4-no-eights-seed42` | three nines | 255,278,549 | `NTUPLE_SMALL_STRIPS=none` |
+| F1 | `stream-j-f1-a8-64-seed42` | R1's + 0-1-2-4-5-6-9-10@64 | 254,244,175 | R1's shapes and the added one |
+| F2 | `stream-j-f2-b8-64-seed42` | R1's + 0-1-5-6-7-9-10-11@64 | 254,244,175 | as F1 |
+| F3 | `stream-j-f3-a8-128-seed42` | R1's + 0-1-2-4-5-6-9-10@128 | 265,256,590 | as F1 |
+| F4 | `stream-j-f4-b8-128-seed42` | R1's + 0-1-5-6-7-9-10-11@128 | 265,256,590 | as F1 |
+| F6 | `stream-j-f6-b9-64-seed42` | R1's + 0-1-2-5-6-7-9-10-11@64 | 288,832,981 | as F1 |
+| F7 | `stream-j-f7-a9-128-seed42` | R1's + 0-1-2-4-5-6-8-9-10@128 | 382,697,102 | as F1 |
+| F8 | `stream-j-f8-b9-128-seed42` | R1's + 0-1-2-5-6-7-9-10-11@128 | 382,697,102 | as F1 |
+
+Table names: E8-A 0-1-2-3-4-5-6-7, E8-B 4-5-6-7-8-9-10-11 (both to 128); N9-A 0-1-2-3-4-5-6-7-8, N9-B 0-1-2-3-4-5-6-7-9, N9-C 0-1-2-4-5-6-8-9-10 (all to 64). The choices of the removed nine and of geometries A and B are in `choices.sh`, written by `j5_select.py` before any arm they affect trained (`logs/j5-select.log`).
+
+## Commands
+
+All from the repository root.
+
+| Step | Command | Output |
+|---|---|---|
+| Tests | `uv run pytest` | `logs/tests.log` |
+| Preflight | `bash experiments/stream-j/preflight.sh ARM ...` | `logs/preflight.log` |
+| Smoke run (2,000 games, save, resume to 3,000) | `bash experiments/stream-j/smoke.sh ARM ...` | `logs/smoke.log` |
+| Train and evaluate one arm | `bash experiments/stream-j/phase1.sh ARM STOP` | `logs/train-ARM.log`, `logs/eval-ARM.log`, `logs/learning-ARM-STOP.log` |
+| Queue of arms, one at a time | `bash experiments/stream-j/queue.sh` reading `queue.txt` | `logs/queue.log` |
+| Carry an arm on | `bash experiments/stream-j/phase1.sh ARM NEW_STOP` (resumes `latest.npz`) | the same logs |
+| J1 patterns, boards, tables, redundancy, depth 3, report | `j1_patterns.py`, `j1_data.py`, `j1_tables.py`, `j1_redundancy.py`, `j1_depth3.py`, `j1_report.py`, `j1_reading.py` | `logs/j1-*.log`, `data/j1-*` |
+| J1 learning dynamics | `j1_learning.py CHECKPOINT NAME [GAMES or tables]` | `logs/j1-learning-*.log`, `data/j1-learning-*.json` |
+| J2 shapes, coverage, rankings, collections | `j2_shapes.py`, `j2_coverage.py`, `j2_report.py`, `j2_collections.py` | `logs/j2-*.log`, `data/j2-*` |
+| Geometry choice | `j5_select.py` | `logs/j5-select.log`, `choices.sh` |
+| Inference speed | `bash experiments/stream-j/throughput.sh` | `logs/throughput.log` |
+| Results, contrasts, curves | `uv run python experiments/stream-j/results.py figures` | `logs/results.log`, `data/results.csv`, `data/contrasts.csv`, `data/results.json`, `figures/` |
+| Diagnostics figures | `uv run python experiments/stream-j/figures.py` | `figures/` |
+
+## Checkpoints
+
+Not in git. Each run's folder under `checkpoints/ntuple/` holds `games_N.npz` at each milestone (weights only, compressed) and `latest.npz` (weights and coherence sums, resumable; saved again compressed when a phase ends, every array checked equal). The run's own manifest, with every session's settings, times, memory and the hash of what it resumed from, is `experiments/RUN/manifest.json`.
+
+<!-- checkpoints -->
+| Arm | Games | Transitions | File | Holds | Weights not zero | Size | sha256 when written |
+|---|---:|---:|---|---|---:|---:|---|
+| R2 | 100,000 | 461,894,885 | `checkpoints/ntuple/stream-j-r2-no-outer-eight-seed42/games_100000.npz` | weights | 28,524,570 | 0.13 GB | `c962377886e241480809a80d5d71f727468d8f77fb0dc7b77e7fa16982bac0ef` |
+| R2 | 300,000 | 2,186,984,392 | `checkpoints/ntuple/stream-j-r2-no-outer-eight-seed42/games_300000.npz` | weights | 43,076,617 | 0.19 GB | `2bae622ad3835ca912aeb4954234349c8f94fa78a9c9394bd1f7865de0b64ea2` |
+<!-- end checkpoints -->
