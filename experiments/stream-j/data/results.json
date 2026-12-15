@@ -1,0 +1,251 @@
+{
+ "arms": {
+  "control": {
+   "run": "stream-f-control-split512-seed42",
+   "what": "R0 / F5: the original 13 tables",
+   "weights": 288832981,
+   "cell": [
+    "A",
+    64,
+    9
+   ]
+  },
+  "r1": {
+   "run": "stream-j-r1-two-nines-seed42",
+   "what": "R1: N9-C removed",
+   "weights": 248479374,
+   "cell": null
+  },
+  "r2": {
+   "run": "stream-j-r2-no-outer-eight-seed42",
+   "what": "R2: outer eight removed",
+   "weights": 272055765,
+   "cell": null
+  },
+  "r3": {
+   "run": "stream-j-r3-no-central-eight-seed42",
+   "what": "R3: central eight removed",
+   "weights": 272055765,
+   "cell": null
+  },
+  "r4": {
+   "run": "stream-j-r4-no-eights-seed42",
+   "what": "R4: both eights removed",
+   "weights": 255278549,
+   "cell": null
+  },
+  "f1": {
+   "run": "stream-j-f1-a8-64-seed42",
+   "what": "F1: R1 + A8 to 64",
+   "weights": 254244175,
+   "cell": [
+    "A",
+    64,
+    8
+   ]
+  },
+  "f2": {
+   "run": "stream-j-f2-b8-64-seed42",
+   "what": "F2: R1 + B8 to 64",
+   "weights": 254244175,
+   "cell": [
+    "B",
+    64,
+    8
+   ]
+  },
+  "f3": {
+   "run": "stream-j-f3-a8-128-seed42",
+   "what": "F3: R1 + A8 to 128",
+   "weights": 265256590,
+   "cell": [
+    "A",
+    128,
+    8
+   ]
+  },
+  "f4": {
+   "run": "stream-j-f4-b8-128-seed42",
+   "what": "F4: R1 + B8 to 128",
+   "weights": 265256590,
+   "cell": [
+    "B",
+    128,
+    8
+   ]
+  },
+  "f6": {
+   "run": "stream-j-f6-b9-64-seed42",
+   "what": "F6: R1 + B9 to 64",
+   "weights": 288832981,
+   "cell": [
+    "B",
+    64,
+    9
+   ]
+  },
+  "f7": {
+   "run": "stream-j-f7-a9-128-seed42",
+   "what": "F7: R1 + A9 to 128",
+   "weights": 382697102,
+   "cell": [
+    "A",
+    128,
+    9
+   ]
+  },
+  "f8": {
+   "run": "stream-j-f8-b9-128-seed42",
+   "what": "F8: R1 + B9 to 128",
+   "weights": 382697102,
+   "cell": [
+    "B",
+    128,
+    9
+   ]
+  }
+ },
+ "results": [
+  {
+   "arm": "control",
+   "what": "R0 / F5: the original 13 tables",
+   "weights": 288832981,
+   "games": 100000,
+   "transitions": 473971037,
+   "training_hours": 0.16,
+   "peak_memory_gb": 5.68,
+   "alone_16384": 27.1,
+   "alone_32768": 0.1,
+   "greedy alone": 184909.603,
+   "greedy alone, se": 1373.364,
+   "greedy in the reference player": 291929.121,
+   "greedy in the reference player, se": 1082.815,
+   "chain conversion": "",
+   "chain conversion, se": "",
+   "chain512 conversion": "",
+   "chain512 conversion, se": "",
+   "greedy alone, less control": "",
+   "greedy alone, less control, se": "",
+   "greedy in the reference player, less control": "",
+   "greedy in the reference player, less control, se": "",
+   "chain conversion, less control": "",
+   "chain conversion, less control, se": "",
+   "chain512 conversion, less control": "",
+   "chain512 conversion, less control, se": "",
+   "greedy alone, less R1": "",
+   "greedy alone, less R1, se": "",
+   "greedy in the reference player, less R1": "",
+   "greedy in the reference player, less R1, se": "",
+   "chain conversion, less R1": "",
+   "chain conversion, less R1, se": "",
+   "chain512 conversion, less R1": "",
+   "chain512 conversion, less R1, se": ""
+  },
+  {
+   "arm": "control",
+   "what": "R0 / F5: the original 13 tables",
+   "weights": 288832981,
+   "games": 300000,
+   "transitions": 2242401342,
+   "training_hours": 0.785,
+   "peak_memory_gb": 5.68,
+   "alone_16384": 67.35,
+   "alone_32768": 9.32,
+   "greedy alone": 294638.052,
+   "greedy alone, se": 2095.427,
+   "greedy in the reference player": 354025.878,
+   "greedy in the reference player, se": 1913.081,
+   "chain conversion": 41.599,
+   "chain conversion, se": 0.858,
+   "chain512 conversion": 60.946,
+   "chain512 conversion, se": 0.872,
+   "greedy alone, less control": "",
+   "greedy alone, less control, se": "",
+   "greedy in the reference player, less control": "",
+   "greedy in the reference player, less control, se": "",
+   "chain conversion, less control": "",
+   "chain conversion, less control, se": "",
+   "chain512 conversion, less control": "",
+   "chain512 conversion, less control, se": "",
+   "greedy alone, less R1": "",
+   "greedy alone, less R1, se": "",
+   "greedy in the reference player, less R1": "",
+   "greedy in the reference player, less R1, se": "",
+   "chain conversion, less R1": "",
+   "chain conversion, less R1, se": "",
+   "chain512 conversion, less R1": "",
+   "chain512 conversion, less R1, se": ""
+  },
+  {
+   "arm": "control",
+   "what": "R0 / F5: the original 13 tables",
+   "weights": 288832981,
+   "games": 500000,
+   "transitions": 4443240964,
+   "training_hours": 1.562,
+   "peak_memory_gb": 5.68,
+   "alone_16384": 75.1,
+   "alone_32768": 17.9,
+   "greedy alone": 336720.468,
+   "greedy alone, se": 2345.436,
+   "greedy in the reference player": 384795.847,
+   "greedy in the reference player, se": 2292.343,
+   "chain conversion": 58.099,
+   "chain conversion, se": 0.859,
+   "chain512 conversion": 66.826,
+   "chain512 conversion, se": 0.842,
+   "greedy alone, less control": "",
+   "greedy alone, less control, se": "",
+   "greedy in the reference player, less control": "",
+   "greedy in the reference player, less control, se": "",
+   "chain conversion, less control": "",
+   "chain conversion, less control, se": "",
+   "chain512 conversion, less control": "",
+   "chain512 conversion, less control, se": "",
+   "greedy alone, less R1": "",
+   "greedy alone, less R1, se": "",
+   "greedy in the reference player, less R1": "",
+   "greedy in the reference player, less R1, se": "",
+   "chain conversion, less R1": "",
+   "chain conversion, less R1, se": "",
+   "chain512 conversion, less R1": "",
+   "chain512 conversion, less R1, se": ""
+  },
+  {
+   "arm": "control",
+   "what": "R0 / F5: the original 13 tables",
+   "weights": 288832981,
+   "games": 1000000,
+   "transitions": 10661791616,
+   "training_hours": 3.196,
+   "peak_memory_gb": 7.65,
+   "alone_16384": 82.75,
+   "alone_32768": 26.65,
+   "greedy alone": 379384.573,
+   "greedy alone, se": 2405.594,
+   "greedy in the reference player": 423540.995,
+   "greedy in the reference player, se": 2664.648,
+   "chain conversion": 64.457,
+   "chain conversion, se": 0.833,
+   "chain512 conversion": 71.461,
+   "chain512 conversion, se": 0.807,
+   "greedy alone, less control": "",
+   "greedy alone, less control, se": "",
+   "greedy in the reference player, less control": "",
+   "greedy in the reference player, less control, se": "",
+   "chain conversion, less control": "",
+   "chain conversion, less control, se": "",
+   "chain512 conversion, less control": "",
+   "chain512 conversion, less control, se": "",
+   "greedy alone, less R1": "",
+   "greedy alone, less R1, se": "",
+   "greedy in the reference player, less R1": "",
+   "greedy in the reference player, less R1, se": "",
+   "chain conversion, less R1": "",
+   "chain conversion, less R1, se": "",
+   "chain512 conversion, less R1": "",
+   "chain512 conversion, less R1, se": ""
+  }
+ ],
+ "contrasts": []
+}

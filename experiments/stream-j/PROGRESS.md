@@ -6,12 +6,23 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 
 | Item | State |
 |---|---|
-| J1 existing-table diagnostics | running |
-| J2 exhaustive geometry and tile limits | shapes enumerated, coverage to run |
-| J3 configurable architectures | done |
-| J4 removal arms | R2 training |
-| J5 factorial | not started |
-| J6 allocation candidates | not started |
+| J1 existing-table diagnostics | done |
+| J2 exhaustive geometry and tile limits | done: 456 shapes at three tile limits |
+| J3 configurable architectures | done; throughput figures come from the training logs |
+| J4 removal arms | R2 training; R1, R3 and R4 queued |
+| J5 factorial | geometries fixed; F1, F2, F3, F4 and F6 queued; F7 and F8 wait on a memory check |
+| J6 allocation candidates | not started: waits on J4 and J5 |
+| Figures | seven of the diagnostics drawn; learning curves and score against memory wait on the arms |
+| REPORT.md, MANIFEST.md | to write as the arms report |
+
+## Decisions taken from the diagnostics, before any arm they affect trained
+
+| Decision | Choice | Reason |
+|---|---|---|
+| Nine-cell table removed in R1 | N9-C, the 3x3 square | Lowest of the three nines on every sensitivity measure, greedy and depth 3; adds 0.65% of late cell pairs to the other four tables against 7.61% and 4.69%; read on 14% of boards in the final chain |
+| Eight-cell removal run first | R2, the outer eight (E8-A) | Both strip-and-a-cell nines contain it, so its removal asks the sharper redundancy question |
+| Geometry A | 0-1-2-4-5-6-8-9-10 (nine cells, N9-C) and 0-1-2-4-5-6-9-10 (eight cells) | The removed nine and a connected eight-cell subset of it, as the assignment defines A |
+| Geometry B | 0-1-2-5-6-7-9-10-11 (nine cells, the staircase) and 0-1-5-6-7-9-10-11 (eight cells) | Of the shapes with an eight-cell version nested inside, the one that adds most cell pairs to R1's collection at both limits; the confirmation half picks the same |
 
 ## Training runs
 
@@ -21,6 +32,24 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 |---|---|---:|---:|---|
 | R0 / F5 | 8x6 + 2x8 + 3x9 (Stream F's control) | 288,832,981 | 1,000,000 | reused |
 | R2 | outer eight-cell table removed | 272,055,765 | to 500,000 | training since 16:15 on 15 December |
+| R1 | N9-C removed | 248,479,374 | to 500,000 | queued |
+| F1 | R1 + A8 to 64 | 254,244,175 | to 500,000 | queued |
+| F2 | R1 + B8 to 64 | 254,244,175 | to 500,000 | queued |
+| F3 | R1 + A8 to 128 | 265,256,590 | to 500,000 | queued |
+| F4 | R1 + B8 to 128 | 265,256,590 | to 500,000 | queued |
+| F6 | R1 + B9 to 64 | 288,832,981 | to 500,000 | queued |
+| R3 | central eight-cell table removed | 272,055,765 | to 500,000 | queued |
+| R4 | both eight-cell tables removed | 255,278,549 | to 500,000 | queued |
+| F7, F8 | R1 + A9 or B9 to 128 | 382,697,102 | | not queued: memory to be measured on F8's smoke run first |
+
+## Resources so far
+
+| Item | Figure |
+|---|---|
+| R2, first 100,000 games | 623 s, 7.0 GB peak memory |
+| R2, 100,000 to 200,000 games | 913 s, 6.6 GB peak memory |
+| R2 training speed at 280,000 games | about 97 games a second, 8 threads |
+| Disk free | 33 GiB; a parked resumable checkpoint is about 1.3 GB, a milestone's weights about 0.15 GB |
 
 ## Log
 
@@ -30,3 +59,10 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 15 Dec 16:15. R2 started. The outer eight-cell table goes first of the two because both strip-and-a-cell nine-cell tables contain it, which makes its removal the more informative question before any measurement; the diagnostics run beside it.
 - 15 Dec 16:17. J1.1: the 13 tables verified in code, both reference checkpoints and the original manifests.
 - 15 Dec 16:20. J2.1: 195 eight-cell and 261 nine-cell shapes enumerated, agreeing with a brute-force count.
+- 15 Dec 16:38. J1.2: 399,528 decision boards from five players, split by game into selection and confirmation halves.
+- 15 Dec 16:40. J1.3 to J1.5: per-table usage, contribution, redundancy and leave-one-out at greedy; every value agrees with the network's own.
+- 15 Dec 16:44. J2.2 to J2.4: coverage of all 456 shapes at limits 32, 64 and 128 over nine collections; J1.6: learning dynamics of the control at 1M and the mature Split512.
+- 15 Dec 16:46. J1.5 at depth 3 on 4,400 boards (largest relative difference from the reference search 1.5e-14). N9-C chosen for R1; geometries A and B written to `choices.sh`.
+- 15 Dec 16:47. Preflight of all eleven arms: every weight count matches the assignment's. Commit `182ed2b`. Queue started behind R2: smoke runs of R1, F2 and F8, then R1, F1, F2, F3, F4, F6, R3, R4 to 500,000 games each.
+- 15 Dec 16:49. Small-tile tables confirmed to read the evaluator's input board: 3,000 of 3,000 boards index for index, and the player's halving after a 32768 changes no readable cell on 16,000 boards.
+- 15 Dec 16:56. Rare-read threshold set to the measured mean absolute TD error (313, not the 2,000 first assumed) and J1.3 rerun: nothing else changes. Seven diagnostics figures drawn; commit `841f0a9`.
