@@ -12,6 +12,9 @@ Every arm and milestone evaluated (± one standard error; conversion is the shar
 | R2: outer eight removed | 272,055,765 | 100,000 | 0.46B | 0.17 h | 7.0 GB | 180,738 ± 1,335 | 26.6%, 0.0% | 285,941 ± 1,039 |  |  |
 | R2: outer eight removed | 272,055,765 | 300,000 | 2.19B | 0.72 h | 7.0 GB | 281,087 ± 1,983 | 64.8%, 6.8% | 348,355 ± 1,812 | 35.9% ± 0.8 | 60.7% ± 0.9 |
 | R2: outer eight removed | 272,055,765 | 500,000 | 4.35B | 1.26 h | 7.4 GB | 333,722 ± 2,307 | 75.1%, 16.5% | 378,213 ± 2,203 | 51.6% ± 0.9 | 66.3% ± 0.8 |
+| F1: R1 + A8 to 64 | 254,244,175 | 100,000 | 0.48B | 0.13 h | 7.0 GB | 191,408 ± 1,424 | 32.1%, 0.1% | 290,189 ± 1,061 |  |  |
+| F1: R1 + A8 to 64 | 254,244,175 | 300,000 | 2.23B | 0.64 h | 7.1 GB | 288,753 ± 2,004 | 66.4%, 7.8% | 348,898 ± 1,808 | 37.3% ± 0.8 | 59.9% ± 0.9 |
+| F1: R1 + A8 to 64 | 254,244,175 | 500,000 | 4.40B | 1.28 h | 7.1 GB | 331,722 ± 2,274 | 74.9%, 16.0% | 386,463 ± 2,312 | 56.6% ± 0.9 | 66.9% ± 0.8 |
 
 Each arm less the control (R0) of the same age, game for game and board for board
 
@@ -23,6 +26,9 @@ Each arm less the control (R0) of the same age, game for game and board for boar
 | R2: outer eight removed | 100,000 | -4,171 ± 1,906 | -7,907 to -436 | -5,988 ± 1,016 | -7,979 to -3,997 |  |  |
 | R2: outer eight removed | 300,000 | -13,551 ± 2,868 | -19,174 to -7,929 | -5,671 ± 2,129 | -9,843 to -1,499 | -5.72 ± 1.15 | -0.22 ± 1.15 |
 | R2: outer eight removed | 500,000 | -2,998 ± 3,297 | -9,461 to +3,465 | -6,583 ± 2,650 | -11,777 to -1,388 | -6.48 ± 1.18 | -0.51 ± 1.10 |
+| F1: R1 + A8 to 64 | 100,000 | +6,498 ± 1,977 | +2,623 to +10,374 | -1,740 ± 1,015 | -3,729 to +248 |  |  |
+| F1: R1 + A8 to 64 | 300,000 | -5,885 ± 2,885 | -11,539 to -231 | -5,128 ± 2,129 | -9,301 to -954 | -4.33 ± 1.17 | -1.05 ± 1.19 |
+| F1: R1 + A8 to 64 | 500,000 | -4,999 ± 3,310 | -11,486 to +1,489 | +1,667 ± 2,696 | -3,616 to +6,951 | -1.48 ± 1.15 | +0.06 ± 1.11 |
 
 Each factorial arm less R1, its background, of the same age: what the added table is worth
 
@@ -31,6 +37,9 @@ Each factorial arm less R1, its background, of the same age: what the added tabl
 | R0 / F5: the original 13 tables | 100,000 | +1,991 ± 1,945 | -1,821 to +5,803 | +7,593 ± 1,008 | +5,619 to +9,568 |  |  |
 | R0 / F5: the original 13 tables | 300,000 | +14,070 ± 2,978 | +8,233 to +19,908 | +5,561 ± 2,123 | +1,400 to +9,721 | -0.70 ± 1.17 | -2.14 ± 1.14 |
 | R0 / F5: the original 13 tables | 500,000 | +6,445 ± 3,253 | +70 to +12,821 | +136 ± 2,693 | -5,143 to +5,415 | +1.03 ± 1.16 | +1.02 ± 1.12 |
+| F1: R1 + A8 to 64 | 100,000 | +8,489 ± 1,958 | +4,652 to +12,326 | +5,853 ± 992 | +3,909 to +7,797 |  |  |
+| F1: R1 + A8 to 64 | 300,000 | +8,186 ± 2,864 | +2,572 to +13,799 | +433 ± 2,081 | -3,645 to +4,510 | -5.03 ± 1.19 | -3.20 ± 1.17 |
+| F1: R1 + A8 to 64 | 500,000 | +1,447 ± 3,221 | -4,866 to +7,759 | +1,804 ± 2,699 | -3,486 to +7,093 | -0.45 ± 1.19 | +1.09 ± 1.10 |
 
 Training resources by session end
 
@@ -46,6 +55,9 @@ Training resources by session end
 | R2: outer eight removed | 100,000 | 461,894,885 | 0.17 h | 1.0 h | 6.99 GB | 743,616 | 161.0 |
 | R2: outer eight removed | 300,000 | 2,186,984,392 | 0.72 h | 5.0 h | 6.99 GB | 840,104 | 115.2 |
 | R2: outer eight removed | 500,000 | 4,346,879,600 | 1.26 h | 9.0 h | 7.39 GB | 957,676 | 110.2 |
+| F1: R1 + A8 to 64 | 100,000 | 483,003,184 | 0.13 h | 0.8 h | 7.00 GB | 1,018,356 | 210.8 |
+| F1: R1 + A8 to 64 | 300,000 | 2,230,464,494 | 0.64 h | 4.7 h | 7.12 GB | 960,719 | 129.2 |
+| F1: R1 + A8 to 64 | 500,000 | 4,403,594,624 | 1.28 h | 9.5 h | 7.12 GB | 955,292 | 108.5 |
 
 Learning-step check (J7.1): the checkpoint's own greedy play, by stage (below 8192, 8192, 16384, after the 32768). The step is the sum over a board's weights of multiplicity squared times coherence: the rate times it is the share of an error that one update moves the board's own value by.
 
@@ -54,6 +66,7 @@ Learning-step check (J7.1): the checkpoint's own greedy play, by stage (below 81
 | control-1M | 13 | 78.5, 76.8, 75.2, 75.2 | 0.758, 0.653, 0.672, 1.229 | 18%, 16%, 13%, 10% | 0.420, 0.566 | 7.7% | 268, 351, 442, 646 |
 | r1-500000 | 12 | 74.6, 73.5, 72.5, 72.7 | 1.076, 0.923, 0.990, 1.657 | 12%, 12%, 10%, 7% | 0.457, 0.590 | 6.5% | 334, 386, 467, 629 |
 | r2-500000 | 12 | 75.8, 74.3, 73.1, 73.1 | 1.076, 0.892, 0.946, 1.691 | 14%, 14%, 11%, 8% | 0.457, 0.592 | 5.9% | 309, 364, 446, 650 |
+| f1-500000 | 13 | 78.7, 76.9, 75.5, 75.5 | 1.063, 0.933, 0.948, 1.879 | 15%, 15%, 13%, 9% | 0.455, 0.578 | 7.1% | 312, 367, 442, 706 |
 wrote experiments/stream-j/figures/learning-curves.png
 wrote experiments/stream-j/figures/score-vs-transitions.png
 wrote experiments/stream-j/figures/score-vs-memory.png

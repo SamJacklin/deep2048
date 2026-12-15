@@ -1,6 +1,6 @@
 # Stream J: systematic n-tuple architecture optimisation
 
-Status at 19:15 GMT on 15 December 2026, 3 hours 20 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. Two removal arms (R2 and R1) have trained to 500,000 games and been evaluated; nine more arms are queued, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
+Status at 20:45 GMT on 15 December 2026, 4 hours 50 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. Two removal arms (R2 and R1) and one factorial arm (F1) have trained to 500,000 games and been evaluated; eight more arms are queued, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
 
 Three kinds of statement are kept apart throughout:
 
@@ -259,7 +259,22 @@ Pending, each to 500,000 games: the factorial's F1, F2, F3, F4 and F6, then R3 (
 
 ## 5. The factorial (J5)
 
-Pending. F5 is the control, already trained, and R1 is the background every cell is measured against. F8's 3,000-game smoke run peaked at 8.0 GB, so F7 and F8 (nine cells to 128, 382,697,102 weights) fit in 16 GB and are queued after the other arms.
+F5 is the control, already trained, and R1 is the background every cell is measured against. F8's 3,000-game smoke run peaked at 8.0 GB, so F7 and F8 (nine cells to 128, 382,697,102 weights) fit in 16 GB and are queued after the other arms. The effects and interactions (J5.4) need at least two cells that differ in one factor; `results.py` prints them as the cells report.
+
+What the added table is worth: each cell less R1 of the same age, game for game and board for board, ± one standard error. One training seed a cell.
+
+| Cell | Added to R1 | Weights | Games | Greedy alone | Greedy in the reference player | Chain conversion, points | Chain512 conversion, points |
+|---|---|---:|---:|---:|---:|---:|---:|
+| F1 | A8 to 64 | 254,244,175 | 100,000 | +8,489 ± 1,958 | +5,853 ± 992 | | |
+| | | | 300,000 | +8,186 ± 2,864 | +433 ± 2,081 | -5.03 ± 1.19 | -3.20 ± 1.17 |
+| | | | 500,000 | +1,447 ± 3,221 | +1,804 ± 2,699 | -0.45 ± 1.19 | +1.09 ± 1.10 |
+| F5 (control) | A9 to 64 | 288,832,981 | 100,000 | +1,991 ± 1,945 | +7,593 ± 1,008 | | |
+| | | | 300,000 | +14,070 ± 2,978 | +5,561 ± 2,123 | -0.70 ± 1.17 | -2.14 ± 1.14 |
+| | | | 500,000 | +6,445 ± 3,253 | +136 ± 2,693 | +1.03 ± 1.16 | +1.02 ± 1.12 |
+
+Measured, F1: an eight-cell table of geometry A to 64 (5.8 million weights) added to R1 helps early (about 8,000 alone and 6,000 in the reference player at 100,000 games) and is not distinguishable from R1 on any measure at 500,000 games. At 300,000 games it converts 5 points fewer chain boards than R1 and by 500,000 the difference is gone.
+
+Interpretation: at a limit of 64, geometry A's cells are already covered by the other four small-tile tables, in eight cells as in nine. This is the coverage measure's prediction for a table to 64 (section 2). The 300,000-game dip that later closes also shows how much a single milestone can move on one seed: a 5-point conversion difference at one age is not on its own evidence of an architectural effect.
 
 ## 6. Allocation candidates (J6)
 
