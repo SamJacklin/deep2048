@@ -1,0 +1,88 @@
+control-500000 (checkpoints/ntuple/stream-f-control-split512-seed42/latest.npz): 500,000 games, rate 0.02, 288,832,981 weights
+| Group | Weights with a history | Mean coherence over them | Coherence weighted by the size of the errors | Median |
+|---|---:|---:|---:|---:|
+| tuple tables both stages share | 44,349,460 | 0.457 | 0.029 | 0.345 |
+| small tables | 9,830,318 | 0.587 | 0.023 | 0.604 |
+a board's update, 246,059 afterstates of 200 greedy games (138,290 earlier-stage, 107,769 later-stage):
+| Group | Reads a board: earlier | later | Sum of coherences a board: earlier | later |
+|---|---:|---:|---:|---:|
+| tuple tables both stages share | 64.00 | 64.00 | 0.84 | 0.96 |
+| small tables | 13.68 | 11.33 | 0.16 | 0.13 |
+| all | 77.68 | 75.33 | 1.00 | 1.09 |
+    one update moves a board's own value by 0.020 and 0.022 of its error (earlier and later stage), at rate 0.02
+partial-500000 (checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz): 500,000 games, rate 0.02, 322,387,413 weights
+| Group | Weights with a history | Mean coherence over them | Coherence weighted by the size of the errors | Median |
+|---|---:|---:|---:|---:|
+| tuple tables both stages share | 30,918,223 | 0.428 | 0.028 | 0.306 |
+| separated tables, earlier-stage copy | 6,292,383 | 0.484 | 0.036 | 0.389 |
+| separated tables, later-stage copy | 8,175,583 | 0.471 | 0.039 | 0.362 |
+| small tables | 9,615,295 | 0.585 | 0.022 | 0.602 |
+a board's update, 205,639 afterstates of 200 greedy games (140,159 earlier-stage, 65,480 later-stage):
+| Group | Reads a board: earlier | later | Sum of coherences a board: earlier | later |
+|---|---:|---:|---:|---:|
+| tuple tables both stages share | 48.00 | 48.00 | 0.64 | 0.73 |
+| separated tables, earlier-stage copy | 16.00 | 0.00 | 0.31 | 0.00 |
+| separated tables, later-stage copy | 0.00 | 16.00 | 0.00 | 0.28 |
+| small tables | 13.75 | 11.52 | 0.15 | 0.13 |
+| all | 77.75 | 75.52 | 1.09 | 1.15 |
+    one update moves a board's own value by 0.022 and 0.023 of its error (earlier and later stage), at rate 0.02
+full-500000 (checkpoints/ntuple/stream-f-full-lap-seed42/latest.npz): 500,000 games, rate 0.02, 423,050,709 weights
+| Group | Weights with a history | Mean coherence over them | Coherence weighted by the size of the errors | Median |
+|---|---:|---:|---:|---:|
+| separated tables, earlier-stage copy | 29,802,484 | 0.426 | 0.031 | 0.303 |
+| separated tables, later-stage copy | 27,110,124 | 0.482 | 0.046 | 0.379 |
+| small tables | 9,280,706 | 0.589 | 0.023 | 0.616 |
+a board's update, 196,141 afterstates of 200 greedy games (154,731 earlier-stage, 41,410 later-stage):
+| Group | Reads a board: earlier | later | Sum of coherences a board: earlier | later |
+|---|---:|---:|---:|---:|
+| separated tables, earlier-stage copy | 64.00 | 0.00 | 0.96 | 0.00 |
+| separated tables, later-stage copy | 0.00 | 64.00 | 0.00 | 1.69 |
+| small tables | 13.31 | 9.79 | 0.16 | 0.10 |
+| all | 77.31 | 73.79 | 1.13 | 1.79 |
+    one update moves a board's own value by 0.023 and 0.036 of its error (earlier and later stage), at rate 0.02
+global-500000 (checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz): 500,000 games, rate 0.02, 288,965,241 weights
+| Group | Weights with a history | Mean coherence over them | Coherence weighted by the size of the errors | Median |
+|---|---:|---:|---:|---:|
+| tuple tables both stages share | 41,634,085 | 0.408 | 0.033 | 0.279 |
+| small tables | 17,898,003 | 0.586 | 0.025 | 0.595 |
+| whole-board: large cells | 2,505 | 0.273 | 0.005 | 0.152 |
+| whole-board: chain | 21 | 0.048 | 0.002 | 0.009 |
+| whole-board: distances | 62 | 0.208 | 0.002 | 0.050 |
+| whole-board: inventory | 141 | 0.127 | 0.005 | 0.017 |
+a board's update, 107,288 afterstates of 200 greedy games (107,288 earlier-stage, 0 later-stage):
+| Group | Reads a board: earlier | later | Sum of coherences a board: earlier | later |
+|---|---:|---:|---:|---:|
+| tuple tables both stages share | 64.00 |  | 0.95 |  |
+| small tables | 12.99 |  | 0.17 |  |
+| whole-board: large cells | 1.00 |  | 0.00 |  |
+| whole-board: chain | 1.00 |  | 0.00 |  |
+| whole-board: distances | 1.00 |  | 0.00 |  |
+| whole-board: inventory | 1.00 |  | 0.00 |  |
+| all | 80.99 |  | 1.13 |  |
+    one update moves a board's own value by 0.023 of its error (earlier and later stage), at rate 0.02
+control-1000000 (checkpoints/ntuple/stream-f-control-split512-seed42/latest.npz): 1,000,000 games, rate 0.02, 288,832,981 weights
+| Group | Weights with a history | Mean coherence over them | Coherence weighted by the size of the errors | Median |
+|---|---:|---:|---:|---:|
+| tuple tables both stages share | 54,780,444 | 0.420 | 0.022 | 0.296 |
+| small tables | 11,895,752 | 0.566 | 0.018 | 0.556 |
+a board's update, 275,555 afterstates of 200 greedy games (146,590 earlier-stage, 128,965 later-stage):
+| Group | Reads a board: earlier | later | Sum of coherences a board: earlier | later |
+|---|---:|---:|---:|---:|
+| tuple tables both stages share | 64.00 | 64.00 | 0.58 | 0.67 |
+| small tables | 13.69 | 11.34 | 0.12 | 0.10 |
+| all | 77.69 | 75.34 | 0.70 | 0.76 |
+    one update moves a board's own value by 0.014 and 0.015 of its error (earlier and later stage), at rate 0.02
+full-1000000 (checkpoints/ntuple/stream-f-full-lap-seed42/latest.npz): 1,000,000 games, rate 0.02, 423,050,709 weights
+| Group | Weights with a history | Mean coherence over them | Coherence weighted by the size of the errors | Median |
+|---|---:|---:|---:|---:|
+| separated tables, earlier-stage copy | 31,541,223 | 0.414 | 0.026 | 0.289 |
+| separated tables, later-stage copy | 39,434,827 | 0.427 | 0.029 | 0.300 |
+| small tables | 10,927,537 | 0.578 | 0.019 | 0.586 |
+a board's update, 233,689 afterstates of 200 greedy games (144,368 earlier-stage, 89,321 later-stage):
+| Group | Reads a board: earlier | later | Sum of coherences a board: earlier | later |
+|---|---:|---:|---:|---:|
+| separated tables, earlier-stage copy | 64.00 | 0.00 | 0.76 | 0.00 |
+| separated tables, later-stage copy | 0.00 | 64.00 | 0.00 | 0.91 |
+| small tables | 13.66 | 10.29 | 0.14 | 0.09 |
+| all | 77.66 | 74.29 | 0.89 | 1.01 |
+    one update moves a board's own value by 0.018 and 0.020 of its error (earlier and later stage), at rate 0.02

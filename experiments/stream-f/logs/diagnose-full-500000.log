@@ -1,0 +1,83 @@
+
+full-100000 (checkpoints/ntuple/stream-f-full-lap-seed42/games_100000.npz)
+| Milestone | Boards with a move on each side | Takes a move that makes it | Best such move's value | Best other move's value | Gap (mean) | (median) |
+|---|---:|---:|---:|---:|---:|---:|
+| the first 16384 | 352 | 0.3% | 49,383 | 72,938 | -23,556 ± 361 | -23,852 |
+| the first 32768 | 149 | 100.0% | 63,716 | 21,437 | +42,278 ± 593 | +40,815 |
+| a 512: the board holds none, a move makes one | 525 | 92.8% | 25,379 | 19,583 | +5,796 ± 328 | +2,734 |
+| a 512: the board holds one, a move merges it away | 686 | 3.4% | 19,378 | 26,967 | -7,589 ± 273 | -5,031 |
+
+full-300000 (checkpoints/ntuple/stream-f-full-lap-seed42/games_300000.npz)
+| Milestone | Boards with a move on each side | Takes a move that makes it | Best such move's value | Best other move's value | Gap (mean) | (median) |
+|---|---:|---:|---:|---:|---:|---:|
+| the first 16384 | 352 | 12.5% | 93,997 | 105,174 | -11,177 ± 521 | -11,577 |
+| the first 32768 | 149 | 100.0% | 103,711 | 50,130 | +53,580 ± 1,099 | +51,504 |
+| a 512: the board holds none, a move makes one | 525 | 94.5% | 51,341 | 40,760 | +10,581 ± 609 | +4,292 |
+| a 512: the board holds one, a move merges it away | 686 | 2.9% | 42,204 | 56,199 | -13,995 ± 517 | -9,559 |
+
+full-500000 (checkpoints/ntuple/stream-f-full-lap-seed42/games_500000.npz)
+| Milestone | Boards with a move on each side | Takes a move that makes it | Best such move's value | Best other move's value | Gap (mean) | (median) |
+|---|---:|---:|---:|---:|---:|---:|
+| the first 16384 | 352 | 65.6% | 119,225 | 116,495 | +2,730 ± 499 | +3,084 |
+| the first 32768 | 149 | 100.0% | 125,897 | 66,771 | +59,126 ± 1,314 | +57,416 |
+| a 512: the board holds none, a move makes one | 525 | 87.6% | 61,667 | 50,021 | +11,645 ± 739 | +3,992 |
+| a 512: the board holds one, a move merges it away | 686 | 8.6% | 53,648 | 69,596 | -15,948 ± 638 | -10,855 |
+
+control-500000 (checkpoints/ntuple/stream-f-control-split512-seed42/games_500000.npz)
+| Milestone | Boards with a move on each side | Takes a move that makes it | Best such move's value | Best other move's value | Gap (mean) | (median) |
+|---|---:|---:|---:|---:|---:|---:|
+| the first 16384 | 352 | 94.3% | 279,548 | 256,277 | +23,271 ± 1,062 | +20,825 |
+| the first 32768 | 149 | 100.0% | 259,709 | 201,707 | +58,002 ± 3,087 | +49,385 |
+| a 512: the board holds none, a move makes one | 525 | 87.2% | 230,080 | 197,673 | +32,407 ± 2,272 | +4,913 |
+| a 512: the board holds one, a move merges it away | 686 | 21.9% | 207,641 | 242,176 | -34,535 ± 2,076 | -2,812 |
+
+Later stage: 14,181 moves of the reference's games, by fifth of the stage done (mean share 0.09, 0.27, 0.45, 0.65, 0.87)
+
+| Value of the afterstate the reference chose | First fifth | Second | Third | Fourth | Last | All |
+|---|---:|---:|---:|---:|---:|---:|
+| full-100000 | 25,701 | 23,842 | 21,977 | 21,900 | 17,836 | 22,251 |
+| full-300000 | 54,488 | 49,393 | 45,774 | 45,478 | 35,255 | 46,078 |
+| full-500000 | 68,659 | 60,928 | 57,099 | 57,671 | 43,229 | 57,518 |
+| control-500000 | 257,575 | 246,366 | 237,114 | 227,650 | 217,486 | 237,240 |
+
+| Reward of the checkpoint's own greedy move | First fifth | Second | Third | Fourth | Last | All |
+|---|---:|---:|---:|---:|---:|---:|
+| full-100000 | 56 | 28 | 35 | 39 | 23 | 36 |
+| full-300000 | 56 | 27 | 34 | 38 | 22 | 35 |
+| full-500000 | 56 | 27 | 33 | 36 | 21 | 35 |
+| control-500000 | 54 | 25 | 32 | 36 | 21 | 33 |
+
+| Greedy margin of the best move over the second | First fifth | Second | Third | Fourth | Last | All |
+|---|---:|---:|---:|---:|---:|---:|
+| full-100000 | 2,304 | 2,481 | 2,584 | 2,744 | 2,734 | 2,569 |
+| full-300000 | 3,757 | 3,747 | 3,863 | 4,114 | 4,048 | 3,906 |
+| full-500000 | 4,189 | 4,067 | 4,234 | 4,614 | 4,415 | 4,304 |
+| control-500000 | 9,331 | 10,971 | 12,458 | 13,036 | 17,237 | 12,607 |
+
+| One-step residual, the spawn's luck taken out (mean) | First fifth | Second | Third | Fourth | Last | All |
+|---|---:|---:|---:|---:|---:|---:|
+| full-100000 | +516 | +406 | +447 | +440 | +385 | +439 |
+| full-300000 | +738 | +479 | +458 | +407 | +392 | +495 |
+| full-500000 | +845 | +491 | +423 | +347 | +339 | +489 |
+| control-500000 | +305 | +214 | +253 | +275 | +380 | +285 |
+
+| One-step residual (mean size) | First fifth | Second | Third | Fourth | Last | All |
+|---|---:|---:|---:|---:|---:|---:|
+| full-100000 | 704 | 595 | 635 | 653 | 619 | 641 |
+| full-300000 | 1,075 | 747 | 711 | 641 | 668 | 768 |
+| full-500000 | 1,169 | 759 | 682 | 564 | 599 | 755 |
+| control-500000 | 497 | 410 | 471 | 461 | 819 | 532 |
+
+| Value less the mirror's, afterstates without a 512 | First fifth | Second | Third | Fourth | Last | All |
+|---|---:|---:|---:|---:|---:|---:|
+| full-100000 | -80,177 | -83,191 | -75,880 | -66,447 | -57,738 | -72,923 |
+| full-300000 | -104,880 | -97,953 | -87,437 | -69,791 | -81,413 | -88,903 |
+| full-500000 | -98,458 | -94,850 | -87,611 | -83,829 | -90,369 | -91,282 |
+| control-500000 | +0 | +0 | +0 | +0 | +0 | +0 |
+
+| Searched at depth 3 in the reference player, 400 of those boards | Margin of the best move (mean) | (median) | Greedy margin on the same boards (mean) | (median) | Greedy move is the searched one |
+|---|---:|---:|---:|---:|---:|
+| full-100000 | 1,508 | 447 | 2,683 | 869 | 68.8% |
+| full-300000 | 2,370 | 476 | 4,061 | 976 | 65.8% |
+| full-500000 | 2,776 | 444 | 4,540 | 969 | 64.8% |
+| control-500000 | 9,565 | 214 | 13,540 | 547 | 72.0% |

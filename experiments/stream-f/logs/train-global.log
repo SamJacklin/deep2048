@@ -1,0 +1,603 @@
+== 14 Dec 20:18:44 stream-f-global-geometry-seed42 to 100000 games at TC rate 0.02 from zero (49 GiB of disk free)
+Training 8x6 n-tuple network (288,965,241 weights) to 100,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games     1,000  moves      0.6M  avg score     9825  max   31212  ≥2048   3.1%  ≥4096   0.0%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  369.3 games/s
+  games     2,000  moves      1.6M  avg score    16017  max   37016  ≥2048  15.8%  ≥4096   0.0%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  283.9 games/s
+  games     3,000  moves      2.7M  avg score    21038  max   56564  ≥2048  38.5%  ≥4096   0.3%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  232.8 games/s
+  games     4,000  moves      4.1M  avg score    25273  max   76112  ≥2048  56.3%  ≥4096   2.1%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  202.6 games/s
+  games     5,000  moves      5.6M  avg score    29518  max   75300  ≥2048  71.5%  ≥4096   6.0%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  178.1 games/s
+  games     6,000  moves      7.3M  avg score    32012  max   78012  ≥2048  79.9%  ≥4096   7.9%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  171.5 games/s
+  games     7,000  moves      9.0M  avg score    33677  max   79496  ≥2048  81.9%  ≥4096   9.8%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  161.1 games/s
+  games     8,000  moves     10.8M  avg score    33702  max   77744  ≥2048  82.4%  ≥4096  10.9%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  165.0 games/s
+  games     9,000  moves     12.5M  avg score    34767  max   78628  ≥2048  86.2%  ≥4096  11.4%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  162.3 games/s
+  games    10,000  moves     14.4M  avg score    36213  max   85212  ≥2048  86.3%  ≥4096  15.4%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  156.5 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (10,000 games, 3.47 GB in 2.0 s)
+  games    11,000  moves     16.3M  avg score    36729  max   81168  ≥2048  87.6%  ≥4096  16.6%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  547.5 games/s
+  games    12,000  moves     18.1M  avg score    37342  max   84824  ≥2048  89.7%  ≥4096  17.1%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  537.7 games/s
+  games    13,000  moves     20.1M  avg score    37935  max  114264  ≥2048  92.0%  ≥4096  17.1%  ≥8192   0.2%  ≥16384   0.0%  ≥32768  0.0%  |  567.8 games/s
+  games    14,000  moves     21.8M  avg score    38790  max   80928  ≥2048  91.9%  ≥4096  20.4%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  614.6 games/s
+  games    15,000  moves     23.6M  avg score    40185  max  103864  ≥2048  90.3%  ≥4096  24.3%  ≥8192   0.1%  ≥16384   0.0%  ≥32768  0.0%  |  543.6 games/s
+  games    16,000  moves     25.4M  avg score    40150  max  128108  ≥2048  90.7%  ≥4096  22.9%  ≥8192   0.3%  ≥16384   0.0%  ≥32768  0.0%  |  605.5 games/s
+  games    17,000  moves     27.3M  avg score    40712  max  111864  ≥2048  91.6%  ≥4096  26.2%  ≥8192   0.1%  ≥16384   0.0%  ≥32768  0.0%  |  619.8 games/s
+  games    18,000  moves     29.2M  avg score    43364  max  129400  ≥2048  92.6%  ≥4096  31.1%  ≥8192   0.4%  ≥16384   0.0%  ≥32768  0.0%  |  516.0 games/s
+  games    19,000  moves     31.2M  avg score    42921  max  124636  ≥2048  92.7%  ≥4096  31.1%  ≥8192   0.3%  ≥16384   0.0%  ≥32768  0.0%  |  538.4 games/s
+  games    20,000  moves     33.2M  avg score    45045  max  124272  ≥2048  93.4%  ≥4096  35.9%  ≥8192   0.9%  ≥16384   0.0%  ≥32768  0.0%  |  497.2 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (20,000 games, 3.47 GB in 2.1 s)
+  games    21,000  moves     35.2M  avg score    45088  max  126172  ≥2048  91.7%  ≥4096  35.7%  ≥8192   0.9%  ≥16384   0.0%  ≥32768  0.0%  |  494.8 games/s
+  games    22,000  moves     37.3M  avg score    47986  max  132172  ≥2048  94.5%  ≥4096  42.5%  ≥8192   0.9%  ≥16384   0.0%  ≥32768  0.0%  |  518.3 games/s
+  games    23,000  moves     39.6M  avg score    51031  max  128044  ≥2048  93.2%  ≥4096  49.1%  ≥8192   2.0%  ≥16384   0.0%  ≥32768  0.0%  |  468.4 games/s
+  games    24,000  moves     41.8M  avg score    52285  max  131524  ≥2048  93.3%  ≥4096  53.2%  ≥8192   1.8%  ≥16384   0.0%  ≥32768  0.0%  |  485.0 games/s
+  games    25,000  moves     44.2M  avg score    55769  max  153420  ≥2048  95.5%  ≥4096  59.0%  ≥8192   3.2%  ≥16384   0.0%  ≥32768  0.0%  |  475.8 games/s
+  games    26,000  moves     46.7M  avg score    57564  max  149956  ≥2048  95.2%  ≥4096  63.3%  ≥8192   2.6%  ≥16384   0.0%  ≥32768  0.0%  |  422.1 games/s
+  games    27,000  moves     49.1M  avg score    56854  max  148356  ≥2048  94.7%  ≥4096  62.9%  ≥8192   2.1%  ≥16384   0.0%  ≥32768  0.0%  |  438.1 games/s
+  games    28,000  moves     51.7M  avg score    61144  max  151736  ≥2048  95.0%  ≥4096  68.8%  ≥8192   4.6%  ≥16384   0.0%  ≥32768  0.0%  |  428.0 games/s
+  games    29,000  moves     54.3M  avg score    61573  max  150388  ≥2048  93.1%  ≥4096  70.5%  ≥8192   4.9%  ≥16384   0.0%  ≥32768  0.0%  |  441.6 games/s
+  games    30,000  moves     56.9M  avg score    62679  max  160364  ≥2048  94.2%  ≥4096  73.2%  ≥8192   4.7%  ≥16384   0.0%  ≥32768  0.0%  |  381.7 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (30,000 games, 3.47 GB in 1.8 s)
+  games    31,000  moves     59.6M  avg score    64282  max  155428  ≥2048  95.1%  ≥4096  72.6%  ≥8192   7.1%  ≥16384   0.0%  ≥32768  0.0%  |  362.7 games/s
+  games    32,000  moves     62.4M  avg score    64597  max  168800  ≥2048  95.8%  ≥4096  72.8%  ≥8192   7.7%  ≥16384   0.0%  ≥32768  0.0%  |  401.0 games/s
+  games    33,000  moves     65.1M  avg score    65866  max  162116  ≥2048  94.4%  ≥4096  73.7%  ≥8192   9.0%  ≥16384   0.0%  ≥32768  0.0%  |  381.8 games/s
+  games    34,000  moves     67.9M  avg score    68574  max  159476  ≥2048  96.7%  ≥4096  77.3%  ≥8192  10.2%  ≥16384   0.0%  ≥32768  0.0%  |  380.7 games/s
+  games    35,000  moves     70.8M  avg score    69720  max  165168  ≥2048  96.1%  ≥4096  76.9%  ≥8192  11.6%  ≥16384   0.0%  ≥32768  0.0%  |  379.7 games/s
+  games    36,000  moves     73.6M  avg score    69228  max  177208  ≥2048  96.3%  ≥4096  76.0%  ≥8192  10.5%  ≥16384   0.0%  ≥32768  0.0%  |  391.3 games/s
+  games    37,000  moves     76.5M  avg score    71079  max  167132  ≥2048  95.4%  ≥4096  77.9%  ≥8192  12.5%  ≥16384   0.0%  ≥32768  0.0%  |  352.0 games/s
+  games    38,000  moves     79.4M  avg score    69988  max  175440  ≥2048  96.5%  ≥4096  77.3%  ≥8192  11.1%  ≥16384   0.0%  ≥32768  0.0%  |  388.3 games/s
+  games    39,000  moves     82.2M  avg score    70803  max  157680  ≥2048  95.9%  ≥4096  78.4%  ≥8192  11.2%  ≥16384   0.0%  ≥32768  0.0%  |  368.4 games/s
+  games    40,000  moves     85.2M  avg score    73847  max  165032  ≥2048  97.0%  ≥4096  80.7%  ≥8192  15.1%  ≥16384   0.0%  ≥32768  0.0%  |  364.9 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (40,000 games, 3.47 GB in 2.2 s)
+  games    41,000  moves     88.2M  avg score    72207  max  174780  ≥2048  96.4%  ≥4096  76.2%  ≥8192  14.9%  ≥16384   0.0%  ≥32768  0.0%  |  329.1 games/s
+  games    42,000  moves     91.2M  avg score    74178  max  178100  ≥2048  97.0%  ≥4096  77.2%  ≥8192  17.0%  ≥16384   0.0%  ≥32768  0.0%  |  380.8 games/s
+  games    43,000  moves     94.2M  avg score    75133  max  169532  ≥2048  96.2%  ≥4096  79.5%  ≥8192  18.2%  ≥16384   0.0%  ≥32768  0.0%  |  344.8 games/s
+  games    44,000  moves     97.3M  avg score    76589  max  167280  ≥2048  96.6%  ≥4096  81.0%  ≥8192  21.0%  ≥16384   0.0%  ≥32768  0.0%  |  384.5 games/s
+  games    45,000  moves    100.3M  avg score    76588  max  173180  ≥2048  97.2%  ≥4096  80.0%  ≥8192  20.0%  ≥16384   0.0%  ≥32768  0.0%  |  339.3 games/s
+  games    46,000  moves    103.5M  avg score    79271  max  172496  ≥2048  97.4%  ≥4096  79.8%  ≥8192  22.8%  ≥16384   0.0%  ≥32768  0.0%  |  328.9 games/s
+  games    47,000  moves    106.6M  avg score    77441  max  164588  ≥2048  97.6%  ≥4096  82.1%  ≥8192  18.9%  ≥16384   0.0%  ≥32768  0.0%  |  343.1 games/s
+  games    48,000  moves    109.8M  avg score    80905  max  175124  ≥2048  97.4%  ≥4096  83.4%  ≥8192  23.4%  ≥16384   0.0%  ≥32768  0.0%  |  333.3 games/s
+  games    49,000  moves    113.0M  avg score    79263  max  167900  ≥2048  97.1%  ≥4096  81.6%  ≥8192  22.7%  ≥16384   0.0%  ≥32768  0.0%  |  364.9 games/s
+  games    50,000  moves    116.2M  avg score    81679  max  172664  ≥2048  97.6%  ≥4096  82.7%  ≥8192  24.9%  ≥16384   0.0%  ≥32768  0.0%  |  347.8 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (50,000 games, 3.47 GB in 2.0 s)
+  games    51,000  moves    119.5M  avg score    81919  max  173828  ≥2048  97.2%  ≥4096  82.0%  ≥8192  24.4%  ≥16384   0.0%  ≥32768  0.0%  |  304.5 games/s
+  games    52,000  moves    122.8M  avg score    84935  max  175808  ≥2048  97.7%  ≥4096  82.4%  ≥8192  28.9%  ≥16384   0.0%  ≥32768  0.0%  |  314.6 games/s
+  games    53,000  moves    126.1M  avg score    82733  max  242928  ≥2048  97.5%  ≥4096  79.8%  ≥8192  27.5%  ≥16384   0.1%  ≥32768  0.0%  |  313.3 games/s
+  games    54,000  moves    129.5M  avg score    83852  max  173928  ≥2048  98.3%  ≥4096  81.3%  ≥8192  26.6%  ≥16384   0.0%  ≥32768  0.0%  |  313.2 games/s
+  games    55,000  moves    132.8M  avg score    81658  max  176624  ≥2048  97.7%  ≥4096  82.2%  ≥8192  23.7%  ≥16384   0.0%  ≥32768  0.0%  |  325.3 games/s
+  games    56,000  moves    136.1M  avg score    83598  max  172996  ≥2048  98.2%  ≥4096  83.7%  ≥8192  25.3%  ≥16384   0.0%  ≥32768  0.0%  |  314.4 games/s
+  games    57,000  moves    139.5M  avg score    85337  max  172960  ≥2048  98.3%  ≥4096  83.3%  ≥8192  29.1%  ≥16384   0.0%  ≥32768  0.0%  |  323.8 games/s
+  games    58,000  moves    142.8M  avg score    81492  max  177052  ≥2048  97.6%  ≥4096  80.2%  ≥8192  23.8%  ≥16384   0.0%  ≥32768  0.0%  |  347.0 games/s
+  games    59,000  moves    146.2M  avg score    86150  max  176316  ≥2048  97.8%  ≥4096  82.9%  ≥8192  29.6%  ≥16384   0.0%  ≥32768  0.0%  |  307.8 games/s
+  games    60,000  moves    149.6M  avg score    85696  max  175924  ≥2048  98.5%  ≥4096  80.9%  ≥8192  29.7%  ≥16384   0.0%  ≥32768  0.0%  |  305.5 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (60,000 games, 3.47 GB in 1.9 s)
+  games    61,000  moves    153.1M  avg score    86218  max  177064  ≥2048  98.4%  ≥4096  83.2%  ≥8192  29.8%  ≥16384   0.0%  ≥32768  0.0%  |  304.9 games/s
+  games    62,000  moves    156.5M  avg score    85142  max  177820  ≥2048  98.0%  ≥4096  81.3%  ≥8192  29.3%  ≥16384   0.0%  ≥32768  0.0%  |  320.2 games/s
+  games    63,000  moves    160.0M  avg score    88986  max  186276  ≥2048  97.4%  ≥4096  82.5%  ≥8192  33.1%  ≥16384   0.0%  ≥32768  0.0%  |  284.6 games/s
+  games    64,000  moves    163.7M  avg score    93311  max  186432  ≥2048  98.4%  ≥4096  86.3%  ≥8192  37.8%  ≥16384   0.0%  ≥32768  0.0%  |  280.1 games/s
+  games    65,000  moves    167.3M  avg score    93728  max  177472  ≥2048  98.5%  ≥4096  84.8%  ≥8192  37.9%  ≥16384   0.0%  ≥32768  0.0%  |  289.7 games/s
+  games    66,000  moves    171.0M  avg score    94565  max  178020  ≥2048  98.4%  ≥4096  86.8%  ≥8192  38.2%  ≥16384   0.0%  ≥32768  0.0%  |  299.7 games/s
+  games    67,000  moves    174.6M  avg score    92708  max  177180  ≥2048  97.8%  ≥4096  86.8%  ≥8192  36.2%  ≥16384   0.0%  ≥32768  0.0%  |  296.5 games/s
+  games    68,000  moves    178.3M  avg score    95006  max  177320  ≥2048  98.2%  ≥4096  87.4%  ≥8192  37.5%  ≥16384   0.0%  ≥32768  0.0%  |  280.6 games/s
+  games    69,000  moves    182.1M  avg score    97981  max  250984  ≥2048  99.3%  ≥4096  88.1%  ≥8192  41.9%  ≥16384   0.1%  ≥32768  0.0%  |  258.5 games/s
+  games    70,000  moves    185.8M  avg score    92854  max  177948  ≥2048  98.5%  ≥4096  84.8%  ≥8192  36.9%  ≥16384   0.0%  ≥32768  0.0%  |  306.7 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (70,000 games, 3.47 GB in 2.1 s)
+  games    71,000  moves    189.6M  avg score    97859  max  177300  ≥2048  97.6%  ≥4096  89.1%  ≥8192  41.0%  ≥16384   0.0%  ≥32768  0.0%  |  284.9 games/s
+  games    72,000  moves    193.5M  avg score    98232  max  271532  ≥2048  98.4%  ≥4096  89.0%  ≥8192  41.5%  ≥16384   0.2%  ≥32768  0.0%  |  274.0 games/s
+  games    73,000  moves    197.2M  avg score    96387  max  181252  ≥2048  98.2%  ≥4096  88.5%  ≥8192  39.4%  ≥16384   0.0%  ≥32768  0.0%  |  285.4 games/s
+  games    74,000  moves    201.0M  avg score    98093  max  177860  ≥2048  98.6%  ≥4096  87.7%  ≥8192  41.4%  ≥16384   0.0%  ≥32768  0.0%  |  285.7 games/s
+  games    75,000  moves    204.9M  avg score    99954  max  267840  ≥2048  98.3%  ≥4096  88.6%  ≥8192  43.3%  ≥16384   0.2%  ≥32768  0.0%  |  286.6 games/s
+  games    76,000  moves    208.8M  avg score    99236  max  246008  ≥2048  98.2%  ≥4096  88.5%  ≥8192  41.6%  ≥16384   0.3%  ≥32768  0.0%  |  299.1 games/s
+  games    77,000  moves    212.8M  avg score   104134  max  178720  ≥2048  98.2%  ≥4096  89.5%  ≥8192  48.9%  ≥16384   0.0%  ≥32768  0.0%  |  272.2 games/s
+  games    78,000  moves    216.8M  avg score   102284  max  277820  ≥2048  98.6%  ≥4096  89.3%  ≥8192  45.7%  ≥16384   0.2%  ≥32768  0.0%  |  274.0 games/s
+  games    79,000  moves    220.7M  avg score   102401  max  246120  ≥2048  97.9%  ≥4096  89.5%  ≥8192  45.2%  ≥16384   0.1%  ≥32768  0.0%  |  275.5 games/s
+  games    80,000  moves    224.8M  avg score   106801  max  186808  ≥2048  98.1%  ≥4096  89.2%  ≥8192  51.3%  ≥16384   0.0%  ≥32768  0.0%  |  260.1 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (80,000 games, 3.47 GB in 2.1 s)
+  games    81,000  moves    228.8M  avg score   102361  max  237120  ≥2048  98.6%  ≥4096  88.3%  ≥8192  46.3%  ≥16384   0.1%  ≥32768  0.0%  |  255.4 games/s
+  games    82,000  moves    232.8M  avg score   104739  max  237012  ≥2048  99.0%  ≥4096  90.4%  ≥8192  48.6%  ≥16384   0.1%  ≥32768  0.0%  |  262.1 games/s
+  games    83,000  moves    236.8M  avg score   105208  max  252644  ≥2048  98.7%  ≥4096  90.7%  ≥8192  48.4%  ≥16384   0.3%  ≥32768  0.0%  |  272.0 games/s
+  games    84,000  moves    241.0M  avg score   108757  max  278884  ≥2048  98.1%  ≥4096  90.7%  ≥8192  52.4%  ≥16384   0.1%  ≥32768  0.0%  |  265.6 games/s
+  games    85,000  moves    245.2M  avg score   108511  max  244960  ≥2048  98.8%  ≥4096  91.5%  ≥8192  51.5%  ≥16384   0.2%  ≥32768  0.0%  |  252.6 games/s
+  games    86,000  moves    249.3M  avg score   106171  max  245000  ≥2048  98.6%  ≥4096  89.5%  ≥8192  49.8%  ≥16384   0.1%  ≥32768  0.0%  |  282.3 games/s
+  games    87,000  moves    253.4M  avg score   111048  max  283048  ≥2048  98.2%  ≥4096  91.5%  ≥8192  54.8%  ≥16384   0.4%  ≥32768  0.0%  |  271.6 games/s
+  games    88,000  moves    257.8M  avg score   114144  max  255372  ≥2048  98.6%  ≥4096  92.7%  ≥8192  57.3%  ≥16384   0.4%  ≥32768  0.0%  |  266.8 games/s
+  games    89,000  moves    262.0M  avg score   110386  max  217292  ≥2048  98.3%  ≥4096  90.4%  ≥8192  54.7%  ≥16384   0.1%  ≥32768  0.0%  |  261.8 games/s
+  games    90,000  moves    266.3M  avg score   114726  max  268428  ≥2048  98.3%  ≥4096  93.8%  ≥8192  57.7%  ≥16384   0.5%  ≥32768  0.0%  |  249.4 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (90,000 games, 3.47 GB in 2.2 s)
+  games    91,000  moves    270.6M  avg score   111949  max  278068  ≥2048  98.4%  ≥4096  90.6%  ≥8192  55.5%  ≥16384   0.6%  ≥32768  0.0%  |  228.0 games/s
+  games    92,000  moves    274.8M  avg score   112662  max  186884  ≥2048  98.5%  ≥4096  92.1%  ≥8192  57.4%  ≥16384   0.0%  ≥32768  0.0%  |  248.3 games/s
+  games    93,000  moves    279.2M  avg score   113419  max  286608  ≥2048  98.8%  ≥4096  92.9%  ≥8192  56.6%  ≥16384   0.1%  ≥32768  0.0%  |  241.7 games/s
+  games    94,000  moves    283.5M  avg score   111621  max  178568  ≥2048  98.0%  ≥4096  91.8%  ≥8192  55.6%  ≥16384   0.0%  ≥32768  0.0%  |  255.7 games/s
+  games    95,000  moves    287.9M  avg score   114505  max  289436  ≥2048  97.9%  ≥4096  92.0%  ≥8192  58.7%  ≥16384   0.5%  ≥32768  0.0%  |  240.5 games/s
+  games    96,000  moves    292.2M  avg score   114444  max  252868  ≥2048  98.5%  ≥4096  91.8%  ≥8192  57.6%  ≥16384   0.3%  ≥32768  0.0%  |  239.9 games/s
+  games    97,000  moves    296.6M  avg score   116584  max  242220  ≥2048  98.0%  ≥4096  93.1%  ≥8192  61.8%  ≥16384   0.1%  ≥32768  0.0%  |  254.6 games/s
+  games    98,000  moves    301.0M  avg score   114221  max  227760  ≥2048  98.8%  ≥4096  92.4%  ≥8192  57.5%  ≥16384   0.1%  ≥32768  0.0%  |  259.2 games/s
+  games    99,000  moves    305.3M  avg score   112873  max  177940  ≥2048  97.9%  ≥4096  91.5%  ≥8192  57.2%  ≥16384   0.0%  ≥32768  0.0%  |  247.5 games/s
+  games   100,000  moves    309.7M  avg score   115730  max  288296  ≥2048  98.6%  ≥4096  91.7%  ≥8192  58.8%  ≥16384   0.3%  ≥32768  0.0%  |  251.8 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (100,000 games, 3.47 GB in 2.3 s)
+Training complete
+{
+}
+      359.67 real      2176.57 user        21.50 sys
+          7912783872  maximum resident set size
+                   0  average shared memory size
+            11256408  peak memory footprint
+kept checkpoints/ntuple/stream-f-global-geometry-seed42/games_100000.npz: 100,000 games, 309,710,628 moves, 37,016,750 of 288,965,241 weights not zero, sha256 149de9d1ec3d3705f652be072ad85facde1bf8f080548befd711274307eb783d
+== 14 Dec 20:24:52 stream-f-global-geometry-seed42 to 200000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz  (46 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz at 100,000 games
+Training 8x6 n-tuple network (288,965,241 weights) to 200,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   101,000  moves    314.6M  avg score   115669  max  237596  ≥2048  98.7%  ≥4096  93.0%  ≥8192  58.9%  ≥16384   0.2%  ≥32768  0.0%  |  183.5 games/s
+  games   102,000  moves    319.0M  avg score   115497  max  180588  ≥2048  98.4%  ≥4096  93.1%  ≥8192  57.3%  ≥16384   0.0%  ≥32768  0.0%  |  254.1 games/s
+  games   103,000  moves    323.6M  avg score   119776  max  286440  ≥2048  98.2%  ≥4096  93.9%  ≥8192  61.3%  ≥16384   0.6%  ≥32768  0.0%  |  260.2 games/s
+  games   104,000  moves    328.1M  avg score   120247  max  259524  ≥2048  97.9%  ≥4096  92.5%  ≥8192  63.3%  ≥16384   0.4%  ≥32768  0.0%  |  236.5 games/s
+  games   105,000  moves    332.5M  avg score   117361  max  262232  ≥2048  97.8%  ≥4096  92.5%  ≥8192  58.7%  ≥16384   0.3%  ≥32768  0.0%  |  243.0 games/s
+  games   106,000  moves    337.1M  avg score   120556  max  281084  ≥2048  98.2%  ≥4096  93.3%  ≥8192  64.0%  ≥16384   0.2%  ≥32768  0.0%  |  247.5 games/s
+  games   107,000  moves    341.7M  avg score   120439  max  284544  ≥2048  98.6%  ≥4096  94.3%  ≥8192  62.6%  ≥16384   0.3%  ≥32768  0.0%  |  244.7 games/s
+  games   108,000  moves    346.1M  avg score   117279  max  269704  ≥2048  98.5%  ≥4096  93.3%  ≥8192  60.6%  ≥16384   0.1%  ≥32768  0.0%  |  275.0 games/s
+  games   109,000  moves    350.7M  avg score   121670  max  290228  ≥2048  98.5%  ≥4096  94.1%  ≥8192  64.2%  ≥16384   0.5%  ≥32768  0.0%  |  262.5 games/s
+  games   110,000  moves    355.2M  avg score   118285  max  224980  ≥2048  99.0%  ≥4096  93.1%  ≥8192  61.2%  ≥16384   0.1%  ≥32768  0.0%  |  259.7 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (110,000 games, 3.47 GB in 2.4 s)
+  games   111,000  moves    359.7M  avg score   120569  max  233992  ≥2048  98.2%  ≥4096  93.2%  ≥8192  61.7%  ≥16384   0.1%  ≥32768  0.0%  |  228.7 games/s
+  games   112,000  moves    364.3M  avg score   120898  max  284752  ≥2048  98.8%  ≥4096  93.9%  ≥8192  62.2%  ≥16384   0.2%  ≥32768  0.0%  |  244.2 games/s
+  games   113,000  moves    369.1M  avg score   125398  max  281524  ≥2048  98.9%  ≥4096  94.7%  ≥8192  66.3%  ≥16384   0.2%  ≥32768  0.0%  |  239.4 games/s
+  games   114,000  moves    373.6M  avg score   119088  max  288272  ≥2048  98.9%  ≥4096  94.4%  ≥8192  60.6%  ≥16384   0.1%  ≥32768  0.0%  |  262.1 games/s
+  games   115,000  moves    378.2M  avg score   120854  max  249548  ≥2048  98.6%  ≥4096  93.9%  ≥8192  61.4%  ≥16384   0.3%  ≥32768  0.0%  |  247.2 games/s
+  games   116,000  moves    382.8M  avg score   120712  max  286420  ≥2048  98.8%  ≥4096  93.9%  ≥8192  61.7%  ≥16384   0.4%  ≥32768  0.0%  |  244.1 games/s
+  games   117,000  moves    387.5M  avg score   123350  max  284736  ≥2048  99.0%  ≥4096  96.2%  ≥8192  63.6%  ≥16384   0.3%  ≥32768  0.0%  |  253.7 games/s
+  games   118,000  moves    392.3M  avg score   124904  max  280272  ≥2048  98.5%  ≥4096  94.0%  ≥8192  64.5%  ≥16384   0.3%  ≥32768  0.0%  |  225.3 games/s
+  games   119,000  moves    397.1M  avg score   126585  max  177904  ≥2048  98.8%  ≥4096  94.0%  ≥8192  68.9%  ≥16384   0.0%  ≥32768  0.0%  |  234.1 games/s
+  games   120,000  moves    401.8M  avg score   122893  max  270396  ≥2048  98.6%  ≥4096  94.1%  ≥8192  63.7%  ≥16384   0.1%  ≥32768  0.0%  |  240.4 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (120,000 games, 3.47 GB in 2.2 s)
+  games   121,000  moves    406.5M  avg score   125174  max  290672  ≥2048  98.1%  ≥4096  94.0%  ≥8192  65.1%  ≥16384   0.7%  ≥32768  0.0%  |  216.3 games/s
+  games   122,000  moves    411.2M  avg score   124116  max  266800  ≥2048  99.0%  ≥4096  93.5%  ≥8192  64.3%  ≥16384   0.3%  ≥32768  0.0%  |  233.1 games/s
+  games   123,000  moves    416.0M  avg score   125348  max  286536  ≥2048  98.4%  ≥4096  92.7%  ≥8192  65.9%  ≥16384   0.4%  ≥32768  0.0%  |  250.5 games/s
+  games   124,000  moves    420.8M  avg score   128598  max  284280  ≥2048  99.5%  ≥4096  94.9%  ≥8192  67.8%  ≥16384   0.5%  ≥32768  0.0%  |  222.9 games/s
+  games   125,000  moves    425.7M  avg score   128076  max  284748  ≥2048  98.6%  ≥4096  94.2%  ≥8192  68.2%  ≥16384   0.4%  ≥32768  0.0%  |  222.0 games/s
+  games   126,000  moves    430.6M  avg score   129321  max  290028  ≥2048  99.5%  ≥4096  95.5%  ≥8192  67.6%  ≥16384   0.4%  ≥32768  0.0%  |  226.0 games/s
+  games   127,000  moves    435.4M  avg score   126704  max  277272  ≥2048  98.2%  ≥4096  93.8%  ≥8192  65.8%  ≥16384   0.4%  ≥32768  0.0%  |  233.3 games/s
+  games   128,000  moves    440.2M  avg score   127299  max  290352  ≥2048  98.7%  ≥4096  93.4%  ≥8192  66.1%  ≥16384   0.5%  ≥32768  0.0%  |  240.8 games/s
+  games   129,000  moves    445.1M  avg score   129465  max  260972  ≥2048  98.8%  ≥4096  95.2%  ≥8192  68.1%  ≥16384   0.4%  ≥32768  0.0%  |  234.6 games/s
+  games   130,000  moves    450.0M  avg score   128009  max  279736  ≥2048  98.6%  ≥4096  93.2%  ≥8192  67.4%  ≥16384   1.0%  ≥32768  0.0%  |  225.3 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (130,000 games, 3.47 GB in 2.5 s)
+  games   131,000  moves    454.9M  avg score   128713  max  264736  ≥2048  99.3%  ≥4096  95.8%  ≥8192  66.5%  ≥16384   0.2%  ≥32768  0.0%  |  221.5 games/s
+  games   132,000  moves    459.9M  avg score   130621  max  270792  ≥2048  99.4%  ≥4096  95.5%  ≥8192  68.3%  ≥16384   0.2%  ≥32768  0.0%  |  228.9 games/s
+  games   133,000  moves    464.8M  avg score   129641  max  290344  ≥2048  98.5%  ≥4096  93.6%  ≥8192  68.4%  ≥16384   0.5%  ≥32768  0.0%  |  210.7 games/s
+  games   134,000  moves    469.7M  avg score   131091  max  290492  ≥2048  99.2%  ≥4096  94.8%  ≥8192  68.8%  ≥16384   0.3%  ≥32768  0.0%  |  212.1 games/s
+  games   135,000  moves    474.7M  avg score   133019  max  288588  ≥2048  98.3%  ≥4096  95.1%  ≥8192  71.0%  ≥16384   0.5%  ≥32768  0.0%  |  216.2 games/s
+  games   136,000  moves    479.6M  avg score   130180  max  276916  ≥2048  98.2%  ≥4096  93.2%  ≥8192  70.2%  ≥16384   0.1%  ≥32768  0.0%  |  214.9 games/s
+  games   137,000  moves    484.5M  avg score   128125  max  277724  ≥2048  98.6%  ≥4096  93.9%  ≥8192  66.4%  ≥16384   0.5%  ≥32768  0.0%  |  230.1 games/s
+  games   138,000  moves    489.5M  avg score   133375  max  314044  ≥2048  99.3%  ≥4096  95.8%  ≥8192  72.4%  ≥16384   0.4%  ≥32768  0.0%  |  211.2 games/s
+  games   139,000  moves    494.4M  avg score   129318  max  280068  ≥2048  98.6%  ≥4096  93.3%  ≥8192  69.2%  ≥16384   0.4%  ≥32768  0.0%  |  211.7 games/s
+  games   140,000  moves    499.4M  avg score   134419  max  279068  ≥2048  99.1%  ≥4096  96.2%  ≥8192  72.8%  ≥16384   0.4%  ≥32768  0.0%  |  228.8 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (140,000 games, 3.47 GB in 3.0 s)
+  games   141,000  moves    504.4M  avg score   131598  max  280660  ≥2048  98.5%  ≥4096  94.4%  ≥8192  70.5%  ≥16384   0.4%  ≥32768  0.0%  |  205.1 games/s
+  games   142,000  moves    509.5M  avg score   133932  max  178692  ≥2048  98.8%  ≥4096  94.3%  ≥8192  71.9%  ≥16384   0.0%  ≥32768  0.0%  |  224.0 games/s
+  games   143,000  moves    514.5M  avg score   132920  max  284868  ≥2048  98.5%  ≥4096  94.0%  ≥8192  71.6%  ≥16384   0.3%  ≥32768  0.0%  |  206.7 games/s
+  games   144,000  moves    519.5M  avg score   131451  max  287772  ≥2048  99.4%  ≥4096  94.7%  ≥8192  69.2%  ≥16384   0.2%  ≥32768  0.0%  |  214.2 games/s
+  games   145,000  moves    524.6M  avg score   132821  max  225324  ≥2048  99.3%  ≥4096  95.0%  ≥8192  71.5%  ≥16384   0.1%  ≥32768  0.0%  |  218.4 games/s
+  games   146,000  moves    529.6M  avg score   132459  max  285480  ≥2048  98.8%  ≥4096  94.4%  ≥8192  71.9%  ≥16384   0.1%  ≥32768  0.0%  |  240.0 games/s
+  games   147,000  moves    534.7M  avg score   132720  max  177660  ≥2048  99.1%  ≥4096  95.9%  ≥8192  70.5%  ≥16384   0.0%  ≥32768  0.0%  |  237.0 games/s
+  games   148,000  moves    539.9M  avg score   136552  max  243996  ≥2048  98.9%  ≥4096  95.3%  ≥8192  74.3%  ≥16384   0.2%  ≥32768  0.0%  |  221.9 games/s
+  games   149,000  moves    544.9M  avg score   131448  max  290376  ≥2048  99.3%  ≥4096  94.7%  ≥8192  67.8%  ≥16384   0.6%  ≥32768  0.0%  |  222.9 games/s
+  games   150,000  moves    550.0M  avg score   133308  max  248596  ≥2048  98.6%  ≥4096  95.3%  ≥8192  71.4%  ≥16384   0.2%  ≥32768  0.0%  |  208.8 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (150,000 games, 3.47 GB in 2.4 s)
+  games   151,000  moves    555.0M  avg score   132831  max  285636  ≥2048  98.7%  ≥4096  94.3%  ≥8192  71.7%  ≥16384   0.3%  ≥32768  0.0%  |  198.9 games/s
+  games   152,000  moves    560.1M  avg score   133454  max  288388  ≥2048  99.1%  ≥4096  94.9%  ≥8192  71.1%  ≥16384   0.1%  ≥32768  0.0%  |  212.6 games/s
+  games   153,000  moves    565.1M  avg score   133483  max  268416  ≥2048  99.1%  ≥4096  95.0%  ≥8192  71.9%  ≥16384   0.1%  ≥32768  0.0%  |  215.8 games/s
+  games   154,000  moves    570.2M  avg score   133678  max  254620  ≥2048  98.6%  ≥4096  95.4%  ≥8192  71.5%  ≥16384   0.3%  ≥32768  0.0%  |  217.8 games/s
+  games   155,000  moves    575.2M  avg score   133897  max  257128  ≥2048  98.7%  ≥4096  95.1%  ≥8192  71.4%  ≥16384   0.3%  ≥32768  0.0%  |  213.2 games/s
+  games   156,000  moves    580.4M  avg score   136558  max  289940  ≥2048  99.4%  ≥4096  96.8%  ≥8192  74.1%  ≥16384   0.4%  ≥32768  0.0%  |  213.7 games/s
+  games   157,000  moves    585.5M  avg score   135046  max  257620  ≥2048  99.1%  ≥4096  95.4%  ≥8192  73.8%  ≥16384   0.1%  ≥32768  0.0%  |  232.2 games/s
+  games   158,000  moves    590.5M  avg score   133779  max  289224  ≥2048  98.7%  ≥4096  94.9%  ≥8192  72.2%  ≥16384   0.5%  ≥32768  0.0%  |  213.5 games/s
+  games   159,000  moves    595.6M  avg score   135234  max  280716  ≥2048  99.4%  ≥4096  94.8%  ≥8192  74.0%  ≥16384   0.1%  ≥32768  0.0%  |  230.5 games/s
+  games   160,000  moves    600.8M  avg score   135108  max  262360  ≥2048  98.8%  ≥4096  95.3%  ≥8192  73.3%  ≥16384   0.1%  ≥32768  0.0%  |  211.4 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (160,000 games, 3.47 GB in 2.6 s)
+  games   161,000  moves    605.9M  avg score   134722  max  288700  ≥2048  99.0%  ≥4096  94.9%  ≥8192  73.6%  ≥16384   0.5%  ≥32768  0.0%  |  200.9 games/s
+  games   162,000  moves    611.0M  avg score   135541  max  285768  ≥2048  99.2%  ≥4096  95.1%  ≥8192  73.1%  ≥16384   0.5%  ≥32768  0.0%  |  214.0 games/s
+  games   163,000  moves    616.1M  avg score   135147  max  288852  ≥2048  99.1%  ≥4096  95.6%  ≥8192  72.7%  ≥16384   0.5%  ≥32768  0.0%  |  222.0 games/s
+  games   164,000  moves    621.1M  avg score   133738  max  270428  ≥2048  98.3%  ≥4096  94.0%  ≥8192  72.7%  ≥16384   0.1%  ≥32768  0.0%  |  219.4 games/s
+  games   165,000  moves    626.2M  avg score   134194  max  270844  ≥2048  99.4%  ≥4096  95.0%  ≥8192  72.6%  ≥16384   0.6%  ≥32768  0.0%  |  214.7 games/s
+  games   166,000  moves    631.3M  avg score   134303  max  244452  ≥2048  99.4%  ≥4096  95.1%  ≥8192  73.4%  ≥16384   0.1%  ≥32768  0.0%  |  230.7 games/s
+  games   167,000  moves    636.5M  avg score   136820  max  286320  ≥2048  98.7%  ≥4096  95.5%  ≥8192  76.2%  ≥16384   0.4%  ≥32768  0.0%  |  201.3 games/s
+  games   168,000  moves    641.6M  avg score   137959  max  289460  ≥2048  98.6%  ≥4096  95.6%  ≥8192  76.5%  ≥16384   0.8%  ≥32768  0.0%  |  221.1 games/s
+  games   169,000  moves    646.7M  avg score   134571  max  286244  ≥2048  99.0%  ≥4096  94.4%  ≥8192  73.4%  ≥16384   0.1%  ≥32768  0.0%  |  226.8 games/s
+  games   170,000  moves    651.8M  avg score   135266  max  279132  ≥2048  98.1%  ≥4096  95.1%  ≥8192  74.4%  ≥16384   0.3%  ≥32768  0.0%  |  218.9 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (170,000 games, 3.47 GB in 2.3 s)
+  games   171,000  moves    656.9M  avg score   135661  max  289676  ≥2048  99.2%  ≥4096  95.1%  ≥8192  74.1%  ≥16384   0.6%  ≥32768  0.0%  |  197.7 games/s
+  games   172,000  moves    662.1M  avg score   136560  max  289288  ≥2048  99.0%  ≥4096  93.8%  ≥8192  75.6%  ≥16384   0.6%  ≥32768  0.0%  |  191.7 games/s
+  games   173,000  moves    667.3M  avg score   138294  max  277340  ≥2048  98.5%  ≥4096  95.7%  ≥8192  77.0%  ≥16384   0.4%  ≥32768  0.0%  |  195.7 games/s
+  games   174,000  moves    672.4M  avg score   136162  max  289364  ≥2048  98.9%  ≥4096  95.0%  ≥8192  75.0%  ≥16384   0.3%  ≥32768  0.0%  |  202.6 games/s
+  games   175,000  moves    677.6M  avg score   137087  max  337260  ≥2048  98.5%  ≥4096  94.5%  ≥8192  77.2%  ≥16384   0.5%  ≥32768  0.0%  |  208.0 games/s
+  games   176,000  moves    682.7M  avg score   133619  max  289760  ≥2048  98.9%  ≥4096  93.6%  ≥8192  72.5%  ≥16384   0.6%  ≥32768  0.0%  |  212.0 games/s
+  games   177,000  moves    687.9M  avg score   136393  max  284612  ≥2048  99.3%  ≥4096  95.5%  ≥8192  74.9%  ≥16384   0.4%  ≥32768  0.0%  |  210.4 games/s
+  games   178,000  moves    693.1M  avg score   136006  max  246140  ≥2048  99.5%  ≥4096  95.2%  ≥8192  75.3%  ≥16384   0.2%  ≥32768  0.0%  |  228.7 games/s
+  games   179,000  moves    698.1M  avg score   135154  max  280336  ≥2048  98.7%  ≥4096  94.9%  ≥8192  75.3%  ≥16384   0.3%  ≥32768  0.0%  |  215.2 games/s
+  games   180,000  moves    703.3M  avg score   137778  max  288292  ≥2048  99.0%  ≥4096  95.1%  ≥8192  77.7%  ≥16384   0.4%  ≥32768  0.0%  |  195.4 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (180,000 games, 3.47 GB in 2.7 s)
+  games   181,000  moves    708.5M  avg score   136889  max  279688  ≥2048  99.1%  ≥4096  94.7%  ≥8192  76.0%  ≥16384   0.1%  ≥32768  0.0%  |  191.6 games/s
+  games   182,000  moves    713.8M  avg score   138085  max  291072  ≥2048  98.9%  ≥4096  95.0%  ≥8192  77.0%  ≥16384   1.2%  ≥32768  0.0%  |  217.7 games/s
+  games   183,000  moves    718.9M  avg score   136428  max  331896  ≥2048  99.5%  ≥4096  94.3%  ≥8192  76.0%  ≥16384   0.5%  ≥32768  0.0%  |  219.1 games/s
+  games   184,000  moves    724.1M  avg score   136247  max  289768  ≥2048  99.5%  ≥4096  95.6%  ≥8192  76.2%  ≥16384   0.3%  ≥32768  0.0%  |  203.8 games/s
+  games   185,000  moves    729.1M  avg score   135419  max  279608  ≥2048  99.0%  ≥4096  94.4%  ≥8192  76.6%  ≥16384   0.3%  ≥32768  0.0%  |  202.9 games/s
+  games   186,000  moves    734.2M  avg score   135248  max  196748  ≥2048  98.6%  ≥4096  94.2%  ≥8192  76.6%  ≥16384   0.0%  ≥32768  0.0%  |  203.0 games/s
+  games   187,000  moves    739.4M  avg score   135474  max  289872  ≥2048  99.0%  ≥4096  95.3%  ≥8192  75.7%  ≥16384   0.2%  ≥32768  0.0%  |  204.7 games/s
+  games   188,000  moves    744.4M  avg score   134000  max  269692  ≥2048  98.2%  ≥4096  94.2%  ≥8192  73.7%  ≥16384   0.5%  ≥32768  0.0%  |  206.3 games/s
+  games   189,000  moves    749.8M  avg score   139399  max  290476  ≥2048  99.4%  ≥4096  96.4%  ≥8192  78.7%  ≥16384   0.7%  ≥32768  0.0%  |  190.8 games/s
+  games   190,000  moves    755.0M  avg score   137741  max  288824  ≥2048  99.0%  ≥4096  95.3%  ≥8192  77.4%  ≥16384   0.4%  ≥32768  0.0%  |  213.0 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (190,000 games, 3.47 GB in 2.5 s)
+  games   191,000  moves    760.2M  avg score   138424  max  288580  ≥2048  99.0%  ≥4096  96.0%  ≥8192  78.2%  ≥16384   0.4%  ≥32768  0.0%  |  197.4 games/s
+  games   192,000  moves    765.3M  avg score   135366  max  288292  ≥2048  99.2%  ≥4096  94.9%  ≥8192  74.9%  ≥16384   0.6%  ≥32768  0.0%  |  206.1 games/s
+  games   193,000  moves    770.5M  avg score   135750  max  288444  ≥2048  98.9%  ≥4096  94.8%  ≥8192  76.5%  ≥16384   0.4%  ≥32768  0.0%  |  198.1 games/s
+  games   194,000  moves    775.6M  avg score   134129  max  281440  ≥2048  98.9%  ≥4096  95.0%  ≥8192  75.8%  ≥16384   0.2%  ≥32768  0.0%  |  212.0 games/s
+  games   195,000  moves    780.7M  avg score   134931  max  289808  ≥2048  98.8%  ≥4096  93.9%  ≥8192  76.6%  ≥16384   0.4%  ≥32768  0.0%  |  208.6 games/s
+  games   196,000  moves    785.8M  avg score   134573  max  277116  ≥2048  98.7%  ≥4096  94.6%  ≥8192  75.4%  ≥16384   0.3%  ≥32768  0.0%  |  202.8 games/s
+  games   197,000  moves    791.0M  avg score   136295  max  270136  ≥2048  98.8%  ≥4096  94.8%  ≥8192  77.2%  ≥16384   0.4%  ≥32768  0.0%  |  197.2 games/s
+  games   198,000  moves    796.2M  avg score   136460  max  288032  ≥2048  98.9%  ≥4096  94.5%  ≥8192  77.2%  ≥16384   0.4%  ≥32768  0.0%  |  213.9 games/s
+  games   199,000  moves    801.2M  avg score   135340  max  288556  ≥2048  98.8%  ≥4096  94.2%  ≥8192  75.8%  ≥16384   0.3%  ≥32768  0.0%  |  212.0 games/s
+  games   200,000  moves    806.4M  avg score   136734  max  288868  ≥2048  99.3%  ≥4096  95.0%  ≥8192  78.1%  ≥16384   0.5%  ≥32768  0.0%  |  214.0 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (200,000 games, 3.47 GB in 2.7 s)
+Training complete
+{
+}
+      494.86 real      3517.35 user        26.21 sys
+          7866269696  maximum resident set size
+                   0  average shared memory size
+            11289176  peak memory footprint
+== 14 Dec 20:33:07 stream-f-global-geometry-seed42 to 300000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz  (46 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz at 200,000 games
+Training 8x6 n-tuple network (288,965,241 weights) to 300,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   201,000  moves    812.2M  avg score   137406  max  289964  ≥2048  99.1%  ≥4096  95.2%  ≥8192  79.2%  ≥16384   0.3%  ≥32768  0.0%  |  156.3 games/s
+  games   202,000  moves    817.4M  avg score   138389  max  289436  ≥2048  99.1%  ≥4096  96.6%  ≥8192  78.9%  ≥16384   0.9%  ≥32768  0.0%  |  159.8 games/s
+  games   203,000  moves    822.5M  avg score   136260  max  289836  ≥2048  99.4%  ≥4096  95.3%  ≥8192  77.6%  ≥16384   0.3%  ≥32768  0.0%  |  182.4 games/s
+  games   204,000  moves    827.7M  avg score   136941  max  288316  ≥2048  98.5%  ≥4096  94.7%  ≥8192  78.0%  ≥16384   0.8%  ≥32768  0.0%  |  176.1 games/s
+  games   205,000  moves    832.9M  avg score   137110  max  290088  ≥2048  98.7%  ≥4096  94.2%  ≥8192  78.4%  ≥16384   0.6%  ≥32768  0.0%  |  166.8 games/s
+  games   206,000  moves    838.0M  avg score   138627  max  289720  ≥2048  98.7%  ≥4096  95.4%  ≥8192  79.6%  ≥16384   0.4%  ≥32768  0.0%  |  176.9 games/s
+  games   207,000  moves    843.3M  avg score   138767  max  284856  ≥2048  99.3%  ≥4096  95.3%  ≥8192  80.2%  ≥16384   0.4%  ≥32768  0.0%  |  162.9 games/s
+  games   208,000  moves    848.5M  avg score   137642  max  289616  ≥2048  99.1%  ≥4096  94.9%  ≥8192  78.2%  ≥16384   0.3%  ≥32768  0.0%  |  158.2 games/s
+  games   209,000  moves    853.8M  avg score   138139  max  289804  ≥2048  99.5%  ≥4096  95.8%  ≥8192  79.2%  ≥16384   0.4%  ≥32768  0.0%  |  159.2 games/s
+  games   210,000  moves    859.0M  avg score   138771  max  288504  ≥2048  99.3%  ≥4096  96.3%  ≥8192  79.7%  ≥16384   0.6%  ≥32768  0.0%  |  171.5 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (210,000 games, 3.47 GB in 2.4 s)
+  games   211,000  moves    864.2M  avg score   136828  max  288876  ≥2048  99.0%  ≥4096  95.6%  ≥8192  78.1%  ≥16384   0.4%  ≥32768  0.0%  |  173.3 games/s
+  games   212,000  moves    869.3M  avg score   136363  max  287636  ≥2048  99.0%  ≥4096  95.6%  ≥8192  78.7%  ≥16384   0.4%  ≥32768  0.0%  |  176.4 games/s
+  games   213,000  moves    874.4M  avg score   134292  max  310064  ≥2048  98.7%  ≥4096  94.6%  ≥8192  76.3%  ≥16384   0.6%  ≥32768  0.0%  |  180.3 games/s
+  games   214,000  moves    879.5M  avg score   137801  max  287872  ≥2048  99.6%  ≥4096  94.9%  ≥8192  79.0%  ≥16384   0.5%  ≥32768  0.0%  |  175.0 games/s
+  games   215,000  moves    884.7M  avg score   134620  max  178764  ≥2048  98.9%  ≥4096  95.6%  ≥8192  77.0%  ≥16384   0.0%  ≥32768  0.0%  |  163.4 games/s
+  games   216,000  moves    889.8M  avg score   136224  max  251688  ≥2048  98.1%  ≥4096  96.7%  ≥8192  78.2%  ≥16384   0.1%  ≥32768  0.0%  |  168.7 games/s
+  games   217,000  moves    895.0M  avg score   136558  max  279124  ≥2048  98.9%  ≥4096  95.5%  ≥8192  78.5%  ≥16384   0.2%  ≥32768  0.0%  |  187.0 games/s
+  games   218,000  moves    900.1M  avg score   135645  max  288392  ≥2048  99.4%  ≥4096  94.5%  ≥8192  77.7%  ≥16384   0.2%  ≥32768  0.0%  |  158.9 games/s
+  games   219,000  moves    905.3M  avg score   137039  max  288500  ≥2048  98.8%  ≥4096  95.2%  ≥8192  80.4%  ≥16384   0.2%  ≥32768  0.0%  |  144.5 games/s
+  games   220,000  moves    910.5M  avg score   136952  max  312284  ≥2048  99.0%  ≥4096  94.1%  ≥8192  78.5%  ≥16384   0.5%  ≥32768  0.0%  |  150.8 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (220,000 games, 3.47 GB in 2.6 s)
+  games   221,000  moves    915.7M  avg score   137843  max  288464  ≥2048  99.2%  ≥4096  95.1%  ≥8192  80.2%  ≥16384   0.5%  ≥32768  0.0%  |  151.6 games/s
+  games   222,000  moves    920.9M  avg score   138950  max  287928  ≥2048  99.2%  ≥4096  95.5%  ≥8192  81.5%  ≥16384   0.5%  ≥32768  0.0%  |  176.5 games/s
+  games   223,000  moves    926.1M  avg score   138181  max  289864  ≥2048  99.1%  ≥4096  96.1%  ≥8192  80.6%  ≥16384   0.1%  ≥32768  0.0%  |  160.8 games/s
+  games   224,000  moves    931.2M  avg score   134221  max  178128  ≥2048  99.4%  ≥4096  95.3%  ≥8192  76.7%  ≥16384   0.0%  ≥32768  0.0%  |  149.7 games/s
+  games   225,000  moves    936.3M  avg score   136646  max  288196  ≥2048  99.7%  ≥4096  97.5%  ≥8192  78.8%  ≥16384   0.5%  ≥32768  0.0%  |  154.7 games/s
+  games   226,000  moves    941.4M  avg score   135161  max  279172  ≥2048  98.6%  ≥4096  94.8%  ≥8192  78.5%  ≥16384   0.2%  ≥32768  0.0%  |  138.5 games/s
+  games   227,000  moves    946.5M  avg score   135280  max  246952  ≥2048  98.5%  ≥4096  95.5%  ≥8192  77.7%  ≥16384   0.1%  ≥32768  0.0%  |  170.1 games/s
+  games   228,000  moves    951.6M  avg score   135064  max  286988  ≥2048  98.6%  ≥4096  95.7%  ≥8192  78.0%  ≥16384   0.3%  ≥32768  0.0%  |  158.9 games/s
+  games   229,000  moves    956.7M  avg score   134584  max  312232  ≥2048  99.1%  ≥4096  94.7%  ≥8192  78.4%  ≥16384   0.3%  ≥32768  0.0%  |  167.4 games/s
+  games   230,000  moves    961.7M  avg score   133527  max  310824  ≥2048  99.1%  ≥4096  95.9%  ≥8192  77.9%  ≥16384   0.1%  ≥32768  0.0%  |  161.9 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (230,000 games, 3.47 GB in 2.7 s)
+  games   231,000  moves    966.9M  avg score   136607  max  289796  ≥2048  98.5%  ≥4096  95.9%  ≥8192  80.0%  ≥16384   0.5%  ≥32768  0.0%  |  151.3 games/s
+  games   232,000  moves    972.0M  avg score   135443  max  281048  ≥2048  99.0%  ≥4096  95.2%  ≥8192  80.2%  ≥16384   0.1%  ≥32768  0.0%  |  177.0 games/s
+  games   233,000  moves    977.1M  avg score   135372  max  288584  ≥2048  99.3%  ≥4096  94.3%  ≥8192  79.1%  ≥16384   0.1%  ≥32768  0.0%  |  150.2 games/s
+  games   234,000  moves    982.2M  avg score   135365  max  282000  ≥2048  98.5%  ≥4096  95.6%  ≥8192  78.5%  ≥16384   0.3%  ≥32768  0.0%  |  168.4 games/s
+  games   235,000  moves    987.4M  avg score   136921  max  289568  ≥2048  98.5%  ≥4096  95.4%  ≥8192  80.0%  ≥16384   0.2%  ≥32768  0.0%  |  159.4 games/s
+  games   236,000  moves    992.6M  avg score   138195  max  287452  ≥2048  98.4%  ≥4096  96.0%  ≥8192  80.9%  ≥16384   0.4%  ≥32768  0.0%  |  163.1 games/s
+  games   237,000  moves    997.8M  avg score   136550  max  178436  ≥2048  99.0%  ≥4096  96.7%  ≥8192  80.5%  ≥16384   0.0%  ≥32768  0.0%  |  163.3 games/s
+  games   238,000  moves   1003.0M  avg score   136585  max  340596  ≥2048  99.3%  ≥4096  95.9%  ≥8192  80.2%  ≥16384   0.5%  ≥32768  0.0%  |  155.8 games/s
+  games   239,000  moves   1008.2M  avg score   135674  max  286364  ≥2048  99.1%  ≥4096  95.0%  ≥8192  80.2%  ≥16384   0.6%  ≥32768  0.0%  |  169.4 games/s
+  games   240,000  moves   1013.4M  avg score   136912  max  289500  ≥2048  98.8%  ≥4096  95.5%  ≥8192  80.7%  ≥16384   0.2%  ≥32768  0.0%  |  154.4 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (240,000 games, 3.47 GB in 2.6 s)
+  games   241,000  moves   1018.6M  avg score   136314  max  292360  ≥2048  99.0%  ≥4096  95.5%  ≥8192  79.1%  ≥16384   0.4%  ≥32768  0.0%  |  160.3 games/s
+  games   242,000  moves   1023.6M  avg score   133669  max  289300  ≥2048  98.7%  ≥4096  95.5%  ≥8192  77.8%  ≥16384   0.4%  ≥32768  0.0%  |  162.5 games/s
+  games   243,000  moves   1028.9M  avg score   138740  max  288132  ≥2048  99.0%  ≥4096  97.0%  ≥8192  82.1%  ≥16384   0.2%  ≥32768  0.0%  |  172.6 games/s
+  games   244,000  moves   1034.0M  avg score   134847  max  289248  ≥2048  99.2%  ≥4096  96.4%  ≥8192  78.5%  ≥16384   0.5%  ≥32768  0.0%  |  163.5 games/s
+  games   245,000  moves   1039.2M  avg score   136355  max  280224  ≥2048  99.1%  ≥4096  96.5%  ≥8192  79.8%  ≥16384   0.1%  ≥32768  0.0%  |  154.5 games/s
+  games   246,000  moves   1044.4M  avg score   135529  max  342852  ≥2048  99.4%  ≥4096  95.2%  ≥8192  80.5%  ≥16384   0.2%  ≥32768  0.0%  |  161.9 games/s
+  games   247,000  moves   1049.5M  avg score   133949  max  178036  ≥2048  99.1%  ≥4096  95.3%  ≥8192  78.5%  ≥16384   0.0%  ≥32768  0.0%  |  179.3 games/s
+  games   248,000  moves   1054.6M  avg score   135556  max  287680  ≥2048  99.1%  ≥4096  95.0%  ≥8192  81.5%  ≥16384   0.1%  ≥32768  0.0%  |  159.5 games/s
+  games   249,000  moves   1059.7M  avg score   134093  max  287764  ≥2048  97.8%  ≥4096  93.9%  ≥8192  79.7%  ≥16384   0.4%  ≥32768  0.0%  |  154.9 games/s
+  games   250,000  moves   1064.8M  avg score   134335  max  188044  ≥2048  98.6%  ≥4096  95.4%  ≥8192  79.6%  ≥16384   0.0%  ≥32768  0.0%  |  165.3 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (250,000 games, 3.47 GB in 2.5 s)
+  games   251,000  moves   1069.9M  avg score   136296  max  287692  ≥2048  98.7%  ≥4096  96.2%  ≥8192  81.6%  ≥16384   0.1%  ≥32768  0.0%  |  173.9 games/s
+  games   252,000  moves   1075.0M  avg score   135872  max  287884  ≥2048  99.2%  ≥4096  96.5%  ≥8192  80.9%  ≥16384   0.3%  ≥32768  0.0%  |  155.7 games/s
+  games   253,000  moves   1080.1M  avg score   134703  max  177612  ≥2048  98.6%  ≥4096  95.9%  ≥8192  81.1%  ≥16384   0.0%  ≥32768  0.0%  |  169.9 games/s
+  games   254,000  moves   1085.3M  avg score   137055  max  328372  ≥2048  98.6%  ≥4096  95.7%  ≥8192  81.4%  ≥16384   0.1%  ≥32768  0.0%  |  159.2 games/s
+  games   255,000  moves   1090.4M  avg score   136580  max  277636  ≥2048  99.3%  ≥4096  95.1%  ≥8192  82.6%  ≥16384   0.1%  ≥32768  0.0%  |  153.4 games/s
+  games   256,000  moves   1095.5M  avg score   134594  max  177120  ≥2048  99.4%  ≥4096  96.3%  ≥8192  79.7%  ≥16384   0.0%  ≥32768  0.0%  |  160.2 games/s
+  games   257,000  moves   1100.6M  avg score   134005  max  288364  ≥2048  99.0%  ≥4096  94.9%  ≥8192  79.9%  ≥16384   0.1%  ≥32768  0.0%  |  186.3 games/s
+  games   258,000  moves   1105.6M  avg score   133565  max  279724  ≥2048  99.2%  ≥4096  95.0%  ≥8192  79.1%  ≥16384   0.1%  ≥32768  0.0%  |  175.0 games/s
+  games   259,000  moves   1110.7M  avg score   134668  max  292112  ≥2048  99.1%  ≥4096  96.4%  ≥8192  80.3%  ≥16384   0.3%  ≥32768  0.0%  |  161.7 games/s
+  games   260,000  moves   1115.9M  avg score   137323  max  281200  ≥2048  99.5%  ≥4096  97.1%  ≥8192  83.4%  ≥16384   0.1%  ≥32768  0.0%  |  157.5 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (260,000 games, 3.47 GB in 2.8 s)
+  games   261,000  moves   1120.9M  avg score   133171  max  268564  ≥2048  98.8%  ≥4096  95.5%  ≥8192  79.1%  ≥16384   0.2%  ≥32768  0.0%  |  153.2 games/s
+  games   262,000  moves   1126.0M  avg score   134472  max  177052  ≥2048  99.0%  ≥4096  95.5%  ≥8192  81.1%  ≥16384   0.0%  ≥32768  0.0%  |  161.6 games/s
+  games   263,000  moves   1131.1M  avg score   133661  max  177368  ≥2048  98.7%  ≥4096  96.2%  ≥8192  80.3%  ≥16384   0.0%  ≥32768  0.0%  |  160.5 games/s
+  games   264,000  moves   1136.2M  avg score   133712  max  269340  ≥2048  99.0%  ≥4096  96.5%  ≥8192  81.2%  ≥16384   0.1%  ≥32768  0.0%  |  155.5 games/s
+  games   265,000  moves   1141.3M  avg score   135478  max  177092  ≥2048  98.7%  ≥4096  96.2%  ≥8192  82.3%  ≥16384   0.0%  ≥32768  0.0%  |  170.4 games/s
+  games   266,000  moves   1146.5M  avg score   137629  max  285952  ≥2048  98.5%  ≥4096  96.8%  ≥8192  84.0%  ≥16384   0.2%  ≥32768  0.0%  |  158.6 games/s
+  games   267,000  moves   1151.6M  avg score   134207  max  276320  ≥2048  98.4%  ≥4096  94.8%  ≥8192  80.6%  ≥16384   0.1%  ≥32768  0.0%  |  158.5 games/s
+  games   268,000  moves   1156.6M  avg score   133718  max  176928  ≥2048  98.7%  ≥4096  96.1%  ≥8192  79.9%  ≥16384   0.0%  ≥32768  0.0%  |  169.0 games/s
+  games   269,000  moves   1161.8M  avg score   134513  max  290120  ≥2048  98.8%  ≥4096  95.1%  ≥8192  80.7%  ≥16384   0.1%  ≥32768  0.0%  |  159.3 games/s
+  games   270,000  moves   1166.8M  avg score   134577  max  284592  ≥2048  98.9%  ≥4096  95.8%  ≥8192  81.7%  ≥16384   0.1%  ≥32768  0.0%  |  162.2 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (270,000 games, 3.47 GB in 2.6 s)
+  games   271,000  moves   1171.9M  avg score   135703  max  291324  ≥2048  98.9%  ≥4096  95.8%  ≥8192  82.0%  ≥16384   0.3%  ≥32768  0.0%  |  172.7 games/s
+  games   272,000  moves   1176.9M  avg score   131670  max  293524  ≥2048  99.4%  ≥4096  95.4%  ≥8192  79.1%  ≥16384   0.2%  ≥32768  0.0%  |  168.6 games/s
+  games   273,000  moves   1182.1M  avg score   135170  max  288432  ≥2048  98.5%  ≥4096  95.5%  ≥8192  81.8%  ≥16384   0.2%  ≥32768  0.0%  |  168.0 games/s
+  games   274,000  moves   1187.2M  avg score   136202  max  243972  ≥2048  99.1%  ≥4096  96.5%  ≥8192  83.0%  ≥16384   0.1%  ≥32768  0.0%  |  159.6 games/s
+  games   275,000  moves   1192.4M  avg score   136326  max  287428  ≥2048  98.7%  ≥4096  95.9%  ≥8192  83.5%  ≥16384   0.1%  ≥32768  0.0%  |  165.1 games/s
+  games   276,000  moves   1197.4M  avg score   134040  max  261688  ≥2048  98.4%  ≥4096  94.2%  ≥8192  81.7%  ≥16384   0.1%  ≥32768  0.0%  |  164.2 games/s
+  games   277,000  moves   1202.6M  avg score   136248  max  314052  ≥2048  99.1%  ≥4096  96.7%  ≥8192  83.3%  ≥16384   0.2%  ≥32768  0.0%  |  157.1 games/s
+  games   278,000  moves   1207.7M  avg score   133461  max  290092  ≥2048  99.0%  ≥4096  96.6%  ≥8192  80.4%  ≥16384   0.1%  ≥32768  0.0%  |  161.5 games/s
+  games   279,000  moves   1212.8M  avg score   134901  max  176576  ≥2048  99.4%  ≥4096  96.6%  ≥8192  81.9%  ≥16384   0.0%  ≥32768  0.0%  |  155.8 games/s
+  games   280,000  moves   1217.8M  avg score   133370  max  244652  ≥2048  99.4%  ≥4096  95.2%  ≥8192  81.7%  ≥16384   0.3%  ≥32768  0.0%  |  160.8 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (280,000 games, 3.47 GB in 2.3 s)
+  games   281,000  moves   1223.0M  avg score   135333  max  289412  ≥2048  99.8%  ≥4096  95.4%  ≥8192  82.6%  ≥16384   0.2%  ≥32768  0.0%  |  147.5 games/s
+  games   282,000  moves   1228.1M  avg score   134592  max  176404  ≥2048  98.9%  ≥4096  95.4%  ≥8192  83.0%  ≥16384   0.0%  ≥32768  0.0%  |  161.9 games/s
+  games   283,000  moves   1233.1M  avg score   133156  max  290204  ≥2048  98.9%  ≥4096  95.8%  ≥8192  81.5%  ≥16384   0.1%  ≥32768  0.0%  |  163.1 games/s
+  games   284,000  moves   1238.0M  avg score   131617  max  177376  ≥2048  98.3%  ≥4096  94.8%  ≥8192  79.9%  ≥16384   0.0%  ≥32768  0.0%  |  172.3 games/s
+  games   285,000  moves   1243.1M  avg score   134370  max  288280  ≥2048  98.4%  ≥4096  96.3%  ≥8192  82.4%  ≥16384   0.4%  ≥32768  0.0%  |  157.7 games/s
+  games   286,000  moves   1248.2M  avg score   136338  max  176448  ≥2048  99.1%  ≥4096  96.6%  ≥8192  84.4%  ≥16384   0.0%  ≥32768  0.0%  |  157.2 games/s
+  games   287,000  moves   1253.2M  avg score   132826  max  177456  ≥2048  99.1%  ≥4096  94.8%  ≥8192  80.6%  ≥16384   0.0%  ≥32768  0.0%  |  169.5 games/s
+  games   288,000  moves   1258.2M  avg score   131365  max  290396  ≥2048  98.3%  ≥4096  94.4%  ≥8192  80.2%  ≥16384   0.1%  ≥32768  0.0%  |  184.7 games/s
+  games   289,000  moves   1263.3M  avg score   135568  max  281164  ≥2048  99.1%  ≥4096  96.2%  ≥8192  83.9%  ≥16384   0.3%  ≥32768  0.0%  |  168.3 games/s
+  games   290,000  moves   1268.3M  avg score   131951  max  176528  ≥2048  98.3%  ≥4096  94.9%  ≥8192  81.6%  ≥16384   0.0%  ≥32768  0.0%  |  177.0 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (290,000 games, 3.47 GB in 2.3 s)
+  games   291,000  moves   1273.3M  avg score   133254  max  176852  ≥2048  99.0%  ≥4096  96.4%  ≥8192  81.0%  ≥16384   0.0%  ≥32768  0.0%  |  161.4 games/s
+  games   292,000  moves   1278.4M  avg score   135147  max  178428  ≥2048  99.0%  ≥4096  96.4%  ≥8192  84.2%  ≥16384   0.0%  ≥32768  0.0%  |  170.0 games/s
+  games   293,000  moves   1283.4M  avg score   134390  max  177440  ≥2048  99.6%  ≥4096  95.4%  ≥8192  82.9%  ≥16384   0.0%  ≥32768  0.0%  |  155.9 games/s
+  games   294,000  moves   1288.5M  avg score   134293  max  246156  ≥2048  99.0%  ≥4096  96.6%  ≥8192  84.2%  ≥16384   0.1%  ≥32768  0.0%  |  168.1 games/s
+  games   295,000  moves   1293.5M  avg score   132609  max  177420  ≥2048  98.9%  ≥4096  97.0%  ≥8192  81.5%  ≥16384   0.0%  ≥32768  0.0%  |  173.1 games/s
+  games   296,000  moves   1298.6M  avg score   135292  max  278760  ≥2048  98.5%  ≥4096  97.0%  ≥8192  83.4%  ≥16384   0.1%  ≥32768  0.0%  |  160.8 games/s
+  games   297,000  moves   1303.6M  avg score   133214  max  267840  ≥2048  98.5%  ≥4096  94.9%  ≥8192  83.5%  ≥16384   0.1%  ≥32768  0.0%  |  157.6 games/s
+  games   298,000  moves   1308.6M  avg score   134170  max  318860  ≥2048  98.5%  ≥4096  96.0%  ≥8192  84.0%  ≥16384   0.1%  ≥32768  0.0%  |  164.6 games/s
+  games   299,000  moves   1313.6M  avg score   130704  max  188456  ≥2048  98.9%  ≥4096  94.7%  ≥8192  80.4%  ≥16384   0.0%  ≥32768  0.0%  |  167.2 games/s
+  games   300,000  moves   1318.6M  avg score   132532  max  176504  ≥2048  99.1%  ≥4096  96.5%  ≥8192  82.3%  ≥16384   0.0%  ≥32768  0.0%  |  169.4 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (300,000 games, 3.47 GB in 2.3 s)
+Training complete
+{
+}
+      651.13 real      4754.52 user        27.72 sys
+          7771439104  maximum resident set size
+                   0  average shared memory size
+            11223640  peak memory footprint
+kept checkpoints/ntuple/stream-f-global-geometry-seed42/games_300000.npz: 300,000 games, 1,318,615,526 moves, 52,673,534 of 288,965,241 weights not zero, sha256 0837ec1e624087f4ce3b35c290c5de66559eb2c38732c1b05e3009be807e57f2
+== 14 Dec 20:44:09 stream-f-global-geometry-seed42 to 400000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz  (46 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz at 300,000 games
+Training 8x6 n-tuple network (288,965,241 weights) to 400,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   301,000  moves   1324.1M  avg score   132390  max  204904  ≥2048  98.9%  ≥4096  95.4%  ≥8192  83.3%  ≥16384   0.0%  ≥32768  0.0%  |  160.4 games/s
+  games   302,000  moves   1329.1M  avg score   133071  max  330068  ≥2048  98.4%  ≥4096  95.7%  ≥8192  83.9%  ≥16384   0.3%  ≥32768  0.0%  |  192.7 games/s
+  games   303,000  moves   1334.1M  avg score   131979  max  270488  ≥2048  99.2%  ≥4096  95.5%  ≥8192  81.4%  ≥16384   0.1%  ≥32768  0.0%  |  195.1 games/s
+  games   304,000  moves   1339.0M  avg score   131850  max  177940  ≥2048  99.0%  ≥4096  95.9%  ≥8192  81.7%  ≥16384   0.0%  ≥32768  0.0%  |  197.1 games/s
+  games   305,000  moves   1344.0M  avg score   133927  max  288324  ≥2048  99.0%  ≥4096  96.5%  ≥8192  83.9%  ≥16384   0.1%  ≥32768  0.0%  |  205.3 games/s
+  games   306,000  moves   1349.1M  avg score   134481  max  177084  ≥2048  99.4%  ≥4096  96.3%  ≥8192  85.3%  ≥16384   0.0%  ≥32768  0.0%  |  189.6 games/s
+  games   307,000  moves   1354.2M  avg score   135257  max  217604  ≥2048  98.4%  ≥4096  96.6%  ≥8192  86.1%  ≥16384   0.1%  ≥32768  0.0%  |  178.4 games/s
+  games   308,000  moves   1359.2M  avg score   132777  max  177228  ≥2048  99.2%  ≥4096  95.7%  ≥8192  83.2%  ≥16384   0.0%  ≥32768  0.0%  |  186.5 games/s
+  games   309,000  moves   1364.3M  avg score   135803  max  281716  ≥2048  98.6%  ≥4096  96.0%  ≥8192  85.6%  ≥16384   0.4%  ≥32768  0.0%  |  176.6 games/s
+  games   310,000  moves   1369.4M  avg score   134410  max  280584  ≥2048  99.0%  ≥4096  95.8%  ≥8192  84.6%  ≥16384   0.2%  ≥32768  0.0%  |  201.1 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (310,000 games, 3.47 GB in 2.6 s)
+  games   311,000  moves   1374.4M  avg score   133659  max  176888  ≥2048  98.6%  ≥4096  95.6%  ≥8192  84.9%  ≥16384   0.0%  ≥32768  0.0%  |  180.6 games/s
+  games   312,000  moves   1379.4M  avg score   132510  max  176496  ≥2048  98.4%  ≥4096  95.5%  ≥8192  83.2%  ≥16384   0.0%  ≥32768  0.0%  |  186.7 games/s
+  games   313,000  moves   1384.3M  avg score   132071  max  178808  ≥2048  98.8%  ≥4096  96.1%  ≥8192  82.4%  ≥16384   0.0%  ≥32768  0.0%  |  193.5 games/s
+  games   314,000  moves   1389.4M  avg score   135001  max  176604  ≥2048  98.8%  ≥4096  96.6%  ≥8192  85.6%  ≥16384   0.0%  ≥32768  0.0%  |  193.1 games/s
+  games   315,000  moves   1394.4M  avg score   135344  max  188488  ≥2048  99.4%  ≥4096  96.0%  ≥8192  85.2%  ≥16384   0.0%  ≥32768  0.0%  |  199.9 games/s
+  games   316,000  moves   1399.4M  avg score   132316  max  176152  ≥2048  99.4%  ≥4096  96.3%  ≥8192  83.5%  ≥16384   0.0%  ≥32768  0.0%  |  198.8 games/s
+  games   317,000  moves   1404.4M  avg score   133339  max  178152  ≥2048  99.0%  ≥4096  96.3%  ≥8192  84.1%  ≥16384   0.0%  ≥32768  0.0%  |  185.0 games/s
+  games   318,000  moves   1409.4M  avg score   132478  max  289692  ≥2048  99.0%  ≥4096  95.6%  ≥8192  82.3%  ≥16384   0.4%  ≥32768  0.0%  |  205.3 games/s
+  games   319,000  moves   1414.5M  avg score   134054  max  288192  ≥2048  98.4%  ≥4096  95.6%  ≥8192  83.9%  ≥16384   0.1%  ≥32768  0.0%  |  186.0 games/s
+  games   320,000  moves   1419.5M  avg score   134624  max  312080  ≥2048  99.5%  ≥4096  96.9%  ≥8192  84.9%  ≥16384   0.3%  ≥32768  0.0%  |  197.3 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (320,000 games, 3.47 GB in 2.3 s)
+  games   321,000  moves   1424.6M  avg score   134057  max  288768  ≥2048  99.1%  ≥4096  96.5%  ≥8192  84.8%  ≥16384   0.1%  ≥32768  0.0%  |  191.1 games/s
+  games   322,000  moves   1429.5M  avg score   131070  max  235100  ≥2048  99.5%  ≥4096  95.6%  ≥8192  81.1%  ≥16384   0.1%  ≥32768  0.0%  |  196.4 games/s
+  games   323,000  moves   1434.5M  avg score   132675  max  226216  ≥2048  99.1%  ≥4096  96.5%  ≥8192  83.2%  ≥16384   0.1%  ≥32768  0.0%  |  187.2 games/s
+  games   324,000  moves   1439.5M  avg score   134157  max  245192  ≥2048  99.3%  ≥4096  96.7%  ≥8192  84.6%  ≥16384   0.2%  ≥32768  0.0%  |  193.0 games/s
+  games   325,000  moves   1444.5M  avg score   132444  max  176488  ≥2048  99.2%  ≥4096  96.3%  ≥8192  83.4%  ≥16384   0.0%  ≥32768  0.0%  |  202.7 games/s
+  games   326,000  moves   1449.4M  avg score   130380  max  241524  ≥2048  98.9%  ≥4096  94.4%  ≥8192  81.7%  ≥16384   0.1%  ≥32768  0.0%  |  198.3 games/s
+  games   327,000  moves   1454.4M  avg score   129662  max  291596  ≥2048  98.9%  ≥4096  95.5%  ≥8192  80.5%  ≥16384   0.1%  ≥32768  0.0%  |  203.6 games/s
+  games   328,000  moves   1459.4M  avg score   133971  max  291200  ≥2048  99.4%  ≥4096  96.2%  ≥8192  85.5%  ≥16384   0.3%  ≥32768  0.0%  |  184.9 games/s
+  games   329,000  moves   1464.5M  avg score   133960  max  290132  ≥2048  99.2%  ≥4096  96.5%  ≥8192  84.6%  ≥16384   0.4%  ≥32768  0.0%  |  188.7 games/s
+  games   330,000  moves   1469.4M  avg score   133597  max  177036  ≥2048  98.4%  ≥4096  95.8%  ≥8192  86.3%  ≥16384   0.0%  ≥32768  0.0%  |  176.4 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (330,000 games, 3.47 GB in 2.4 s)
+  games   331,000  moves   1474.3M  avg score   130901  max  176340  ≥2048  98.6%  ≥4096  94.6%  ≥8192  82.0%  ≥16384   0.0%  ≥32768  0.0%  |  192.8 games/s
+  games   332,000  moves   1479.4M  avg score   134743  max  280764  ≥2048  99.4%  ≥4096  95.9%  ≥8192  86.3%  ≥16384   0.1%  ≥32768  0.0%  |  188.4 games/s
+  games   333,000  moves   1484.4M  avg score   134000  max  177172  ≥2048  98.2%  ≥4096  95.3%  ≥8192  85.6%  ≥16384   0.0%  ≥32768  0.0%  |  190.7 games/s
+  games   334,000  moves   1489.4M  avg score   135138  max  288508  ≥2048  99.2%  ≥4096  97.5%  ≥8192  86.8%  ≥16384   0.1%  ≥32768  0.0%  |  189.9 games/s
+  games   335,000  moves   1494.4M  avg score   132808  max  278644  ≥2048  99.0%  ≥4096  95.6%  ≥8192  83.6%  ≥16384   0.4%  ≥32768  0.0%  |  183.3 games/s
+  games   336,000  moves   1499.4M  avg score   131657  max  176776  ≥2048  98.2%  ≥4096  95.0%  ≥8192  83.0%  ≥16384   0.0%  ≥32768  0.0%  |  199.9 games/s
+  games   337,000  moves   1504.4M  avg score   133381  max  289388  ≥2048  98.4%  ≥4096  95.3%  ≥8192  85.0%  ≥16384   0.1%  ≥32768  0.0%  |  190.7 games/s
+  games   338,000  moves   1509.5M  avg score   134979  max  271040  ≥2048  98.9%  ≥4096  95.7%  ≥8192  86.9%  ≥16384   0.3%  ≥32768  0.0%  |  185.6 games/s
+  games   339,000  moves   1514.4M  avg score   133354  max  279232  ≥2048  99.5%  ≥4096  96.5%  ≥8192  83.6%  ≥16384   0.1%  ≥32768  0.0%  |  193.1 games/s
+  games   340,000  moves   1519.3M  avg score   130446  max  175384  ≥2048  98.8%  ≥4096  96.3%  ≥8192  82.0%  ≥16384   0.0%  ≥32768  0.0%  |  184.1 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (340,000 games, 3.47 GB in 2.5 s)
+  games   341,000  moves   1524.3M  avg score   132657  max  288552  ≥2048  99.3%  ≥4096  96.5%  ≥8192  84.0%  ≥16384   0.2%  ≥32768  0.0%  |  175.7 games/s
+  games   342,000  moves   1529.3M  avg score   134298  max  278160  ≥2048  98.7%  ≥4096  96.2%  ≥8192  86.1%  ≥16384   0.3%  ≥32768  0.0%  |  188.4 games/s
+  games   343,000  moves   1534.4M  avg score   133327  max  279336  ≥2048  98.9%  ≥4096  96.0%  ≥8192  85.3%  ≥16384   0.1%  ≥32768  0.0%  |  198.9 games/s
+  games   344,000  moves   1539.4M  avg score   133425  max  288076  ≥2048  99.4%  ≥4096  96.1%  ≥8192  85.7%  ≥16384   0.1%  ≥32768  0.0%  |  189.4 games/s
+  games   345,000  moves   1544.4M  avg score   134069  max  278880  ≥2048  98.9%  ≥4096  95.9%  ≥8192  85.2%  ≥16384   0.2%  ≥32768  0.0%  |  187.3 games/s
+  games   346,000  moves   1549.4M  avg score   133605  max  277732  ≥2048  98.6%  ≥4096  95.3%  ≥8192  84.6%  ≥16384   0.4%  ≥32768  0.0%  |  185.6 games/s
+  games   347,000  moves   1554.4M  avg score   132578  max  177016  ≥2048  98.9%  ≥4096  96.0%  ≥8192  85.1%  ≥16384   0.0%  ≥32768  0.0%  |  194.5 games/s
+  games   348,000  moves   1559.2M  avg score   130564  max  176236  ≥2048  98.5%  ≥4096  95.5%  ≥8192  83.5%  ≥16384   0.0%  ≥32768  0.0%  |  199.7 games/s
+  games   349,000  moves   1564.2M  avg score   131245  max  176592  ≥2048  98.4%  ≥4096  95.8%  ≥8192  82.9%  ≥16384   0.0%  ≥32768  0.0%  |  198.5 games/s
+  games   350,000  moves   1569.2M  avg score   132654  max  176452  ≥2048  98.5%  ≥4096  96.1%  ≥8192  85.3%  ≥16384   0.0%  ≥32768  0.0%  |  199.3 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (350,000 games, 3.47 GB in 2.3 s)
+  games   351,000  moves   1574.2M  avg score   131319  max  178092  ≥2048  98.4%  ≥4096  94.7%  ≥8192  83.7%  ≥16384   0.0%  ≥32768  0.0%  |  175.9 games/s
+  games   352,000  moves   1579.2M  avg score   132253  max  176568  ≥2048  99.3%  ≥4096  96.0%  ≥8192  84.3%  ≥16384   0.0%  ≥32768  0.0%  |  189.5 games/s
+  games   353,000  moves   1584.3M  avg score   135679  max  278984  ≥2048  99.6%  ≥4096  97.2%  ≥8192  88.0%  ≥16384   0.1%  ≥32768  0.0%  |  199.1 games/s
+  games   354,000  moves   1589.4M  avg score   133819  max  177016  ≥2048  99.0%  ≥4096  96.6%  ≥8192  85.5%  ≥16384   0.0%  ≥32768  0.0%  |  187.8 games/s
+  games   355,000  moves   1594.3M  avg score   131971  max  285584  ≥2048  99.0%  ≥4096  95.6%  ≥8192  84.4%  ≥16384   0.1%  ≥32768  0.0%  |  202.0 games/s
+  games   356,000  moves   1599.4M  avg score   133212  max  279404  ≥2048  99.0%  ≥4096  96.9%  ≥8192  85.8%  ≥16384   0.2%  ≥32768  0.0%  |  200.0 games/s
+  games   357,000  moves   1604.3M  avg score   131364  max  177164  ≥2048  99.0%  ≥4096  95.2%  ≥8192  83.8%  ≥16384   0.0%  ≥32768  0.0%  |  196.8 games/s
+  games   358,000  moves   1609.4M  avg score   133252  max  279752  ≥2048  98.4%  ≥4096  95.7%  ≥8192  86.6%  ≥16384   0.1%  ≥32768  0.0%  |  185.1 games/s
+  games   359,000  moves   1614.4M  avg score   133840  max  277488  ≥2048  98.4%  ≥4096  96.1%  ≥8192  87.5%  ≥16384   0.1%  ≥32768  0.0%  |  189.2 games/s
+  games   360,000  moves   1619.5M  avg score   134301  max  177312  ≥2048  98.9%  ≥4096  96.5%  ≥8192  87.1%  ≥16384   0.0%  ≥32768  0.0%  |  193.9 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (360,000 games, 3.47 GB in 2.4 s)
+  games   361,000  moves   1624.4M  avg score   131576  max  277716  ≥2048  99.5%  ≥4096  96.8%  ≥8192  84.6%  ≥16384   0.4%  ≥32768  0.0%  |  187.6 games/s
+  games   362,000  moves   1629.4M  avg score   132509  max  176380  ≥2048  99.1%  ≥4096  96.0%  ≥8192  84.9%  ≥16384   0.0%  ≥32768  0.0%  |  182.9 games/s
+  games   363,000  moves   1634.3M  avg score   131801  max  176644  ≥2048  99.0%  ≥4096  95.5%  ≥8192  84.3%  ≥16384   0.0%  ≥32768  0.0%  |  183.4 games/s
+  games   364,000  moves   1639.4M  avg score   132399  max  277160  ≥2048  99.6%  ≥4096  96.9%  ≥8192  85.5%  ≥16384   0.2%  ≥32768  0.0%  |  190.7 games/s
+  games   365,000  moves   1644.3M  avg score   130500  max  288032  ≥2048  98.7%  ≥4096  95.0%  ≥8192  84.0%  ≥16384   0.1%  ≥32768  0.0%  |  207.3 games/s
+  games   366,000  moves   1649.3M  avg score   134790  max  281416  ≥2048  99.5%  ≥4096  96.6%  ≥8192  87.1%  ≥16384   0.3%  ≥32768  0.0%  |  178.9 games/s
+  games   367,000  moves   1654.4M  avg score   132812  max  175456  ≥2048  98.4%  ≥4096  96.0%  ≥8192  86.1%  ≥16384   0.0%  ≥32768  0.0%  |  189.9 games/s
+  games   368,000  moves   1659.4M  avg score   131322  max  176680  ≥2048  98.8%  ≥4096  96.3%  ≥8192  85.6%  ≥16384   0.0%  ≥32768  0.0%  |  193.7 games/s
+  games   369,000  moves   1664.4M  avg score   131811  max  176828  ≥2048  99.1%  ≥4096  95.9%  ≥8192  85.3%  ≥16384   0.0%  ≥32768  0.0%  |  184.3 games/s
+  games   370,000  moves   1669.3M  avg score   132230  max  175476  ≥2048  98.8%  ≥4096  95.2%  ≥8192  85.7%  ≥16384   0.0%  ≥32768  0.0%  |  193.2 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (370,000 games, 3.47 GB in 2.6 s)
+  games   371,000  moves   1674.2M  avg score   131311  max  176500  ≥2048  98.9%  ≥4096  95.0%  ≥8192  86.4%  ≥16384   0.0%  ≥32768  0.0%  |  185.3 games/s
+  games   372,000  moves   1679.2M  avg score   133546  max  287872  ≥2048  99.0%  ≥4096  97.0%  ≥8192  87.3%  ≥16384   0.3%  ≥32768  0.0%  |  178.5 games/s
+  games   373,000  moves   1684.2M  avg score   131507  max  317564  ≥2048  99.2%  ≥4096  96.4%  ≥8192  84.3%  ≥16384   0.3%  ≥32768  0.0%  |  199.1 games/s
+  games   374,000  moves   1689.1M  avg score   132371  max  277740  ≥2048  98.9%  ≥4096  95.7%  ≥8192  86.0%  ≥16384   0.1%  ≥32768  0.0%  |  197.8 games/s
+  games   375,000  moves   1694.1M  avg score   130039  max  278720  ≥2048  98.6%  ≥4096  95.8%  ≥8192  83.0%  ≥16384   0.2%  ≥32768  0.0%  |  218.0 games/s
+  games   376,000  moves   1699.0M  avg score   129136  max  285544  ≥2048  98.2%  ≥4096  94.2%  ≥8192  82.5%  ≥16384   0.1%  ≥32768  0.0%  |  184.5 games/s
+  games   377,000  moves   1703.9M  avg score   130771  max  279768  ≥2048  98.3%  ≥4096  95.9%  ≥8192  84.8%  ≥16384   0.1%  ≥32768  0.0%  |  188.7 games/s
+  games   378,000  moves   1708.9M  avg score   131445  max  177124  ≥2048  99.1%  ≥4096  96.8%  ≥8192  85.6%  ≥16384   0.0%  ≥32768  0.0%  |  190.9 games/s
+  games   379,000  moves   1713.9M  avg score   130872  max  287728  ≥2048  98.9%  ≥4096  95.1%  ≥8192  84.7%  ≥16384   0.1%  ≥32768  0.0%  |  197.1 games/s
+  games   380,000  moves   1718.8M  avg score   131872  max  280664  ≥2048  98.4%  ≥4096  95.3%  ≥8192  86.4%  ≥16384   0.1%  ≥32768  0.0%  |  192.6 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (380,000 games, 3.47 GB in 2.4 s)
+  games   381,000  moves   1723.8M  avg score   131422  max  245216  ≥2048  99.0%  ≥4096  96.5%  ≥8192  86.1%  ≥16384   0.1%  ≥32768  0.0%  |  201.0 games/s
+  games   382,000  moves   1728.8M  avg score   131164  max  279152  ≥2048  98.6%  ≥4096  95.4%  ≥8192  86.0%  ≥16384   0.1%  ≥32768  0.0%  |  190.8 games/s
+  games   383,000  moves   1733.7M  avg score   132570  max  216648  ≥2048  99.1%  ≥4096  96.9%  ≥8192  85.6%  ≥16384   0.1%  ≥32768  0.0%  |  183.5 games/s
+  games   384,000  moves   1738.7M  avg score   131378  max  175476  ≥2048  98.5%  ≥4096  95.5%  ≥8192  85.4%  ≥16384   0.0%  ≥32768  0.0%  |  191.3 games/s
+  games   385,000  moves   1743.6M  avg score   131092  max  177364  ≥2048  99.1%  ≥4096  96.4%  ≥8192  85.1%  ≥16384   0.0%  ≥32768  0.0%  |  200.1 games/s
+  games   386,000  moves   1748.6M  avg score   131440  max  289456  ≥2048  99.0%  ≥4096  95.5%  ≥8192  85.4%  ≥16384   0.1%  ≥32768  0.0%  |  191.8 games/s
+  games   387,000  moves   1753.5M  avg score   130952  max  287868  ≥2048  98.9%  ≥4096  96.5%  ≥8192  85.4%  ≥16384   0.1%  ≥32768  0.0%  |  195.4 games/s
+  games   388,000  moves   1758.5M  avg score   131587  max  288016  ≥2048  99.2%  ≥4096  96.1%  ≥8192  85.8%  ≥16384   0.1%  ≥32768  0.0%  |  192.3 games/s
+  games   389,000  moves   1763.3M  avg score   130309  max  279744  ≥2048  98.6%  ≥4096  95.5%  ≥8192  85.6%  ≥16384   0.1%  ≥32768  0.0%  |  204.8 games/s
+  games   390,000  moves   1768.3M  avg score   131632  max  176812  ≥2048  99.1%  ≥4096  96.1%  ≥8192  84.8%  ≥16384   0.0%  ≥32768  0.0%  |  194.9 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (390,000 games, 3.47 GB in 2.3 s)
+  games   391,000  moves   1773.3M  avg score   130782  max  177076  ≥2048  99.3%  ≥4096  96.8%  ≥8192  84.7%  ≥16384   0.0%  ≥32768  0.0%  |  182.8 games/s
+  games   392,000  moves   1778.2M  avg score   132181  max  196620  ≥2048  99.1%  ≥4096  96.6%  ≥8192  87.2%  ≥16384   0.0%  ≥32768  0.0%  |  203.1 games/s
+  games   393,000  moves   1783.3M  avg score   132526  max  176944  ≥2048  99.4%  ≥4096  96.7%  ≥8192  87.1%  ≥16384   0.0%  ≥32768  0.0%  |  182.3 games/s
+  games   394,000  moves   1788.4M  avg score   133375  max  313828  ≥2048  99.6%  ≥4096  96.9%  ≥8192  88.0%  ≥16384   0.2%  ≥32768  0.0%  |  207.5 games/s
+  games   395,000  moves   1793.3M  avg score   131636  max  178096  ≥2048  98.3%  ≥4096  95.7%  ≥8192  86.5%  ≥16384   0.0%  ≥32768  0.0%  |  190.6 games/s
+  games   396,000  moves   1798.2M  avg score   131291  max  288640  ≥2048  99.4%  ≥4096  96.4%  ≥8192  86.2%  ≥16384   0.1%  ≥32768  0.0%  |  203.7 games/s
+  games   397,000  moves   1803.2M  avg score   132841  max  176656  ≥2048  99.9%  ≥4096  96.5%  ≥8192  86.5%  ≥16384   0.0%  ≥32768  0.0%  |  180.3 games/s
+  games   398,000  moves   1808.2M  avg score   132167  max  176924  ≥2048  98.6%  ≥4096  95.8%  ≥8192  86.7%  ≥16384   0.0%  ≥32768  0.0%  |  210.3 games/s
+  games   399,000  moves   1813.0M  avg score   129888  max  213240  ≥2048  98.7%  ≥4096  95.3%  ≥8192  85.3%  ≥16384   0.1%  ≥32768  0.0%  |  187.7 games/s
+  games   400,000  moves   1817.9M  avg score   131431  max  309240  ≥2048  99.1%  ≥4096  96.3%  ≥8192  86.1%  ≥16384   0.3%  ≥32768  0.0%  |  197.8 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (400,000 games, 3.47 GB in 2.5 s)
+Training complete
+{
+}
+      560.35 real      4046.95 user        28.42 sys
+          7869988864  maximum resident set size
+                   0  average shared memory size
+            11158080  peak memory footprint
+== 14 Dec 20:53:29 stream-f-global-geometry-seed42 to 500000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz  (46 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz at 400,000 games
+Training 8x6 n-tuple network (288,965,241 weights) to 500,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   401,000  moves   1823.4M  avg score   131322  max  236816  ≥2048  98.3%  ≥4096  96.1%  ≥8192  85.4%  ≥16384   0.1%  ≥32768  0.0%  |  156.5 games/s
+  games   402,000  moves   1828.3M  avg score   131119  max  218892  ≥2048  98.9%  ≥4096  95.3%  ≥8192  86.3%  ≥16384   0.1%  ≥32768  0.0%  |  215.6 games/s
+  games   403,000  moves   1833.3M  avg score   132617  max  177308  ≥2048  99.4%  ≥4096  96.8%  ≥8192  87.6%  ≥16384   0.0%  ≥32768  0.0%  |  217.0 games/s
+  games   404,000  moves   1838.3M  avg score   132783  max  289068  ≥2048  99.3%  ≥4096  97.0%  ≥8192  86.5%  ≥16384   0.2%  ≥32768  0.0%  |  213.7 games/s
+  games   405,000  moves   1843.3M  avg score   133546  max  175412  ≥2048  99.0%  ≥4096  97.0%  ≥8192  88.3%  ≥16384   0.0%  ≥32768  0.0%  |  211.6 games/s
+  games   406,000  moves   1848.2M  avg score   129892  max  177184  ≥2048  98.7%  ≥4096  94.1%  ≥8192  85.0%  ≥16384   0.0%  ≥32768  0.0%  |  227.7 games/s
+  games   407,000  moves   1853.0M  avg score   131587  max  177312  ≥2048  98.7%  ≥4096  96.6%  ≥8192  86.3%  ≥16384   0.0%  ≥32768  0.0%  |  215.7 games/s
+  games   408,000  moves   1858.1M  avg score   133536  max  174556  ≥2048  98.6%  ≥4096  97.4%  ≥8192  88.2%  ≥16384   0.0%  ≥32768  0.0%  |  211.1 games/s
+  games   409,000  moves   1863.0M  avg score   131034  max  176224  ≥2048  98.7%  ≥4096  95.7%  ≥8192  84.9%  ≥16384   0.0%  ≥32768  0.0%  |  218.0 games/s
+  games   410,000  moves   1867.9M  avg score   130551  max  176204  ≥2048  99.1%  ≥4096  97.2%  ≥8192  85.0%  ≥16384   0.0%  ≥32768  0.0%  |  216.6 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (410,000 games, 3.47 GB in 2.4 s)
+  games   411,000  moves   1872.9M  avg score   131542  max  290568  ≥2048  98.8%  ≥4096  96.3%  ≥8192  87.6%  ≥16384   0.1%  ≥32768  0.0%  |  203.4 games/s
+  games   412,000  moves   1877.8M  avg score   130834  max  175616  ≥2048  99.1%  ≥4096  95.7%  ≥8192  86.5%  ≥16384   0.0%  ≥32768  0.0%  |  213.6 games/s
+  games   413,000  moves   1882.8M  avg score   132010  max  276096  ≥2048  98.2%  ≥4096  95.2%  ≥8192  87.2%  ≥16384   0.1%  ≥32768  0.0%  |  211.8 games/s
+  games   414,000  moves   1887.7M  avg score   130571  max  176912  ≥2048  98.5%  ≥4096  94.5%  ≥8192  86.4%  ≥16384   0.0%  ≥32768  0.0%  |  215.1 games/s
+  games   415,000  moves   1892.6M  avg score   130486  max  174920  ≥2048  98.2%  ≥4096  96.8%  ≥8192  86.8%  ≥16384   0.0%  ≥32768  0.0%  |  221.0 games/s
+  games   416,000  moves   1897.6M  avg score   132563  max  176648  ≥2048  98.8%  ≥4096  96.4%  ≥8192  87.9%  ≥16384   0.0%  ≥32768  0.0%  |  213.9 games/s
+  games   417,000  moves   1902.6M  avg score   131720  max  177068  ≥2048  99.0%  ≥4096  96.7%  ≥8192  86.7%  ≥16384   0.0%  ≥32768  0.0%  |  213.0 games/s
+  games   418,000  moves   1907.5M  avg score   130823  max  176996  ≥2048  99.0%  ≥4096  96.1%  ≥8192  86.0%  ≥16384   0.0%  ≥32768  0.0%  |  214.9 games/s
+  games   419,000  moves   1912.5M  avg score   131526  max  177116  ≥2048  99.0%  ≥4096  96.4%  ≥8192  87.0%  ≥16384   0.0%  ≥32768  0.0%  |  210.5 games/s
+  games   420,000  moves   1917.4M  avg score   130754  max  175032  ≥2048  99.3%  ≥4096  96.0%  ≥8192  85.5%  ≥16384   0.0%  ≥32768  0.0%  |  207.6 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (420,000 games, 3.47 GB in 2.4 s)
+  games   421,000  moves   1922.3M  avg score   130560  max  174868  ≥2048  98.7%  ≥4096  95.9%  ≥8192  86.2%  ≥16384   0.0%  ≥32768  0.0%  |  211.5 games/s
+  games   422,000  moves   1927.3M  avg score   131697  max  329716  ≥2048  98.9%  ≥4096  95.6%  ≥8192  87.0%  ≥16384   0.1%  ≥32768  0.0%  |  208.6 games/s
+  games   423,000  moves   1932.2M  avg score   130796  max  284384  ≥2048  99.3%  ≥4096  95.4%  ≥8192  85.0%  ≥16384   0.1%  ≥32768  0.0%  |  220.4 games/s
+  games   424,000  moves   1937.2M  avg score   130928  max  175272  ≥2048  99.0%  ≥4096  95.8%  ≥8192  86.7%  ≥16384   0.0%  ≥32768  0.0%  |  211.4 games/s
+  games   425,000  moves   1942.1M  avg score   131866  max  177168  ≥2048  99.1%  ≥4096  97.1%  ≥8192  87.9%  ≥16384   0.0%  ≥32768  0.0%  |  202.1 games/s
+  games   426,000  moves   1947.1M  avg score   129549  max  219184  ≥2048  98.0%  ≥4096  95.6%  ≥8192  85.0%  ≥16384   0.1%  ≥32768  0.0%  |  206.8 games/s
+  games   427,000  moves   1952.0M  avg score   132472  max  176596  ≥2048  99.4%  ≥4096  97.4%  ≥8192  89.4%  ≥16384   0.0%  ≥32768  0.0%  |  216.6 games/s
+  games   428,000  moves   1957.0M  avg score   131256  max  175524  ≥2048  99.4%  ≥4096  96.3%  ≥8192  85.7%  ≥16384   0.0%  ≥32768  0.0%  |  210.6 games/s
+  games   429,000  moves   1962.0M  avg score   130045  max  176932  ≥2048  99.2%  ≥4096  96.4%  ≥8192  86.8%  ≥16384   0.0%  ≥32768  0.0%  |  209.1 games/s
+  games   430,000  moves   1966.8M  avg score   128219  max  246012  ≥2048  98.9%  ≥4096  95.3%  ≥8192  82.8%  ≥16384   0.1%  ≥32768  0.0%  |  217.2 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (430,000 games, 3.47 GB in 2.5 s)
+  games   431,000  moves   1971.7M  avg score   129597  max  175380  ≥2048  98.9%  ≥4096  96.9%  ≥8192  86.3%  ≥16384   0.0%  ≥32768  0.0%  |  203.6 games/s
+  games   432,000  moves   1976.7M  avg score   132253  max  176288  ≥2048  99.6%  ≥4096  98.2%  ≥8192  88.6%  ≥16384   0.0%  ≥32768  0.0%  |  213.5 games/s
+  games   433,000  moves   1981.6M  avg score   130268  max  265060  ≥2048  98.9%  ≥4096  97.4%  ≥8192  86.4%  ≥16384   0.1%  ≥32768  0.0%  |  201.6 games/s
+  games   434,000  moves   1986.5M  avg score   128685  max  258592  ≥2048  98.7%  ≥4096  95.4%  ≥8192  85.6%  ≥16384   0.1%  ≥32768  0.0%  |  200.9 games/s
+  games   435,000  moves   1991.4M  avg score   129945  max  175204  ≥2048  98.9%  ≥4096  96.6%  ≥8192  87.0%  ≥16384   0.0%  ≥32768  0.0%  |  196.8 games/s
+  games   436,000  moves   1996.2M  avg score   130208  max  287764  ≥2048  98.7%  ≥4096  95.7%  ≥8192  87.0%  ≥16384   0.1%  ≥32768  0.0%  |  193.3 games/s
+  games   437,000  moves   2001.2M  avg score   131735  max  177052  ≥2048  99.1%  ≥4096  96.5%  ≥8192  88.1%  ≥16384   0.0%  ≥32768  0.0%  |  194.3 games/s
+  games   438,000  moves   2006.1M  avg score   131826  max  177280  ≥2048  98.9%  ≥4096  97.4%  ≥8192  88.0%  ≥16384   0.0%  ≥32768  0.0%  |  205.5 games/s
+  games   439,000  moves   2011.0M  avg score   131136  max  261952  ≥2048  98.5%  ≥4096  95.7%  ≥8192  87.2%  ≥16384   0.1%  ≥32768  0.0%  |  186.1 games/s
+  games   440,000  moves   2016.0M  avg score   132247  max  176588  ≥2048  99.4%  ≥4096  97.0%  ≥8192  88.9%  ≥16384   0.0%  ≥32768  0.0%  |  198.5 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (440,000 games, 3.47 GB in 2.3 s)
+  games   441,000  moves   2020.8M  avg score   127974  max  175600  ≥2048  98.5%  ≥4096  95.5%  ≥8192  86.0%  ≥16384   0.0%  ≥32768  0.0%  |  191.8 games/s
+  games   442,000  moves   2025.6M  avg score   129619  max  176240  ≥2048  98.7%  ≥4096  96.5%  ≥8192  87.2%  ≥16384   0.0%  ≥32768  0.0%  |  193.2 games/s
+  games   443,000  moves   2030.5M  avg score   130975  max  288780  ≥2048  99.2%  ≥4096  96.3%  ≥8192  87.1%  ≥16384   0.1%  ≥32768  0.0%  |  189.9 games/s
+  games   444,000  moves   2035.5M  avg score   129208  max  175584  ≥2048  98.9%  ≥4096  95.3%  ≥8192  85.6%  ≥16384   0.0%  ≥32768  0.0%  |  216.6 games/s
+  games   445,000  moves   2040.5M  avg score   131333  max  177820  ≥2048  99.3%  ≥4096  96.3%  ≥8192  87.6%  ≥16384   0.0%  ≥32768  0.0%  |  199.6 games/s
+  games   446,000  moves   2045.2M  avg score   127511  max  176140  ≥2048  98.6%  ≥4096  94.5%  ≥8192  85.3%  ≥16384   0.0%  ≥32768  0.0%  |  203.1 games/s
+  games   447,000  moves   2050.1M  avg score   129086  max  287740  ≥2048  99.3%  ≥4096  95.4%  ≥8192  85.6%  ≥16384   0.1%  ≥32768  0.0%  |  190.9 games/s
+  games   448,000  moves   2054.9M  avg score   127652  max  246212  ≥2048  98.2%  ≥4096  94.8%  ≥8192  85.4%  ≥16384   0.1%  ≥32768  0.0%  |  197.7 games/s
+  games   449,000  moves   2059.8M  avg score   131195  max  239028  ≥2048  99.2%  ≥4096  97.4%  ≥8192  88.6%  ≥16384   0.1%  ≥32768  0.0%  |  199.0 games/s
+  games   450,000  moves   2064.7M  avg score   131295  max  175744  ≥2048  99.7%  ≥4096  97.7%  ≥8192  86.6%  ≥16384   0.0%  ≥32768  0.0%  |  187.8 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (450,000 games, 3.47 GB in 2.5 s)
+  games   451,000  moves   2069.6M  avg score   129463  max  175324  ≥2048  98.6%  ≥4096  95.5%  ≥8192  87.9%  ≥16384   0.0%  ≥32768  0.0%  |  179.3 games/s
+  games   452,000  moves   2074.5M  avg score   131898  max  249180  ≥2048  99.1%  ≥4096  97.3%  ≥8192  87.7%  ≥16384   0.1%  ≥32768  0.0%  |  190.1 games/s
+  games   453,000  moves   2079.4M  avg score   130518  max  177016  ≥2048  99.2%  ≥4096  97.1%  ≥8192  86.6%  ≥16384   0.0%  ≥32768  0.0%  |  201.0 games/s
+  games   454,000  moves   2084.3M  avg score   130604  max  288328  ≥2048  99.6%  ≥4096  96.9%  ≥8192  85.8%  ≥16384   0.1%  ≥32768  0.0%  |  214.2 games/s
+  games   455,000  moves   2089.2M  avg score   130365  max  177156  ≥2048  98.9%  ≥4096  96.2%  ≥8192  86.5%  ≥16384   0.0%  ≥32768  0.0%  |  192.0 games/s
+  games   456,000  moves   2094.1M  avg score   129883  max  174560  ≥2048  98.7%  ≥4096  95.6%  ≥8192  87.3%  ≥16384   0.0%  ≥32768  0.0%  |  189.6 games/s
+  games   457,000  moves   2099.0M  avg score   128614  max  177048  ≥2048  99.0%  ≥4096  96.3%  ≥8192  85.3%  ≥16384   0.0%  ≥32768  0.0%  |  187.9 games/s
+  games   458,000  moves   2103.8M  avg score   127653  max  173280  ≥2048  98.6%  ≥4096  95.7%  ≥8192  85.5%  ≥16384   0.0%  ≥32768  0.0%  |  207.2 games/s
+  games   459,000  moves   2108.6M  avg score   129823  max  289412  ≥2048  98.7%  ≥4096  95.8%  ≥8192  87.3%  ≥16384   0.1%  ≥32768  0.0%  |  192.7 games/s
+  games   460,000  moves   2113.4M  avg score   128894  max  308356  ≥2048  98.5%  ≥4096  95.9%  ≥8192  87.0%  ≥16384   0.1%  ≥32768  0.0%  |  204.4 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (460,000 games, 3.47 GB in 2.3 s)
+  games   461,000  moves   2118.3M  avg score   127762  max  177740  ≥2048  99.5%  ≥4096  96.2%  ≥8192  83.8%  ≥16384   0.0%  ≥32768  0.0%  |  192.4 games/s
+  games   462,000  moves   2123.2M  avg score   128955  max  176348  ≥2048  99.4%  ≥4096  97.2%  ≥8192  86.5%  ≥16384   0.0%  ≥32768  0.0%  |  181.6 games/s
+  games   463,000  moves   2128.0M  avg score   129859  max  176188  ≥2048  99.0%  ≥4096  95.2%  ≥8192  88.4%  ≥16384   0.0%  ≥32768  0.0%  |  194.9 games/s
+  games   464,000  moves   2132.8M  avg score   128445  max  238780  ≥2048  99.1%  ≥4096  96.8%  ≥8192  85.9%  ≥16384   0.1%  ≥32768  0.0%  |  192.3 games/s
+  games   465,000  moves   2137.7M  avg score   129839  max  174748  ≥2048  98.6%  ≥4096  96.0%  ≥8192  87.8%  ≥16384   0.0%  ≥32768  0.0%  |  217.7 games/s
+  games   466,000  moves   2142.5M  avg score   129153  max  176332  ≥2048  99.3%  ≥4096  96.8%  ≥8192  86.6%  ≥16384   0.0%  ≥32768  0.0%  |  193.8 games/s
+  games   467,000  moves   2147.4M  avg score   128972  max  278108  ≥2048  99.1%  ≥4096  95.9%  ≥8192  86.2%  ≥16384   0.1%  ≥32768  0.0%  |  194.0 games/s
+  games   468,000  moves   2152.2M  avg score   130802  max  281428  ≥2048  98.9%  ≥4096  96.9%  ≥8192  87.3%  ≥16384   0.3%  ≥32768  0.0%  |  191.6 games/s
+  games   469,000  moves   2157.0M  avg score   130618  max  175664  ≥2048  98.8%  ≥4096  96.2%  ≥8192  88.3%  ≥16384   0.0%  ≥32768  0.0%  |  200.6 games/s
+  games   470,000  moves   2162.0M  avg score   130248  max  176852  ≥2048  99.0%  ≥4096  96.4%  ≥8192  86.3%  ≥16384   0.0%  ≥32768  0.0%  |  205.3 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (470,000 games, 3.47 GB in 2.3 s)
+  games   471,000  moves   2166.8M  avg score   129146  max  177156  ≥2048  99.0%  ≥4096  96.3%  ≥8192  87.8%  ≥16384   0.0%  ≥32768  0.0%  |  187.5 games/s
+  games   472,000  moves   2171.6M  avg score   128196  max  176908  ≥2048  98.9%  ≥4096  96.1%  ≥8192  86.7%  ≥16384   0.0%  ≥32768  0.0%  |  198.1 games/s
+  games   473,000  moves   2176.5M  avg score   129553  max  226944  ≥2048  98.3%  ≥4096  96.3%  ≥8192  87.7%  ≥16384   0.1%  ≥32768  0.0%  |  187.9 games/s
+  games   474,000  moves   2181.4M  avg score   128259  max  176868  ≥2048  98.2%  ≥4096  96.2%  ≥8192  86.4%  ≥16384   0.0%  ≥32768  0.0%  |  189.7 games/s
+  games   475,000  moves   2186.2M  avg score   128237  max  175504  ≥2048  98.3%  ≥4096  96.3%  ≥8192  85.1%  ≥16384   0.0%  ≥32768  0.0%  |  167.9 games/s
+  games   476,000  moves   2191.0M  avg score   129216  max  172944  ≥2048  98.9%  ≥4096  96.4%  ≥8192  87.0%  ≥16384   0.0%  ≥32768  0.0%  |  180.0 games/s
+  games   477,000  moves   2195.9M  avg score   128685  max  177212  ≥2048  99.3%  ≥4096  96.1%  ≥8192  87.8%  ≥16384   0.0%  ≥32768  0.0%  |  175.6 games/s
+  games   478,000  moves   2200.7M  avg score   127505  max  256548  ≥2048  98.4%  ≥4096  95.8%  ≥8192  84.8%  ≥16384   0.1%  ≥32768  0.0%  |  195.0 games/s
+  games   479,000  moves   2205.5M  avg score   130145  max  175268  ≥2048  99.5%  ≥4096  97.3%  ≥8192  87.4%  ≥16384   0.0%  ≥32768  0.0%  |  200.4 games/s
+  games   480,000  moves   2210.3M  avg score   130163  max  176556  ≥2048  99.4%  ≥4096  96.8%  ≥8192  87.4%  ≥16384   0.0%  ≥32768  0.0%  |  195.2 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (480,000 games, 3.47 GB in 2.3 s)
+  games   481,000  moves   2215.1M  avg score   128881  max  174496  ≥2048  99.2%  ≥4096  96.5%  ≥8192  86.5%  ≥16384   0.0%  ≥32768  0.0%  |  191.9 games/s
+  games   482,000  moves   2220.0M  avg score   128826  max  290376  ≥2048  99.0%  ≥4096  96.3%  ≥8192  87.0%  ≥16384   0.1%  ≥32768  0.0%  |  208.1 games/s
+  games   483,000  moves   2224.9M  avg score   127979  max  175496  ≥2048  98.5%  ≥4096  95.5%  ≥8192  85.9%  ≥16384   0.0%  ≥32768  0.0%  |  209.0 games/s
+  games   484,000  moves   2229.7M  avg score   129597  max  175120  ≥2048  99.0%  ≥4096  97.0%  ≥8192  86.8%  ≥16384   0.0%  ≥32768  0.0%  |  191.9 games/s
+  games   485,000  moves   2234.6M  avg score   128762  max  176184  ≥2048  98.9%  ≥4096  96.0%  ≥8192  88.4%  ≥16384   0.0%  ≥32768  0.0%  |  211.0 games/s
+  games   486,000  moves   2239.4M  avg score   127018  max  174832  ≥2048  98.6%  ≥4096  94.9%  ≥8192  85.8%  ≥16384   0.0%  ≥32768  0.0%  |  196.2 games/s
+  games   487,000  moves   2244.4M  avg score   130841  max  279176  ≥2048  98.7%  ≥4096  96.7%  ≥8192  89.8%  ≥16384   0.1%  ≥32768  0.0%  |  181.8 games/s
+  games   488,000  moves   2249.2M  avg score   128031  max  175500  ≥2048  98.3%  ≥4096  95.6%  ≥8192  85.6%  ≥16384   0.0%  ≥32768  0.0%  |  196.0 games/s
+  games   489,000  moves   2254.1M  avg score   129801  max  173904  ≥2048  99.1%  ≥4096  97.0%  ≥8192  87.9%  ≥16384   0.0%  ≥32768  0.0%  |  188.7 games/s
+  games   490,000  moves   2259.0M  avg score   130191  max  174580  ≥2048  98.5%  ≥4096  96.5%  ≥8192  89.3%  ≥16384   0.0%  ≥32768  0.0%  |  195.6 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (490,000 games, 3.47 GB in 2.3 s)
+  games   491,000  moves   2263.8M  avg score   128741  max  174284  ≥2048  98.6%  ≥4096  96.6%  ≥8192  85.4%  ≥16384   0.0%  ≥32768  0.0%  |  190.1 games/s
+  games   492,000  moves   2268.7M  avg score   131263  max  174524  ≥2048  98.6%  ≥4096  96.3%  ≥8192  89.4%  ≥16384   0.0%  ≥32768  0.0%  |  189.0 games/s
+  games   493,000  moves   2273.6M  avg score   129367  max  174040  ≥2048  98.5%  ≥4096  96.1%  ≥8192  89.0%  ≥16384   0.0%  ≥32768  0.0%  |  194.2 games/s
+  games   494,000  moves   2278.4M  avg score   129050  max  177440  ≥2048  99.0%  ≥4096  96.6%  ≥8192  87.9%  ≥16384   0.0%  ≥32768  0.0%  |  184.6 games/s
+  games   495,000  moves   2283.3M  avg score   130316  max  175412  ≥2048  99.0%  ≥4096  96.8%  ≥8192  88.4%  ≥16384   0.0%  ≥32768  0.0%  |  182.5 games/s
+  games   496,000  moves   2288.2M  avg score   128962  max  181244  ≥2048  99.1%  ≥4096  97.2%  ≥8192  87.5%  ≥16384   0.0%  ≥32768  0.0%  |  195.3 games/s
+  games   497,000  moves   2292.9M  avg score   126700  max  176660  ≥2048  98.6%  ≥4096  95.4%  ≥8192  84.7%  ≥16384   0.0%  ≥32768  0.0%  |  192.4 games/s
+  games   498,000  moves   2297.7M  avg score   129113  max  270948  ≥2048  99.5%  ≥4096  96.8%  ≥8192  87.4%  ≥16384   0.1%  ≥32768  0.0%  |  189.3 games/s
+  games   499,000  moves   2302.6M  avg score   130080  max  174788  ≥2048  98.6%  ≥4096  96.4%  ≥8192  87.7%  ≥16384   0.0%  ≥32768  0.0%  |  197.2 games/s
+  games   500,000  moves   2307.5M  avg score   129004  max  175796  ≥2048  99.2%  ≥4096  96.0%  ≥8192  88.4%  ≥16384   0.0%  ≥32768  0.0%  |  190.7 games/s
+  saved checkpoints/ntuple/stream-f-global-geometry-seed42/latest.npz (500,000 games, 3.47 GB in 2.3 s)
+Training complete
+{
+}
+      540.05 real      3879.66 user        28.18 sys
+          7841415168  maximum resident set size
+                   0  average shared memory size
+            11174488  peak memory footprint
+kept checkpoints/ntuple/stream-f-global-geometry-seed42/games_500000.npz: 500,000 games, 2,307,469,512 moves, 59,534,817 of 288,965,241 weights not zero, sha256 b281ce1c43b839acbec81d0c1599829e687815ed742fbdecda0a31a28174f594
+== 14 Dec 21:02:41 stream-f-global-geometry-seed42 at 500000 games

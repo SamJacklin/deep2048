@@ -1,0 +1,603 @@
+== 14 Dec 17:48:24 stream-f-partial-lap-2x6-seed42 to 100000 games at TC rate 0.02 from zero (56 GiB of disk free)
+Training 8x6 n-tuple network (322,387,413 weights) to 100,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games     1,000  moves      0.9M  avg score    14898  max   44304  ≥2048  13.0%  ≥4096   0.0%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  271.2 games/s
+  games     2,000  moves      2.2M  avg score    25139  max   73092  ≥2048  51.6%  ≥4096   3.3%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  208.0 games/s
+  games     3,000  moves      3.9M  avg score    32464  max   80464  ≥2048  71.3%  ≥4096   9.6%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  171.3 games/s
+  games     4,000  moves      5.8M  avg score    37284  max  126268  ≥2048  78.9%  ≥4096  16.8%  ≥8192   0.1%  ≥16384   0.0%  ≥32768  0.0%  |  153.6 games/s
+  games     5,000  moves      7.5M  avg score    41525  max  108264  ≥2048  82.3%  ≥4096  25.9%  ≥8192   0.5%  ≥16384   0.0%  ≥32768  0.0%  |  166.7 games/s
+  games     6,000  moves      9.5M  avg score    46775  max  150612  ≥2048  86.4%  ≥4096  35.6%  ≥8192   0.8%  ≥16384   0.0%  ≥32768  0.0%  |  148.2 games/s
+  games     7,000  moves     11.7M  avg score    50514  max  138212  ≥2048  89.2%  ≥4096  41.8%  ≥8192   1.0%  ≥16384   0.0%  ≥32768  0.0%  |  131.9 games/s
+  games     8,000  moves     13.9M  avg score    52051  max  166468  ≥2048  89.2%  ≥4096  42.2%  ≥8192   1.9%  ≥16384   0.0%  ≥32768  0.0%  |  133.0 games/s
+  games     9,000  moves     16.3M  avg score    56420  max  158440  ≥2048  88.6%  ≥4096  52.1%  ≥8192   3.7%  ≥16384   0.0%  ≥32768  0.0%  |  122.9 games/s
+  games    10,000  moves     18.8M  avg score    58908  max  177472  ≥2048  91.4%  ≥4096  52.8%  ≥8192   4.5%  ≥16384   0.0%  ≥32768  0.0%  |  119.6 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (10,000 games, 3.87 GB in 2.9 s)
+  games    11,000  moves     21.3M  avg score    59162  max  175888  ≥2048  92.4%  ≥4096  54.7%  ≥8192   3.6%  ≥16384   0.0%  ≥32768  0.0%  |  350.9 games/s
+  games    12,000  moves     24.0M  avg score    64924  max  170316  ≥2048  93.4%  ≥4096  62.3%  ≥8192   7.9%  ≥16384   0.0%  ≥32768  0.0%  |  355.9 games/s
+  games    13,000  moves     26.8M  avg score    66654  max  177296  ≥2048  92.6%  ≥4096  64.2%  ≥8192   8.5%  ≥16384   0.0%  ≥32768  0.0%  |  333.6 games/s
+  games    14,000  moves     29.6M  avg score    66922  max  173180  ≥2048  93.8%  ≥4096  62.9%  ≥8192   9.3%  ≥16384   0.0%  ≥32768  0.0%  |  359.9 games/s
+  games    15,000  moves     32.5M  avg score    71127  max  196808  ≥2048  93.0%  ≥4096  69.0%  ≥8192  12.5%  ≥16384   0.0%  ≥32768  0.0%  |  345.6 games/s
+  games    16,000  moves     35.4M  avg score    71270  max  178120  ≥2048  93.4%  ≥4096  67.1%  ≥8192  13.3%  ≥16384   0.0%  ≥32768  0.0%  |  376.1 games/s
+  games    17,000  moves     38.4M  avg score    74302  max  178644  ≥2048  94.4%  ≥4096  69.5%  ≥8192  15.3%  ≥16384   0.0%  ≥32768  0.0%  |  330.2 games/s
+  games    18,000  moves     41.6M  avg score    76406  max  256864  ≥2048  95.1%  ≥4096  71.4%  ≥8192  17.3%  ≥16384   0.1%  ≥32768  0.0%  |  317.9 games/s
+  games    19,000  moves     44.7M  avg score    79128  max  182152  ≥2048  94.3%  ≥4096  73.3%  ≥8192  19.6%  ≥16384   0.0%  ≥32768  0.0%  |  319.9 games/s
+  games    20,000  moves     48.0M  avg score    82313  max  189240  ≥2048  95.7%  ≥4096  75.7%  ≥8192  22.1%  ≥16384   0.0%  ≥32768  0.0%  |  298.0 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (20,000 games, 3.87 GB in 3.0 s)
+  games    21,000  moves     51.3M  avg score    79763  max  264936  ≥2048  94.1%  ≥4096  73.1%  ≥8192  20.4%  ≥16384   0.1%  ≥32768  0.0%  |  272.5 games/s
+  games    22,000  moves     54.6M  avg score    83137  max  201548  ≥2048  95.8%  ≥4096  75.1%  ≥8192  22.7%  ≥16384   0.0%  ≥32768  0.0%  |  283.6 games/s
+  games    23,000  moves     58.0M  avg score    83962  max  233924  ≥2048  95.7%  ≥4096  75.8%  ≥8192  24.2%  ≥16384   0.1%  ≥32768  0.0%  |  284.0 games/s
+  games    24,000  moves     61.4M  avg score    87212  max  262052  ≥2048  97.2%  ≥4096  77.5%  ≥8192  27.6%  ≥16384   0.3%  ≥32768  0.0%  |  262.2 games/s
+  games    25,000  moves     65.0M  avg score    88625  max  262992  ≥2048  95.4%  ≥4096  77.9%  ≥8192  28.7%  ≥16384   0.4%  ≥32768  0.0%  |  260.8 games/s
+  games    26,000  moves     68.6M  avg score    90414  max  237880  ≥2048  96.0%  ≥4096  79.2%  ≥8192  30.8%  ≥16384   0.1%  ≥32768  0.0%  |  240.7 games/s
+  games    27,000  moves     72.2M  avg score    92746  max  218144  ≥2048  97.1%  ≥4096  78.3%  ≥8192  33.4%  ≥16384   0.1%  ≥32768  0.0%  |  270.2 games/s
+  games    28,000  moves     75.9M  avg score    95239  max  264048  ≥2048  96.9%  ≥4096  78.1%  ≥8192  36.1%  ≥16384   0.6%  ≥32768  0.0%  |  250.4 games/s
+  games    29,000  moves     79.7M  avg score    94834  max  267984  ≥2048  97.7%  ≥4096  79.4%  ≥8192  35.8%  ≥16384   0.4%  ≥32768  0.0%  |  248.1 games/s
+  games    30,000  moves     83.5M  avg score    98107  max  285348  ≥2048  96.8%  ≥4096  83.1%  ≥8192  39.5%  ≥16384   0.6%  ≥32768  0.0%  |  254.8 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (30,000 games, 3.87 GB in 3.1 s)
+  games    31,000  moves     87.3M  avg score    97278  max  267868  ≥2048  95.4%  ≥4096  81.0%  ≥8192  37.7%  ≥16384   0.4%  ≥32768  0.0%  |  233.6 games/s
+  games    32,000  moves     91.2M  avg score    99747  max  249292  ≥2048  96.9%  ≥4096  81.5%  ≥8192  38.8%  ≥16384   0.2%  ≥32768  0.0%  |  240.4 games/s
+  games    33,000  moves     95.2M  avg score   101854  max  287008  ≥2048  95.5%  ≥4096  81.5%  ≥8192  41.0%  ≥16384   1.0%  ≥32768  0.0%  |  220.1 games/s
+  games    34,000  moves     99.2M  avg score   103526  max  325580  ≥2048  97.5%  ≥4096  84.5%  ≥8192  41.4%  ≥16384   0.6%  ≥32768  0.0%  |  220.0 games/s
+  games    35,000  moves    103.4M  avg score   106544  max  284056  ≥2048  97.5%  ≥4096  82.0%  ≥8192  46.0%  ≥16384   1.0%  ≥32768  0.0%  |  231.2 games/s
+  games    36,000  moves    107.6M  avg score   111052  max  292812  ≥2048  97.5%  ≥4096  85.1%  ≥8192  50.1%  ≥16384   1.6%  ≥32768  0.0%  |  200.5 games/s
+  games    37,000  moves    111.9M  avg score   111443  max  322032  ≥2048  97.3%  ≥4096  84.8%  ≥8192  48.7%  ≥16384   2.0%  ≥32768  0.0%  |  215.0 games/s
+  games    38,000  moves    116.1M  avg score   110834  max  291448  ≥2048  97.9%  ≥4096  84.8%  ≥8192  48.4%  ≥16384   2.1%  ≥32768  0.0%  |  239.7 games/s
+  games    39,000  moves    120.5M  avg score   112747  max  310168  ≥2048  98.1%  ≥4096  85.5%  ≥8192  48.9%  ≥16384   2.1%  ≥32768  0.0%  |  193.4 games/s
+  games    40,000  moves    124.9M  avg score   113717  max  290368  ≥2048  98.3%  ≥4096  86.9%  ≥8192  50.9%  ≥16384   1.5%  ≥32768  0.0%  |  219.8 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (40,000 games, 3.87 GB in 3.0 s)
+  games    41,000  moves    129.3M  avg score   114227  max  331948  ≥2048  97.5%  ≥4096  86.1%  ≥8192  52.5%  ≥16384   1.2%  ≥32768  0.0%  |  207.3 games/s
+  games    42,000  moves    133.9M  avg score   119779  max  329748  ≥2048  98.1%  ≥4096  89.2%  ≥8192  55.1%  ≥16384   2.5%  ≥32768  0.0%  |  187.5 games/s
+  games    43,000  moves    138.4M  avg score   119217  max  334616  ≥2048  97.6%  ≥4096  87.5%  ≥8192  54.8%  ≥16384   3.4%  ≥32768  0.0%  |  217.8 games/s
+  games    44,000  moves    142.9M  avg score   117860  max  290692  ≥2048  98.6%  ≥4096  89.5%  ≥8192  52.2%  ≥16384   2.6%  ≥32768  0.0%  |  213.6 games/s
+  games    45,000  moves    147.4M  avg score   118896  max  305424  ≥2048  99.2%  ≥4096  88.8%  ≥8192  54.0%  ≥16384   2.6%  ≥32768  0.0%  |  206.0 games/s
+  games    46,000  moves    152.1M  avg score   122801  max  312812  ≥2048  98.2%  ≥4096  89.4%  ≥8192  57.1%  ≥16384   3.4%  ≥32768  0.0%  |  199.3 games/s
+  games    47,000  moves    156.8M  avg score   121477  max  321180  ≥2048  98.4%  ≥4096  89.2%  ≥8192  54.8%  ≥16384   2.5%  ≥32768  0.0%  |  191.2 games/s
+  games    48,000  moves    161.4M  avg score   121211  max  286620  ≥2048  98.0%  ≥4096  89.5%  ≥8192  58.1%  ≥16384   2.5%  ≥32768  0.0%  |  211.1 games/s
+  games    49,000  moves    166.2M  avg score   125113  max  332896  ≥2048  99.1%  ≥4096  92.0%  ≥8192  57.8%  ≥16384   3.9%  ≥32768  0.0%  |  191.2 games/s
+  games    50,000  moves    171.0M  avg score   128457  max  316096  ≥2048  98.6%  ≥4096  92.4%  ≥8192  59.2%  ≥16384   4.6%  ≥32768  0.0%  |  204.3 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (50,000 games, 3.87 GB in 3.1 s)
+  games    51,000  moves    175.7M  avg score   126015  max  321584  ≥2048  98.4%  ≥4096  90.2%  ≥8192  60.1%  ≥16384   4.8%  ≥32768  0.0%  |  191.4 games/s
+  games    52,000  moves    180.7M  avg score   129269  max  344064  ≥2048  97.5%  ≥4096  91.6%  ≥8192  63.6%  ≥16384   3.5%  ≥32768  0.0%  |  177.0 games/s
+  games    53,000  moves    185.5M  avg score   128158  max  306468  ≥2048  97.6%  ≥4096  91.6%  ≥8192  62.4%  ≥16384   3.3%  ≥32768  0.0%  |  182.8 games/s
+  games    54,000  moves    190.5M  avg score   135806  max  309740  ≥2048  99.5%  ≥4096  93.8%  ≥8192  67.8%  ≥16384   5.3%  ≥32768  0.0%  |  185.2 games/s
+  games    55,000  moves    195.4M  avg score   132532  max  334204  ≥2048  98.2%  ≥4096  89.0%  ≥8192  65.4%  ≥16384   4.8%  ≥32768  0.0%  |  186.9 games/s
+  games    56,000  moves    200.5M  avg score   136321  max  362400  ≥2048  98.5%  ≥4096  93.1%  ≥8192  66.9%  ≥16384   4.8%  ≥32768  0.0%  |  192.2 games/s
+  games    57,000  moves    205.6M  avg score   136959  max  321168  ≥2048  98.5%  ≥4096  92.2%  ≥8192  66.3%  ≥16384   5.4%  ≥32768  0.0%  |  172.6 games/s
+  games    58,000  moves    210.7M  avg score   136024  max  342420  ≥2048  98.2%  ≥4096  91.5%  ≥8192  65.3%  ≥16384   6.2%  ≥32768  0.0%  |  195.0 games/s
+  games    59,000  moves    215.8M  avg score   139236  max  366500  ≥2048  97.7%  ≥4096  93.6%  ≥8192  69.1%  ≥16384   4.5%  ≥32768  0.0%  |  190.0 games/s
+  games    60,000  moves    221.1M  avg score   141534  max  376948  ≥2048  98.6%  ≥4096  93.2%  ≥8192  70.2%  ≥16384   5.7%  ≥32768  0.0%  |  176.2 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (60,000 games, 3.87 GB in 3.7 s)
+  games    61,000  moves    226.5M  avg score   142813  max  364800  ≥2048  99.4%  ≥4096  93.2%  ≥8192  70.5%  ≥16384   6.2%  ≥32768  0.0%  |  164.2 games/s
+  games    62,000  moves    231.8M  avg score   144937  max  325352  ≥2048  99.1%  ≥4096  95.3%  ≥8192  72.3%  ≥16384   6.9%  ≥32768  0.0%  |  184.6 games/s
+  games    63,000  moves    237.2M  avg score   144992  max  361400  ≥2048  99.1%  ≥4096  93.9%  ≥8192  72.3%  ≥16384   7.3%  ≥32768  0.0%  |  166.6 games/s
+  games    64,000  moves    242.6M  avg score   143714  max  334628  ≥2048  98.6%  ≥4096  93.7%  ≥8192  72.9%  ≥16384   5.9%  ≥32768  0.0%  |  181.6 games/s
+  games    65,000  moves    248.0M  avg score   145617  max  377932  ≥2048  98.1%  ≥4096  92.3%  ≥8192  71.2%  ≥16384   8.7%  ≥32768  0.0%  |  162.0 games/s
+  games    66,000  moves    253.6M  avg score   148127  max  323928  ≥2048  99.1%  ≥4096  93.7%  ≥8192  72.7%  ≥16384   7.2%  ≥32768  0.0%  |  166.8 games/s
+  games    67,000  moves    259.2M  avg score   152265  max  367672  ≥2048  98.3%  ≥4096  93.4%  ≥8192  74.0%  ≥16384  10.3%  ≥32768  0.0%  |  168.4 games/s
+  games    68,000  moves    264.8M  avg score   151970  max  378476  ≥2048  98.9%  ≥4096  94.5%  ≥8192  75.2%  ≥16384   9.4%  ≥32768  0.0%  |  175.6 games/s
+  games    69,000  moves    270.4M  avg score   151040  max  340960  ≥2048  98.6%  ≥4096  94.7%  ≥8192  73.6%  ≥16384  10.0%  ≥32768  0.0%  |  167.2 games/s
+  games    70,000  moves    276.1M  avg score   154256  max  372296  ≥2048  98.4%  ≥4096  94.5%  ≥8192  76.0%  ≥16384   9.9%  ≥32768  0.0%  |  163.1 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (70,000 games, 3.87 GB in 3.5 s)
+  games    71,000  moves    281.7M  avg score   150374  max  358688  ≥2048  98.7%  ≥4096  94.4%  ≥8192  75.3%  ≥16384   6.6%  ≥32768  0.0%  |  155.6 games/s
+  games    72,000  moves    287.5M  avg score   155929  max  360336  ≥2048  99.4%  ≥4096  95.2%  ≥8192  76.2%  ≥16384  11.0%  ≥32768  0.0%  |  160.3 games/s
+  games    73,000  moves    293.3M  avg score   155986  max  358508  ≥2048  99.1%  ≥4096  94.1%  ≥8192  76.8%  ≥16384  10.5%  ≥32768  0.0%  |  154.0 games/s
+  games    74,000  moves    299.0M  avg score   158273  max  365596  ≥2048  99.6%  ≥4096  94.6%  ≥8192  78.1%  ≥16384  10.7%  ≥32768  0.0%  |  153.7 games/s
+  games    75,000  moves    304.9M  avg score   161224  max  354228  ≥2048  98.9%  ≥4096  94.8%  ≥8192  80.9%  ≥16384  12.5%  ≥32768  0.0%  |  160.3 games/s
+  games    76,000  moves    310.7M  avg score   157850  max  359916  ≥2048  98.7%  ≥4096  93.6%  ≥8192  78.5%  ≥16384  13.2%  ≥32768  0.0%  |  170.2 games/s
+  games    77,000  moves    316.4M  avg score   157922  max  361500  ≥2048  98.7%  ≥4096  93.1%  ≥8192  76.5%  ≥16384  14.1%  ≥32768  0.0%  |  187.4 games/s
+  games    78,000  moves    322.3M  avg score   158186  max  324200  ≥2048  98.3%  ≥4096  94.1%  ≥8192  77.9%  ≥16384  13.4%  ≥32768  0.0%  |  173.2 games/s
+  games    79,000  moves    328.2M  avg score   161221  max  366080  ≥2048  98.7%  ≥4096  94.8%  ≥8192  79.9%  ≥16384  13.9%  ≥32768  0.0%  |  167.2 games/s
+  games    80,000  moves    334.2M  avg score   160135  max  387212  ≥2048  99.0%  ≥4096  95.4%  ≥8192  78.3%  ≥16384  12.2%  ≥32768  0.0%  |  143.6 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (80,000 games, 3.87 GB in 3.0 s)
+  games    81,000  moves    339.9M  avg score   156773  max  363216  ≥2048  99.0%  ≥4096  93.5%  ≥8192  77.2%  ≥16384  13.2%  ≥32768  0.0%  |  158.1 games/s
+  games    82,000  moves    345.8M  avg score   163153  max  373812  ≥2048  98.3%  ≥4096  95.5%  ≥8192  79.3%  ≥16384  18.0%  ≥32768  0.0%  |  161.1 games/s
+  games    83,000  moves    352.0M  avg score   168529  max  385712  ≥2048  99.3%  ≥4096  95.0%  ≥8192  80.4%  ≥16384  22.2%  ≥32768  0.0%  |  161.4 games/s
+  games    84,000  moves    358.2M  avg score   171696  max  386600  ≥2048  99.1%  ≥4096  95.6%  ≥8192  79.6%  ≥16384  25.1%  ≥32768  0.0%  |  146.9 games/s
+  games    85,000  moves    364.3M  avg score   169284  max  385516  ≥2048  98.5%  ≥4096  94.3%  ≥8192  78.5%  ≥16384  25.1%  ≥32768  0.0%  |  151.3 games/s
+  games    86,000  moves    370.5M  avg score   172927  max  364680  ≥2048  99.6%  ≥4096  95.1%  ≥8192  80.0%  ≥16384  26.8%  ≥32768  0.0%  |  156.9 games/s
+  games    87,000  moves    376.8M  avg score   172042  max  378180  ≥2048  98.3%  ≥4096  95.2%  ≥8192  81.0%  ≥16384  25.5%  ≥32768  0.0%  |  145.3 games/s
+  games    88,000  moves    382.9M  avg score   169173  max  385716  ≥2048  99.0%  ≥4096  95.6%  ≥8192  78.0%  ≥16384  24.4%  ≥32768  0.0%  |  149.0 games/s
+  games    89,000  moves    389.0M  avg score   167348  max  381472  ≥2048  98.0%  ≥4096  93.6%  ≥8192  77.5%  ≥16384  23.8%  ≥32768  0.0%  |  157.3 games/s
+  games    90,000  moves    395.3M  avg score   173799  max  368120  ≥2048  98.8%  ≥4096  93.8%  ≥8192  81.0%  ≥16384  26.9%  ≥32768  0.0%  |  149.9 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (90,000 games, 3.87 GB in 3.2 s)
+  games    91,000  moves    401.7M  avg score   179606  max  385656  ≥2048  99.4%  ≥4096  95.6%  ≥8192  83.5%  ≥16384  30.1%  ≥32768  0.0%  |  149.1 games/s
+  games    92,000  moves    407.9M  avg score   170630  max  387188  ≥2048  98.5%  ≥4096  93.9%  ≥8192  81.1%  ≥16384  23.6%  ≥32768  0.0%  |  143.9 games/s
+  games    93,000  moves    414.1M  avg score   172701  max  388764  ≥2048  99.4%  ≥4096  94.9%  ≥8192  78.4%  ≥16384  25.6%  ≥32768  0.0%  |  152.9 games/s
+  games    94,000  moves    420.4M  avg score   173681  max  387240  ≥2048  98.6%  ≥4096  93.8%  ≥8192  80.4%  ≥16384  27.7%  ≥32768  0.0%  |  149.6 games/s
+  games    95,000  moves    426.8M  avg score   174974  max  385440  ≥2048  98.3%  ≥4096  94.0%  ≥8192  79.9%  ≥16384  27.5%  ≥32768  0.0%  |  152.5 games/s
+  games    96,000  moves    433.3M  avg score   178400  max  386948  ≥2048  98.8%  ≥4096  95.0%  ≥8192  80.3%  ≥16384  29.1%  ≥32768  0.0%  |  149.9 games/s
+  games    97,000  moves    439.5M  avg score   177371  max  386096  ≥2048  99.3%  ≥4096  94.8%  ≥8192  79.1%  ≥16384  28.8%  ≥32768  0.0%  |  148.1 games/s
+  games    98,000  moves    445.8M  avg score   176769  max  384608  ≥2048  98.8%  ≥4096  95.1%  ≥8192  81.7%  ≥16384  27.3%  ≥32768  0.0%  |  158.0 games/s
+  games    99,000  moves    452.1M  avg score   174773  max  386876  ≥2048  99.2%  ≥4096  95.6%  ≥8192  80.7%  ≥16384  26.4%  ≥32768  0.0%  |  160.0 games/s
+  games   100,000  moves    458.6M  avg score   179214  max  387268  ≥2048  99.1%  ≥4096  95.9%  ≥8192  83.3%  ≥16384  27.4%  ≥32768  0.0%  |  146.5 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (100,000 games, 3.87 GB in 3.2 s)
+Training complete
+{
+}
+      577.91 real      3674.03 user        33.82 sys
+          5395726336  maximum resident set size
+                   0  average shared memory size
+            11256408  peak memory footprint
+kept checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/games_100000.npz: 100,000 games, 458,576,536 moves, 31,986,277 of 322,387,413 weights not zero, sha256 9b8936b89af69b92b66e77b322b32b01bcd8845a4894eef7d26b78743dfe33ba
+== 14 Dec 17:58:10 stream-f-partial-lap-2x6-seed42 to 200000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz  (52 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz at 100,000 games
+Training 8x6 n-tuple network (322,387,413 weights) to 200,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   101,000  moves    465.7M  avg score   175018  max  385944  ≥2048  99.1%  ≥4096  95.5%  ≥8192  81.3%  ≥16384  25.6%  ≥32768  0.0%  |  136.7 games/s
+  games   102,000  moves    472.2M  avg score   179151  max  387260  ≥2048  98.6%  ≥4096  95.9%  ≥8192  81.9%  ≥16384  27.2%  ≥32768  0.0%  |  186.7 games/s
+  games   103,000  moves    478.6M  avg score   175898  max  470876  ≥2048  98.6%  ≥4096  95.3%  ≥8192  82.8%  ≥16384  25.0%  ≥32768  0.1%  |  197.4 games/s
+  games   104,000  moves    484.9M  avg score   178276  max  386972  ≥2048  99.5%  ≥4096  96.1%  ≥8192  81.3%  ≥16384  27.5%  ≥32768  0.0%  |  188.6 games/s
+  games   105,000  moves    491.5M  avg score   180549  max  387264  ≥2048  99.0%  ≥4096  94.8%  ≥8192  82.1%  ≥16384  28.7%  ≥32768  0.0%  |  167.5 games/s
+  games   106,000  moves    497.9M  avg score   178431  max  386936  ≥2048  99.5%  ≥4096  96.5%  ≥8192  83.3%  ≥16384  26.8%  ≥32768  0.0%  |  174.1 games/s
+  games   107,000  moves    504.4M  avg score   178073  max  383488  ≥2048  99.1%  ≥4096  95.8%  ≥8192  84.0%  ≥16384  26.8%  ≥32768  0.0%  |  197.6 games/s
+  games   108,000  moves    510.9M  avg score   177264  max  373920  ≥2048  99.5%  ≥4096  96.5%  ≥8192  82.9%  ≥16384  25.2%  ≥32768  0.0%  |  188.5 games/s
+  games   109,000  moves    517.6M  avg score   180491  max  387268  ≥2048  99.0%  ≥4096  95.8%  ≥8192  81.9%  ≥16384  26.7%  ≥32768  0.0%  |  197.2 games/s
+  games   110,000  moves    524.1M  avg score   183638  max  387568  ≥2048  99.7%  ≥4096  96.4%  ≥8192  82.8%  ≥16384  29.5%  ≥32768  0.0%  |  190.8 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (110,000 games, 3.87 GB in 3.1 s)
+  games   111,000  moves    530.7M  avg score   180782  max  387216  ≥2048  99.9%  ≥4096  96.3%  ≥8192  82.0%  ≥16384  27.6%  ≥32768  0.0%  |  182.3 games/s
+  games   112,000  moves    537.4M  avg score   185481  max  387312  ≥2048  98.9%  ≥4096  95.5%  ≥8192  83.9%  ≥16384  29.4%  ≥32768  0.0%  |  194.5 games/s
+  games   113,000  moves    544.2M  avg score   185905  max  386956  ≥2048  99.2%  ≥4096  95.4%  ≥8192  84.1%  ≥16384  30.8%  ≥32768  0.0%  |  189.2 games/s
+  games   114,000  moves    551.0M  avg score   187821  max  387200  ≥2048  99.0%  ≥4096  96.0%  ≥8192  84.1%  ≥16384  30.8%  ≥32768  0.0%  |  189.9 games/s
+  games   115,000  moves    557.6M  avg score   184455  max  383424  ≥2048  99.2%  ≥4096  96.1%  ≥8192  83.6%  ≥16384  29.7%  ≥32768  0.0%  |  191.2 games/s
+  games   116,000  moves    564.5M  avg score   188179  max  387032  ≥2048  98.9%  ≥4096  95.8%  ≥8192  84.4%  ≥16384  31.3%  ≥32768  0.0%  |  178.6 games/s
+  games   117,000  moves    571.2M  avg score   184077  max  386244  ≥2048  98.9%  ≥4096  94.8%  ≥8192  81.7%  ≥16384  29.4%  ≥32768  0.0%  |  182.9 games/s
+  games   118,000  moves    578.0M  avg score   188458  max  387264  ≥2048  99.3%  ≥4096  95.8%  ≥8192  83.4%  ≥16384  32.1%  ≥32768  0.0%  |  184.4 games/s
+  games   119,000  moves    584.8M  avg score   187265  max  386324  ≥2048  99.4%  ≥4096  96.2%  ≥8192  83.8%  ≥16384  31.7%  ≥32768  0.0%  |  180.3 games/s
+  games   120,000  moves    591.8M  avg score   191048  max  386964  ≥2048  99.6%  ≥4096  97.8%  ≥8192  86.7%  ≥16384  31.7%  ≥32768  0.0%  |  180.4 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (120,000 games, 3.87 GB in 3.1 s)
+  games   121,000  moves    598.5M  avg score   185041  max  386312  ≥2048  99.4%  ≥4096  94.6%  ≥8192  83.3%  ≥16384  28.8%  ≥32768  0.0%  |  177.1 games/s
+  games   122,000  moves    605.4M  avg score   189513  max  389096  ≥2048  99.5%  ≥4096  95.3%  ≥8192  86.3%  ≥16384  30.9%  ≥32768  0.0%  |  185.2 games/s
+  games   123,000  moves    612.2M  avg score   188544  max  389520  ≥2048  99.3%  ≥4096  95.8%  ≥8192  85.2%  ≥16384  30.9%  ≥32768  0.0%  |  175.6 games/s
+  games   124,000  moves    619.1M  avg score   188033  max  386676  ≥2048  99.8%  ≥4096  94.9%  ≥8192  84.9%  ≥16384  30.3%  ≥32768  0.0%  |  174.6 games/s
+  games   125,000  moves    625.9M  avg score   187695  max  386896  ≥2048  98.9%  ≥4096  95.4%  ≥8192  83.4%  ≥16384  31.1%  ≥32768  0.0%  |  176.8 games/s
+  games   126,000  moves    632.6M  avg score   185596  max  386296  ≥2048  99.1%  ≥4096  95.2%  ≥8192  81.4%  ≥16384  31.2%  ≥32768  0.0%  |  193.7 games/s
+  games   127,000  moves    639.5M  avg score   191076  max  387116  ≥2048  99.3%  ≥4096  95.0%  ≥8192  85.0%  ≥16384  32.0%  ≥32768  0.0%  |  190.5 games/s
+  games   128,000  moves    646.4M  avg score   192781  max  386792  ≥2048  99.1%  ≥4096  96.0%  ≥8192  84.6%  ≥16384  33.6%  ≥32768  0.0%  |  182.3 games/s
+  games   129,000  moves    653.4M  avg score   196842  max  387200  ≥2048  99.1%  ≥4096  95.9%  ≥8192  86.0%  ≥16384  35.0%  ≥32768  0.0%  |  185.0 games/s
+  games   130,000  moves    660.5M  avg score   197543  max  387152  ≥2048  99.6%  ≥4096  95.8%  ≥8192  86.5%  ≥16384  35.0%  ≥32768  0.0%  |  176.0 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (130,000 games, 3.87 GB in 3.1 s)
+  games   131,000  moves    667.3M  avg score   189177  max  387328  ≥2048  99.1%  ≥4096  95.1%  ≥8192  83.6%  ≥16384  31.2%  ≥32768  0.0%  |  181.8 games/s
+  games   132,000  moves    674.3M  avg score   193785  max  386108  ≥2048  99.5%  ≥4096  96.0%  ≥8192  85.8%  ≥16384  33.5%  ≥32768  0.0%  |  169.5 games/s
+  games   133,000  moves    681.5M  avg score   195638  max  387268  ≥2048  99.3%  ≥4096  95.8%  ≥8192  85.4%  ≥16384  33.0%  ≥32768  0.0%  |  168.6 games/s
+  games   134,000  moves    688.6M  avg score   193579  max  387016  ≥2048  99.1%  ≥4096  96.4%  ≥8192  85.6%  ≥16384  33.4%  ≥32768  0.0%  |  178.2 games/s
+  games   135,000  moves    695.6M  avg score   190242  max  458664  ≥2048  99.0%  ≥4096  95.3%  ≥8192  84.5%  ≥16384  30.8%  ≥32768  0.1%  |  185.0 games/s
+  games   136,000  moves    702.6M  avg score   191004  max  386848  ≥2048  99.4%  ≥4096  96.7%  ≥8192  87.2%  ≥16384  30.6%  ≥32768  0.0%  |  183.0 games/s
+  games   137,000  moves    709.5M  avg score   191582  max  386332  ≥2048  99.4%  ≥4096  96.4%  ≥8192  85.2%  ≥16384  32.2%  ≥32768  0.0%  |  188.8 games/s
+  games   138,000  moves    716.6M  avg score   195001  max  490408  ≥2048  99.7%  ≥4096  96.6%  ≥8192  85.0%  ≥16384  33.0%  ≥32768  0.1%  |  175.5 games/s
+  games   139,000  moves    723.6M  avg score   193576  max  386932  ≥2048  98.3%  ≥4096  96.0%  ≥8192  85.2%  ≥16384  34.0%  ≥32768  0.0%  |  176.3 games/s
+  games   140,000  moves    730.7M  avg score   195994  max  387396  ≥2048  99.2%  ≥4096  96.0%  ≥8192  84.5%  ≥16384  34.7%  ≥32768  0.0%  |  167.5 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (140,000 games, 3.87 GB in 3.0 s)
+  games   141,000  moves    737.9M  avg score   200909  max  387468  ≥2048  98.9%  ≥4096  97.1%  ≥8192  87.4%  ≥16384  34.7%  ≥32768  0.0%  |  151.1 games/s
+  games   142,000  moves    745.2M  avg score   198691  max  387300  ≥2048  99.3%  ≥4096  96.4%  ≥8192  87.7%  ≥16384  32.8%  ≥32768  0.0%  |  173.0 games/s
+  games   143,000  moves    752.4M  avg score   196948  max  387016  ≥2048  99.5%  ≥4096  97.4%  ≥8192  87.5%  ≥16384  32.5%  ≥32768  0.0%  |  176.1 games/s
+  games   144,000  moves    759.4M  avg score   195295  max  386668  ≥2048  98.9%  ≥4096  96.1%  ≥8192  86.7%  ≥16384  32.7%  ≥32768  0.0%  |  181.5 games/s
+  games   145,000  moves    766.4M  avg score   191438  max  387824  ≥2048  99.3%  ≥4096  96.2%  ≥8192  84.7%  ≥16384  30.5%  ≥32768  0.0%  |  179.3 games/s
+  games   146,000  moves    773.7M  avg score   203761  max  489084  ≥2048  99.1%  ≥4096  96.3%  ≥8192  88.0%  ≥16384  36.3%  ≥32768  0.1%  |  162.7 games/s
+  games   147,000  moves    780.8M  avg score   196976  max  387300  ≥2048  98.6%  ≥4096  95.8%  ≥8192  87.1%  ≥16384  34.4%  ≥32768  0.0%  |  177.8 games/s
+  games   148,000  moves    787.9M  avg score   198555  max  386604  ≥2048  99.6%  ≥4096  96.8%  ≥8192  87.6%  ≥16384  33.7%  ≥32768  0.0%  |  173.4 games/s
+  games   149,000  moves    795.3M  avg score   205768  max  386008  ≥2048  98.8%  ≥4096  95.9%  ≥8192  88.3%  ≥16384  39.7%  ≥32768  0.0%  |  162.9 games/s
+  games   150,000  moves    802.6M  avg score   204543  max  386600  ≥2048  98.9%  ≥4096  96.6%  ≥8192  87.6%  ≥16384  36.7%  ≥32768  0.0%  |  145.3 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (150,000 games, 3.87 GB in 2.8 s)
+  games   151,000  moves    810.0M  avg score   202314  max  389296  ≥2048  98.8%  ≥4096  97.1%  ≥8192  85.6%  ≥16384  36.1%  ≥32768  0.0%  |  165.3 games/s
+  games   152,000  moves    817.0M  avg score   200592  max  387228  ≥2048  99.2%  ≥4096  97.2%  ≥8192  87.9%  ≥16384  33.2%  ≥32768  0.0%  |  173.8 games/s
+  games   153,000  moves    824.3M  avg score   203949  max  387404  ≥2048  99.2%  ≥4096  96.5%  ≥8192  85.0%  ≥16384  38.8%  ≥32768  0.0%  |  174.7 games/s
+  games   154,000  moves    831.6M  avg score   200943  max  414436  ≥2048  99.6%  ≥4096  97.3%  ≥8192  87.8%  ≥16384  34.3%  ≥32768  0.0%  |  180.6 games/s
+  games   155,000  moves    839.0M  avg score   201326  max  386308  ≥2048  98.9%  ≥4096  95.8%  ≥8192  86.0%  ≥16384  35.6%  ≥32768  0.0%  |  166.9 games/s
+  games   156,000  moves    846.6M  avg score   211739  max  387484  ≥2048  99.2%  ≥4096  96.6%  ≥8192  88.5%  ≥16384  40.6%  ≥32768  0.0%  |  148.8 games/s
+  games   157,000  moves    854.0M  avg score   205431  max  387188  ≥2048  99.1%  ≥4096  95.9%  ≥8192  86.6%  ≥16384  38.1%  ≥32768  0.0%  |  139.8 games/s
+  games   158,000  moves    861.4M  avg score   202786  max  386712  ≥2048  99.5%  ≥4096  96.9%  ≥8192  88.2%  ≥16384  36.9%  ≥32768  0.0%  |  145.4 games/s
+  games   159,000  moves    868.8M  avg score   206577  max  386504  ≥2048  99.6%  ≥4096  97.7%  ≥8192  88.7%  ≥16384  36.8%  ≥32768  0.0%  |  146.0 games/s
+  games   160,000  moves    876.5M  avg score   211307  max  490356  ≥2048  99.5%  ≥4096  97.3%  ≥8192  89.2%  ≥16384  39.4%  ≥32768  0.1%  |  164.7 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (160,000 games, 3.87 GB in 3.3 s)
+  games   161,000  moves    884.0M  avg score   210225  max  387072  ≥2048  98.7%  ≥4096  97.2%  ≥8192  88.7%  ≥16384  39.4%  ≥32768  0.0%  |  162.2 games/s
+  games   162,000  moves    891.5M  avg score   210786  max  508940  ≥2048  99.2%  ≥4096  96.4%  ≥8192  89.2%  ≥16384  38.2%  ≥32768  0.1%  |  165.9 games/s
+  games   163,000  moves    898.9M  avg score   206017  max  386232  ≥2048  98.6%  ≥4096  96.1%  ≥8192  86.1%  ≥16384  38.4%  ≥32768  0.0%  |  169.4 games/s
+  games   164,000  moves    906.3M  avg score   204145  max  386704  ≥2048  99.3%  ≥4096  95.6%  ≥8192  87.3%  ≥16384  36.5%  ≥32768  0.0%  |  169.9 games/s
+  games   165,000  moves    913.8M  avg score   210735  max  490732  ≥2048  99.4%  ≥4096  97.7%  ≥8192  89.3%  ≥16384  38.7%  ≥32768  0.1%  |  163.2 games/s
+  games   166,000  moves    921.4M  avg score   209442  max  387260  ≥2048  99.1%  ≥4096  96.2%  ≥8192  86.9%  ≥16384  39.7%  ≥32768  0.0%  |  156.3 games/s
+  games   167,000  moves    928.9M  avg score   206764  max  385748  ≥2048  99.3%  ≥4096  96.5%  ≥8192  86.9%  ≥16384  38.1%  ≥32768  0.0%  |  172.2 games/s
+  games   168,000  moves    936.3M  avg score   206993  max  387204  ≥2048  99.7%  ≥4096  97.1%  ≥8192  87.6%  ≥16384  36.8%  ≥32768  0.0%  |  174.2 games/s
+  games   169,000  moves    943.9M  avg score   212723  max  386876  ≥2048  99.6%  ≥4096  97.1%  ≥8192  87.8%  ≥16384  41.6%  ≥32768  0.0%  |  153.5 games/s
+  games   170,000  moves    951.5M  avg score   212677  max  386428  ≥2048  99.5%  ≥4096  96.8%  ≥8192  88.3%  ≥16384  40.3%  ≥32768  0.0%  |  169.8 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (170,000 games, 3.87 GB in 3.1 s)
+  games   171,000  moves    959.0M  avg score   209221  max  386952  ≥2048  99.1%  ≥4096  97.1%  ≥8192  89.7%  ≥16384  36.8%  ≥32768  0.0%  |  154.6 games/s
+  games   172,000  moves    966.8M  avg score   216628  max  387028  ≥2048  99.7%  ≥4096  96.7%  ≥8192  88.9%  ≥16384  40.8%  ≥32768  0.0%  |  160.9 games/s
+  games   173,000  moves    974.4M  avg score   211991  max  386268  ≥2048  98.8%  ≥4096  96.0%  ≥8192  86.7%  ≥16384  41.0%  ≥32768  0.0%  |  160.2 games/s
+  games   174,000  moves    981.9M  avg score   210612  max  386360  ≥2048  99.2%  ≥4096  96.2%  ≥8192  85.8%  ≥16384  40.2%  ≥32768  0.0%  |  158.9 games/s
+  games   175,000  moves    989.9M  avg score   218723  max  482040  ≥2048  99.1%  ≥4096  97.0%  ≥8192  89.6%  ≥16384  42.1%  ≥32768  0.1%  |  145.1 games/s
+  games   176,000  moves    997.9M  avg score   225141  max  386764  ≥2048  99.5%  ≥4096  96.2%  ≥8192  88.1%  ≥16384  46.9%  ≥32768  0.0%  |  152.0 games/s
+  games   177,000  moves   1005.8M  avg score   217975  max  387232  ≥2048  99.3%  ≥4096  97.0%  ≥8192  89.5%  ≥16384  41.0%  ≥32768  0.0%  |  159.9 games/s
+  games   178,000  moves   1013.5M  avg score   213487  max  386952  ≥2048  99.1%  ≥4096  96.2%  ≥8192  87.0%  ≥16384  41.4%  ≥32768  0.0%  |  164.2 games/s
+  games   179,000  moves   1021.1M  avg score   210599  max  386552  ≥2048  98.9%  ≥4096  96.5%  ≥8192  88.9%  ≥16384  38.0%  ≥32768  0.0%  |  163.9 games/s
+  games   180,000  moves   1029.0M  avg score   221973  max  386660  ≥2048  99.5%  ≥4096  97.8%  ≥8192  90.6%  ≥16384  44.6%  ≥32768  0.0%  |  163.8 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (180,000 games, 3.87 GB in 3.1 s)
+  games   181,000  moves   1036.8M  avg score   216017  max  519656  ≥2048  99.8%  ≥4096  97.8%  ≥8192  88.2%  ≥16384  41.6%  ≥32768  0.1%  |  152.7 games/s
+  games   182,000  moves   1044.7M  avg score   217822  max  387008  ≥2048  99.1%  ≥4096  96.7%  ≥8192  87.9%  ≥16384  43.9%  ≥32768  0.0%  |  153.3 games/s
+  games   183,000  moves   1052.6M  avg score   218317  max  387256  ≥2048  99.4%  ≥4096  96.9%  ≥8192  89.0%  ≥16384  42.5%  ≥32768  0.0%  |  150.3 games/s
+  games   184,000  moves   1060.5M  avg score   221088  max  485692  ≥2048  99.5%  ≥4096  97.3%  ≥8192  88.2%  ≥16384  43.4%  ≥32768  0.1%  |  150.9 games/s
+  games   185,000  moves   1068.5M  avg score   222461  max  387152  ≥2048  99.5%  ≥4096  97.7%  ≥8192  89.8%  ≥16384  44.0%  ≥32768  0.0%  |  162.3 games/s
+  games   186,000  moves   1076.4M  avg score   220132  max  387152  ≥2048  98.9%  ≥4096  96.9%  ≥8192  88.4%  ≥16384  41.8%  ≥32768  0.0%  |  167.0 games/s
+  games   187,000  moves   1084.4M  avg score   225577  max  389260  ≥2048  99.9%  ≥4096  97.8%  ≥8192  91.0%  ≥16384  45.2%  ≥32768  0.0%  |  158.2 games/s
+  games   188,000  moves   1092.2M  avg score   215473  max  387228  ≥2048  99.1%  ≥4096  96.7%  ≥8192  89.6%  ≥16384  40.8%  ≥32768  0.0%  |  150.5 games/s
+  games   189,000  moves   1099.9M  avg score   215858  max  386192  ≥2048  98.9%  ≥4096  95.9%  ≥8192  87.9%  ≥16384  41.8%  ≥32768  0.0%  |  158.3 games/s
+  games   190,000  moves   1108.0M  avg score   223467  max  387028  ≥2048  99.0%  ≥4096  96.6%  ≥8192  88.9%  ≥16384  45.6%  ≥32768  0.0%  |  148.2 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (190,000 games, 3.87 GB in 3.1 s)
+  games   191,000  moves   1115.7M  avg score   212414  max  387172  ≥2048  98.9%  ≥4096  96.4%  ≥8192  86.9%  ≥16384  39.1%  ≥32768  0.0%  |  143.3 games/s
+  games   192,000  moves   1123.8M  avg score   226727  max  387316  ≥2048  98.8%  ≥4096  96.9%  ≥8192  89.4%  ≥16384  45.3%  ≥32768  0.0%  |  149.1 games/s
+  games   193,000  moves   1131.8M  avg score   222841  max  523960  ≥2048  98.9%  ≥4096  95.7%  ≥8192  89.2%  ≥16384  43.7%  ≥32768  0.1%  |  148.5 games/s
+  games   194,000  moves   1139.9M  avg score   225860  max  387484  ≥2048  99.0%  ≥4096  97.8%  ≥8192  90.3%  ≥16384  44.7%  ≥32768  0.0%  |  140.5 games/s
+  games   195,000  moves   1147.9M  avg score   223495  max  386644  ≥2048  99.0%  ≥4096  96.7%  ≥8192  88.2%  ≥16384  43.9%  ≥32768  0.0%  |  155.0 games/s
+  games   196,000  moves   1156.2M  avg score   229295  max  387168  ≥2048  99.4%  ≥4096  96.4%  ≥8192  89.5%  ≥16384  47.0%  ≥32768  0.0%  |  147.2 games/s
+  games   197,000  moves   1164.1M  avg score   220646  max  386796  ≥2048  99.6%  ≥4096  97.0%  ≥8192  88.6%  ≥16384  43.5%  ≥32768  0.0%  |  162.1 games/s
+  games   198,000  moves   1172.1M  avg score   226091  max  386408  ≥2048  99.6%  ≥4096  97.7%  ≥8192  90.6%  ≥16384  45.2%  ≥32768  0.0%  |  163.5 games/s
+  games   199,000  moves   1180.5M  avg score   229572  max  387200  ≥2048  99.6%  ≥4096  97.6%  ≥8192  89.6%  ≥16384  47.3%  ≥32768  0.0%  |  145.0 games/s
+  games   200,000  moves   1188.6M  avg score   224122  max  386944  ≥2048  99.1%  ≥4096  97.4%  ≥8192  90.2%  ≥16384  43.5%  ≥32768  0.0%  |  150.4 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (200,000 games, 3.87 GB in 2.9 s)
+Training complete
+{
+}
+      644.25 real      4582.48 user        40.03 sys
+          5065572352  maximum resident set size
+                   0  average shared memory size
+            11223640  peak memory footprint
+== 14 Dec 18:08:55 stream-f-partial-lap-2x6-seed42 to 300000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz  (52 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz at 200,000 games
+Training 8x6 n-tuple network (322,387,413 weights) to 300,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   201,000  moves   1197.6M  avg score   227348  max  386844  ≥2048  99.6%  ≥4096  97.5%  ≥8192  89.4%  ≥16384  46.2%  ≥32768  0.0%  |   90.2 games/s
+  games   202,000  moves   1205.8M  avg score   231941  max  487448  ≥2048  99.3%  ≥4096  97.6%  ≥8192  90.4%  ≥16384  47.1%  ≥32768  0.1%  |  101.9 games/s
+  games   203,000  moves   1214.1M  avg score   229421  max  386748  ≥2048  99.8%  ≥4096  97.2%  ≥8192  88.6%  ≥16384  47.0%  ≥32768  0.0%  |  105.2 games/s
+  games   204,000  moves   1222.2M  avg score   230048  max  388588  ≥2048  99.5%  ≥4096  97.5%  ≥8192  89.7%  ≥16384  48.3%  ≥32768  0.0%  |  112.5 games/s
+  games   205,000  moves   1230.4M  avg score   228674  max  386692  ≥2048  99.4%  ≥4096  97.1%  ≥8192  90.0%  ≥16384  46.7%  ≥32768  0.0%  |  101.8 games/s
+  games   206,000  moves   1238.5M  avg score   229160  max  386812  ≥2048  99.4%  ≥4096  96.5%  ≥8192  90.9%  ≥16384  46.6%  ≥32768  0.0%  |  107.7 games/s
+  games   207,000  moves   1246.9M  avg score   234250  max  387424  ≥2048  99.6%  ≥4096  97.4%  ≥8192  92.0%  ≥16384  48.9%  ≥32768  0.0%  |  100.9 games/s
+  games   208,000  moves   1255.0M  avg score   227947  max  387212  ≥2048  99.5%  ≥4096  97.1%  ≥8192  89.0%  ≥16384  46.3%  ≥32768  0.0%  |  115.6 games/s
+  games   209,000  moves   1263.4M  avg score   233289  max  497892  ≥2048  99.6%  ≥4096  97.5%  ≥8192  90.4%  ≥16384  48.8%  ≥32768  0.1%  |   99.2 games/s
+  games   210,000  moves   1271.6M  avg score   229712  max  527300  ≥2048  99.6%  ≥4096  98.4%  ≥8192  89.0%  ≥16384  46.7%  ≥32768  0.1%  |  109.7 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (210,000 games, 3.87 GB in 3.0 s)
+  games   211,000  moves   1279.9M  avg score   230152  max  387228  ≥2048  99.6%  ≥4096  97.8%  ≥8192  90.4%  ≥16384  47.4%  ≥32768  0.0%  |  105.8 games/s
+  games   212,000  moves   1288.1M  avg score   230191  max  387164  ≥2048  99.2%  ≥4096  97.1%  ≥8192  88.0%  ≥16384  47.9%  ≥32768  0.0%  |  106.1 games/s
+  games   213,000  moves   1296.3M  avg score   231858  max  386960  ≥2048  99.2%  ≥4096  97.2%  ≥8192  89.2%  ≥16384  48.4%  ≥32768  0.0%  |  112.4 games/s
+  games   214,000  moves   1304.6M  avg score   230196  max  480816  ≥2048  99.1%  ≥4096  96.8%  ≥8192  90.2%  ≥16384  46.7%  ≥32768  0.1%  |  101.6 games/s
+  games   215,000  moves   1313.0M  avg score   233962  max  524120  ≥2048  99.3%  ≥4096  98.1%  ≥8192  89.9%  ≥16384  48.7%  ≥32768  0.1%  |  105.2 games/s
+  games   216,000  moves   1321.5M  avg score   235624  max  387572  ≥2048  99.5%  ≥4096  98.1%  ≥8192  90.7%  ≥16384  49.6%  ≥32768  0.0%  |   98.2 games/s
+  games   217,000  moves   1329.9M  avg score   235047  max  499632  ≥2048  99.8%  ≥4096  97.9%  ≥8192  89.3%  ≥16384  49.3%  ≥32768  0.2%  |  109.2 games/s
+  games   218,000  moves   1338.3M  avg score   234760  max  387312  ≥2048  98.6%  ≥4096  95.9%  ≥8192  88.7%  ≥16384  50.4%  ≥32768  0.0%  |   98.2 games/s
+  games   219,000  moves   1346.6M  avg score   231828  max  386932  ≥2048  99.1%  ≥4096  96.6%  ≥8192  88.9%  ≥16384  48.4%  ≥32768  0.0%  |  109.9 games/s
+  games   220,000  moves   1355.1M  avg score   241849  max  386972  ≥2048  99.4%  ≥4096  98.1%  ≥8192  91.7%  ≥16384  53.0%  ≥32768  0.0%  |   98.5 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (220,000 games, 3.87 GB in 4.9 s)
+  games   221,000  moves   1363.6M  avg score   235853  max  387196  ≥2048  99.2%  ≥4096  96.6%  ≥8192  89.2%  ≥16384  50.9%  ≥32768  0.0%  |   93.5 games/s
+  games   222,000  moves   1372.0M  avg score   237179  max  390800  ≥2048  99.5%  ≥4096  97.5%  ≥8192  91.4%  ≥16384  50.2%  ≥32768  0.0%  |   93.6 games/s
+  games   223,000  moves   1380.6M  avg score   239261  max  387104  ≥2048  99.5%  ≥4096  97.6%  ≥8192  91.6%  ≥16384  52.6%  ≥32768  0.0%  |   92.4 games/s
+  games   224,000  moves   1389.1M  avg score   238374  max  387088  ≥2048  99.4%  ≥4096  97.0%  ≥8192  90.3%  ≥16384  52.1%  ≥32768  0.0%  |  109.1 games/s
+  games   225,000  moves   1397.6M  avg score   235323  max  387092  ≥2048  99.3%  ≥4096  97.0%  ≥8192  89.7%  ≥16384  49.4%  ≥32768  0.0%  |  104.7 games/s
+  games   226,000  moves   1406.1M  avg score   242488  max  387156  ≥2048  99.2%  ≥4096  97.9%  ≥8192  91.7%  ≥16384  52.3%  ≥32768  0.0%  |  124.5 games/s
+  games   227,000  moves   1414.5M  avg score   235547  max  387064  ≥2048  99.4%  ≥4096  97.1%  ≥8192  89.2%  ≥16384  50.1%  ≥32768  0.0%  |  100.8 games/s
+  games   228,000  moves   1422.8M  avg score   234341  max  386228  ≥2048  99.4%  ≥4096  96.7%  ≥8192  88.3%  ≥16384  48.7%  ≥32768  0.0%  |  125.3 games/s
+  games   229,000  moves   1431.4M  avg score   241689  max  386760  ≥2048  99.8%  ≥4096  97.8%  ≥8192  91.7%  ≥16384  51.7%  ≥32768  0.0%  |  104.4 games/s
+  games   230,000  moves   1440.1M  avg score   244733  max  387336  ≥2048  99.6%  ≥4096  97.2%  ≥8192  91.2%  ≥16384  55.4%  ≥32768  0.0%  |   94.2 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (230,000 games, 3.87 GB in 3.0 s)
+  games   231,000  moves   1448.6M  avg score   236978  max  386696  ≥2048  99.4%  ≥4096  97.3%  ≥8192  89.7%  ≥16384  51.0%  ≥32768  0.0%  |   95.3 games/s
+  games   232,000  moves   1457.1M  avg score   244566  max  470924  ≥2048  99.2%  ≥4096  97.7%  ≥8192  88.8%  ≥16384  54.5%  ≥32768  0.1%  |  103.1 games/s
+  games   233,000  moves   1465.8M  avg score   248610  max  388012  ≥2048  99.2%  ≥4096  96.8%  ≥8192  93.0%  ≥16384  55.3%  ≥32768  0.0%  |  109.0 games/s
+  games   234,000  moves   1474.4M  avg score   243219  max  386764  ≥2048  99.5%  ≥4096  97.8%  ≥8192  91.1%  ≥16384  54.5%  ≥32768  0.0%  |   92.7 games/s
+  games   235,000  moves   1483.3M  avg score   250264  max  387660  ≥2048  99.9%  ≥4096  99.4%  ≥8192  93.3%  ≥16384  55.6%  ≥32768  0.0%  |   91.8 games/s
+  games   236,000  moves   1491.9M  avg score   241516  max  460136  ≥2048  99.5%  ≥4096  97.7%  ≥8192  91.0%  ≥16384  52.1%  ≥32768  0.1%  |   87.7 games/s
+  games   237,000  moves   1500.5M  avg score   240160  max  508384  ≥2048  99.3%  ≥4096  97.1%  ≥8192  90.8%  ≥16384  52.6%  ≥32768  0.1%  |  105.4 games/s
+  games   238,000  moves   1508.9M  avg score   239380  max  389000  ≥2048  98.7%  ≥4096  96.4%  ≥8192  88.9%  ≥16384  52.2%  ≥32768  0.0%  |   97.7 games/s
+  games   239,000  moves   1517.5M  avg score   239765  max  468792  ≥2048  98.9%  ≥4096  96.8%  ≥8192  90.0%  ≥16384  51.9%  ≥32768  0.1%  |   97.3 games/s
+  games   240,000  moves   1526.1M  avg score   241066  max  490008  ≥2048  99.1%  ≥4096  96.6%  ≥8192  90.2%  ≥16384  52.7%  ≥32768  0.1%  |  100.2 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (240,000 games, 3.87 GB in 2.9 s)
+  games   241,000  moves   1534.6M  avg score   238593  max  387156  ≥2048  98.6%  ≥4096  97.2%  ≥8192  90.0%  ≥16384  51.4%  ≥32768  0.0%  |  105.2 games/s
+  games   242,000  moves   1543.3M  avg score   242186  max  389804  ≥2048  99.4%  ≥4096  97.8%  ≥8192  91.2%  ≥16384  52.4%  ≥32768  0.0%  |   92.2 games/s
+  games   243,000  moves   1552.0M  avg score   244029  max  386428  ≥2048  99.3%  ≥4096  97.4%  ≥8192  91.1%  ≥16384  53.8%  ≥32768  0.0%  |   97.7 games/s
+  games   244,000  moves   1560.6M  avg score   241319  max  477612  ≥2048  99.5%  ≥4096  97.4%  ≥8192  90.8%  ≥16384  52.2%  ≥32768  0.1%  |   97.7 games/s
+  games   245,000  moves   1569.3M  avg score   250623  max  386960  ≥2048  99.6%  ≥4096  98.7%  ≥8192  93.1%  ≥16384  55.1%  ≥32768  0.0%  |   99.1 games/s
+  games   246,000  moves   1578.2M  avg score   247654  max  387304  ≥2048  99.5%  ≥4096  98.3%  ≥8192  92.1%  ≥16384  54.8%  ≥32768  0.0%  |   99.9 games/s
+  games   247,000  moves   1587.0M  avg score   245363  max  479944  ≥2048  99.4%  ≥4096  97.1%  ≥8192  90.3%  ≥16384  54.3%  ≥32768  0.1%  |  105.3 games/s
+  games   248,000  moves   1595.7M  avg score   245312  max  479764  ≥2048  99.7%  ≥4096  97.5%  ≥8192  89.9%  ≥16384  53.8%  ≥32768  0.1%  |   92.7 games/s
+  games   249,000  moves   1604.3M  avg score   240091  max  468844  ≥2048  99.4%  ≥4096  97.6%  ≥8192  91.2%  ≥16384  50.9%  ≥32768  0.1%  |   93.9 games/s
+  games   250,000  moves   1613.0M  avg score   245007  max  488964  ≥2048  99.3%  ≥4096  96.6%  ≥8192  90.7%  ≥16384  53.5%  ≥32768  0.1%  |  102.1 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (250,000 games, 3.87 GB in 3.1 s)
+  games   251,000  moves   1621.9M  avg score   251741  max  510672  ≥2048  99.4%  ≥4096  96.2%  ≥8192  90.7%  ≥16384  58.1%  ≥32768  0.1%  |   93.3 games/s
+  games   252,000  moves   1630.8M  avg score   250427  max  388736  ≥2048  99.2%  ≥4096  98.1%  ≥8192  91.9%  ≥16384  57.6%  ≥32768  0.0%  |  100.5 games/s
+  games   253,000  moves   1639.4M  avg score   241806  max  386908  ≥2048  99.3%  ≥4096  97.1%  ≥8192  88.8%  ≥16384  53.7%  ≥32768  0.0%  |  112.4 games/s
+  games   254,000  moves   1648.4M  avg score   258082  max  486516  ≥2048  99.4%  ≥4096  98.4%  ≥8192  92.8%  ≥16384  58.5%  ≥32768  0.1%  |   96.3 games/s
+  games   255,000  moves   1657.0M  avg score   240144  max  518028  ≥2048  99.1%  ≥4096  97.4%  ≥8192  89.3%  ≥16384  52.9%  ≥32768  0.2%  |  102.4 games/s
+  games   256,000  moves   1665.9M  avg score   250108  max  486320  ≥2048  99.5%  ≥4096  97.6%  ≥8192  93.2%  ≥16384  55.2%  ≥32768  0.1%  |   98.5 games/s
+  games   257,000  moves   1674.9M  avg score   252064  max  478232  ≥2048  99.5%  ≥4096  98.4%  ≥8192  92.9%  ≥16384  56.8%  ≥32768  0.1%  |  105.9 games/s
+  games   258,000  moves   1683.6M  avg score   244596  max  469392  ≥2048  99.6%  ≥4096  97.6%  ≥8192  91.3%  ≥16384  53.5%  ≥32768  0.1%  |  113.7 games/s
+  games   259,000  moves   1692.3M  avg score   242945  max  387172  ≥2048  98.6%  ≥4096  96.3%  ≥8192  89.3%  ≥16384  54.1%  ≥32768  0.0%  |  109.7 games/s
+  games   260,000  moves   1701.1M  avg score   247455  max  393596  ≥2048  99.7%  ≥4096  97.8%  ≥8192  89.5%  ≥16384  56.0%  ≥32768  0.0%  |  106.4 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (260,000 games, 3.87 GB in 2.4 s)
+  games   261,000  moves   1709.9M  avg score   251000  max  472368  ≥2048  99.4%  ≥4096  97.5%  ≥8192  89.7%  ≥16384  57.6%  ≥32768  0.1%  |  104.4 games/s
+  games   262,000  moves   1718.9M  avg score   254247  max  504896  ≥2048  99.7%  ≥4096  97.7%  ≥8192  91.7%  ≥16384  58.2%  ≥32768  0.3%  |  110.4 games/s
+  games   263,000  moves   1727.6M  avg score   247685  max  386832  ≥2048  99.4%  ≥4096  97.2%  ≥8192  90.5%  ≥16384  55.3%  ≥32768  0.0%  |  124.0 games/s
+  games   264,000  moves   1736.4M  avg score   251603  max  403828  ≥2048  99.4%  ≥4096  98.1%  ≥8192  92.1%  ≥16384  55.9%  ≥32768  0.0%  |  100.9 games/s
+  games   265,000  moves   1745.4M  avg score   248921  max  420448  ≥2048  99.1%  ≥4096  97.7%  ≥8192  90.2%  ≥16384  54.9%  ≥32768  0.0%  |  106.2 games/s
+  games   266,000  moves   1754.3M  avg score   246508  max  386776  ≥2048  99.6%  ≥4096  97.9%  ≥8192  89.6%  ≥16384  55.7%  ≥32768  0.0%  |  118.0 games/s
+  games   267,000  moves   1763.1M  avg score   249391  max  484716  ≥2048  99.2%  ≥4096  97.4%  ≥8192  90.6%  ≥16384  56.2%  ≥32768  0.1%  |  106.7 games/s
+  games   268,000  moves   1771.9M  avg score   248869  max  468888  ≥2048  99.5%  ≥4096  98.1%  ≥8192  91.2%  ≥16384  55.7%  ≥32768  0.1%  |  121.6 games/s
+  games   269,000  moves   1780.5M  avg score   243204  max  484788  ≥2048  99.4%  ≥4096  97.3%  ≥8192  90.5%  ≥16384  53.0%  ≥32768  0.1%  |  104.6 games/s
+  games   270,000  moves   1789.4M  avg score   253959  max  488800  ≥2048  99.4%  ≥4096  98.1%  ≥8192  92.1%  ≥16384  58.0%  ≥32768  0.1%  |   93.6 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (270,000 games, 3.87 GB in 2.3 s)
+  games   271,000  moves   1798.3M  avg score   244875  max  476420  ≥2048  99.6%  ≥4096  96.8%  ≥8192  90.5%  ≥16384  52.4%  ≥32768  0.1%  |  102.4 games/s
+  games   272,000  moves   1806.9M  avg score   243135  max  524380  ≥2048  99.1%  ≥4096  96.7%  ≥8192  88.7%  ≥16384  53.3%  ≥32768  0.1%  |  104.8 games/s
+  games   273,000  moves   1815.7M  avg score   249387  max  388476  ≥2048  99.3%  ≥4096  97.3%  ≥8192  90.4%  ≥16384  57.2%  ≥32768  0.0%  |  109.0 games/s
+  games   274,000  moves   1824.4M  avg score   244759  max  389256  ≥2048  99.4%  ≥4096  97.4%  ≥8192  89.9%  ≥16384  54.4%  ≥32768  0.0%  |   96.4 games/s
+  games   275,000  moves   1833.3M  avg score   253520  max  472624  ≥2048  99.6%  ≥4096  97.7%  ≥8192  91.3%  ≥16384  58.3%  ≥32768  0.1%  |  101.5 games/s
+  games   276,000  moves   1842.0M  avg score   244170  max  391844  ≥2048  99.6%  ≥4096  97.1%  ≥8192  88.8%  ≥16384  52.9%  ≥32768  0.0%  |  108.0 games/s
+  games   277,000  moves   1851.0M  avg score   250332  max  512472  ≥2048  99.6%  ≥4096  98.3%  ≥8192  92.4%  ≥16384  55.2%  ≥32768  0.1%  |   99.9 games/s
+  games   278,000  moves   1859.9M  avg score   256293  max  387092  ≥2048  99.5%  ≥4096  98.2%  ≥8192  91.8%  ≥16384  58.8%  ≥32768  0.0%  |   96.5 games/s
+  games   279,000  moves   1868.7M  avg score   252609  max  387368  ≥2048  99.0%  ≥4096  97.3%  ≥8192  92.6%  ≥16384  58.3%  ≥32768  0.0%  |  115.5 games/s
+  games   280,000  moves   1877.5M  avg score   246992  max  386856  ≥2048  99.4%  ≥4096  97.6%  ≥8192  90.2%  ≥16384  54.8%  ≥32768  0.0%  |  107.7 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (280,000 games, 3.87 GB in 1.9 s)
+  games   281,000  moves   1886.5M  avg score   255184  max  387640  ≥2048  99.4%  ≥4096  98.1%  ≥8192  92.1%  ≥16384  58.0%  ≥32768  0.0%  |   99.0 games/s
+  games   282,000  moves   1895.4M  avg score   251017  max  386520  ≥2048  99.1%  ≥4096  97.1%  ≥8192  90.9%  ≥16384  56.9%  ≥32768  0.0%  |  100.6 games/s
+  games   283,000  moves   1904.4M  avg score   258518  max  387144  ≥2048  99.5%  ≥4096  98.0%  ≥8192  91.3%  ≥16384  59.3%  ≥32768  0.0%  |  105.0 games/s
+  games   284,000  moves   1913.3M  avg score   251451  max  389516  ≥2048  99.1%  ≥4096  97.8%  ≥8192  91.6%  ≥16384  56.2%  ≥32768  0.0%  |  104.2 games/s
+  games   285,000  moves   1922.3M  avg score   255155  max  534372  ≥2048  99.4%  ≥4096  97.2%  ≥8192  89.9%  ≥16384  59.1%  ≥32768  0.1%  |   99.2 games/s
+  games   286,000  moves   1931.1M  avg score   249050  max  387828  ≥2048  98.7%  ≥4096  97.1%  ≥8192  89.6%  ≥16384  56.4%  ≥32768  0.0%  |   98.9 games/s
+  games   287,000  moves   1939.9M  avg score   250279  max  409792  ≥2048  99.4%  ≥4096  97.0%  ≥8192  89.6%  ≥16384  56.9%  ≥32768  0.0%  |   91.0 games/s
+  games   288,000  moves   1948.8M  avg score   250995  max  524152  ≥2048  99.5%  ≥4096  97.5%  ≥8192  90.3%  ≥16384  56.7%  ≥32768  0.1%  |   98.8 games/s
+  games   289,000  moves   1957.9M  avg score   258404  max  389684  ≥2048  99.0%  ≥4096  97.9%  ≥8192  92.0%  ≥16384  60.1%  ≥32768  0.0%  |   89.6 games/s
+  games   290,000  moves   1966.7M  avg score   251362  max  387012  ≥2048  99.1%  ≥4096  97.2%  ≥8192  90.4%  ≥16384  56.0%  ≥32768  0.0%  |   98.2 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (290,000 games, 3.87 GB in 2.5 s)
+  games   291,000  moves   1975.8M  avg score   256358  max  513372  ≥2048  99.6%  ≥4096  97.8%  ≥8192  91.4%  ≥16384  59.2%  ≥32768  0.2%  |   99.0 games/s
+  games   292,000  moves   1984.8M  avg score   251041  max  387072  ≥2048  99.4%  ≥4096  97.3%  ≥8192  91.4%  ≥16384  55.9%  ≥32768  0.0%  |  102.2 games/s
+  games   293,000  moves   1993.8M  avg score   253799  max  389332  ≥2048  98.9%  ≥4096  96.5%  ≥8192  90.5%  ≥16384  58.2%  ≥32768  0.0%  |  107.0 games/s
+  games   294,000  moves   2002.9M  avg score   255711  max  387264  ≥2048  99.4%  ≥4096  97.3%  ≥8192  91.3%  ≥16384  58.9%  ≥32768  0.0%  |  100.1 games/s
+  games   295,000  moves   2011.8M  avg score   251066  max  386840  ≥2048  99.4%  ≥4096  97.0%  ≥8192  90.7%  ≥16384  56.0%  ≥32768  0.0%  |  102.2 games/s
+  games   296,000  moves   2020.8M  avg score   253711  max  479732  ≥2048  99.1%  ≥4096  96.7%  ≥8192  91.0%  ≥16384  58.1%  ≥32768  0.1%  |   96.2 games/s
+  games   297,000  moves   2029.8M  avg score   255075  max  387040  ≥2048  99.1%  ≥4096  98.1%  ≥8192  92.8%  ≥16384  58.0%  ≥32768  0.0%  |  112.3 games/s
+  games   298,000  moves   2039.0M  avg score   257878  max  387116  ≥2048  98.9%  ≥4096  97.8%  ≥8192  93.1%  ≥16384  59.9%  ≥32768  0.0%  |  113.1 games/s
+  games   299,000  moves   2048.0M  avg score   254417  max  390568  ≥2048  99.8%  ≥4096  98.5%  ≥8192  91.6%  ≥16384  57.8%  ≥32768  0.0%  |   98.8 games/s
+  games   300,000  moves   2057.0M  avg score   257023  max  386840  ≥2048  99.5%  ≥4096  98.8%  ≥8192  91.6%  ≥16384  58.6%  ≥32768  0.0%  |   96.8 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (300,000 games, 3.87 GB in 2.5 s)
+Training complete
+{
+}
+     1021.75 real      7559.92 user        41.77 sys
+          7700234240  maximum resident set size
+                   0  average shared memory size
+            11240024  peak memory footprint
+kept checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/games_300000.npz: 300,000 games, 2,057,046,091 moves, 47,409,233 of 322,387,413 weights not zero, sha256 8dfd4df4bc85fce886c078dfd8982a3ae0f854c1a6d84f7a1933174f474d124f
+== 14 Dec 18:26:07 stream-f-partial-lap-2x6-seed42 to 400000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz  (55 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz at 300,000 games
+Training 8x6 n-tuple network (322,387,413 weights) to 400,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   301,000  moves   2066.8M  avg score   249981  max  387044  ≥2048  99.4%  ≥4096  97.8%  ≥8192  90.8%  ≥16384  55.7%  ≥32768  0.0%  |  103.2 games/s
+  games   302,000  moves   2075.9M  avg score   254685  max  388112  ≥2048  98.6%  ≥4096  96.8%  ≥8192  92.0%  ≥16384  57.0%  ≥32768  0.0%  |  135.8 games/s
+  games   303,000  moves   2084.9M  avg score   256696  max  386820  ≥2048  99.7%  ≥4096  98.5%  ≥8192  92.1%  ≥16384  59.0%  ≥32768  0.0%  |  139.3 games/s
+  games   304,000  moves   2094.0M  avg score   254207  max  489780  ≥2048  99.3%  ≥4096  98.2%  ≥8192  91.3%  ≥16384  55.9%  ≥32768  0.1%  |  140.6 games/s
+  games   305,000  moves   2102.9M  avg score   256197  max  515360  ≥2048  99.4%  ≥4096  97.7%  ≥8192  90.9%  ≥16384  59.1%  ≥32768  0.1%  |  138.6 games/s
+  games   306,000  moves   2112.0M  avg score   257030  max  388356  ≥2048  99.6%  ≥4096  97.9%  ≥8192  92.6%  ≥16384  58.5%  ≥32768  0.0%  |  132.1 games/s
+  games   307,000  moves   2120.9M  avg score   251989  max  388048  ≥2048  99.4%  ≥4096  98.0%  ≥8192  90.6%  ≥16384  56.4%  ≥32768  0.0%  |  144.1 games/s
+  games   308,000  moves   2130.0M  avg score   257463  max  389212  ≥2048  99.5%  ≥4096  98.4%  ≥8192  92.6%  ≥16384  58.5%  ≥32768  0.0%  |  139.8 games/s
+  games   309,000  moves   2139.2M  avg score   258596  max  387096  ≥2048  99.5%  ≥4096  98.5%  ≥8192  92.2%  ≥16384  58.7%  ≥32768  0.0%  |  142.2 games/s
+  games   310,000  moves   2148.3M  avg score   257863  max  387024  ≥2048  99.5%  ≥4096  98.3%  ≥8192  93.1%  ≥16384  58.5%  ≥32768  0.0%  |  139.5 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (310,000 games, 3.87 GB in 2.7 s)
+  games   311,000  moves   2157.3M  avg score   254137  max  468560  ≥2048  99.6%  ≥4096  97.8%  ≥8192  88.2%  ≥16384  58.7%  ≥32768  0.1%  |  132.4 games/s
+  games   312,000  moves   2166.5M  avg score   257694  max  467384  ≥2048  99.8%  ≥4096  97.7%  ≥8192  91.0%  ≥16384  59.8%  ≥32768  0.1%  |  135.3 games/s
+  games   313,000  moves   2175.6M  avg score   254184  max  387304  ≥2048  99.5%  ≥4096  98.2%  ≥8192  93.0%  ≥16384  56.7%  ≥32768  0.0%  |  137.1 games/s
+  games   314,000  moves   2184.7M  avg score   255610  max  388592  ≥2048  99.4%  ≥4096  97.5%  ≥8192  91.2%  ≥16384  56.7%  ≥32768  0.0%  |  135.9 games/s
+  games   315,000  moves   2193.9M  avg score   260066  max  388644  ≥2048  99.6%  ≥4096  97.0%  ≥8192  90.6%  ≥16384  61.4%  ≥32768  0.0%  |  128.9 games/s
+  games   316,000  moves   2203.1M  avg score   260574  max  386864  ≥2048  99.5%  ≥4096  98.3%  ≥8192  93.5%  ≥16384  60.0%  ≥32768  0.0%  |  139.2 games/s
+  games   317,000  moves   2212.1M  avg score   256126  max  407392  ≥2048  99.6%  ≥4096  97.1%  ≥8192  90.5%  ≥16384  58.3%  ≥32768  0.0%  |  143.0 games/s
+  games   318,000  moves   2221.0M  avg score   253290  max  385568  ≥2048  99.4%  ≥4096  97.6%  ≥8192  91.5%  ≥16384  58.3%  ≥32768  0.0%  |  142.9 games/s
+  games   319,000  moves   2230.2M  avg score   262549  max  388716  ≥2048  99.4%  ≥4096  97.6%  ≥8192  91.2%  ≥16384  61.4%  ≥32768  0.0%  |  142.1 games/s
+  games   320,000  moves   2239.3M  avg score   258129  max  387132  ≥2048  99.5%  ≥4096  97.5%  ≥8192  91.6%  ≥16384  60.3%  ≥32768  0.0%  |  138.9 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (320,000 games, 3.87 GB in 2.3 s)
+  games   321,000  moves   2248.4M  avg score   258278  max  443252  ≥2048  99.3%  ≥4096  97.9%  ≥8192  91.9%  ≥16384  59.6%  ≥32768  0.0%  |  135.5 games/s
+  games   322,000  moves   2257.7M  avg score   259698  max  387180  ≥2048  98.9%  ≥4096  97.3%  ≥8192  91.8%  ≥16384  61.0%  ≥32768  0.0%  |  138.9 games/s
+  games   323,000  moves   2266.9M  avg score   260819  max  387492  ≥2048  99.1%  ≥4096  98.2%  ≥8192  92.1%  ≥16384  60.8%  ≥32768  0.0%  |  138.3 games/s
+  games   324,000  moves   2275.9M  avg score   255046  max  388640  ≥2048  99.4%  ≥4096  97.2%  ≥8192  92.2%  ≥16384  59.3%  ≥32768  0.0%  |  140.9 games/s
+  games   325,000  moves   2284.9M  avg score   257303  max  585520  ≥2048  99.2%  ≥4096  98.0%  ≥8192  92.2%  ≥16384  59.1%  ≥32768  0.1%  |  141.2 games/s
+  games   326,000  moves   2294.1M  avg score   256637  max  494796  ≥2048  99.0%  ≥4096  97.4%  ≥8192  92.3%  ≥16384  57.6%  ≥32768  0.1%  |  144.9 games/s
+  games   327,000  moves   2303.1M  avg score   257392  max  388228  ≥2048  99.1%  ≥4096  97.9%  ≥8192  93.8%  ≥16384  58.0%  ≥32768  0.0%  |  142.7 games/s
+  games   328,000  moves   2312.1M  avg score   256684  max  389304  ≥2048  99.4%  ≥4096  97.5%  ≥8192  91.8%  ≥16384  57.8%  ≥32768  0.0%  |  145.3 games/s
+  games   329,000  moves   2321.3M  avg score   260370  max  490244  ≥2048  99.4%  ≥4096  97.4%  ≥8192  91.6%  ≥16384  59.7%  ≥32768  0.1%  |  137.5 games/s
+  games   330,000  moves   2330.5M  avg score   260553  max  407096  ≥2048  99.8%  ≥4096  98.1%  ≥8192  93.0%  ≥16384  59.4%  ≥32768  0.0%  |  138.1 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (330,000 games, 3.87 GB in 2.9 s)
+  games   331,000  moves   2339.6M  avg score   252447  max  391132  ≥2048  99.5%  ≥4096  97.2%  ≥8192  90.6%  ≥16384  56.5%  ≥32768  0.0%  |  137.7 games/s
+  games   332,000  moves   2348.9M  avg score   265698  max  386416  ≥2048  99.9%  ≥4096  98.4%  ≥8192  93.4%  ≥16384  62.0%  ≥32768  0.0%  |  141.4 games/s
+  games   333,000  moves   2358.3M  avg score   266544  max  387132  ≥2048  99.5%  ≥4096  97.8%  ≥8192  92.3%  ≥16384  64.1%  ≥32768  0.0%  |  137.6 games/s
+  games   334,000  moves   2367.5M  avg score   257397  max  387264  ≥2048  99.6%  ≥4096  98.2%  ≥8192  91.2%  ≥16384  60.8%  ≥32768  0.0%  |  139.9 games/s
+  games   335,000  moves   2376.7M  avg score   258723  max  387096  ≥2048  99.0%  ≥4096  98.1%  ≥8192  92.3%  ≥16384  59.2%  ≥32768  0.0%  |  139.1 games/s
+  games   336,000  moves   2385.7M  avg score   253761  max  387172  ≥2048  98.9%  ≥4096  97.4%  ≥8192  90.0%  ≥16384  57.4%  ≥32768  0.0%  |  143.1 games/s
+  games   337,000  moves   2394.7M  avg score   257799  max  470996  ≥2048  99.6%  ≥4096  97.9%  ≥8192  92.2%  ≥16384  58.8%  ≥32768  0.1%  |  143.2 games/s
+  games   338,000  moves   2403.7M  avg score   253333  max  390024  ≥2048  98.6%  ≥4096  97.0%  ≥8192  89.8%  ≥16384  57.4%  ≥32768  0.0%  |  146.0 games/s
+  games   339,000  moves   2413.2M  avg score   268313  max  387140  ≥2048  99.3%  ≥4096  97.3%  ≥8192  92.5%  ≥16384  63.0%  ≥32768  0.0%  |  130.4 games/s
+  games   340,000  moves   2422.4M  avg score   259312  max  387376  ≥2048  99.5%  ≥4096  96.9%  ≥8192  91.3%  ≥16384  60.3%  ≥32768  0.0%  |  138.5 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (340,000 games, 3.87 GB in 2.6 s)
+  games   341,000  moves   2431.5M  avg score   259369  max  386972  ≥2048  99.4%  ≥4096  97.0%  ≥8192  92.8%  ≥16384  60.5%  ≥32768  0.0%  |  131.7 games/s
+  games   342,000  moves   2440.8M  avg score   266141  max  391020  ≥2048  99.7%  ≥4096  98.5%  ≥8192  92.8%  ≥16384  62.6%  ≥32768  0.0%  |  135.1 games/s
+  games   343,000  moves   2450.0M  avg score   259245  max  531240  ≥2048  99.9%  ≥4096  97.7%  ≥8192  92.4%  ≥16384  59.7%  ≥32768  0.1%  |  137.9 games/s
+  games   344,000  moves   2459.0M  avg score   256159  max  386988  ≥2048  99.5%  ≥4096  98.7%  ≥8192  91.4%  ≥16384  57.3%  ≥32768  0.0%  |  140.6 games/s
+  games   345,000  moves   2467.9M  avg score   254960  max  387056  ≥2048  99.2%  ≥4096  97.3%  ≥8192  90.6%  ≥16384  56.9%  ≥32768  0.0%  |  140.5 games/s
+  games   346,000  moves   2477.4M  avg score   269100  max  503532  ≥2048  99.6%  ≥4096  98.2%  ≥8192  93.4%  ≥16384  63.1%  ≥32768  0.1%  |  136.7 games/s
+  games   347,000  moves   2486.7M  avg score   262115  max  387164  ≥2048 100.0%  ≥4096  98.1%  ≥8192  92.1%  ≥16384  61.6%  ≥32768  0.0%  |  140.8 games/s
+  games   348,000  moves   2496.0M  avg score   263704  max  386820  ≥2048  99.8%  ≥4096  98.6%  ≥8192  92.7%  ≥16384  60.6%  ≥32768  0.0%  |  139.4 games/s
+  games   349,000  moves   2505.2M  avg score   264419  max  385716  ≥2048  99.4%  ≥4096  98.0%  ≥8192  93.0%  ≥16384  61.6%  ≥32768  0.0%  |  137.1 games/s
+  games   350,000  moves   2514.5M  avg score   260904  max  534816  ≥2048  99.4%  ≥4096  98.8%  ≥8192  93.1%  ≥16384  59.5%  ≥32768  0.1%  |  135.4 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (350,000 games, 3.87 GB in 2.8 s)
+  games   351,000  moves   2523.8M  avg score   266421  max  390160  ≥2048  99.6%  ≥4096  98.2%  ≥8192  93.1%  ≥16384  62.8%  ≥32768  0.0%  |  135.4 games/s
+  games   352,000  moves   2532.8M  avg score   257713  max  387152  ≥2048  99.4%  ≥4096  98.1%  ≥8192  91.9%  ≥16384  59.0%  ≥32768  0.0%  |  134.2 games/s
+  games   353,000  moves   2542.1M  avg score   265099  max  486976  ≥2048  99.1%  ≥4096  98.3%  ≥8192  93.5%  ≥16384  61.7%  ≥32768  0.1%  |  139.2 games/s
+  games   354,000  moves   2551.3M  avg score   261164  max  386672  ≥2048  99.5%  ≥4096  97.8%  ≥8192  93.0%  ≥16384  59.8%  ≥32768  0.0%  |  137.0 games/s
+  games   355,000  moves   2560.5M  avg score   258680  max  387244  ≥2048  99.3%  ≥4096  98.3%  ≥8192  92.3%  ≥16384  59.2%  ≥32768  0.0%  |  140.7 games/s
+  games   356,000  moves   2569.8M  avg score   263119  max  387064  ≥2048  99.8%  ≥4096  98.0%  ≥8192  92.5%  ≥16384  61.0%  ≥32768  0.0%  |  142.4 games/s
+  games   357,000  moves   2578.9M  avg score   257496  max  387200  ≥2048  99.4%  ≥4096  97.7%  ≥8192  92.2%  ≥16384  59.1%  ≥32768  0.0%  |  140.3 games/s
+  games   358,000  moves   2588.1M  avg score   260425  max  511296  ≥2048  99.9%  ≥4096  98.1%  ≥8192  91.7%  ≥16384  59.5%  ≥32768  0.1%  |  142.9 games/s
+  games   359,000  moves   2597.3M  avg score   261391  max  386984  ≥2048  99.5%  ≥4096  98.2%  ≥8192  93.1%  ≥16384  59.6%  ≥32768  0.0%  |  139.3 games/s
+  games   360,000  moves   2606.6M  avg score   263068  max  386192  ≥2048  99.6%  ≥4096  97.5%  ≥8192  92.9%  ≥16384  60.0%  ≥32768  0.0%  |  135.4 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (360,000 games, 3.87 GB in 2.5 s)
+  games   361,000  moves   2615.8M  avg score   256296  max  387412  ≥2048  99.9%  ≥4096  97.9%  ≥8192  92.1%  ≥16384  57.5%  ≥32768  0.0%  |  138.7 games/s
+  games   362,000  moves   2625.0M  avg score   260697  max  480132  ≥2048  99.4%  ≥4096  97.7%  ≥8192  92.7%  ≥16384  58.6%  ≥32768  0.1%  |  141.7 games/s
+  games   363,000  moves   2634.3M  avg score   264456  max  387348  ≥2048  99.5%  ≥4096  98.5%  ≥8192  92.7%  ≥16384  60.9%  ≥32768  0.0%  |  134.7 games/s
+  games   364,000  moves   2643.6M  avg score   266325  max  386092  ≥2048  99.8%  ≥4096  97.6%  ≥8192  92.0%  ≥16384  63.3%  ≥32768  0.0%  |  131.7 games/s
+  games   365,000  moves   2652.7M  avg score   259991  max  386612  ≥2048  99.5%  ≥4096  98.2%  ≥8192  93.1%  ≥16384  60.1%  ≥32768  0.0%  |  138.2 games/s
+  games   366,000  moves   2661.8M  avg score   259838  max  386480  ≥2048  99.4%  ≥4096  96.9%  ≥8192  92.1%  ≥16384  59.4%  ≥32768  0.0%  |  138.1 games/s
+  games   367,000  moves   2671.0M  avg score   259950  max  387344  ≥2048  99.8%  ≥4096  98.4%  ≥8192  92.0%  ≥16384  60.3%  ≥32768  0.0%  |  137.9 games/s
+  games   368,000  moves   2680.4M  avg score   265818  max  386680  ≥2048  99.6%  ≥4096  97.8%  ≥8192  93.2%  ≥16384  63.0%  ≥32768  0.0%  |  132.5 games/s
+  games   369,000  moves   2689.8M  avg score   262152  max  388636  ≥2048  99.4%  ≥4096  97.6%  ≥8192  92.4%  ≥16384  60.9%  ≥32768  0.0%  |  129.9 games/s
+  games   370,000  moves   2699.1M  avg score   263038  max  530788  ≥2048  99.6%  ≥4096  98.3%  ≥8192  92.5%  ≥16384  61.6%  ≥32768  0.1%  |  133.3 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (370,000 games, 3.87 GB in 3.0 s)
+  games   371,000  moves   2708.2M  avg score   260252  max  387032  ≥2048  99.6%  ≥4096  97.7%  ≥8192  92.6%  ≥16384  59.6%  ≥32768  0.0%  |  127.7 games/s
+  games   372,000  moves   2717.3M  avg score   257595  max  386976  ≥2048  99.2%  ≥4096  97.2%  ≥8192  91.2%  ≥16384  58.1%  ≥32768  0.0%  |  142.4 games/s
+  games   373,000  moves   2726.4M  avg score   258054  max  508396  ≥2048  99.5%  ≥4096  97.7%  ≥8192  92.8%  ≥16384  58.3%  ≥32768  0.1%  |  141.6 games/s
+  games   374,000  moves   2735.7M  avg score   267712  max  386824  ≥2048  99.9%  ≥4096  98.5%  ≥8192  93.6%  ≥16384  61.5%  ≥32768  0.0%  |  143.0 games/s
+  games   375,000  moves   2744.9M  avg score   261681  max  565668  ≥2048  99.5%  ≥4096  98.6%  ≥8192  92.5%  ≥16384  60.3%  ≥32768  0.1%  |  142.5 games/s
+  games   376,000  moves   2754.1M  avg score   260737  max  386536  ≥2048  99.4%  ≥4096  98.0%  ≥8192  92.4%  ≥16384  60.7%  ≥32768  0.0%  |  141.0 games/s
+  games   377,000  moves   2763.3M  avg score   262103  max  387408  ≥2048  99.4%  ≥4096  98.3%  ≥8192  93.5%  ≥16384  59.6%  ≥32768  0.0%  |  142.4 games/s
+  games   378,000  moves   2772.7M  avg score   265433  max  388548  ≥2048  99.3%  ≥4096  97.7%  ≥8192  92.8%  ≥16384  61.7%  ≥32768  0.0%  |  137.7 games/s
+  games   379,000  moves   2782.1M  avg score   263684  max  387176  ≥2048  99.3%  ≥4096  98.0%  ≥8192  93.3%  ≥16384  60.5%  ≥32768  0.0%  |  139.4 games/s
+  games   380,000  moves   2791.4M  avg score   261243  max  386520  ≥2048  99.3%  ≥4096  96.9%  ≥8192  90.6%  ≥16384  60.2%  ≥32768  0.0%  |  131.1 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (380,000 games, 3.87 GB in 2.5 s)
+  games   381,000  moves   2800.7M  avg score   261698  max  386636  ≥2048  99.4%  ≥4096  97.7%  ≥8192  92.1%  ≥16384  60.5%  ≥32768  0.0%  |  133.3 games/s
+  games   382,000  moves   2810.1M  avg score   263622  max  386700  ≥2048  99.6%  ≥4096  98.5%  ≥8192  93.5%  ≥16384  60.9%  ≥32768  0.0%  |  136.2 games/s
+  games   383,000  moves   2819.3M  avg score   261278  max  388348  ≥2048  99.1%  ≥4096  98.2%  ≥8192  92.9%  ≥16384  59.6%  ≥32768  0.0%  |  138.8 games/s
+  games   384,000  moves   2828.4M  avg score   255556  max  466500  ≥2048  99.6%  ≥4096  98.2%  ≥8192  91.6%  ≥16384  59.0%  ≥32768  0.1%  |  142.7 games/s
+  games   385,000  moves   2837.6M  avg score   263575  max  388140  ≥2048  99.2%  ≥4096  97.5%  ≥8192  92.9%  ≥16384  60.9%  ≥32768  0.0%  |  139.8 games/s
+  games   386,000  moves   2846.9M  avg score   265276  max  597476  ≥2048  99.6%  ≥4096  98.6%  ≥8192  93.9%  ≥16384  61.3%  ≥32768  0.1%  |  139.2 games/s
+  games   387,000  moves   2856.2M  avg score   260340  max  388208  ≥2048  98.9%  ≥4096  97.5%  ≥8192  92.2%  ≥16384  60.0%  ≥32768  0.0%  |  141.4 games/s
+  games   388,000  moves   2865.4M  avg score   261400  max  386888  ≥2048  99.5%  ≥4096  98.0%  ≥8192  92.2%  ≥16384  60.1%  ≥32768  0.0%  |  138.9 games/s
+  games   389,000  moves   2874.6M  avg score   263076  max  507464  ≥2048  99.5%  ≥4096  98.5%  ≥8192  93.9%  ≥16384  60.2%  ≥32768  0.1%  |  139.6 games/s
+  games   390,000  moves   2883.9M  avg score   267348  max  386016  ≥2048  99.0%  ≥4096  98.2%  ≥8192  92.4%  ≥16384  63.1%  ≥32768  0.0%  |  139.7 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (390,000 games, 3.87 GB in 2.5 s)
+  games   391,000  moves   2893.1M  avg score   260195  max  387252  ≥2048  99.5%  ≥4096  98.1%  ≥8192  92.3%  ≥16384  58.6%  ≥32768  0.0%  |  139.1 games/s
+  games   392,000  moves   2902.5M  avg score   263568  max  387200  ≥2048  99.8%  ≥4096  97.7%  ≥8192  93.2%  ≥16384  60.0%  ≥32768  0.0%  |  139.8 games/s
+  games   393,000  moves   2911.6M  avg score   260395  max  533220  ≥2048  99.0%  ≥4096  98.1%  ≥8192  93.1%  ≥16384  58.1%  ≥32768  0.1%  |  141.5 games/s
+  games   394,000  moves   2921.1M  avg score   268084  max  564068  ≥2048  99.8%  ≥4096  98.1%  ≥8192  93.8%  ≥16384  61.1%  ≥32768  0.2%  |  129.8 games/s
+  games   395,000  moves   2930.4M  avg score   261794  max  387272  ≥2048  99.3%  ≥4096  98.2%  ≥8192  92.2%  ≥16384  60.1%  ≥32768  0.0%  |  133.1 games/s
+  games   396,000  moves   2939.5M  avg score   257222  max  388448  ≥2048  99.4%  ≥4096  98.0%  ≥8192  91.4%  ≥16384  58.4%  ≥32768  0.0%  |  131.4 games/s
+  games   397,000  moves   2948.7M  avg score   261910  max  387084  ≥2048  99.0%  ≥4096  97.3%  ≥8192  92.4%  ≥16384  60.1%  ≥32768  0.0%  |  134.9 games/s
+  games   398,000  moves   2957.9M  avg score   260321  max  503824  ≥2048  99.5%  ≥4096  98.6%  ≥8192  91.5%  ≥16384  58.9%  ≥32768  0.1%  |  134.5 games/s
+  games   399,000  moves   2967.3M  avg score   267201  max  386152  ≥2048  99.8%  ≥4096  98.6%  ≥8192  93.5%  ≥16384  63.0%  ≥32768  0.0%  |  135.6 games/s
+  games   400,000  moves   2976.5M  avg score   260871  max  506576  ≥2048  99.5%  ≥4096  97.8%  ≥8192  92.4%  ≥16384  58.7%  ≥32768  0.1%  |  137.9 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (400,000 games, 3.87 GB in 2.8 s)
+Training complete
+{
+}
+      767.69 real      5609.25 user        31.89 sys
+          7818903552  maximum resident set size
+                   0  average shared memory size
+            11158080  peak memory footprint
+== 14 Dec 18:38:55 stream-f-partial-lap-2x6-seed42 to 500000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz  (55 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz at 400,000 games
+Training 8x6 n-tuple network (322,387,413 weights) to 500,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   401,000  moves   2987.0M  avg score   269138  max  387140  ≥2048  99.7%  ≥4096  98.1%  ≥8192  93.6%  ≥16384  62.4%  ≥32768  0.0%  |   65.3 games/s
+  games   402,000  moves   2996.2M  avg score   258924  max  386992  ≥2048  99.5%  ≥4096  97.8%  ≥8192  93.3%  ≥16384  58.8%  ≥32768  0.0%  |   98.9 games/s
+  games   403,000  moves   3005.6M  avg score   264366  max  387116  ≥2048  99.5%  ≥4096  98.2%  ≥8192  93.4%  ≥16384  60.9%  ≥32768  0.0%  |  105.2 games/s
+  games   404,000  moves   3015.0M  avg score   267072  max  387184  ≥2048 100.0%  ≥4096  99.0%  ≥8192  94.2%  ≥16384  62.2%  ≥32768  0.0%  |  104.1 games/s
+  games   405,000  moves   3024.4M  avg score   264049  max  513420  ≥2048  99.9%  ≥4096  98.2%  ≥8192  92.4%  ≥16384  61.3%  ≥32768  0.1%  |  102.3 games/s
+  games   406,000  moves   3033.7M  avg score   267601  max  512984  ≥2048  99.5%  ≥4096  98.6%  ≥8192  93.6%  ≥16384  62.4%  ≥32768  0.1%  |  106.7 games/s
+  games   407,000  moves   3043.1M  avg score   268038  max  387364  ≥2048  99.5%  ≥4096  97.8%  ≥8192  92.3%  ≥16384  62.7%  ≥32768  0.0%  |  105.0 games/s
+  games   408,000  moves   3052.4M  avg score   263541  max  387220  ≥2048  99.8%  ≥4096  98.5%  ≥8192  91.9%  ≥16384  61.5%  ≥32768  0.0%  |  102.9 games/s
+  games   409,000  moves   3061.5M  avg score   260188  max  474128  ≥2048  99.7%  ≥4096  98.6%  ≥8192  94.5%  ≥16384  57.4%  ≥32768  0.1%  |  105.7 games/s
+  games   410,000  moves   3071.0M  avg score   272123  max  387276  ≥2048  98.6%  ≥4096  98.0%  ≥8192  93.7%  ≥16384  65.6%  ≥32768  0.0%  |  102.8 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (410,000 games, 3.87 GB in 2.8 s)
+  games   411,000  moves   3080.3M  avg score   263671  max  386332  ≥2048  99.5%  ≥4096  98.3%  ≥8192  93.0%  ≥16384  60.1%  ≥32768  0.0%  |   89.1 games/s
+  games   412,000  moves   3089.7M  avg score   264134  max  386508  ≥2048  99.5%  ≥4096  97.7%  ≥8192  92.8%  ≥16384  60.8%  ≥32768  0.0%  |   90.9 games/s
+  games   413,000  moves   3099.1M  avg score   265941  max  387316  ≥2048  99.9%  ≥4096  99.1%  ≥8192  93.8%  ≥16384  62.1%  ≥32768  0.0%  |   97.8 games/s
+  games   414,000  moves   3108.6M  avg score   266098  max  386828  ≥2048  99.2%  ≥4096  98.2%  ≥8192  92.7%  ≥16384  61.7%  ≥32768  0.0%  |   94.8 games/s
+  games   415,000  moves   3118.0M  avg score   270242  max  386996  ≥2048  99.6%  ≥4096  98.6%  ≥8192  94.1%  ≥16384  64.7%  ≥32768  0.0%  |   96.0 games/s
+  games   416,000  moves   3127.5M  avg score   264634  max  483272  ≥2048  99.4%  ≥4096  98.2%  ≥8192  93.3%  ≥16384  59.8%  ≥32768  0.1%  |   95.3 games/s
+  games   417,000  moves   3137.1M  avg score   269454  max  388740  ≥2048  99.6%  ≥4096  97.8%  ≥8192  92.2%  ≥16384  63.6%  ≥32768  0.0%  |   97.3 games/s
+  games   418,000  moves   3146.5M  avg score   267576  max  509556  ≥2048  99.5%  ≥4096  98.0%  ≥8192  92.8%  ≥16384  62.8%  ≥32768  0.1%  |   98.3 games/s
+  games   419,000  moves   3155.7M  avg score   260716  max  386536  ≥2048  99.2%  ≥4096  97.4%  ≥8192  92.7%  ≥16384  59.3%  ≥32768  0.0%  |  105.9 games/s
+  games   420,000  moves   3165.1M  avg score   270272  max  531820  ≥2048  99.5%  ≥4096  98.0%  ≥8192  93.5%  ≥16384  64.5%  ≥32768  0.1%  |   95.5 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (420,000 games, 3.87 GB in 2.6 s)
+  games   421,000  moves   3174.3M  avg score   262456  max  514508  ≥2048  99.1%  ≥4096  97.9%  ≥8192  92.5%  ≥16384  60.2%  ≥32768  0.1%  |   91.4 games/s
+  games   422,000  moves   3183.8M  avg score   273494  max  387328  ≥2048  99.5%  ≥4096  98.0%  ≥8192  94.1%  ≥16384  65.4%  ≥32768  0.0%  |   96.6 games/s
+  games   423,000  moves   3193.1M  avg score   264964  max  387308  ≥2048  99.4%  ≥4096  98.1%  ≥8192  94.2%  ≥16384  60.9%  ≥32768  0.0%  |  104.3 games/s
+  games   424,000  moves   3202.4M  avg score   267175  max  486564  ≥2048  99.9%  ≥4096  98.0%  ≥8192  92.6%  ≥16384  63.2%  ≥32768  0.1%  |  102.4 games/s
+  games   425,000  moves   3212.1M  avg score   274865  max  386940  ≥2048  99.8%  ≥4096  99.0%  ≥8192  95.0%  ≥16384  65.2%  ≥32768  0.0%  |   84.7 games/s
+  games   426,000  moves   3221.3M  avg score   264374  max  388848  ≥2048  99.6%  ≥4096  97.9%  ≥8192  92.9%  ≥16384  61.5%  ≥32768  0.0%  |   95.5 games/s
+  games   427,000  moves   3230.5M  avg score   264187  max  386924  ≥2048  99.4%  ≥4096  97.9%  ≥8192  92.4%  ≥16384  61.7%  ≥32768  0.0%  |  104.7 games/s
+  games   428,000  moves   3239.7M  avg score   265066  max  386452  ≥2048  99.4%  ≥4096  97.8%  ≥8192  92.9%  ≥16384  61.5%  ≥32768  0.0%  |  100.2 games/s
+  games   429,000  moves   3249.0M  avg score   263228  max  521064  ≥2048  99.2%  ≥4096  97.5%  ≥8192  92.6%  ≥16384  60.3%  ≥32768  0.1%  |   92.3 games/s
+  games   430,000  moves   3258.3M  avg score   264333  max  387076  ≥2048  99.5%  ≥4096  97.9%  ≥8192  93.1%  ≥16384  61.3%  ≥32768  0.0%  |   88.3 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (430,000 games, 3.87 GB in 2.4 s)
+  games   431,000  moves   3267.7M  avg score   267224  max  535216  ≥2048  99.8%  ≥4096  98.0%  ≥8192  92.8%  ≥16384  61.5%  ≥32768  0.2%  |   94.7 games/s
+  games   432,000  moves   3277.1M  avg score   264571  max  532900  ≥2048  99.9%  ≥4096  98.6%  ≥8192  94.5%  ≥16384  60.4%  ≥32768  0.2%  |   97.7 games/s
+  games   433,000  moves   3286.4M  avg score   266636  max  386876  ≥2048  99.7%  ≥4096  98.5%  ≥8192  93.2%  ≥16384  61.9%  ≥32768  0.0%  |  103.4 games/s
+  games   434,000  moves   3295.6M  avg score   264987  max  544052  ≥2048  99.4%  ≥4096  98.0%  ≥8192  92.7%  ≥16384  62.6%  ≥32768  0.1%  |   98.0 games/s
+  games   435,000  moves   3305.0M  avg score   265695  max  387180  ≥2048  99.8%  ≥4096  98.4%  ≥8192  93.7%  ≥16384  61.6%  ≥32768  0.0%  |  104.7 games/s
+  games   436,000  moves   3314.4M  avg score   268459  max  387068  ≥2048  99.7%  ≥4096  99.1%  ≥8192  93.6%  ≥16384  62.8%  ≥32768  0.0%  |  108.6 games/s
+  games   437,000  moves   3323.8M  avg score   270094  max  386876  ≥2048  99.4%  ≥4096  98.0%  ≥8192  94.6%  ≥16384  64.1%  ≥32768  0.0%  |   95.7 games/s
+  games   438,000  moves   3333.2M  avg score   265493  max  387404  ≥2048  99.4%  ≥4096  98.6%  ≥8192  93.8%  ≥16384  60.4%  ≥32768  0.0%  |  104.0 games/s
+  games   439,000  moves   3342.5M  avg score   264528  max  533624  ≥2048  99.5%  ≥4096  98.0%  ≥8192  94.0%  ≥16384  60.3%  ≥32768  0.2%  |  100.8 games/s
+  games   440,000  moves   3352.1M  avg score   270822  max  530704  ≥2048  99.4%  ≥4096  98.3%  ≥8192  92.7%  ≥16384  63.0%  ≥32768  0.2%  |   97.8 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (440,000 games, 3.87 GB in 2.8 s)
+  games   441,000  moves   3361.7M  avg score   272284  max  512940  ≥2048  99.2%  ≥4096  97.9%  ≥8192  93.2%  ≥16384  63.5%  ≥32768  0.1%  |   96.7 games/s
+  games   442,000  moves   3371.1M  avg score   269716  max  387380  ≥2048  99.6%  ≥4096  98.7%  ≥8192  94.7%  ≥16384  63.1%  ≥32768  0.0%  |   98.8 games/s
+  games   443,000  moves   3380.4M  avg score   265902  max  548772  ≥2048  99.7%  ≥4096  98.9%  ≥8192  94.7%  ≥16384  60.5%  ≥32768  0.1%  |   94.0 games/s
+  games   444,000  moves   3389.9M  avg score   269129  max  575144  ≥2048  99.6%  ≥4096  98.0%  ≥8192  92.9%  ≥16384  64.5%  ≥32768  0.2%  |  105.2 games/s
+  games   445,000  moves   3399.2M  avg score   265817  max  389352  ≥2048  99.7%  ≥4096  98.1%  ≥8192  94.5%  ≥16384  60.5%  ≥32768  0.0%  |   96.5 games/s
+  games   446,000  moves   3408.8M  avg score   273290  max  386380  ≥2048  99.1%  ≥4096  98.0%  ≥8192  94.3%  ≥16384  65.5%  ≥32768  0.0%  |   99.7 games/s
+  games   447,000  moves   3418.4M  avg score   270196  max  387192  ≥2048  99.5%  ≥4096  98.2%  ≥8192  93.5%  ≥16384  63.6%  ≥32768  0.0%  |   97.7 games/s
+  games   448,000  moves   3428.0M  avg score   270962  max  389260  ≥2048  99.6%  ≥4096  98.8%  ≥8192  95.3%  ≥16384  63.4%  ≥32768  0.0%  |   99.3 games/s
+  games   449,000  moves   3437.2M  avg score   263040  max  389220  ≥2048  99.9%  ≥4096  99.1%  ≥8192  93.1%  ≥16384  60.0%  ≥32768  0.0%  |  100.2 games/s
+  games   450,000  moves   3446.7M  avg score   268566  max  387236  ≥2048  99.1%  ≥4096  98.3%  ≥8192  94.6%  ≥16384  63.1%  ≥32768  0.0%  |   86.8 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (450,000 games, 3.87 GB in 2.5 s)
+  games   451,000  moves   3456.2M  avg score   269201  max  391580  ≥2048  99.8%  ≥4096  98.8%  ≥8192  94.1%  ≥16384  63.2%  ≥32768  0.0%  |   88.5 games/s
+  games   452,000  moves   3465.8M  avg score   276560  max  387344  ≥2048  99.7%  ≥4096  98.3%  ≥8192  94.6%  ≥16384  65.9%  ≥32768  0.0%  |   97.6 games/s
+  games   453,000  moves   3475.0M  avg score   264353  max  466308  ≥2048  99.6%  ≥4096  98.5%  ≥8192  93.6%  ≥16384  60.5%  ≥32768  0.1%  |   99.3 games/s
+  games   454,000  moves   3484.5M  avg score   272692  max  531832  ≥2048  99.6%  ≥4096  98.2%  ≥8192  94.4%  ≥16384  63.8%  ≥32768  0.1%  |  101.3 games/s
+  games   455,000  moves   3494.1M  avg score   272221  max  387064  ≥2048  99.5%  ≥4096  98.8%  ≥8192  94.8%  ≥16384  63.9%  ≥32768  0.0%  |  100.0 games/s
+  games   456,000  moves   3503.8M  avg score   273515  max  387172  ≥2048  99.5%  ≥4096  97.5%  ≥8192  92.4%  ≥16384  65.2%  ≥32768  0.0%  |   96.1 games/s
+  games   457,000  moves   3513.1M  avg score   266826  max  387404  ≥2048 100.0%  ≥4096  98.9%  ≥8192  94.5%  ≥16384  62.3%  ≥32768  0.0%  |  104.4 games/s
+  games   458,000  moves   3522.4M  avg score   269389  max  387192  ≥2048  99.6%  ≥4096  97.9%  ≥8192  93.7%  ≥16384  63.4%  ≥32768  0.0%  |   99.7 games/s
+  games   459,000  moves   3532.1M  avg score   273457  max  386728  ≥2048  99.4%  ≥4096  98.5%  ≥8192  94.2%  ≥16384  64.1%  ≥32768  0.0%  |   99.6 games/s
+  games   460,000  moves   3541.7M  avg score   272585  max  386996  ≥2048  99.9%  ≥4096  98.7%  ≥8192  94.4%  ≥16384  64.1%  ≥32768  0.0%  |   92.9 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (460,000 games, 3.87 GB in 2.4 s)
+  games   461,000  moves   3551.3M  avg score   271681  max  386928  ≥2048  99.8%  ≥4096  98.6%  ≥8192  95.3%  ≥16384  64.5%  ≥32768  0.0%  |   95.7 games/s
+  games   462,000  moves   3560.7M  avg score   269795  max  388372  ≥2048  99.5%  ≥4096  97.6%  ≥8192  92.5%  ≥16384  63.9%  ≥32768  0.0%  |   99.9 games/s
+  games   463,000  moves   3570.1M  avg score   266190  max  388556  ≥2048  99.4%  ≥4096  98.0%  ≥8192  93.1%  ≥16384  61.5%  ≥32768  0.0%  |   99.8 games/s
+  games   464,000  moves   3579.6M  avg score   269340  max  387284  ≥2048  99.6%  ≥4096  98.2%  ≥8192  94.0%  ≥16384  63.4%  ≥32768  0.0%  |   97.2 games/s
+  games   465,000  moves   3589.1M  avg score   270739  max  536784  ≥2048  99.5%  ≥4096  98.8%  ≥8192  94.6%  ≥16384  63.3%  ≥32768  0.5%  |  101.8 games/s
+  games   466,000  moves   3598.7M  avg score   271332  max  387916  ≥2048  99.7%  ≥4096  98.2%  ≥8192  94.5%  ≥16384  63.5%  ≥32768  0.0%  |   93.6 games/s
+  games   467,000  moves   3608.1M  avg score   272415  max  480036  ≥2048  99.7%  ≥4096  98.0%  ≥8192  94.5%  ≥16384  63.9%  ≥32768  0.1%  |  109.0 games/s
+  games   468,000  moves   3617.4M  avg score   265533  max  507304  ≥2048  99.4%  ≥4096  98.3%  ≥8192  94.1%  ≥16384  61.5%  ≥32768  0.1%  |  107.7 games/s
+  games   469,000  moves   3627.2M  avg score   276118  max  386916  ≥2048  99.4%  ≥4096  98.8%  ≥8192  94.6%  ≥16384  65.5%  ≥32768  0.0%  |  101.7 games/s
+  games   470,000  moves   3636.7M  avg score   268748  max  487184  ≥2048  99.8%  ≥4096  98.4%  ≥8192  94.2%  ≥16384  62.3%  ≥32768  0.1%  |  109.8 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (470,000 games, 3.87 GB in 2.5 s)
+  games   471,000  moves   3646.3M  avg score   276036  max  387316  ≥2048 100.0%  ≥4096  98.9%  ≥8192  95.0%  ≥16384  65.8%  ≥32768  0.0%  |  100.4 games/s
+  games   472,000  moves   3655.9M  avg score   270960  max  387220  ≥2048  99.9%  ≥4096  98.2%  ≥8192  93.7%  ≥16384  63.1%  ≥32768  0.0%  |   97.5 games/s
+  games   473,000  moves   3665.6M  avg score   277197  max  386924  ≥2048 100.0%  ≥4096  98.5%  ≥8192  94.4%  ≥16384  66.0%  ≥32768  0.0%  |   89.8 games/s
+  games   474,000  moves   3675.2M  avg score   270825  max  606776  ≥2048  99.8%  ≥4096  98.4%  ≥8192  94.0%  ≥16384  62.8%  ≥32768  0.1%  |   98.4 games/s
+  games   475,000  moves   3684.9M  avg score   278590  max  526544  ≥2048  99.6%  ≥4096  98.7%  ≥8192  94.6%  ≥16384  66.6%  ≥32768  0.1%  |   95.3 games/s
+  games   476,000  moves   3694.3M  avg score   273187  max  387192  ≥2048  99.2%  ≥4096  97.8%  ≥8192  92.9%  ≥16384  64.2%  ≥32768  0.0%  |   94.2 games/s
+  games   477,000  moves   3703.9M  avg score   274255  max  388036  ≥2048  99.9%  ≥4096  98.7%  ≥8192  93.7%  ≥16384  65.3%  ≥32768  0.0%  |   92.0 games/s
+  games   478,000  moves   3713.5M  avg score   276460  max  391888  ≥2048  99.5%  ≥4096  98.2%  ≥8192  95.1%  ≥16384  67.3%  ≥32768  0.0%  |   95.6 games/s
+  games   479,000  moves   3723.0M  avg score   268328  max  532620  ≥2048  99.3%  ≥4096  97.9%  ≥8192  94.5%  ≥16384  61.7%  ≥32768  0.1%  |   93.3 games/s
+  games   480,000  moves   3732.5M  avg score   274368  max  492168  ≥2048  99.7%  ≥4096  99.2%  ≥8192  95.5%  ≥16384  64.9%  ≥32768  0.3%  |  102.2 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (480,000 games, 3.87 GB in 2.5 s)
+  games   481,000  moves   3742.0M  avg score   273289  max  519404  ≥2048  99.6%  ≥4096  98.2%  ≥8192  92.6%  ≥16384  66.3%  ≥32768  0.3%  |   86.1 games/s
+  games   482,000  moves   3751.4M  avg score   271182  max  387284  ≥2048  99.6%  ≥4096  98.1%  ≥8192  92.9%  ≥16384  64.3%  ≥32768  0.0%  |   93.5 games/s
+  games   483,000  moves   3760.9M  avg score   273032  max  584456  ≥2048  99.6%  ≥4096  98.1%  ≥8192  93.3%  ≥16384  65.4%  ≥32768  0.1%  |   94.1 games/s
+  games   484,000  moves   3770.3M  avg score   273077  max  611836  ≥2048  99.6%  ≥4096  98.2%  ≥8192  93.3%  ≥16384  64.0%  ≥32768  0.1%  |   98.7 games/s
+  games   485,000  moves   3779.7M  avg score   269102  max  387568  ≥2048  99.5%  ≥4096  98.0%  ≥8192  94.4%  ≥16384  63.3%  ≥32768  0.0%  |  100.5 games/s
+  games   486,000  moves   3789.4M  avg score   275323  max  386212  ≥2048  99.1%  ≥4096  97.8%  ≥8192  95.0%  ≥16384  66.5%  ≥32768  0.0%  |  103.6 games/s
+  games   487,000  moves   3798.8M  avg score   268567  max  387124  ≥2048  99.3%  ≥4096  97.9%  ≥8192  93.6%  ≥16384  62.1%  ≥32768  0.0%  |   89.4 games/s
+  games   488,000  moves   3808.5M  avg score   275806  max  524172  ≥2048  99.3%  ≥4096  98.4%  ≥8192  94.4%  ≥16384  65.7%  ≥32768  0.4%  |   99.5 games/s
+  games   489,000  moves   3818.1M  avg score   274593  max  520308  ≥2048  99.6%  ≥4096  98.5%  ≥8192  94.7%  ≥16384  66.0%  ≥32768  0.1%  |   97.7 games/s
+  games   490,000  moves   3827.6M  avg score   271178  max  530876  ≥2048  99.3%  ≥4096  97.5%  ≥8192  93.3%  ≥16384  64.1%  ≥32768  0.1%  |   94.7 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (490,000 games, 3.87 GB in 2.5 s)
+  games   491,000  moves   3837.0M  avg score   269059  max  395952  ≥2048  99.5%  ≥4096  98.2%  ≥8192  95.0%  ≥16384  62.4%  ≥32768  0.0%  |   98.2 games/s
+  games   492,000  moves   3846.6M  avg score   273924  max  494060  ≥2048  99.5%  ≥4096  98.5%  ≥8192  94.4%  ≥16384  64.8%  ≥32768  0.2%  |   90.0 games/s
+  games   493,000  moves   3856.2M  avg score   276515  max  473580  ≥2048  99.9%  ≥4096  99.1%  ≥8192  94.5%  ≥16384  65.9%  ≥32768  0.1%  |   99.2 games/s
+  games   494,000  moves   3865.6M  avg score   270311  max  387336  ≥2048  99.6%  ≥4096  98.5%  ≥8192  93.5%  ≥16384  64.4%  ≥32768  0.0%  |  100.2 games/s
+  games   495,000  moves   3875.0M  avg score   268776  max  387184  ≥2048  99.6%  ≥4096  98.0%  ≥8192  94.2%  ≥16384  61.7%  ≥32768  0.0%  |  100.7 games/s
+  games   496,000  moves   3884.6M  avg score   273546  max  387216  ≥2048  99.6%  ≥4096  98.5%  ≥8192  93.6%  ≥16384  63.7%  ≥32768  0.0%  |   95.4 games/s
+  games   497,000  moves   3894.1M  avg score   271472  max  533072  ≥2048  99.4%  ≥4096  98.3%  ≥8192  93.1%  ≥16384  63.6%  ≥32768  0.4%  |   98.5 games/s
+  games   498,000  moves   3903.9M  avg score   279507  max  495572  ≥2048  99.9%  ≥4096  98.5%  ≥8192  94.1%  ≥16384  67.2%  ≥32768  0.1%  |  101.1 games/s
+  games   499,000  moves   3913.5M  avg score   275224  max  487052  ≥2048  99.4%  ≥4096  98.1%  ≥8192  95.0%  ≥16384  67.2%  ≥32768  0.1%  |   99.6 games/s
+  games   500,000  moves   3922.9M  avg score   266186  max  532416  ≥2048  99.8%  ≥4096  98.3%  ≥8192  92.8%  ≥16384  61.5%  ≥32768  0.1%  |  104.7 games/s
+  saved checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/latest.npz (500,000 games, 3.87 GB in 2.3 s)
+Training complete
+{
+}
+     1064.55 real      7959.69 user        31.07 sys
+          7716388864  maximum resident set size
+                   0  average shared memory size
+            11240024  peak memory footprint
+kept checkpoints/ntuple/stream-f-partial-lap-2x6-seed42/games_500000.npz: 500,000 games, 3,922,931,388 moves, 55,001,484 of 322,387,413 weights not zero, sha256 5177be02624df80ec1d909b8aaf9ea73027333a85e90750437b2f6f24925e4a6
+== 14 Dec 18:56:51 stream-f-partial-lap-2x6-seed42 at 500000 games

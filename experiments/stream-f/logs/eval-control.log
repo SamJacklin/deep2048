@@ -1,0 +1,92 @@
+== 14 Dec 17:38:38 control-100000
+control-100000 (checkpoints/ntuple/stream-f-control-split512-seed42/games_100000.npz), 288,832,981 weights
+alone: 4,000 greedy games, seeds 600,000 on, 2,679,532 moves a second on 10 threads: score 184,910 ± 1,373; 8192 in 81.9%, 16384 in 27.1%, 32768 in 0.1% (0.4% of the games with a 16384); moves a game 7,468, 6,387 in the earlier stage and 1,081 in the later
+values, first 1,000 games:
+| Stage | Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|---:|
+| earlier | 6,455,192 | 111,887 | 126,046 | -1,567 ± 2,284 | +9.48 | 357.6 |
+| later | 1,157,825 | 98,235 | 58,004 | +49,458 ± 1,492 | -4.54 | 463.2 |
+tables:
+| Group | Weights not zero | Read by the earlier stage | by the later | by both | Reads a board: earlier | later | Adds to a value, mean: earlier | later | Mean size of what it adds: earlier | later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tuple tables both stages share | 24,217,886 | 3,291,682 | 1,881,348 | 1,101,040 | 64.0 | 64.0 | 109,212.8 | 95,631.4 | 109,212.9 | 95,631.6 |
+| small tables | 6,076,782 | 1,089,255 | 445,590 | 396,073 | 13.3 | 11.4 | 2,674.2 | 2,603.8 | 2,965.0 | 2,748.2 |
+shared weights: tuple-table weights both stages read 20 times: table 0 24,518 weights, 17.7% of the stages' errors cancel; table 1 33,183 weights, 17.5% of the stages' errors cancel; table 2 22,810 weights, 20.8% of the stages' errors cancel; table 3 32,624 weights, 17.9% of the stages' errors cancel; table 4 33,108 weights, 18.4% of the stages' errors cancel; table 5 30,040 weights, 19.5% of the stages' errors cancel; table 6 27,594 weights, 18.1% of the stages' errors cancel; table 7 30,802 weights, 19.0% of the stages' errors cancel
+    all of them: 234,679 weights, 57,005,793 later-stage reads, 18.6% cancel; tables 1 and 5: 18.5%; the other six: 18.6%
+reference player, greedy, 4,000 games: score 291,929 ± 1,083, 16384 in 90.6%, 32768 in 0.5% (0.5% of the games with a 16384)
+    against reference: alone -236,483 ± 2,711; in the reference player -185,731 ± 2,852
+== 14 Dec 17:39:39 control-100000 done
+== 14 Dec 17:39:39 control-300000
+control-300000 (checkpoints/ntuple/stream-f-control-split512-seed42/games_300000.npz), 288,832,981 weights
+alone: 4,000 greedy games, seeds 600,000 on, 2,753,394 moves a second on 10 threads: score 294,638 ± 2,095; 8192 in 92.7%, 16384 in 67.3%, 32768 in 9.3% (13.8% of the games with a 16384); moves a game 11,241, 6,965 in the earlier stage and 4,277 in the later
+values, first 1,000 games:
+| Stage | Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|---:|
+| earlier | 6,963,847 | 211,890 | 223,384 | +1,000 ± 3,973 | +12.44 | 367.8 |
+| later | 4,217,778 | 184,998 | 104,586 | +102,519 ± 1,973 | -8.46 | 501.0 |
+tables:
+| Group | Weights not zero | Read by the earlier stage | by the later | by both | Reads a board: earlier | later | Adds to a value, mean: earlier | later | Mean size of what it adds: earlier | later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tuple tables both stages share | 36,908,412 | 2,598,008 | 3,069,684 | 1,383,509 | 64.0 | 64.0 | 207,030.7 | 180,321.4 | 207,030.8 | 180,322.5 |
+| small tables | 8,568,947 | 1,166,418 | 757,387 | 621,581 | 13.5 | 11.4 | 4,859.5 | 4,676.8 | 5,286.2 | 4,856.0 |
+shared weights: tuple-table weights both stages read 20 times: table 0 41,642 weights, 29.9% of the stages' errors cancel; table 1 56,280 weights, 29.4% of the stages' errors cancel; table 2 34,269 weights, 33.1% of the stages' errors cancel; table 3 55,558 weights, 30.2% of the stages' errors cancel; table 4 54,799 weights, 30.2% of the stages' errors cancel; table 5 50,368 weights, 31.0% of the stages' errors cancel; table 6 47,164 weights, 29.8% of the stages' errors cancel; table 7 50,226 weights, 31.4% of the stages' errors cancel
+    all of them: 390,306 weights, 208,664,272 later-stage reads, 30.6% cancel; tables 1 and 5: 30.2%; the other six: 30.7%
+reference player, greedy, 4,000 games: score 354,026 ± 1,913, 16384 in 90.6%, 32768 in 12.2% (13.4% of the games with a 16384)
+    against reference: alone -126,754 ± 3,141; in the reference player -123,634 ± 3,059
+control-300000 on chain: 3,303 boards in 78 s; makes the 32768 41.6% ± 0.9, rewards 33,104 ± 579
+    against the reference: the 32768 -29.76 ± 1.13 points (71.4%), rewards -20,397 ± 759 (53,501)
+control-300000 on chain512: 3,129 boards in 32 s; makes the 32768 60.9% ± 0.9, rewards 42,605 ± 578
+    against the reference: the 32768 -14.38 ± 1.11 points (75.3%), rewards -9,697 ± 735 (52,302)
+== 14 Dec 17:43:13 control-300000 done
+== 14 Dec 17:43:13 control-500000
+control-500000 (checkpoints/ntuple/stream-f-control-split512-seed42/games_500000.npz), 288,832,981 weights
+alone: 4,000 greedy games, seeds 600,000 on, 1,948,820 moves a second on 10 threads: score 336,720 ± 2,345; 8192 in 94.5%, 16384 in 75.1%, 32768 in 17.9% (23.8% of the games with a 16384); moves a game 12,648, 7,093 in the earlier stage and 5,555 in the later
+values, first 1,000 games:
+| Stage | Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|---:|
+| earlier | 7,115,254 | 264,653 | 266,064 | +9,460 ± 4,418 | +13.36 | 346.1 |
+| later | 5,631,543 | 231,120 | 123,109 | +134,705 ± 2,193 | -9.99 | 481.6 |
+tables:
+| Group | Weights not zero | Read by the earlier stage | by the later | by both | Reads a board: earlier | later | Adds to a value, mean: earlier | later | Mean size of what it adds: earlier | later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tuple tables both stages share | 44,349,460 | 2,256,716 | 3,199,460 | 1,320,575 | 64.0 | 64.0 | 258,685.3 | 225,409.4 | 258,685.4 | 225,410.7 |
+| small tables | 9,830,318 | 1,145,934 | 881,499 | 691,648 | 13.6 | 11.3 | 5,967.9 | 5,710.1 | 6,447.5 | 5,890.8 |
+shared weights: tuple-table weights both stages read 20 times: table 0 42,138 weights, 33.6% of the stages' errors cancel; table 1 57,531 weights, 33.3% of the stages' errors cancel; table 2 34,014 weights, 37.7% of the stages' errors cancel; table 3 56,924 weights, 33.9% of the stages' errors cancel; table 4 55,580 weights, 34.3% of the stages' errors cancel; table 5 50,735 weights, 34.4% of the stages' errors cancel; table 6 47,640 weights, 34.0% of the stages' errors cancel; table 7 50,803 weights, 35.3% of the stages' errors cancel
+    all of them: 395,365 weights, 274,053,862 later-stage reads, 34.5% cancel; tables 1 and 5: 33.8%; the other six: 34.8%
+reference player, greedy, 4,000 games: score 384,796 ± 2,292, 16384 in 90.6%, 32768 in 20.4% (22.5% of the games with a 16384)
+    against historical-500000: alone +2,763 ± 3,303; in the reference player +5,637 ± 2,653
+    against reference: alone -84,672 ± 3,254; in the reference player -92,864 ± 3,270
+control-500000 on chain: 3,303 boards in 77 s; makes the 32768 58.1% ± 0.9, rewards 44,363 ± 577
+    against the reference: the 32768 -13.26 ± 1.12 points (71.4%), rewards -9,138 ± 748 (53,501)
+    against historical-500000: the 32768 -1.15 ± 1.17 points (59.2%), rewards -837 ± 784 (45,200)
+control-500000 on chain512: 3,129 boards in 32 s; makes the 32768 66.8% ± 0.8, rewards 46,495 ± 559
+    against the reference: the 32768 -8.50 ± 1.08 points (75.3%), rewards -5,807 ± 716 (52,302)
+    against historical-500000: the 32768 -0.80 ± 1.10 points (67.6%), rewards -526 ± 729 (47,021)
+== 14 Dec 17:47:16 control-500000 done
+== 14 Dec 17:48:07 phase I of control done
+== 14 Dec 22:54:08 control-1000000
+control-1000000 (checkpoints/ntuple/stream-f-control-split512-seed42/games_1000000.npz), 288,832,981 weights
+alone: 4,000 greedy games, seeds 600,000 on, 2,691,135 moves a second on 10 threads: score 379,385 ± 2,406; 8192 in 96.4%, 16384 in 82.8%, 32768 in 26.7% (32.2% of the games with a 16384); moves a game 14,058, 7,204 in the earlier stage and 6,855 in the later
+values, first 1,000 games:
+| Stage | Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|---:|
+| earlier | 7,135,014 | 316,072 | 295,253 | +32,751 ± 4,721 | +11.73 | 316.3 |
+| later | 6,539,614 | 273,748 | 135,525 | +169,131 ± 2,527 | -12.99 | 470.3 |
+tables:
+| Group | Weights not zero | Read by the earlier stage | by the later | by both | Reads a board: earlier | later | Adds to a value, mean: earlier | later | Mean size of what it adds: earlier | later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tuple tables both stages share | 54,780,444 | 1,928,117 | 3,541,775 | 1,239,210 | 64.0 | 64.0 | 308,624.2 | 266,769.3 | 308,624.4 | 266,771.2 |
+| small tables | 11,895,752 | 1,292,717 | 1,014,763 | 777,241 | 13.7 | 11.3 | 7,448.2 | 6,978.3 | 7,813.1 | 7,107.1 |
+shared weights: tuple-table weights both stages read 20 times: table 0 42,615 weights, 35.9% of the stages' errors cancel; table 1 58,959 weights, 35.0% of the stages' errors cancel; table 2 33,535 weights, 39.4% of the stages' errors cancel; table 3 58,218 weights, 35.3% of the stages' errors cancel; table 4 56,611 weights, 35.7% of the stages' errors cancel; table 5 51,775 weights, 36.2% of the stages' errors cancel; table 6 48,338 weights, 35.4% of the stages' errors cancel; table 7 51,519 weights, 37.1% of the stages' errors cancel
+    all of them: 401,570 weights, 314,183,696 later-stage reads, 36.2% cancel; tables 1 and 5: 35.6%; the other six: 36.4%
+reference player, greedy, 4,000 games: score 423,541 ± 2,665, 16384 in 90.6%, 32768 in 30.2% (33.3% of the games with a 16384)
+    against historical-1000000: alone +1,420 ± 3,409; in the reference player +383 ± 3,121
+    against reference: alone -42,008 ± 3,327; in the reference player -54,119 ± 3,412
+control-1000000 on chain: 3,303 boards in 151 s; makes the 32768 64.5% ± 0.8, rewards 48,698 ± 559
+    against the reference: the 32768 -6.90 ± 1.09 points (71.4%), rewards -4,804 ± 729 (53,501)
+    against historical-1000000: the 32768 -0.91 ± 1.12 points (65.4%), rewards -599 ± 746 (49,296)
+control-1000000 on chain512: 3,129 boards in 55 s; makes the 32768 71.5% ± 0.8, rewards 49,565 ± 536
+    against the reference: the 32768 -3.87 ± 1.04 points (75.3%), rewards -2,737 ± 692 (52,302)
+    against historical-1000000: the 32768 +1.25 ± 1.05 points (70.2%), rewards +820 ± 695 (48,745)
+== 14 Dec 22:59:44 control-1000000 done
+== 14 Dec 23:00:32 control at 1000000 evaluated

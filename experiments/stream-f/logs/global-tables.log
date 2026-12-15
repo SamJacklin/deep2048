@@ -1,0 +1,177 @@
+global-100000 (checkpoints/ntuple/stream-f-global-geometry-seed42/games_100000.npz)
+
+earlier stage, inventory: rows are cells holding a 512 or more (0 to 8), columns are empty cells (0 to 10)
+[[     0  -5348   2863   7353   9330   9582   8763   7166   5014   2502     -9]
+ [     0  -5523   2923   7503   9565   9995   9389   8030   6159   3958   1716]
+ [     0  -4075   4676   9423  11639  12241  11835  10681   8914   6656   4025]
+ [     0 -10956  -2476   2357   4654   5402   5220   4296   2896   1005   -966]
+ [     0 -16916  -8887  -4056  -1679   -799   -676  -1146  -1844  -3157  -3716]
+ [     0 -21151 -15113 -10555  -8014  -6363  -5337  -4623  -3724   -579      0]
+ [     0  -4438      5    -84   1016    779    623    879     -9      0      0]
+ [     0      0      0      0      0      0      0      0      0      0      0]
+ [     0      0      0      0      0      0      0      0      0      0      0]]
+    mean over the entries written, by cells holding a 512 or more: 0: +2,439 (15); 1: +4,040 (13); 2: +6,275 (12); 3: +900 (11); 4: -4,288 (10); 5: -8,384 (9); 6: -154 (8)
+earlier stage, chain: rows are sizes present below the largest without a gap (0 to 6), columns are links adjacent from the top (0 to 6)
+[[26375     0     0     0     0     0     0]
+ [20160 21807     0     0     0     0     0]
+ [12712 13212 10264     0     0     0     0]
+ [ 6269  8400  -930  2607     0     0     0]
+ [-3902 -5931 -5062 -6322 -1623     0     0]
+ [    0     0     0     0     0     0     0]
+ [    0     0     0     0     0     0     0]]
+earlier stage, distances: rows are steps from the largest tile to its half (1 to 6), columns from the half to the next (1 to 6)
+[[14951 15699 13731 11930  3820 12445]
+ [12804 12226 14234 12149  4085 10787]
+ [11551 10428 10842 13275   385  9305]
+ [ 7687  3508  2346   441   255  6877]
+ [  910   524   -12   335     0   996]
+ [  292     0     0   251   135 12750]]
+
+later stage, inventory: rows are cells holding a 512 or more (0 to 8), columns are empty cells (0 to 10)
+[[     0      0      0      0      0      0      0      0      0      0      0]
+ [     0  -7750    283   4752   6821   7261   6685   5355   3428   1256   -790]
+ [     0  -8773   -864   3679   5793   6324   5870   4650   2853    667  -1589]
+ [     0 -11780  -4584   -193   1847   2257   1596    247  -1333  -3302  -4521]
+ [     0 -12652  -6188  -1925     51    419   -285  -1785  -3093  -3936  -2072]
+ [     0 -13130  -8636  -4942  -3086  -2450  -2705  -3252  -3633  -1120      0]
+ [     0   -655     42   1352   1074   2426   2112    780      0      0      0]
+ [     0      0      0      0      0      0      0      0      0      0      0]
+ [     0      0      0      0      0      0      0      0      0      0      0]]
+    mean over the entries written, by cells holding a 512 or more: 1: +2,042 (12); 2: +1,590 (11); 3: -1,891 (11); 4: -3,147 (10); 5: -4,773 (9); 6: +1,019 (7)
+later stage, chain: rows are sizes present below the largest without a gap (0 to 6), columns are links adjacent from the top (0 to 6)
+[[5563    0    0    0    0    0    0]
+ [  64    8    0    0    0    0    0]
+ [   0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0]]
+later stage, distances: rows are steps from the largest tile to its half (1 to 6), columns from the half to the next (1 to 6)
+[[   0    0    0    0    0    8]
+ [   0    0    0    0    0   26]
+ [   0    0    0    0    0  -44]
+ [   0    0    0    0    0    0]
+ [   0    0    0    0    0    0]
+ [   0    0    0    0    0 5527]]
+
+its 4,000 greedy games: scores at the 1st, 10th, 25th, 50th, 75th, 90th, 99th percentile and the highest: 18,153, 58,194, 76,602, 131,600, 157,138, 170,966, 177,324, 290,084
+    largest tile at the end: 256 in 2, 512 in 7, 1,024 in 36, 2,048 in 207, 4,096 in 1,321, 8,192 in 2,412, 16,384 in 15
+
+global-300000 (checkpoints/ntuple/stream-f-global-geometry-seed42/games_300000.npz)
+
+earlier stage, inventory: rows are cells holding a 512 or more (0 to 8), columns are empty cells (0 to 10)
+[[     0  -3549   2462   7346  10332  11730  11937  11204   9668   7385   4302]
+ [     0  -3998   2212   7371  10678  12534  13332  13240  12437  10860   8504]
+ [     0  -2842   3348   8565  11945  13886  14839  14939  14351  12995  10887]
+ [     0 -15433  -9599  -4512  -1247    614   1587   1746   1361    296   -666]
+ [     0 -25037 -19770 -14919 -11843 -10240  -9568  -9542 -10314 -11813 -12935]
+ [     0 -28941 -25229 -21425 -19259 -18168 -18019 -18177 -18212 -17361      0]
+ [     0 -17808 -13528 -10205  -7545  -6344  -3790    -49   -325      0      0]
+ [     0      0      0      0      0      0      0      0      0      0      0]
+ [     0      0      0      0      0      0      0      0      0      0      0]]
+    mean over the entries written, by cells holding a 512 or more: 0: +4,058 (15); 1: +7,052 (13); 2: +8,978 (12); 3: -2,572 (11); 4: -13,598 (10); 5: -20,532 (9); 6: -7,449 (8)
+earlier stage, chain: rows are sizes present below the largest without a gap (0 to 6), columns are links adjacent from the top (0 to 6)
+[[ 30547      0      0      0      0      0      0]
+ [  4231  11910      0      0      0      0      0]
+ [ -1578   4366  -6644      0      0      0      0]
+ [  2887    406  -4653  -3819      0      0      0]
+ [ -4972  -8021 -10091 -11988  -7556      0      0]
+ [     0      0      0      0      0      0      0]
+ [     0      0      0      0      0      0      0]]
+earlier stage, distances: rows are steps from the largest tile to its half (1 to 6), columns from the half to the next (1 to 6)
+[[10623 11309 11095  9566  9703  2533]
+ [ 4299 10371 13868 11922 12125  4028]
+ [-3820  9235 12470 13231 12394  4701]
+ [-2368  9334 10863 12273 12357  6345]
+ [  196  8694 11369 12709   529  6994]
+ [ 1881   770   840   213   753  8682]]
+
+later stage, inventory: rows are cells holding a 512 or more (0 to 8), columns are empty cells (0 to 10)
+[[     0      0      0      0      0      0      0      0      0      0      0]
+ [     0  -6123      8   5166   8520  10525  11455  11474  10598   8973   6472]
+ [     0  -5567    413   5613   9014  11037  12037  12216  11552   9957   7035]
+ [     0 -12954  -7411  -2454    753   2579   3461   3446   2710    939  -4056]
+ [     0 -17589 -12717  -8103  -5218  -3806  -3608  -4172  -5245  -6415  -6612]
+ [     0 -19516 -15821 -11945  -9645  -8973  -9099  -9676 -10110  -8408      0]
+ [     0  -8508  -4344   -339   2111   3345   3030   1089    368      0      0]
+ [     0      0    422      0      0    556      0      0      0      0      0]
+ [     0      0      0      0      0      0      0      0      0      0      0]]
+    mean over the entries written, by cells holding a 512 or more: 1: +5,309 (12); 2: +6,531 (11); 3: -1,516 (11); 4: -7,348 (10); 5: -11,466 (9); 6: -406 (8); 7: +489 (2)
+later stage, chain: rows are sizes present below the largest without a gap (0 to 6), columns are links adjacent from the top (0 to 6)
+[[ 4170     0     0     0     0     0     0]
+ [-2604 -2558     0     0     0     0     0]
+ [   61     0     0     0     0     0     0]
+ [    0     0     0     0     0     0     0]
+ [    0     0     0     0     0     0     0]
+ [    0     0     0     0     0     0     0]
+ [    0     0     0     0     0     0     0]]
+later stage, distances: rows are steps from the largest tile to its half (1 to 6), columns from the half to the next (1 to 6)
+[[    0     0     0     0     0 -2558]
+ [   12    -1    50    13    18 -4106]
+ [   -8   -79   -43   -18    29  -430]
+ [   66   -39   188   -27     0   826]
+ [   87   -26     0     0     0  1472]
+ [    0   -29     0     0     0  4127]]
+
+its 4,000 greedy games: scores at the 1st, 10th, 25th, 50th, 75th, 90th, 99th percentile and the highest: 18,159, 74,799, 123,218, 146,838, 156,874, 164,920, 175,088, 268,976
+    largest tile at the end: 256 in 1, 512 in 7, 1,024 in 33, 2,048 in 112, 4,096 in 543, 8,192 in 3,303, 16,384 in 1
+
+global-500000 (checkpoints/ntuple/stream-f-global-geometry-seed42/games_500000.npz)
+
+earlier stage, inventory: rows are cells holding a 512 or more (0 to 8), columns are empty cells (0 to 10)
+[[     0  -3016   2115   6981  10346  12332  13193  13106  12154  10458   7794]
+ [     0  -4104   1390   6572  10296  12811  14402  15266  15412  14870  13593]
+ [     0  -5429   -301   4694   8278  10659  12151  12933  13050  12420  11015]
+ [     0 -16514 -11784  -7018  -3626  -1470   -185    325    100   -736  -2122]
+ [     0 -27271 -22923 -18412 -15277 -13419 -12370 -11986 -12438 -13556 -14750]
+ [     0 -34912 -31042 -27058 -24459 -23125 -22635 -22515 -22586 -22777      0]
+ [     0 -23651 -20660 -18633 -18279 -17781 -15487 -12054  -1323      0      0]
+ [     0      0      0      0      0      0      0      0      0      0      0]
+ [     0      0      0      0      0      0      0      0      0      0      0]]
+    mean over the entries written, by cells holding a 512 or more: 0: +5,321 (15); 1: +8,536 (13); 2: +7,215 (12); 3: -4,204 (11); 4: -16,240 (10); 5: -25,679 (9); 6: -15,984 (8)
+earlier stage, chain: rows are sizes present below the largest without a gap (0 to 6), columns are links adjacent from the top (0 to 6)
+[[ 16888      0      0      0      0      0      0]
+ [ -9852   5054      0      0      0      0      0]
+ [ -3233   1472    367      0      0      0      0]
+ [  -257  -8266  -3258  -2542      0      0      0]
+ [ -3460  -7943 -10062 -12116  -7334      0      0]
+ [     0      0      0      0      0      0      0]
+ [     0      0      0      0      0      0      0]]
+earlier stage, distances: rows are steps from the largest tile to its half (1 to 6), columns from the half to the next (1 to 6)
+[[ 5022  5594  5463  4720  5161 -2844]
+ [  388  5067  8938  8009  9046  1151]
+ [-4681  4060  9460 10048 10495  -517]
+ [-9004  5352  8339 11297 10975   547]
+ [-6982  7601  9974 11572   660  1015]
+ [ 2041   848  1249  1089  1683  -720]]
+
+later stage, inventory: rows are cells holding a 512 or more (0 to 8), columns are empty cells (0 to 10)
+[[     0      0      0      0      0      0      0      0      0      0      0]
+ [     0  -5977   -507   4769   8669  11469  13332  14341  14410  13797  12225]
+ [     0  -4392    674   5704   9358  11924  13574  14494  14665  13983  12363]
+ [     0 -12513  -7829  -3077    292   2493   3814   4424   4275   3247    830]
+ [     0 -18128 -13841  -9357  -6291  -4478  -3507  -3354  -4038  -5448  -6824]
+ [     0 -21125 -17364 -13297 -10609  -9310  -8914  -9175 -10197  -9748      0]
+ [     0 -12273  -7990  -4114  -1152    647   1622   1627   -306      0      0]
+ [     0      0    422      0      0    556      0      0      0      0      0]
+ [     0      0      0      0      0      0      0      0      0      0      0]]
+    mean over the entries written, by cells holding a 512 or more: 1: +6,973 (12); 2: +8,356 (11); 3: -711 (11); 4: -7,527 (10); 5: -12,193 (9); 6: -2,742 (8); 7: +489 (2)
+later stage, chain: rows are sizes present below the largest without a gap (0 to 6), columns are links adjacent from the top (0 to 6)
+[[ 4522     0     0     0     0     0     0]
+ [-9848 -5559     0     0     0     0     0]
+ [ -111   461   377     0     0     0     0]
+ [    0     0     0     0     0     0     0]
+ [    0     0     0     0     0     0     0]
+ [    0     0     0     0     0     0     0]
+ [    0     0     0     0     0     0     0]]
+later stage, distances: rows are steps from the largest tile to its half (1 to 6), columns from the half to the next (1 to 6)
+[[  377   558   -24     0     0 -5560]
+ [ -340    58    31     7    18 -8015]
+ [   40  -139   -44    -6    29 -2441]
+ [  218    -1   225   -27     0   522]
+ [  123   -26     0     0     0   118]
+ [    0   -29     0     0     0  4477]]
+
+its 4,000 greedy games: scores at the 1st, 10th, 25th, 50th, 75th, 90th, 99th percentile and the highest: 17,775, 75,686, 120,255, 143,186, 148,134, 155,540, 170,616, 287,760
+    largest tile at the end: 128 in 1, 256 in 3, 512 in 15, 1,024 in 32, 2,048 in 109, 4,096 in 377, 8,192 in 3,460, 16,384 in 3
+
