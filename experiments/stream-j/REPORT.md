@@ -1,6 +1,6 @@
 # Stream J: systematic n-tuple architecture optimisation
 
-Status at 17:10 GMT on 15 December 2026, 1 hour 16 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. The first removal arm is training; no trained arm has been evaluated yet, so every answer below that depends on training is marked pending. Nothing is promoted and the reference player is unchanged.
+Status at 17:45 GMT on 15 December 2026, 1 hour 50 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. One removal arm (R2) has trained to 500,000 games and been evaluated; eight more arms are queued, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
 
 Three kinds of statement are kept apart throughout:
 
@@ -15,14 +15,15 @@ Three kinds of statement are kept apart throughout:
 - Among the small-tile tables the outer eight (E8-A) matters most and the 3x3 square nine (N9-C) and the central eight (E8-B) matter least, on every measure, at greedy and at depth 3. N9-C is the nine removed in arm R1.
 - The outer eight is not redundant with the two nines that contain it. In the last stretch before a 32768 it is the only small-tile table read on 21% to 30% of boards, because the nines' ninth cell holds a tile above 64 there.
 - Which new shape covers most depends on the tile limit between 64 and 128 and not between 32 and 64. At a limit of 64 the present five tables leave almost nothing uncovered: the best new table adds 1.5% of late cell pairs, against 4.8% at a limit of 128.
-- Coverage is a screen. Whether any of this changes playing strength is what the training arms measure, and none has reported yet.
+- First trained result: removing the outer eight costs about 6 points of chain conversion at 300,000 and at 500,000 games, as the diagnostics predicted.
+- Coverage is a screen. Whether a new table changes playing strength is what the factorial arms measure, and none has reported yet.
 
 ## The eleven questions
 
 | # | Question | Answer so far | Basis |
 |---|---|---|---|
 | 1 | Which existing tables are distinctive? | All eight six-cell tables, then E8-A, N9-A and N9-B. E8-B and N9-C are the least distinctive | Measured on the present weights (section 1.3 to 1.5) |
-| 2 | Are the eight-cell tables redundant? | E8-A is not: it is read where the nines are not. E8-B covers little that is its own and is unread in the final chain. Whether training without either costs strength: pending (R2, R3, R4) | Measured coverage; training pending |
+| 2 | Are the eight-cell tables redundant? | E8-A is not: it is read where the nines are not, and an arm trained without it converts 6 points fewer chain boards at 500,000 games. E8-B covers little that is its own and is unread in the final chain; training without it: pending (R3, R4) | Measured coverage; R2 trained; R3, R4 pending |
 | 3 | Are the nine-cell tables redundant? | N9-A and N9-B are not (7.6% and 4.7% of late cell pairs are theirs alone). N9-C nearly is (0.65%). Whether training without N9-C costs strength: pending (R1) | Measured coverage; training pending |
 | 4 | How important is support for the 128 tile? | In the present weights, modest and early: the eight-cell reads that hold a 128 decide 13% of greedy moves below the 8192 and 0.1% in the final chain. For a new table the limit matters more than the shape: 128 roughly triples what it adds. Training: pending (F3, F4 against F1, F2) | Measured; training pending |
 | 5 | Does the best geometry depend on the tile limit? | In coverage, yes between 64 and 128 (rank correlation +0.61 and +0.69), no between 32 and 64 (+0.98 and +0.99). In training: pending (the geometry by limit interaction) | Measured coverage; training pending |
@@ -228,7 +229,21 @@ Throughput: pending (`logs/throughput.log`, and the training logs).
 
 ## 4. Removal arms (J4)
 
-Pending. R2 (outer eight removed) is at 350,000 of 500,000 games. Queued behind it, each to 500,000 games: R1, then the factorial's F1, F2, F3, F4 and F6, then R3 and R4.
+Each arm trains from zero on the original recipe and is compared with the control (the original 13 tables, Stream F's run) of the same age, on the same 4,000 evaluation seeds and the same benchmark boards. Differences are the arm less the control, ± one standard error over the games or boards. One training seed an arm.
+
+| Arm | Weights | Games | Greedy alone | Greedy in the reference player | Chain conversion, points | Chain512 conversion, points |
+|---|---:|---:|---:|---:|---:|---:|
+| R2: outer eight removed | 272,055,765 (5.8% fewer) | 100,000 | -4,171 ± 1,906 | -5,988 ± 1,016 | | |
+| | | 300,000 | -13,551 ± 2,868 | -5,671 ± 2,129 | -5.72 ± 1.15 | -0.22 ± 1.15 |
+| | | 500,000 | -2,998 ± 3,297 | -6,583 ± 2,650 | -6.48 ± 1.18 | -0.51 ± 1.10 |
+
+The control's own figures at 500,000 games: greedy alone 336,720 ± 2,345, greedy in the reference player 384,796 ± 2,292, chain 58.1% ± 0.9, chain512 66.8% ± 0.8. Conversion is the share of benchmark boards the reference player, with the arm as its second network, carries on to a 32768 at depth 3: the chain boards start at the full chain, the chain512 boards later, with a 512 in place.
+
+Measured: without the outer eight the arm converts about 6 points fewer chain boards at both 300,000 and 500,000 games (five standard errors each), and scores about 6,000 lower as the reference player's second network at all three ages. Its greedy score alone is 13,551 lower at 300,000 games and not distinguishable from the control's at 500,000. Chain512 conversion is unchanged.
+
+Interpretation: the outer eight is worth keeping. The cost of removing it shows where the diagnostics said it would, in reaching the 32768 from the start of the chain, and it has not closed by 500,000 games.
+
+Pending, each to 500,000 games: R1 (N9-C removed), then the factorial's F1, F2, F3, F4 and F6, then R3 (central eight removed) and R4 (both removed).
 
 ## 5. The factorial (J5)
 
@@ -252,7 +267,8 @@ Interpretation: the options that add an eight-cell table to 128 (P1, P3, P4) gai
 
 ## 7. Not established
 
-- Every training-dependent answer: no arm has been evaluated.
+- Every training-dependent answer but R2's: the other arms have not been evaluated.
+- R2's deficit is measured to 500,000 games. Whether it persists to maturity is not known.
 - Sensitivity on the present weights is not a training ablation (section 1.5).
 - Coverage counts which cells a table reads together. It does not weigh what a table learns from them, so a higher coverage score is a reason to train a candidate, not evidence that it is stronger.
 - Every arm trains on one seed. Differences between arms include that seed's luck, which the paired standard errors over evaluation games do not measure.

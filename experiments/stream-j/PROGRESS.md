@@ -9,11 +9,11 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 | J1 existing-table diagnostics | done |
 | J2 exhaustive geometry and tile limits | done: 456 shapes at three tile limits |
 | J3 configurable architectures | done; throughput figures come from the training logs |
-| J4 removal arms | R2 training; R1, R3 and R4 queued |
+| J4 removal arms | R2 done to 500,000 games; R1, R3 and R4 queued |
 | J5 factorial | geometries fixed; F1, F2, F3, F4 and F6 queued; F7 and F8 wait on a memory check |
 | J6 allocation candidates | not started: waits on J4 and J5 |
-| Figures | seven of the diagnostics drawn; learning curves and score against memory wait on the arms |
-| REPORT.md, MANIFEST.md | to write as the arms report |
+| Figures | seven of the diagnostics drawn; learning curves, score against transitions and against memory redrawn as arms report |
+| REPORT.md, MANIFEST.md | written; updated as the arms report |
 
 ## Decisions taken from the diagnostics, before any arm they affect trained
 
@@ -31,7 +31,7 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | Arm | Architecture | Weights | Games | State |
 |---|---|---:|---:|---|
 | R0 / F5 | 8x6 + 2x8 + 3x9 (Stream F's control) | 288,832,981 | 1,000,000 | reused |
-| R2 | outer eight-cell table removed | 272,055,765 | to 500,000 | training since 16:15 on 15 December |
+| R2 | outer eight-cell table removed | 272,055,765 | 500,000 | done: trained 16:15 to 17:32, evaluated by 17:42 |
 | R1 | N9-C removed | 248,479,374 | to 500,000 | queued |
 | F1 | R1 + A8 to 64 | 254,244,175 | to 500,000 | queued |
 | F2 | R1 + B8 to 64 | 254,244,175 | to 500,000 | queued |
@@ -48,8 +48,8 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 |---|---|
 | R2, first 100,000 games | 623 s, 7.0 GB peak memory |
 | R2, 100,000 to 200,000 games | 913 s, 6.6 GB peak memory |
-| R2 training speed at 280,000 games | about 97 games a second, 8 threads |
-| Disk free | 33 GiB; a parked resumable checkpoint is about 1.3 GB, a milestone's weights about 0.15 GB |
+| R2, whole run to 500,000 games | 1.26 h of training, 4.35B transitions, 7.4 GB peak memory; evaluation of three milestones 10 minutes |
+| Disk free | 35 GiB; R2's parked resumable checkpoint is 0.69 GB, a milestone's weights 0.13 to 0.2 GB |
 
 ## Log
 
@@ -66,3 +66,6 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 15 Dec 16:47. Preflight of all eleven arms: every weight count matches the assignment's. Commit `182ed2b`. Queue started behind R2: smoke runs of R1, F2 and F8, then R1, F1, F2, F3, F4, F6, R3, R4 to 500,000 games each.
 - 15 Dec 16:49. Small-tile tables confirmed to read the evaluator's input board: 3,000 of 3,000 boards index for index, and the player's halving after a 32768 changes no readable cell on 16,000 boards.
 - 15 Dec 16:56. Rare-read threshold set to the measured mean absolute TD error (313, not the 2,000 first assumed) and J1.3 rerun: nothing else changes. Seven diagnostics figures drawn; commit `841f0a9`.
+- 15 Dec 17:05. J2.4 for J6: collections built table by table from the coverage measure for each allocation option (`logs/j2-collections.log`). Results script with paired comparisons and factorial contrasts written.
+- 15 Dec 17:12. Inference throughput timed beside training: the control, timed first and last, differs by a third, so the run is kept as `logs/throughput-under-load.log` and marked not comparable. To repeat on a quiet machine.
+- 15 Dec 17:42. R2 at 500,000 games against the control of the same age: chain conversion -6.48 ± 1.18 points, chain512 -0.51 ± 1.10, greedy in the reference player -6,583 ± 2,650, greedy alone -2,998 ± 3,297. The same chain deficit at 300,000 games (-5.72 ± 1.15). The queue moves on to the smoke runs of R1, F2 and F8, then R1.
