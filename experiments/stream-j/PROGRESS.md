@@ -10,7 +10,7 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 | J2 exhaustive geometry and tile limits | done: 456 shapes at three tile limits |
 | J3 configurable architectures | done; throughput figures come from the training logs |
 | J4 removal arms | R2 and R1 done to 500,000 games; R3 and R4 queued |
-| J5 factorial | F1 and F2 done to 500,000 games; F3 training; F4, F6, F7 and F8 queued |
+| J5 factorial | F1, F2 and F3 done to 500,000 games; F4 training; F6, F7 and F8 queued |
 | J6 allocation candidates | not started: waits on J4 and J5 |
 | Figures | seven of the diagnostics drawn; learning curves, score against transitions and against memory redrawn as arms report |
 | REPORT.md, MANIFEST.md | written; updated as the arms report |
@@ -35,8 +35,8 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | R1 | N9-C removed | 248,479,374 | 500,000 | done: trained 17:46 to 18:58, evaluated by 19:10 |
 | F1 | R1 + A8 to 64 | 254,244,175 | 500,000 | done: trained 19:10 to 20:27, evaluated by 20:38 |
 | F2 | R1 + B8 to 64 | 254,244,175 | 500,000 | done: trained 20:38 to 21:52, evaluated by 22:03 |
-| F3 | R1 + A8 to 128 | 265,256,590 | to 500,000 | training since 22:04 |
-| F4 | R1 + B8 to 128 | 265,256,590 | to 500,000 | queued |
+| F3 | R1 + A8 to 128 | 265,256,590 | 500,000 | done: trained 22:04 to 23:19, evaluated by 23:30 |
+| F4 | R1 + B8 to 128 | 265,256,590 | to 500,000 | training since 23:30 |
 | F6 | R1 + B9 to 64 | 288,832,981 | to 500,000 | queued |
 | R3 | central eight-cell table removed | 272,055,765 | to 500,000 | queued |
 | R4 | both eight-cell tables removed | 255,278,549 | to 500,000 | queued |
@@ -52,8 +52,9 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | R1, whole run to 500,000 games | 1.20 h of training, 4.37B transitions, 7.7 GB peak memory; parked resumable checkpoint 0.68 GB |
 | F1, whole run to 500,000 games | 1.28 h of training, 4.40B transitions, 7.1 GB peak memory; parked resumable checkpoint 0.70 GB |
 | F2, whole run to 500,000 games | 1.22 h of training, 4.31B transitions, 7.0 GB peak memory; parked resumable checkpoint 0.69 GB |
+| F3, whole run to 500,000 games | 1.25 h of training, 4.45B transitions, 7.1 GB peak memory; parked resumable checkpoint 0.72 GB |
 | Smoke runs, 3,000 games | peak memory R1 7.13 GB, F2 7.61 GB, F8 8.00 GB |
-| Disk free | 35 GiB; R2's parked resumable checkpoint is 0.69 GB, a milestone's weights 0.13 to 0.2 GB |
+| Disk free | 30 GiB at 23:30; R2's parked resumable checkpoint is 0.69 GB, a milestone's weights 0.13 to 0.2 GB |
 
 ## Log
 
@@ -78,3 +79,4 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 15 Dec 20:38. F1 at 500,000 games less R1 of the same age: greedy alone +1,447 ± 3,221, in the reference player +1,804 ± 2,699, chain conversion -0.45 ± 1.19 points, chain512 +1.09 ± 1.10. At 300,000 games chain -5.03 ± 1.19, gone by 500,000. F2 started.
 - 15 Dec 22:03. F2 at 500,000 games less R1 of the same age: greedy alone +3,314 ± 3,287, in the reference player -5,615 ± 2,678, chain conversion -3.81 ± 1.19 points, chain512 +0.16 ± 1.12. F3 started.
 - 15 Dec 22:20. Yardstick added to the results: the control less the original Split512 run (same architecture and seed) differs by +5,637 ± 2,653 in the reference player and -1.15 ± 1.17 points of chain conversion at 500,000 games, +383 ± 3,121 and -0.91 ± 1.12 at 1M. Factorial effects relabelled so each single-factor difference is listed once.
+- 15 Dec 23:30. F3 at 500,000 games less R1 of the same age: greedy alone +10,303 ± 3,254, in the reference player +2,888 ± 2,697, chain conversion +2.94 ± 1.16 points, chain512 +1.60 ± 1.12. Less the control: +3,857 ± 3,278, +2,751 ± 2,733, +1.91 ± 1.15, +0.58 ± 1.11. F4 started.

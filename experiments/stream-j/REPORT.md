@@ -1,6 +1,6 @@
 # Stream J: systematic n-tuple architecture optimisation
 
-Status at 22:20 GMT on 15 December 2026, 6 hours 25 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. Two removal arms (R2 and R1) and two factorial arms (F1, F2) have trained to 500,000 games and been evaluated; seven more arms are queued, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
+Status at 23:40 GMT on 15 December 2026, 7 hours 45 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. Two removal arms (R2 and R1) and three factorial arms (F1, F2, F3) have trained to 500,000 games and been evaluated; six more arms are queued, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
 
 Three kinds of statement are kept apart throughout:
 
@@ -18,6 +18,7 @@ Three kinds of statement are kept apart throughout:
 - First trained result: removing the outer eight costs about 6 points of chain conversion at 300,000 and at 500,000 games, as the diagnostics predicted.
 - Second: removing N9-C, 14% of the weights, costs nothing measurable at 500,000 games in the reference player or in either conversion benchmark, also as predicted. Its greedy score alone is 6,445 ± 3,253 lower, about two standard errors.
 - Third: an eight-cell table to 64 added back to that 12-table network does not help at 500,000 games in either geometry. Geometry A's (F1) is level with R1; the staircase's (F2) converts 3.8 ± 1.2 points fewer chain boards than R1, the opposite of what its coverage score suggested.
+- Fourth: the same geometry-A eight read to 128 instead of 64 (F3) is the first addition that helps. At 500,000 games it scores 10,303 ± 3,254 more alone than R1 and converts 2.94 ± 1.16 points more chain boards, and against the same table to 64 it is +8,856 ± 3,195 and +3.39 ± 1.18 points. It is level with or slightly ahead of the control on all four measures with 8.2% fewer weights.
 - Two trainings of the same architecture and seed differ by up to 5,600 points of greedy score in the reference player and about 1 point of conversion (section 4). Differences of that size between arms are not evidence of anything.
 - Coverage is a screen. Whether a new table changes playing strength is what the factorial arms measure, and none has reported yet.
 
@@ -28,12 +29,12 @@ Three kinds of statement are kept apart throughout:
 | 1 | Which existing tables are distinctive? | All eight six-cell tables, then E8-A, N9-A and N9-B. E8-B and N9-C are the least distinctive | Measured on the present weights (section 1.3 to 1.5) |
 | 2 | Are the eight-cell tables redundant? | E8-A is not: it is read where the nines are not, and an arm trained without it converts 6 points fewer chain boards at 500,000 games. E8-B covers little that is its own and is unread in the final chain; training without it: pending (R3, R4) | Measured coverage; R2 trained; R3, R4 pending |
 | 3 | Are the nine-cell tables redundant? | N9-A and N9-B are not (7.6% and 4.7% of late cell pairs are theirs alone). N9-C nearly is (0.65%), and an arm trained without it matches the control at 500,000 games in the reference player (-136 ± 2,693) and in chain conversion (-1.03 ± 1.16 points); alone it scores 6,445 ± 3,253 lower | Measured coverage; R1 trained |
-| 4 | How important is support for the 128 tile? | In the present weights, modest and early: the eight-cell reads that hold a 128 decide 13% of greedy moves below the 8192 and 0.1% in the final chain. For a new table the limit matters more than the shape: 128 roughly triples what it adds. Training: pending (F3, F4 against F1, F2) | Measured; training pending |
+| 4 | How important is support for the 128 tile? | In the present weights, modest and early: the eight-cell reads that hold a 128 decide 13% of greedy moves below the 8192 and 0.1% in the final chain. For a new table the limit matters more than the shape: 128 roughly triples what it adds. In training, for geometry A at eight cells, reading to 128 instead of 64 is worth +8,856 ± 3,195 of greedy score alone and +3.39 ± 1.18 points of chain conversion at 500,000 games. Geometry B: pending (F4) | Measured; F1, F3 trained, one seed |
 | 5 | Does the best geometry depend on the tile limit? | In coverage, yes between 64 and 128 (rank correlation +0.61 and +0.69), no between 32 and 64 (+0.98 and +0.99). In training: pending (the geometry by limit interaction) | Measured coverage; training pending |
 | 6 | Does it depend on tuple length? | In coverage, partly: an eight-cell shape's rank and its best nine-cell extension's correlate +0.56 to +0.75. In training: pending (the geometry by length interaction) | Measured coverage; training pending |
 | 7 | Which new geometries are complementary? | The staircase family at both lengths, and at 128 the strip with a three-cell second row and a tail (0-1-2-3-4-5-6-9 and its nine-cell extension) | Measured coverage (section 2) |
 | 8 | Equivalent strength with fewer weights? | So far yes at 500,000 games for the 12 tables without N9-C (14% fewer weights) on every measure but greedy score alone, where it trails by about two standard errors. Not established beyond 500,000 games. R3, R4, F1, F2 pending | R1 trained, one seed |
-| 9 | Stronger at similar memory? | Not so far: the two eight-cell additions to 64 (F1, F2) do not beat R1 at 500,000 games. F3, F4, F6 pending | F1, F2 trained, one seed |
+| 9 | Stronger at similar memory? | Not established. The best arm so far, F3 (R1 plus geometry A's eight to 128), is ahead of the control on all four measures at 500,000 games with 8.2% fewer weights, and every difference is inside the yardstick. F4, F6, F7, F8 pending | F1 to F3 trained, one seed |
 | 10 | Which architecture deserves maturity training? | Pending | |
 | 11 | Do the learning dynamics suggest a principled learning-rate experiment? | Not for these arms: removing or swapping one small-tile table moves the size of a board's update by 2% to 5%. One would be justified for a collection with many more small tables (section 1.6) | Measured; interpretation |
 
@@ -280,6 +281,9 @@ What the added table is worth: each cell less R1 of the same age, game for game 
 | F2 | B8 to 64 | 254,244,175 | 100,000 | -3,918 ± 1,899 | +5,925 ± 986 | | |
 | | | | 300,000 | -3,683 ± 2,881 | -6,184 ± 1,973 | -4.09 ± 1.18 | -4.38 ± 1.15 |
 | | | | 500,000 | +3,314 ± 3,287 | -5,615 ± 2,678 | -3.81 ± 1.19 | +0.16 ± 1.12 |
+| F3 | A8 to 128 | 265,256,590 | 100,000 | +4,021 ± 1,989 | +5,949 ± 994 | | |
+| | | | 300,000 | +13,615 ± 2,951 | +1,392 ± 2,067 | -0.18 ± 1.18 | -1.63 ± 1.16 |
+| | | | 500,000 | +10,303 ± 3,254 | +2,888 ± 2,697 | +2.94 ± 1.16 | +1.60 ± 1.12 |
 | F5 (control) | A9 to 64 | 288,832,981 | 100,000 | +1,991 ± 1,945 | +7,593 ± 1,008 | | |
 | | | | 300,000 | +14,070 ± 2,978 | +5,561 ± 2,123 | -0.70 ± 1.17 | -2.14 ± 1.14 |
 | | | | 500,000 | +6,445 ± 3,253 | +136 ± 2,693 | +1.03 ± 1.16 | +1.02 ± 1.12 |
@@ -288,18 +292,23 @@ Measured, F1: an eight-cell table of geometry A to 64 (5.8 million weights) adde
 
 Measured, F2: the staircase eight to 64 added to R1 is level with R1 in greedy score alone and in chain512 conversion at 500,000 games, and behind it in chain conversion (-3.81 ± 1.19 points) and in the reference player's greedy score (-5,615 ± 2,678). The chain deficit is there at 300,000 games too (-4.09 ± 1.18).
 
-Single-factor differences among the three cells to 64 trained so far, at 500,000 games (the full table for every age is in `logs/results.log` and `data/contrasts.csv`):
+Measured, F3: geometry A's eight read to 128 added to R1 scores 10,303 ± 3,254 more alone at 500,000 games (13,615 ± 2,951 at 300,000) and converts 2.94 ± 1.16 points more chain boards. Against the control, which has the nine-cell version to 64 and 23.6 million more weights, it is +3,857 ± 3,278 alone, +2,751 ± 2,733 in the reference player, +1.91 ± 1.15 points of chain conversion and +0.58 ± 1.11 of chain512: ahead on all four and inside the yardstick on all four.
+
+Single-factor differences among the four cells trained so far, at 500,000 games (the full table for every age is in `logs/results.log` and `data/contrasts.csv`):
 
 | Difference | Greedy alone | Greedy in the reference player | Chain conversion, points | Chain512 conversion, points |
 |---|---:|---:|---:|---:|
 | Geometry, B less A, at eight cells to 64 (F2 less F1) | +1,867 ± 3,210 | -7,418 ± 2,670 | -3.36 ± 1.19 | -0.93 ± 1.12 |
+| Tile limit, 128 less 64, at geometry A, eight cells (F3 less F1) | +8,856 ± 3,195 | +1,084 ± 2,751 | +3.39 ± 1.18 | +0.51 ± 1.13 |
 | Length, nine less eight cells, at geometry A to 64 (control less F1) | +4,999 ± 3,310 | -1,667 ± 2,696 | +1.48 ± 1.15 | -0.06 ± 1.11 |
 
 Interpretation:
 
 - At a limit of 64, geometry A's cells are already covered by the other four small-tile tables, in eight cells as in nine. Neither F1 nor the control is distinguishable from R1 beyond the yardstick. This is the coverage measure's prediction for geometry A.
 - The staircase was chosen because it adds most cell pairs to R1's collection, and at eight cells to 64 it does not play better for it: it is 3 to 4 points of chain conversion behind both R1 and F1, at two ages. That is three standard errors and three times the yardstick's difference, on one seed. I read it as "no gain, possibly a small loss", not as an established loss: F1 itself sat 5 points behind R1 at 300,000 games and level at 500,000.
-- So far coverage ranks tables by what they could read, and the trained arms say that reading more distinct cell pairs to 64 is not what the 12-table network lacks. Whether the same holds to 128, where coverage says a new table adds three times as much, is what F3 and F4 measure next.
+- Reading to 128 is what helps. The same eight cells that add nothing to 64 (F1) add about 9,000 of greedy score alone and 3 points of chain conversion to 128 (F3), three times the yardstick on both, at 11 million more weights. This is the direction the coverage measure gave (a table to 128 adds about three times the late cell pairs of one to 64), and it is one seed.
+- For geometry A the cheap table to 128 does at least as well as the expensive one to 64: F3 is not behind the control on any measure with 23.6 million fewer weights.
+- Whether the staircase gains as much from 128 (F4) decides the geometry by tile-limit interaction.
 
 ## 6. Allocation candidates (J6)
 

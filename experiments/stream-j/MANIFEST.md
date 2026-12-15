@@ -104,6 +104,10 @@ Not in git. Each run's folder under `checkpoints/ntuple/` holds `games_N.npz` at
 | F2 | 300,000 | 2,154,737,893 | `checkpoints/ntuple/stream-j-f2-b8-64-seed42/games_300000.npz` | weights | 43,657,766 | 0.20 GB | `390bd48b6171011c6ac7fe278bb0c21e48446d848a7c16d758c98fb43e72a3a7` |
 | F2 | 500,000 | 4,309,793,831 | `checkpoints/ntuple/stream-j-f2-b8-64-seed42/games_500000.npz` | weights | 52,681,488 | 0.23 GB | `e0a64c7feccd7f8b34da85b90a694a5781286d87d2994cb05123dd5cf741d7e3` |
 | F2 | 500,000 |  | `checkpoints/ntuple/stream-j-f2-b8-64-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.69 GB | `5a1a2b0e2c5dcc112a174671de30429b565c18c7026ee2644f466e14322c3ec7` |
+| F3 | 100,000 | 474,897,245 | `checkpoints/ntuple/stream-j-f3-a8-128-seed42/games_100000.npz` | weights | 30,188,797 | 0.14 GB | `e4c149e6812eee3f03aa4bbb46389028fd656f376c7a0af769bce035abf0a747` |
+| F3 | 300,000 | 2,243,246,038 | `checkpoints/ntuple/stream-j-f3-a8-128-seed42/games_300000.npz` | weights | 45,603,535 | 0.20 GB | `b31a24c273674b7bf20b8543ef57696b11d826bdca9ddd6d65caf36efd345348` |
+| F3 | 500,000 | 4,448,494,829 | `checkpoints/ntuple/stream-j-f3-a8-128-seed42/games_500000.npz` | weights | 54,267,502 | 0.24 GB | `ad2e602affc3ed318c690a7426af69bc799ce5372cd8b82ecee29b92b8e73acb` |
+| F3 | 500,000 |  | `checkpoints/ntuple/stream-j-f3-a8-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.72 GB | `0e26cb57c6fb6301573eaa9d58ea53d91dab3c83ef770e217f404c056becbe32` |
 | R1 | 100,000 | 469,851,466 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_100000.npz` | weights | 28,352,437 | 0.13 GB | `b16394fdcf605372118362497e1efaa121a2252b5c24986d22be60528b6b0abc` |
 | R1 | 300,000 | 2,200,109,519 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_300000.npz` | weights | 43,110,414 | 0.19 GB | `a1f04a354d128e3e0498e47c14bf784f0e61630daf3940694c75e6b30cbf9e37` |
 | R1 | 500,000 | 4,369,188,730 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_500000.npz` | weights | 51,703,756 | 0.23 GB | `a8c978b366ec2854a37b51c990fc82e26ce56558e791745074ea007da6613f26` |
