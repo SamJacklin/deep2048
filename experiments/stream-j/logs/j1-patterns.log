@@ -1,0 +1,35 @@
+main network (checkpoints/ntuple/small-three-nolate/latest.npz): 4,800,000 games, 13 tables in the assignment's order and cells, 134,217,728 + 33,554,432 + 121,060,821 = 288,832,981 weights; features {"downgrade_tile": 16384, "scale_feature": false, "scale_when_downgraded": false, "stage_tile": null, "small_tables": true, "small_shapes": [[[0, 1, 2, 3, 4, 5, 6, 7, 8], 64], [[0, 1, 2, 3, 4, 5, 6, 7, 9], 64], [[0, 1, 2, 4, 5, 6, 8, 9, 10], 64]]}
+mature Split512 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz): 6,600,000 games, 13 tables in the assignment's order and cells, 134,217,728 + 33,554,432 + 121,060,821 = 288,832,981 weights; features {"downgrade_tile": 16384, "scale_feature": false, "scale_when_downgraded": false, "stage_tile": null, "small_tables": true, "small_shapes": [[[0, 1, 2, 3, 4, 5, 6, 7, 8], 64], [[0, 1, 2, 3, 4, 5, 6, 7, 9], 64], [[0, 1, 2, 4, 5, 6, 8, 9, 10], 64]], "downgrade_rule": "split512"}
+experiments/methods-8x6-scratch-stall-small-three-split512/manifest.json: NETWORK 8x6, SMALL_TABLES True, SMALL_LIMIT_TILE 128, SMALL_SHAPES 0-1-2-3-4-5-6-7-8@64,0-1-2-3-4-5-6-7-9@64,0-1-2-4-5-6-8-9-10@64, DOWNGRADE_RULE split512
+experiments/methods-8x6-scratch-stall-small-nine-three-64/manifest.json: NETWORK 8x6, SMALL_TABLES True, SMALL_LIMIT_TILE 128, SMALL_SHAPES 0-1-2-3-4-5-6-7-8@64,0-1-2-3-4-5-6-7-9@64,0-1-2-4-5-6-8-9-10@64, DOWNGRADE_RULE None
+
+Every table is read on all eight rotations and reflections of the board with the same weights. Cells are 4 * row + column; the number shown is the cell's place in the index.
+
+| Table | Cells | Largest tile read | Weights | Starts at |
+|---|---|---:|---:|---:|
+| S6-A | 0-1-2-4-5-6 | 32,768 | 16,777,216 | 0 |
+| S6-B | 4-5-6-7-8-9 | 32,768 | 16,777,216 | 16,777,216 |
+| S6-C | 0-1-2-3-4-5 | 32,768 | 16,777,216 | 33,554,432 |
+| S6-D | 2-3-4-5-6-9 | 32,768 | 16,777,216 | 50,331,648 |
+| S6-E | 0-1-2-5-9-10 | 32,768 | 16,777,216 | 67,108,864 |
+| S6-F | 3-4-5-6-7-8 | 32,768 | 16,777,216 | 83,886,080 |
+| S6-G | 1-3-4-5-6-7 | 32,768 | 16,777,216 | 100,663,296 |
+| S6-H | 0-1-4-8-9-10 | 32,768 | 16,777,216 | 117,440,512 |
+| E8-A | 0-1-2-3-4-5-6-7 | 128 | 16,777,216 | 134,217,728 |
+| E8-B | 4-5-6-7-8-9-10-11 | 128 | 16,777,216 | 150,994,944 |
+| N9-A | 0-1-2-3-4-5-6-7-8 | 64 | 40,353,607 | 167,772,160 |
+| N9-B | 0-1-2-3-4-5-6-7-9 | 64 | 40,353,607 | 208,125,767 |
+| N9-C | 0-1-2-4-5-6-8-9-10 | 64 | 40,353,607 | 248,479,374 |
+
+S6-A       S6-B       S6-C       S6-D       S6-E       S6-F       S6-G    
+ 1 2 3 .    . . . .    1 2 3 4    . . 1 2    1 2 3 .    . . . 1    . 1 . 2
+ 4 5 6 .    1 2 3 4    5 6 . .    3 4 5 .    . 4 . .    2 3 4 5    3 4 5 6
+ . . . .    5 6 . .    . . . .    . 6 . .    . 5 6 .    6 . . .    . . . .
+ . . . .    . . . .    . . . .    . . . .    . . . .    . . . .    . . . .
+
+S6-H       E8-A       E8-B       N9-A       N9-B       N9-C    
+ 1 2 . .    1 2 3 4    . . . .    1 2 3 4    1 2 3 4    1 2 3 .
+ 3 . . .    5 6 7 8    1 2 3 4    5 6 7 8    5 6 7 8    4 5 6 .
+ 4 5 6 .    . . . .    5 6 7 8    9 . . .    . 9 . .    7 8 9 .
+ . . . .    . . . .    . . . .    . . . .    . . . .    . . . .
+

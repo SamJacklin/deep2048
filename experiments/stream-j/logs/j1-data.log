@@ -1,0 +1,53 @@
+  ref-d1: 50 of 400 games in 2 s
+  ref-d1: 100 of 400 games in 4 s
+  ref-d1: 150 of 400 games in 6 s
+  ref-d1: 200 of 400 games in 8 s
+  ref-d1: 250 of 400 games in 10 s
+  ref-d1: 300 of 400 games in 12 s
+  ref-d1: 350 of 400 games in 14 s
+  ref-d1: 400 of 400 games in 15 s
+ref-d1: 400 games, 6,838,802 boards; mean score 469,021
+  ref-d3: 8 of 64 games in 89 s
+  ref-d3: 16 of 64 games in 182 s
+  ref-d3: 24 of 64 games in 235 s
+  ref-d3: 32 of 64 games in 318 s
+  ref-d3: 40 of 64 games in 373 s
+  ref-d3: 48 of 64 games in 423 s
+  ref-d3: 56 of 64 games in 514 s
+  ref-d3: 64 of 64 games in 571 s
+ref-d3: 64 games, 1,230,191 boards; mean score 532,016
+split512-d1: 2,000 games, 600,000 boards; mean score 426,144
+  control-500k: 37 of 300 games in 1 s
+  control-500k: 74 of 300 games in 1 s
+  control-500k: 111 of 300 games in 2 s
+  control-500k: 148 of 300 games in 3 s
+  control-500k: 185 of 300 games in 3 s
+  control-500k: 222 of 300 games in 4 s
+  control-500k: 259 of 300 games in 5 s
+  control-500k: 296 of 300 games in 6 s
+control-500k: 300 games, 3,789,594 boards; mean score 334,977
+  control-1M: 37 of 300 games in 1 s
+  control-1M: 74 of 300 games in 1 s
+  control-1M: 111 of 300 games in 2 s
+  control-1M: 148 of 300 games in 3 s
+  control-1M: 185 of 300 games in 4 s
+  control-1M: 222 of 300 games in 4 s
+  control-1M: 259 of 300 games in 5 s
+  control-1M: 296 of 300 games in 6 s
+control-1M: 300 games, 4,166,588 boards; mean score 375,064
+
+399,528 boards kept. Boards played (selection half + confirmation half) and kept, by source and part of the game:
+| Part of the game | ref-d1 | ref-d3 | split512-d1 | control-500k | control-1M |
+|---|---:|---:|---:|---:|---:|
+| below 2048 | 236,720 + 236,569, kept 8,000 | 37,690 + 37,939, kept 8,000 | 28,370 + 27,411, kept 8,000 | 176,212 + 175,816, kept 8,000 | 176,049 + 176,874, kept 8,000 |
+| 2048 or 4096 | 510,444 + 510,896, kept 8,000 | 81,723 + 79,957, kept 8,000 | 57,651 + 54,287, kept 8,000 | 383,165 + 377,420, kept 8,000 | 374,811 + 383,939, kept 8,000 |
+| 8192 | 720,100 + 728,875, kept 8,000 | 118,906 + 115,353, kept 8,000 | 74,561 + 73,718, kept 8,000 | 527,442 + 502,072, kept 8,000 | 516,739 + 517,729, kept 8,000 |
+| 16384, quarter 1 | 332,773 + 333,053, kept 8,000 | 55,395 + 51,748, kept 8,000 | 29,710 + 30,822, kept 8,000 | 211,469 + 202,946, kept 8,000 | 229,575 + 217,993, kept 8,000 |
+| 16384, quarter 2 | 329,882 + 332,997, kept 8,000 | 55,846 + 52,190, kept 8,000 | 29,209 + 30,489, kept 8,000 | 201,882 + 190,955, kept 8,000 | 223,128 + 212,144, kept 8,000 |
+| 16384, quarter 3 | 306,776 + 318,451, kept 8,000 | 55,826 + 52,230, kept 8,000 | 26,735 + 28,114, kept 8,000 | 169,990 + 167,645, kept 8,000 | 193,802 + 193,892, kept 8,000 |
+| 16384, quarter 4 | 214,422 + 226,141, kept 8,000 | 40,090 + 37,311, kept 8,000 | 20,958 + 21,776, kept 8,000 | 104,729 + 106,080, kept 8,000 | 126,304 + 131,019, kept 8,000 |
+| full chain | 30,220 + 30,937, kept 8,000 | 6,319 + 5,823, kept 8,000 | 2,426 + 2,534, kept 4,960 | 12,529 + 13,035, kept 8,000 | 15,643 + 16,677, kept 8,000 |
+| chain512 | 25,248 + 26,715, kept 8,000 | 4,757 + 5,067, kept 8,000 | 2,026 + 2,082, kept 4,108 | 8,916 + 8,433, kept 8,000 | 12,653 + 12,877, kept 8,000 |
+| 20 moves before the 32768 | 1,540 + 1,720, kept 3,260 | 320 + 340, kept 660 | 0 + 0, kept 0 | 420 + 500, kept 920 | 860 + 760, kept 1,620 |
+| after the 32768 | 660,564 + 723,759, kept 8,000 | 156,542 + 178,819, kept 8,000 | 28,354 + 28,767, kept 8,000 | 109,038 + 138,900, kept 8,000 | 208,819 + 224,301, kept 8,000 |
+uv run python experiments/stream-j/j1_data.py 3 2>&1  1627.21s user 9.19s system 249% cpu 10:55.57 total

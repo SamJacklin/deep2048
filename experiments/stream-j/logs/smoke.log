@@ -1,0 +1,28 @@
+  saved checkpoints/ntuple/stream-j-smoke-r2/latest.npz (2,000 games, 3.26 GB in 3.9 s)
+Training complete
+       26.70 real        27.35 user         4.69 sys
+          3632447488  maximum resident set size
+  saved checkpoints/ntuple/stream-j-smoke-r2/latest.npz (3,000 games, 3.26 GB in 2.9 s)
+Training complete
+       19.61 real        25.14 user         4.02 sys
+          4914626560  maximum resident set size
+r2: 3,000 games, 3,880,261 moves in two sessions (peak 4.91 GB); weights and sums finite; values of 200 random boards 84 to 14,335; last 500 games' mean score 33,641; compressed copy reads the same; visited: S6-A 481,449, S6-B 396,249, S6-C 423,464, S6-D 458,545, S6-E 471,735, S6-F 374,995, S6-G 449,004, S6-H 468,668, E8-B 466,283, N9-A 290,531, N9-B 304,814, N9-C 306,160
+  saved checkpoints/ntuple/stream-j-smoke-r3/latest.npz (2,000 games, 3.26 GB in 2.0 s)
+Training complete
+       18.73 real        21.88 user         2.96 sys
+          7898382336  maximum resident set size
+  saved checkpoints/ntuple/stream-j-smoke-r3/latest.npz (3,000 games, 3.26 GB in 1.7 s)
+Training complete
+       16.24 real        22.31 user         2.85 sys
+          7585202176  maximum resident set size
+r3: 3,000 games, 3,824,689 moves in two sessions (peak 7.68 GB); weights and sums finite; values of 200 random boards 206 to 13,031; last 500 games' mean score 33,031; compressed copy reads the same; visited: S6-A 487,353, S6-B 403,675, S6-C 424,543, S6-D 467,117, S6-E 480,801, S6-F 380,926, S6-G 455,848, S6-H 473,185, E8-A 358,468, N9-A 292,770, N9-B 308,486, N9-C 313,151   (the check run again after a fix to the check's own board generator; the training lines above are the first run's)
+  saved checkpoints/ntuple/stream-j-smoke-r4/latest.npz (2,000 games, 3.06 GB in 1.7 s)
+Training complete
+       18.80 real        24.60 user         2.65 sys
+          7803240448  maximum resident set size
+  saved checkpoints/ntuple/stream-j-smoke-r4/latest.npz (3,000 games, 3.06 GB in 1.6 s)
+Training complete
+       15.92 real        22.30 user         2.56 sys
+          7587184640  maximum resident set size
+r4: 3,000 games, 3,811,430 moves in two sessions (peak 7.80 GB); weights and sums finite; values of 200 random boards 30 to 14,721; last 500 games' mean score 31,937; compressed copy reads the same; visited: S6-A 480,219, S6-B 400,675, S6-C 420,760, S6-D 458,581, S6-E 475,499, S6-F 377,522, S6-G 448,677, S6-H 467,458, N9-A 281,294, N9-B 296,956, N9-C 299,347
+bash experiments/stream-j/smoke.sh r2 r3 r4  181.28s user 32.96s system 122% cpu 2:55.23 total

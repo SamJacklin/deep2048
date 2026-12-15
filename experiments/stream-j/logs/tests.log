@@ -1,0 +1,10 @@
+  This warning came from an internal pedantic check. Please report the warning
+  message and traceback, along with a minimal reproducer at:
+  https://github.com/numba/numba/issues/new?template=bug_report.md
+  
+    warnings.warn(errors.NumbaIRAssumptionWarning(wmsg,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+346 passed, 46 warnings in 212.03s (0:03:32)
+uv run pytest tests -q -x -p no:cacheprovider 2>&1  184.99s user 20.21s system 95% cpu 3:34.56 total
+tail -8  0.00s user 0.00s system 0% cpu 3:34.56 total
