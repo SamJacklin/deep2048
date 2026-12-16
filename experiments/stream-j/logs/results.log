@@ -21,6 +21,9 @@ Every arm and milestone evaluated (± one standard error; conversion is the shar
 | F3: R1 + A8 to 128 | 265,256,590 | 100,000 | 0.47B | 0.16 h | 7.1 GB | 186,940 ± 1,386 | 30.6%, 0.1% | 290,285 ± 1,059 |  |  |
 | F3: R1 + A8 to 128 | 265,256,590 | 300,000 | 2.24B | 0.65 h | 7.1 GB | 294,182 ± 2,075 | 67.0%, 8.6% | 349,858 ± 1,827 | 42.1% ± 0.9 | 61.5% ± 0.9 |
 | F3: R1 + A8 to 128 | 265,256,590 | 500,000 | 4.45B | 1.25 h | 7.1 GB | 340,578 ± 2,301 | 77.2%, 17.1% | 387,547 ± 2,313 | 60.0% ± 0.9 | 67.4% ± 0.8 |
+| F4: R1 + B8 to 128 | 265,256,590 | 100,000 | 0.48B | 0.13 h | 7.2 GB | 188,405 ± 1,426 | 31.1%, 0.1% | 290,292 ± 1,043 |  |  |
+| F4: R1 + B8 to 128 | 265,256,590 | 300,000 | 2.23B | 0.77 h | 7.2 GB | 291,061 ± 2,023 | 67.2%, 8.0% | 349,126 ± 1,808 | 36.8% ± 0.8 | 60.1% ± 0.9 |
+| F4: R1 + B8 to 128 | 265,256,590 | 500,000 | 4.44B | 1.40 h | 7.2 GB | 338,331 ± 2,343 | 75.7%, 17.5% | 387,489 ± 2,296 | 58.9% ± 0.9 | 66.9% ± 0.8 |
 
 Each arm less the control (R0) of the same age, game for game and board for board
 
@@ -41,6 +44,9 @@ Each arm less the control (R0) of the same age, game for game and board for boar
 | F3: R1 + A8 to 128 | 100,000 | +2,030 ± 1,973 | -1,836 to +5,897 | -1,645 ± 1,012 | -3,629 to +340 |  |  |
 | F3: R1 + A8 to 128 | 300,000 | -456 ± 2,925 | -6,188 to +5,276 | -4,168 ± 2,126 | -8,335 to -2 | +0.51 ± 1.18 | +0.51 ± 1.19 |
 | F3: R1 + A8 to 128 | 500,000 | +3,857 ± 3,278 | -2,568 to +10,282 | +2,751 ± 2,733 | -2,605 to +8,108 | +1.91 ± 1.15 | +0.58 ± 1.11 |
+| F4: R1 + B8 to 128 | 100,000 | +3,495 ± 1,949 | -325 to +7,315 | -1,637 ± 1,000 | -3,597 to +323 |  |  |
+| F4: R1 + B8 to 128 | 300,000 | -3,577 ± 2,911 | -9,283 to +2,129 | -4,900 ± 2,130 | -9,075 to -725 | -4.84 ± 1.19 | -0.80 ± 1.17 |
+| F4: R1 + B8 to 128 | 500,000 | +1,611 ± 3,323 | -4,902 to +8,123 | +2,694 ± 2,722 | -2,641 to +8,028 | +0.76 ± 1.18 | +0.06 ± 1.12 |
 
 Each factorial arm less R1, its background, of the same age: what the added table is worth
 
@@ -58,6 +64,9 @@ Each factorial arm less R1, its background, of the same age: what the added tabl
 | F3: R1 + A8 to 128 | 100,000 | +4,021 ± 1,989 | +123 to +7,920 | +5,949 ± 994 | +4,000 to +7,898 |  |  |
 | F3: R1 + A8 to 128 | 300,000 | +13,615 ± 2,951 | +7,832 to +19,398 | +1,392 ± 2,067 | -2,659 to +5,443 | -0.18 ± 1.18 | -1.63 ± 1.16 |
 | F3: R1 + A8 to 128 | 500,000 | +10,303 ± 3,254 | +3,924 to +16,681 | +2,888 ± 2,697 | -2,399 to +8,174 | +2.94 ± 1.16 | +1.60 ± 1.12 |
+| F4: R1 + B8 to 128 | 100,000 | +5,486 ± 1,980 | +1,606 to +9,366 | +5,956 ± 973 | +4,050 to +7,863 |  |  |
+| F4: R1 + B8 to 128 | 300,000 | +10,493 ± 2,899 | +4,811 to +16,176 | +660 ± 2,049 | -3,356 to +4,676 | -5.54 ± 1.15 | -2.94 ± 1.15 |
+| F4: R1 + B8 to 128 | 500,000 | +8,056 ± 3,308 | +1,572 to +14,539 | +2,830 ± 2,671 | -2,406 to +8,065 | +1.79 ± 1.17 | +1.09 ± 1.12 |
 
 Yardstick: the control less the original Split512 run of the same age. The two share architecture, recipe and seed and differ only in how eight unlocked threads interleaved, so this is the least two trainings of one architecture differ by.
 
@@ -66,29 +75,44 @@ Yardstick: the control less the original Split512 run of the same age. The two s
 | 500,000 | +2,763 ± 3,303 | +5,637 ± 2,653 | -1.15 ± 1.17 | -0.80 ± 1.10 |
 | 1,000,000 | +1,420 ± 3,409 | +383 ± 3,121 | -0.91 ± 1.12 | +1.25 ± 1.05 |
 
-Factorial effects at 100,000 games on the cells trained (F1, F2, F3, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 3 effects of its column.
+Factorial effects at 100,000 games on the cells trained (F1, F2, F3, F4, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 8 effects of its column.
 
 | Design | Effect | greedy alone | greedy in the reference player | chain conversion | chain512 conversion |
 |---|---|---:|---:|---:|---:|
 | one factor changed | geometry, B less A: eight cells, to 64 | -12,407 ± 1,917** | +72 ± 1,004 |  |  |
+| one factor changed | geometry, B less A: eight cells, to 128 | +1,465 ± 1,981 | +8 ± 986 |  |  |
 | one factor changed | tile limit, 128 less 64: geometry A, eight cells | -4,468 ± 2,009* | +96 ± 997 |  |  |
+| one factor changed | tile limit, 128 less 64: geometry B, eight cells | +9,404 ± 1,926** | +31 ± 967 |  |  |
 | one factor changed | length, 9 less 8 cells: geometry A, to 64 | -6,498 ± 1,977** | +1,740 ± 1,015 |  |  |
+| eight cells: geometry by tile limit | geometry, B less A, averaged | -5,471 ± 1,359** | +40 ± 706 |  |  |
+| eight cells: geometry by tile limit | tile limit, 128 less 64, averaged | +2,468 ± 1,385 | +63 ± 688 |  |  |
+| eight cells: geometry by tile limit | interaction: the geometry difference at the higher tile limit less at the lower | +13,872 ± 2,795** | -65 ± 1,403 |  |  |
 
-Factorial effects at 300,000 games on the cells trained (F1, F2, F3, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 3 effects of its column.
+Factorial effects at 300,000 games on the cells trained (F1, F2, F3, F4, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 8 effects of its column.
 
 | Design | Effect | greedy alone | greedy in the reference player | chain conversion | chain512 conversion |
 |---|---|---:|---:|---:|---:|
 | one factor changed | geometry, B less A: eight cells, to 64 | -11,868 ± 2,750** | -6,616 ± 1,971** | +0.94 ± 1.13 | -1.18 ± 1.17 |
+| one factor changed | geometry, B less A: eight cells, to 128 | -3,122 ± 2,875 | -732 ± 2,057 | -5.36 ± 1.17** | -1.31 ± 1.16 |
 | one factor changed | tile limit, 128 less 64: geometry A, eight cells | +5,429 ± 2,867 | +960 ± 2,056 | +4.84 ± 1.18** | +1.57 ± 1.18 |
-| one factor changed | length, 9 less 8 cells: geometry A, to 64 | +5,885 ± 2,885* | +5,128 ± 2,129** | +4.33 ± 1.17** | +1.05 ± 1.19 |
+| one factor changed | tile limit, 128 less 64: geometry B, eight cells | +14,176 ± 2,788** | +6,844 ± 1,978** | -1.45 ± 1.16 | +1.44 ± 1.16 |
+| one factor changed | length, 9 less 8 cells: geometry A, to 64 | +5,885 ± 2,885* | +5,128 ± 2,129* | +4.33 ± 1.17** | +1.05 ± 1.19 |
+| eight cells: geometry by tile limit | geometry, B less A, averaged | -7,495 ± 1,989** | -3,674 ± 1,414* | -2.21 ± 0.81* | -1.25 ± 0.82 |
+| eight cells: geometry by tile limit | tile limit, 128 less 64, averaged | +9,802 ± 2,010** | +3,902 ± 1,418** | +1.70 ± 0.84* | +1.50 ± 0.83 |
+| eight cells: geometry by tile limit | interaction: the geometry difference at the higher tile limit less at the lower | +8,746 ± 3,979* | +5,884 ± 2,870* | -6.30 ± 1.63** | -0.13 ± 1.65 |
 
-Factorial effects at 500,000 games on the cells trained (F1, F2, F3, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 3 effects of its column.
+Factorial effects at 500,000 games on the cells trained (F1, F2, F3, F4, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 8 effects of its column.
 
 | Design | Effect | greedy alone | greedy in the reference player | chain conversion | chain512 conversion |
 |---|---|---:|---:|---:|---:|
 | one factor changed | geometry, B less A: eight cells, to 64 | +1,867 ± 3,210 | -7,418 ± 2,670** | -3.36 ± 1.19** | -0.93 ± 1.12 |
+| one factor changed | geometry, B less A: eight cells, to 128 | -2,247 ± 3,314 | -58 ± 2,720 | -1.15 ± 1.17 | -0.51 ± 1.11 |
 | one factor changed | tile limit, 128 less 64: geometry A, eight cells | +8,856 ± 3,195** | +1,084 ± 2,751 | +3.39 ± 1.18** | +0.51 ± 1.13 |
+| one factor changed | tile limit, 128 less 64: geometry B, eight cells | +4,742 ± 3,275 | +8,445 ± 2,684** | +5.60 ± 1.18** | +0.93 ± 1.11 |
 | one factor changed | length, 9 less 8 cells: geometry A, to 64 | +4,999 ± 3,310 | -1,667 ± 2,696 | +1.48 ± 1.15 | -0.06 ± 1.11 |
+| eight cells: geometry by tile limit | geometry, B less A, averaged | -190 ± 2,294 | -3,738 ± 1,890* | -2.26 ± 0.84* | -0.72 ± 0.79 |
+| eight cells: geometry by tile limit | tile limit, 128 less 64, averaged | +6,799 ± 2,255** | +4,765 ± 1,922* | +4.50 ± 0.84** | +0.72 ± 0.79 |
+| eight cells: geometry by tile limit | interaction: the geometry difference at the higher tile limit less at the lower | -4,114 ± 4,639 | +7,361 ± 3,843 | +2.21 ± 1.65 | +0.42 ± 1.59 |
 
 Training resources by session end
 
@@ -113,6 +137,9 @@ Training resources by session end
 | F3: R1 + A8 to 128 | 100,000 | 474,897,245 | 0.16 h | 1.1 h | 7.13 GB | 815,433 | 171.7 |
 | F3: R1 + A8 to 128 | 300,000 | 2,243,246,038 | 0.65 h | 4.7 h | 7.13 GB | 956,322 | 127.9 |
 | F3: R1 + A8 to 128 | 500,000 | 4,448,494,829 | 1.25 h | 9.2 h | 7.13 GB | 986,640 | 110.9 |
+| F4: R1 + B8 to 128 | 100,000 | 475,849,275 | 0.13 h | 0.8 h | 7.16 GB | 1,024,123 | 215.2 |
+| F4: R1 + B8 to 128 | 300,000 | 2,229,563,623 | 0.77 h | 5.6 h | 7.16 GB | 807,431 | 108.6 |
+| F4: R1 + B8 to 128 | 500,000 | 4,438,374,067 | 1.40 h | 10.3 h | 7.16 GB | 883,152 | 99.5 |
 
 Learning-step check (J7.1): the checkpoint's own greedy play, by stage (below 8192, 8192, 16384, after the 32768). The step is the sum over a board's weights of multiplicity squared times coherence: the rate times it is the share of an error that one update moves the board's own value by.
 
@@ -124,6 +151,7 @@ Learning-step check (J7.1): the checkpoint's own greedy play, by stage (below 81
 | f1-500000 | 13 | 78.7, 76.9, 75.5, 75.5 | 1.063, 0.933, 0.948, 1.879 | 15%, 15%, 13%, 9% | 0.455, 0.578 | 7.1% | 312, 367, 442, 706 |
 | f2-500000 | 13 | 78.4, 75.3, 74.2, 73.9 | 1.140, 0.926, 1.016, 1.890 | 16%, 15%, 12%, 8% | 0.453, 0.576 | 7.1% | 311, 360, 454, 684 |
 | f3-500000 | 13 | 79.2, 77.5, 76.1, 76.2 | 1.088, 0.968, 0.996, 1.743 | 16%, 16%, 14%, 10% | 0.457, 0.582 | 7.3% | 318, 396, 462, 673 |
+| f4-500000 | 13 | 78.0, 76.1, 74.7, 74.9 | 1.086, 0.907, 0.986, 1.734 | 16%, 16%, 13%, 10% | 0.458, 0.580 | 7.4% | 311, 348, 459, 691 |
 wrote experiments/stream-j/figures/learning-curves.png
 wrote experiments/stream-j/figures/score-vs-transitions.png
 wrote experiments/stream-j/figures/score-vs-memory.png
