@@ -1,6 +1,6 @@
 # Stream J: systematic n-tuple architecture optimisation
 
-Status at 11:15 GMT on 16 December 2026, 19 hours 20 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. The four removal arms of the assignment and all eight factorial cells and both allocation candidates (P1, P3) have trained to 500,000 games and been evaluated; a fifth removal arm (R5) is training, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
+Status at 11:00 GMT on 16 December 2026, 19 hours 5 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. The four removal arms of the assignment and all eight factorial cells and both allocation candidates (P1, P3) have trained to 500,000 games and been evaluated; a fifth removal arm (R5) is training, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
 
 Three kinds of statement are kept apart throughout:
 
