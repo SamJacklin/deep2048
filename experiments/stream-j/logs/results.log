@@ -36,6 +36,9 @@ Every arm and milestone evaluated (± one standard error; conversion is the shar
 | F7: R1 + A9 to 128 | 382,697,102 | 100,000 | 0.49B | 0.19 h | 7.4 GB | 184,861 ± 1,335 | 25.1%, 0.1% | 294,198 ± 1,079 |  |  |
 | F7: R1 + A9 to 128 | 382,697,102 | 300,000 | 2.24B | 0.68 h | 7.4 GB | 291,246 ± 2,041 | 66.0%, 8.4% | 353,624 ± 1,870 | 41.7% ± 0.9 | 60.2% ± 0.9 |
 | F7: R1 + A9 to 128 | 382,697,102 | 500,000 | 4.44B | 1.26 h | 7.4 GB | 343,279 ± 2,340 | 76.5%, 17.9% | 389,822 ± 2,358 | 56.3% ± 0.9 | 65.9% ± 0.8 |
+| F8: R1 + B9 to 128 | 382,697,102 | 100,000 | 0.47B | 0.16 h | 7.4 GB | 186,989 ± 1,425 | 30.0%, 0.0% | 289,594 ± 1,058 |  |  |
+| F8: R1 + B9 to 128 | 382,697,102 | 300,000 | 2.25B | 0.74 h | 7.4 GB | 293,725 ± 2,110 | 66.5%, 9.5% | 353,285 ± 1,888 | 41.2% ± 0.9 | 60.7% ± 0.9 |
+| F8: R1 + B9 to 128 | 382,697,102 | 500,000 | 4.47B | 1.36 h | 7.4 GB | 340,220 ± 2,379 | 75.4%, 18.1% | 390,871 ± 2,364 | 55.7% ± 0.9 | 65.3% ± 0.9 |
 
 Each arm less the control (R0) of the same age, game for game and board for board
 
@@ -71,6 +74,9 @@ Each arm less the control (R0) of the same age, game for game and board for boar
 | F7: R1 + A9 to 128 | 100,000 | -49 ± 1,926 | -3,824 to +3,727 | +2,269 ± 1,016 | +279 to +4,260 |  |  |
 | F7: R1 + A9 to 128 | 300,000 | -3,392 ± 2,953 | -9,180 to +2,396 | -402 ± 2,175 | -4,666 to +3,862 | +0.12 ± 1.19 | -0.77 ± 1.15 |
 | F7: R1 + A9 to 128 | 500,000 | +6,558 ± 3,287 | +115 to +13,001 | +5,026 ± 2,764 | -391 to +10,444 | -1.85 ± 1.18 | -0.96 ± 1.11 |
+| F8: R1 + B9 to 128 | 100,000 | +2,079 ± 1,969 | -1,781 to +5,939 | -2,335 ± 1,018 | -4,331 to -339 |  |  |
+| F8: R1 + B9 to 128 | 300,000 | -913 ± 3,016 | -6,825 to +4,998 | -741 ± 2,205 | -5,062 to +3,580 | -0.36 ± 1.19 | -0.26 ± 1.18 |
+| F8: R1 + B9 to 128 | 500,000 | +3,500 ± 3,333 | -3,032 to +10,032 | +6,075 ± 2,725 | +733 to +11,417 | -2.36 ± 1.16 | -1.53 ± 1.09 |
 
 Each factorial arm and allocation candidate less R1, their background, of the same age: what the added table is worth
 
@@ -97,6 +103,9 @@ Each factorial arm and allocation candidate less R1, their background, of the sa
 | F7: R1 + A9 to 128 | 100,000 | +1,942 ± 1,921 | -1,824 to +5,708 | +9,863 ± 996 | +7,911 to +11,814 |  |  |
 | F7: R1 + A9 to 128 | 300,000 | +10,678 ± 2,894 | +5,005 to +16,351 | +5,159 ± 2,099 | +1,045 to +9,272 | -0.58 ± 1.18 | -2.91 ± 1.15 |
 | F7: R1 + A9 to 128 | 500,000 | +13,003 ± 3,267 | +6,600 to +19,406 | +5,163 ± 2,707 | -143 to +10,468 | -0.82 ± 1.17 | +0.06 ± 1.12 |
+| F8: R1 + B9 to 128 | 100,000 | +4,070 ± 1,973 | +204 to +7,936 | +5,258 ± 995 | +3,308 to +7,208 |  |  |
+| F8: R1 + B9 to 128 | 300,000 | +13,157 ± 2,972 | +7,332 to +18,982 | +4,820 ± 2,120 | +665 to +8,975 | -1.06 ± 1.16 | -2.40 ± 1.15 |
+| F8: R1 + B9 to 128 | 500,000 | +9,945 ± 3,301 | +3,474 to +16,416 | +6,211 ± 2,741 | +839 to +11,583 | -1.33 ± 1.16 | -0.51 ± 1.11 |
 
 Yardstick: the control less the original Split512 run of the same age. The two share architecture, recipe and seed and differ only in how eight unlocked threads interleaved, so this is the least two trainings of one architecture differ by.
 
@@ -105,74 +114,131 @@ Yardstick: the control less the original Split512 run of the same age. The two s
 | 500,000 | +2,763 ± 3,303 | +5,637 ± 2,653 | -1.15 ± 1.17 | -0.80 ± 1.10 |
 | 1,000,000 | +1,420 ± 3,409 | +383 ± 3,121 | -0.91 ± 1.12 | +1.25 ± 1.05 |
 
-Factorial effects at 100,000 games on the cells trained (F1, F2, F3, F4, F6, F7, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 18 effects of its column.
+Factorial effects at 100,000 games on the cells trained (F1, F2, F3, F4, F6, F7, F8, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 37 effects of its column.
 
 | Design | Effect | greedy alone | greedy in the reference player | chain conversion | chain512 conversion |
 |---|---|---:|---:|---:|---:|
 | one factor changed | geometry, B less A: eight cells, to 64 | -12,407 ± 1,917** | +72 ± 1,004 |  |  |
 | one factor changed | geometry, B less A: nine cells, to 64 | -3,332 ± 1,915 | -1,831 ± 1,013 |  |  |
 | one factor changed | geometry, B less A: eight cells, to 128 | +1,465 ± 1,981 | +8 ± 986 |  |  |
+| one factor changed | geometry, B less A: nine cells, to 128 | +2,128 ± 1,956 | -4,604 ± 1,006** |  |  |
 | one factor changed | tile limit, 128 less 64: geometry A, eight cells | -4,468 ± 2,009* | +96 ± 997 |  |  |
 | one factor changed | tile limit, 128 less 64: geometry A, nine cells | -49 ± 1,926 | +2,269 ± 1,016* |  |  |
 | one factor changed | tile limit, 128 less 64: geometry B, eight cells | +9,404 ± 1,926** | +31 ± 967 |  |  |
+| one factor changed | tile limit, 128 less 64: geometry B, nine cells | +5,411 ± 1,956* | -504 ± 999 |  |  |
 | one factor changed | length, 9 less 8 cells: geometry A, to 64 | -6,498 ± 1,977** | +1,740 ± 1,015 |  |  |
 | one factor changed | length, 9 less 8 cells: geometry A, to 128 | -2,079 ± 1,920 | +3,914 ± 1,000** |  |  |
 | one factor changed | length, 9 less 8 cells: geometry B, to 64 | +2,577 ± 1,840 | -163 ± 979 |  |  |
+| one factor changed | length, 9 less 8 cells: geometry B, to 128 | -1,416 ± 1,993 | -698 ± 989 |  |  |
 | eight cells: geometry by tile limit | geometry, B less A, averaged | -5,471 ± 1,359** | +40 ± 706 |  |  |
 | eight cells: geometry by tile limit | tile limit, 128 less 64, averaged | +2,468 ± 1,385 | +63 ± 688 |  |  |
 | eight cells: geometry by tile limit | interaction: the geometry difference at the higher tile limit less at the lower | +13,872 ± 2,795** | -65 ± 1,403 |  |  |
 | to 64: geometry by length | geometry, B less A, averaged | -7,869 ± 1,348** | -879 ± 711 |  |  |
 | to 64: geometry by length | length, 9 less 8 cells, averaged | -1,961 ± 1,339 | +789 ± 695 |  |  |
 | to 64: geometry by length | interaction: the geometry difference at the higher length less at the lower | +9,075 ± 2,724** | -1,904 ± 1,429 |  |  |
+| nine cells: geometry by tile limit | geometry, B less A, averaged | -602 ± 1,353 | -3,218 ± 716** |  |  |
+| nine cells: geometry by tile limit | tile limit, 128 less 64, averaged | +2,681 ± 1,360* | +883 ± 713 |  |  |
+| nine cells: geometry by tile limit | interaction: the geometry difference at the higher tile limit less at the lower | +5,460 ± 2,770* | -2,773 ± 1,423 |  |  |
+| to 128: geometry by length | geometry, B less A, averaged | +1,796 ± 1,398 | -2,298 ± 696** |  |  |
+| to 128: geometry by length | length, 9 less 8 cells, averaged | -1,747 ± 1,381 | +1,608 ± 694* |  |  |
+| to 128: geometry by length | interaction: the geometry difference at the higher length less at the lower | +663 ± 2,772 | -4,612 ± 1,425** |  |  |
 | geometry A: tile limit by length | tile limit, 128 less 64, averaged | -2,258 ± 1,401 | +1,182 ± 709 |  |  |
-| geometry A: tile limit by length | length, 9 less 8 cells, averaged | -4,289 ± 1,374** | +2,827 ± 710** |  |  |
+| geometry A: tile limit by length | length, 9 less 8 cells, averaged | -4,289 ± 1,374* | +2,827 ± 710** |  |  |
 | geometry A: tile limit by length | interaction: the tile limit difference at the higher length less at the lower | +4,419 ± 2,763 | +2,173 ± 1,428 |  |  |
+| geometry B: tile limit by length | tile limit, 128 less 64, averaged | +7,407 ± 1,385** | -236 ± 699 |  |  |
+| geometry B: tile limit by length | length, 9 less 8 cells, averaged | +581 ± 1,353 | -431 ± 700 |  |  |
+| geometry B: tile limit by length | interaction: the tile limit difference at the higher length less at the lower | -3,992 ± 2,718 | -535 ± 1,384 |  |  |
+| all eight cells | geometry, B less A | -3,036 ± 944** | -1,589 ± 502* |  |  |
+| all eight cells | tile limit, 128 less 64 | +2,575 ± 973* | +473 ± 502 |  |  |
+| all eight cells | length, 9 less 8 cells | -1,854 ± 955 | +1,198 ± 494* |  |  |
+| all eight cells | geometry by tile limit | +4,833 ± 997** | -709 ± 493 |  |  |
+| all eight cells | geometry by length | +2,435 ± 973* | -1,629 ± 503** |  |  |
+| all eight cells | tile limit by length | +107 ± 968 | +410 ± 489 |  |  |
+| all eight cells | geometry by tile limit by length | -2,103 ± 970* | -677 ± 506 |  |  |
 
-Factorial effects at 300,000 games on the cells trained (F1, F2, F3, F4, F6, F7, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 18 effects of its column.
+Factorial effects at 300,000 games on the cells trained (F1, F2, F3, F4, F6, F7, F8, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 37 effects of its column.
 
 | Design | Effect | greedy alone | greedy in the reference player | chain conversion | chain512 conversion |
 |---|---|---:|---:|---:|---:|
 | one factor changed | geometry, B less A: eight cells, to 64 | -11,868 ± 2,750** | -6,616 ± 1,971** | +0.94 ± 1.13 | -1.18 ± 1.17 |
 | one factor changed | geometry, B less A: nine cells, to 64 | -3,360 ± 2,944 | -1,694 ± 2,158 | +0.21 ± 1.19 | +0.83 ± 1.16 |
 | one factor changed | geometry, B less A: eight cells, to 128 | -3,122 ± 2,875 | -732 ± 2,057 | -5.36 ± 1.17** | -1.31 ± 1.16 |
+| one factor changed | geometry, B less A: nine cells, to 128 | +2,479 ± 2,886 | -339 ± 2,144 | -0.48 ± 1.19 | +0.51 ± 1.14 |
 | one factor changed | tile limit, 128 less 64: geometry A, eight cells | +5,429 ± 2,867 | +960 ± 2,056 | +4.84 ± 1.18** | +1.57 ± 1.18 |
 | one factor changed | tile limit, 128 less 64: geometry A, nine cells | -3,392 ± 2,953 | -402 ± 2,175 | +0.12 ± 1.19 | -0.77 ± 1.15 |
 | one factor changed | tile limit, 128 less 64: geometry B, eight cells | +14,176 ± 2,788** | +6,844 ± 1,978** | -1.45 ± 1.16 | +1.44 ± 1.16 |
+| one factor changed | tile limit, 128 less 64: geometry B, nine cells | +2,446 ± 2,919 | +953 ± 2,187 | -0.58 ± 1.20 | -1.09 ± 1.17 |
 | one factor changed | length, 9 less 8 cells: geometry A, to 64 | +5,885 ± 2,885* | +5,128 ± 2,129* | +4.33 ± 1.17** | +1.05 ± 1.19 |
 | one factor changed | length, 9 less 8 cells: geometry A, to 128 | -2,937 ± 2,892 | +3,766 ± 2,088 | -0.39 ± 1.17 | -1.28 ± 1.18 |
-| one factor changed | length, 9 less 8 cells: geometry B, to 64 | +14,393 ± 2,870** | +10,050 ± 2,014** | +3.60 ± 1.15** | +3.07 ± 1.17* |
+| one factor changed | length, 9 less 8 cells: geometry B, to 64 | +14,393 ± 2,870** | +10,050 ± 2,014** | +3.60 ± 1.15* | +3.07 ± 1.17* |
+| one factor changed | length, 9 less 8 cells: geometry B, to 128 | +2,664 ± 2,922 | +4,159 ± 2,113* | +4.48 ± 1.17** | +0.54 ± 1.15 |
 | eight cells: geometry by tile limit | geometry, B less A, averaged | -7,495 ± 1,989** | -3,674 ± 1,414* | -2.21 ± 0.81* | -1.25 ± 0.82 |
 | eight cells: geometry by tile limit | tile limit, 128 less 64, averaged | +9,802 ± 2,010** | +3,902 ± 1,418* | +1.70 ± 0.84* | +1.50 ± 0.83 |
 | eight cells: geometry by tile limit | interaction: the geometry difference at the higher tile limit less at the lower | +8,746 ± 3,979* | +5,884 ± 2,870* | -6.30 ± 1.63** | -0.13 ± 1.65 |
 | to 64: geometry by length | geometry, B less A, averaged | -7,614 ± 1,989** | -4,155 ± 1,468* | +0.58 ± 0.84 | -0.18 ± 0.82 |
 | to 64: geometry by length | length, 9 less 8 cells, averaged | +10,139 ± 2,030** | +7,589 ± 1,476** | +3.97 ± 0.84** | +2.06 ± 0.84* |
 | to 64: geometry by length | interaction: the geometry difference at the higher length less at the lower | +8,508 ± 4,079* | +4,922 ± 2,910 | -0.73 ± 1.60 | +2.01 ± 1.65 |
+| nine cells: geometry by tile limit | geometry, B less A, averaged | -441 ± 2,077 | -1,016 ± 1,518 | -0.14 ± 0.83 | +0.67 ± 0.82 |
+| nine cells: geometry by tile limit | tile limit, 128 less 64, averaged | -473 ± 2,106 | +276 ± 1,561 | -0.23 ± 0.84 | -0.93 ± 0.83 |
+| nine cells: geometry by tile limit | interaction: the geometry difference at the higher tile limit less at the lower | +5,839 ± 4,091 | +1,355 ± 3,047 | -0.70 ± 1.70 | -0.32 ± 1.62 |
+| to 128: geometry by length | geometry, B less A, averaged | -321 ± 2,054 | -535 ± 1,476 | -2.92 ± 0.85** | -0.40 ± 0.81 |
+| to 128: geometry by length | length, 9 less 8 cells, averaged | -136 ± 2,091 | +3,963 ± 1,475* | +2.04 ± 0.84* | -0.37 ± 0.83 |
+| to 128: geometry by length | interaction: the geometry difference at the higher length less at the lower | +5,600 ± 4,038 | +393 ± 2,990 | +4.87 ± 1.64* | +1.82 ± 1.64 |
 | geometry A: tile limit by length | tile limit, 128 less 64, averaged | +1,019 ± 2,060 | +279 ± 1,490 | +2.48 ± 0.84* | +0.40 ± 0.83 |
-| geometry A: tile limit by length | length, 9 less 8 cells, averaged | +1,474 ± 2,028 | +4,447 ± 1,479** | +1.97 ± 0.82* | -0.11 ± 0.84 |
+| geometry A: tile limit by length | length, 9 less 8 cells, averaged | +1,474 ± 2,028 | +4,447 ± 1,479* | +1.97 ± 0.82* | -0.11 ± 0.84 |
 | geometry A: tile limit by length | interaction: the tile limit difference at the higher length less at the lower | -8,821 ± 4,112* | -1,362 ± 3,006 | -4.72 ± 1.67* | -2.33 ± 1.65 |
+| geometry B: tile limit by length | tile limit, 128 less 64, averaged | +8,311 ± 1,999** | +3,899 ± 1,466* | -1.01 ± 0.84 | +0.18 ± 0.83 |
+| geometry B: tile limit by length | length, 9 less 8 cells, averaged | +8,528 ± 2,058** | +7,105 ± 1,436** | +4.04 ± 0.81** | +1.81 ± 0.82* |
+| geometry B: tile limit by length | interaction: the tile limit difference at the higher length less at the lower | -11,729 ± 4,075* | -5,891 ± 2,965* | +0.88 ± 1.66 | -2.52 ± 1.63 |
+| all eight cells | geometry, B less A | -3,968 ± 1,442* | -2,345 ± 1,050* | -1.17 ± 0.60* | -0.29 ± 0.58 |
+| all eight cells | tile limit, 128 less 64 | +4,665 ± 1,453** | +2,089 ± 1,059* | +0.73 ± 0.59 | +0.29 ± 0.60 |
+| all eight cells | length, 9 less 8 cells | +5,001 ± 1,456** | +5,776 ± 1,037** | +3.00 ± 0.59** | +0.85 ± 0.60 |
+| all eight cells | geometry by tile limit | +3,646 ± 1,417* | +1,810 ± 1,031 | -1.75 ± 0.59* | -0.11 ± 0.58 |
+| all eight cells | geometry by length | +3,527 ± 1,433* | +1,329 ± 1,024 | +1.04 ± 0.56 | +0.96 ± 0.58 |
+| all eight cells | tile limit by length | -5,138 ± 1,458** | -1,813 ± 1,049 | -0.96 ± 0.60 | -1.21 ± 0.58* |
+| all eight cells | geometry by tile limit by length | -727 ± 1,437 | -1,132 ± 1,062 | +1.40 ± 0.58* | -0.05 ± 0.58 |
 
-Factorial effects at 500,000 games on the cells trained (F1, F2, F3, F4, F6, F7, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 18 effects of its column.
+Factorial effects at 500,000 games on the cells trained (F1, F2, F3, F4, F6, F7, F8, R0 / F5). A star marks an effect beyond 1.96 standard errors; two stars one that also clears the Bonferroni threshold for the 37 effects of its column.
 
 | Design | Effect | greedy alone | greedy in the reference player | chain conversion | chain512 conversion |
 |---|---|---:|---:|---:|---:|
 | one factor changed | geometry, B less A: eight cells, to 64 | +1,867 ± 3,210 | -7,418 ± 2,670* | -3.36 ± 1.19* | -0.93 ± 1.12 |
 | one factor changed | geometry, B less A: nine cells, to 64 | +9,543 ± 3,299* | +2,754 ± 2,729 | -4.06 ± 1.19** | -0.35 ± 1.10 |
 | one factor changed | geometry, B less A: eight cells, to 128 | -2,247 ± 3,314 | -58 ± 2,720 | -1.15 ± 1.17 | -0.51 ± 1.11 |
+| one factor changed | geometry, B less A: nine cells, to 128 | -3,058 ± 3,332 | +1,049 ± 2,779 | -0.51 ± 1.19 | -0.58 ± 1.14 |
 | one factor changed | tile limit, 128 less 64: geometry A, eight cells | +8,856 ± 3,195* | +1,084 ± 2,751 | +3.39 ± 1.18* | +0.51 ± 1.13 |
 | one factor changed | tile limit, 128 less 64: geometry A, nine cells | +6,558 ± 3,287* | +5,026 ± 2,764 | -1.85 ± 1.18 | -0.96 ± 1.11 |
-| one factor changed | tile limit, 128 less 64: geometry B, eight cells | +4,742 ± 3,275 | +8,445 ± 2,684** | +5.60 ± 1.18** | +0.93 ± 1.11 |
+| one factor changed | tile limit, 128 less 64: geometry B, eight cells | +4,742 ± 3,275 | +8,445 ± 2,684* | +5.60 ± 1.18** | +0.93 ± 1.11 |
+| one factor changed | tile limit, 128 less 64: geometry B, nine cells | -6,043 ± 3,373 | +3,321 ± 2,803 | +1.70 ± 1.19 | -1.18 ± 1.12 |
 | one factor changed | length, 9 less 8 cells: geometry A, to 64 | +4,999 ± 3,310 | -1,667 ± 2,696 | +1.48 ± 1.15 | -0.06 ± 1.11 |
-| one factor changed | length, 9 less 8 cells: geometry A, to 128 | +2,701 ± 3,279 | +2,275 ± 2,755 | -3.75 ± 1.18** | -1.53 ± 1.13 |
-| one factor changed | length, 9 less 8 cells: geometry B, to 64 | +12,675 ± 3,337** | +8,506 ± 2,727** | +0.79 ± 1.19 | +0.51 ± 1.11 |
+| one factor changed | length, 9 less 8 cells: geometry A, to 128 | +2,701 ± 3,279 | +2,275 ± 2,755 | -3.75 ± 1.18* | -1.53 ± 1.13 |
+| one factor changed | length, 9 less 8 cells: geometry B, to 64 | +12,675 ± 3,337** | +8,506 ± 2,727* | +0.79 ± 1.19 | +0.51 ± 1.11 |
+| one factor changed | length, 9 less 8 cells: geometry B, to 128 | +1,889 ± 3,347 | +3,381 ± 2,720 | -3.12 ± 1.19* | -1.60 ± 1.13 |
 | eight cells: geometry by tile limit | geometry, B less A, averaged | -190 ± 2,294 | -3,738 ± 1,890* | -2.26 ± 0.84* | -0.72 ± 0.79 |
-| eight cells: geometry by tile limit | tile limit, 128 less 64, averaged | +6,799 ± 2,255** | +4,765 ± 1,922* | +4.50 ± 0.84** | +0.72 ± 0.79 |
+| eight cells: geometry by tile limit | tile limit, 128 less 64, averaged | +6,799 ± 2,255* | +4,765 ± 1,922* | +4.50 ± 0.84** | +0.72 ± 0.79 |
 | eight cells: geometry by tile limit | interaction: the geometry difference at the higher tile limit less at the lower | -4,114 ± 4,639 | +7,361 ± 3,843 | +2.21 ± 1.65 | +0.42 ± 1.59 |
 | to 64: geometry by length | geometry, B less A, averaged | +5,705 ± 2,261* | -2,332 ± 1,898 | -3.71 ± 0.85** | -0.64 ± 0.79 |
 | to 64: geometry by length | length, 9 less 8 cells, averaged | +8,837 ± 2,358** | +3,419 ± 1,914 | +1.14 ± 0.81 | +0.22 ± 0.79 |
 | to 64: geometry by length | interaction: the geometry difference at the higher length less at the lower | +7,676 ± 4,683 | +10,173 ± 3,840* | -0.70 ± 1.68 | +0.58 ± 1.56 |
+| nine cells: geometry by tile limit | geometry, B less A, averaged | +3,242 ± 2,363 | +1,902 ± 1,932 | -2.29 ± 0.83* | -0.46 ± 0.78 |
+| nine cells: geometry by tile limit | tile limit, 128 less 64, averaged | +257 ± 2,384 | +4,173 ± 1,975* | -0.08 ± 0.82 | -1.07 ± 0.78 |
+| nine cells: geometry by tile limit | interaction: the geometry difference at the higher tile limit less at the lower | -12,602 ± 4,651* | -1,706 ± 3,924 | +3.54 ± 1.70* | -0.22 ± 1.60 |
+| to 128: geometry by length | geometry, B less A, averaged | -2,652 ± 2,357 | +495 ± 1,952 | -0.83 ± 0.82 | -0.54 ± 0.79 |
+| to 128: geometry by length | length, 9 less 8 cells, averaged | +2,295 ± 2,343 | +2,828 ± 1,935 | -3.44 ± 0.83** | -1.57 ± 0.79* |
+| to 128: geometry by length | interaction: the geometry difference at the higher length less at the lower | -812 ± 4,684 | +1,107 ± 3,874 | +0.64 ± 1.69 | -0.06 ± 1.60 |
 | geometry A: tile limit by length | tile limit, 128 less 64, averaged | +7,707 ± 2,269** | +3,055 ± 1,961 | +0.77 ± 0.84 | -0.22 ± 0.79 |
 | geometry A: tile limit by length | length, 9 less 8 cells, averaged | +3,850 ± 2,345 | +304 ± 1,915 | -1.14 ± 0.82 | -0.80 ± 0.78 |
-| geometry A: tile limit by length | interaction: the tile limit difference at the higher length less at the lower | -2,298 ± 4,629 | +3,942 ± 3,878 | -5.24 ± 1.66** | -1.47 ± 1.59 |
+| geometry A: tile limit by length | interaction: the tile limit difference at the higher length less at the lower | -2,298 ± 4,629 | +3,942 ± 3,878 | -5.24 ± 1.66* | -1.47 ± 1.59 |
+| geometry B: tile limit by length | tile limit, 128 less 64, averaged | -651 ± 2,350 | +5,883 ± 1,944* | +3.65 ± 0.84** | -0.13 ± 0.79 |
+| geometry B: tile limit by length | length, 9 less 8 cells, averaged | +7,282 ± 2,374* | +5,944 ± 1,914* | -1.17 ± 0.85 | -0.54 ± 0.79 |
+| geometry B: tile limit by length | interaction: the tile limit difference at the higher length less at the lower | -10,786 ± 4,703* | -5,124 ± 3,874 | -3.91 ± 1.67* | -2.11 ± 1.58 |
+| all eight cells | geometry, B less A | +1,526 ± 1,626 | -918 ± 1,353 | -2.27 ± 0.59** | -0.59 ± 0.56 |
+| all eight cells | tile limit, 128 less 64 | +3,528 ± 1,626* | +4,469 ± 1,392** | +2.21 ± 0.60** | -0.18 ± 0.55 |
+| all eight cells | length, 9 less 8 cells | +5,566 ± 1,669** | +3,124 ± 1,358* | -1.15 ± 0.58* | -0.67 ± 0.56 |
+| all eight cells | geometry by tile limit | -4,179 ± 1,641* | +1,414 ± 1,369 | +1.44 ± 0.59* | +0.05 ± 0.56 |
+| all eight cells | geometry by length | +1,716 ± 1,667 | +2,820 ± 1,349* | -0.02 ± 0.59 | +0.13 ± 0.55 |
+| all eight cells | tile limit by length | -3,271 ± 1,655* | -296 ± 1,363 | -2.29 ± 0.58** | -0.89 ± 0.55 |
+| all eight cells | geometry by tile limit by length | -2,122 ± 1,644 | -2,267 ± 1,377 | +0.33 ± 0.60 | -0.16 ± 0.57 |
 
 The two eight-cell tables, kept or removed (the control has both, R3 the outer only, R2 the central only, R4 neither), game for game and board for board
 
@@ -250,6 +316,7 @@ Training resources by session end
 | F7: R1 + A9 to 128 | 500,000 | 4,437,721,541 | 1.26 h | 9.0 h | 7.43 GB | 976,055 | 110.0 |
 | F8: R1 + B9 to 128 | 100,000 | 473,065,710 | 0.16 h | 1.0 h | 7.38 GB | 803,826 | 169.9 |
 | F8: R1 + B9 to 128 | 300,000 | 2,253,580,086 | 0.74 h | 5.2 h | 7.43 GB | 847,899 | 112.9 |
+| F8: R1 + B9 to 128 | 500,000 | 4,474,571,806 | 1.36 h | 9.7 h | 7.43 GB | 916,081 | 102.4 |
 
 Learning-step check (J7.1): the checkpoint's own greedy play, by stage (below 8192, 8192, 16384, after the 32768). The step is the sum over a board's weights of multiplicity squared times coherence: the rate times it is the share of an error that one update moves the board's own value by.
 
@@ -266,6 +333,7 @@ Learning-step check (J7.1): the checkpoint's own greedy play, by stage (below 81
 | f4-500000 | 13 | 78.0, 76.1, 74.7, 74.9 | 1.086, 0.907, 0.986, 1.734 | 16%, 16%, 13%, 10% | 0.458, 0.580 | 7.4% | 311, 348, 459, 691 |
 | f6-500000 | 13 | 77.4, 75.3, 74.2, 74.3 | 1.097, 0.951, 0.959, 1.588 | 16%, 14%, 12%, 9% | 0.457, 0.589 | 6.4% | 306, 376, 421, 588 |
 | f7-500000 | 13 | 79.2, 77.2, 75.8, 76.0 | 1.107, 0.937, 0.980, 1.641 | 17%, 16%, 13%, 10% | 0.455, 0.599 | 4.8% | 312, 381, 449, 601 |
+| f8-500000 | 13 | 78.0, 76.0, 74.7, 75.0 | 1.091, 0.912, 0.969, 1.692 | 17%, 17%, 13%, 10% | 0.459, 0.603 | 4.9% | 311, 340, 438, 631 |
 wrote experiments/stream-j/figures/learning-curves.png
 wrote experiments/stream-j/figures/score-vs-transitions.png
 wrote experiments/stream-j/figures/score-vs-memory.png
