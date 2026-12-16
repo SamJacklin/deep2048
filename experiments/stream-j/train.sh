@@ -20,7 +20,7 @@ elif [ -e experiments/$R ] || [ -e checkpoints/ntuple/$R ]; then
 fi
 for (( g = (at / 100000 + 1) * 100000; g <= STOP; g += 100000 )); do
   free=$(df -g . | tail -1 | awk '{print $4}')
-  if [ "$free" -lt 14 ]; then echo "== $(date '+%d %b %H:%M') stopped before $R to $g: only $free GiB of disk free"; exit 1; fi
+  if [ "$free" -lt 9 ]; then echo "== $(date '+%d %b %H:%M') stopped before $R to $g: only $free GiB of disk free"; exit 1; fi
   from=""; [ -f "$C" ] && from="--resume $C"
   echo "== $(date '+%d %b %H:%M:%S') $R to $g games at TC rate ${RATE:-0.02} ${from:-from zero} ($free GiB of disk free)"
   env $RECIPE $(arm_settings $ARM) NTUPLE_LEARNING_RATE=${RATE:-0.02} /usr/bin/time -l uv run python -u scripts/train_ntuple.py --run $R --games $g $from 2>&1 \

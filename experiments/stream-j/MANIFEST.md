@@ -131,6 +131,10 @@ Not in git. Each run's folder under `checkpoints/ntuple/` holds `games_N.npz` at
 | P1 | 300,000 | 2,237,964,794 | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/games_300000.npz` | weights | 46,763,247 | 0.21 GB | `9bee95bce1681ac35f7b66b53f6ec8117e4c8b254f463e439a03945579e2a494` |
 | P1 | 500,000 | 4,492,110,244 | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/games_500000.npz` | weights | 55,819,475 | 0.25 GB | `455861f0eeb6f6870616c832298a971d248b0cefea65ce643967e00423728097` |
 | P1 | 500,000 |  | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.74 GB | `1698a99681e6cb9f0f3b476a7b54af34474bd0f34ec613808a87c7d449da93db` |
+| P3 | 100,000 | 475,900,421 | `checkpoints/ntuple/stream-j-p3-compact-a8-128-seed42/games_100000.npz` | weights | 28,903,616 | 0.13 GB | `0147b0efbb7141a88911a2de01f0d5fbb938c06aa1bd88df74a34cb97d72127b` |
+| P3 | 300,000 | 2,204,389,371 | `checkpoints/ntuple/stream-j-p3-compact-a8-128-seed42/games_300000.npz` | weights | 43,305,484 | 0.19 GB | `1a9bf1f4d737ad7954d4e7923c6e76663198041c32b2d6d8fdff73f2037ff06e` |
+| P3 | 500,000 | 4,385,980,345 | `checkpoints/ntuple/stream-j-p3-compact-a8-128-seed42/games_500000.npz` | weights | 52,093,828 | 0.23 GB | `ef778b53de3ad4c219900854db29539b39e6d434372d1ac5b21c49d428276c61` |
+| P3 | 500,000 |  | `checkpoints/ntuple/stream-j-p3-compact-a8-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.69 GB | `16d2c5353cfcd82c72c3c6073213f841869c372d496386a6cc5571c9907bd735` |
 | R1 | 100,000 | 469,851,466 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_100000.npz` | weights | 28,352,437 | 0.13 GB | `b16394fdcf605372118362497e1efaa121a2252b5c24986d22be60528b6b0abc` |
 | R1 | 300,000 | 2,200,109,519 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_300000.npz` | weights | 43,110,414 | 0.19 GB | `a1f04a354d128e3e0498e47c14bf784f0e61630daf3940694c75e6b30cbf9e37` |
 | R1 | 500,000 | 4,369,188,730 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_500000.npz` | weights | 51,703,756 | 0.23 GB | `a8c978b366ec2854a37b51c990fc82e26ce56558e791745074ea007da6613f26` |

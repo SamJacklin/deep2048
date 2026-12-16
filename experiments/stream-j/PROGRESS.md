@@ -9,9 +9,9 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 | J1 existing-table diagnostics | done |
 | J2 exhaustive geometry and tile limits | done: 456 shapes at three tile limits |
 | J3 configurable architectures | done; throughput figures come from the training logs |
-| J4 removal arms | R1, R2, R3 and R4 done to 500,000 games; R5 (requested 16 December) queued |
+| J4 removal arms | R1, R2, R3 and R4 done to 500,000 games; R5 (requested 16 December) training |
 | J5 factorial | done: all eight cells to 500,000 games, effects and interactions in the report |
-| J6 allocation candidates | P1 done to 500,000 games; a P3 on R1's tables training |
+| J6 allocation candidates | P1 and a P3 on R1's tables done to 500,000 games |
 | Figures | seven of the diagnostics drawn; learning curves, score against transitions and against memory redrawn as arms report |
 | REPORT.md, MANIFEST.md | written; updated as the arms report |
 
@@ -43,8 +43,8 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | F7 | R1 + A9 to 128 | 382,697,102 | 500,000 | done: trained 05:10 to 06:26, evaluated by 06:37 |
 | F8 | R1 + B9 to 128 | 382,697,102 | 500,000 | done: trained 06:38 to 07:59, evaluated by 08:10 |
 | P1 | R1 + A8 to 128 + B8 to 128 | 282,033,806 | 500,000 | done: trained 08:12 to 09:28, evaluated by 09:39 |
-| P3 | R1 with the central eight replaced by A8 to 128 | 248,479,374 | to 500,000 | training since 09:39 |
-| R5 | N9-C and the central eight removed | 231,702,158 | to 500,000 | queued behind P3, after a smoke run; not to be extended or promoted before review |
+| P3 | R1 with the central eight replaced by A8 to 128 | 248,479,374 | 500,000 | done: trained 09:39 to 10:48, evaluated by 10:58 |
+| R5 | N9-C and the central eight removed | 231,702,158 | to 500,000 | training since 10:59, after its smoke run; not to be extended or promoted before review |
 
 ## Resources so far
 
@@ -64,8 +64,9 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | F7, whole run to 500,000 games | 1.26 h of training, 4.44B transitions, 7.4 GB peak memory; resumable checkpoint 4.59 GB, parked at 0.76 GB |
 | F8, whole run to 500,000 games | 1.36 h of training, 4.47B transitions, 7.4 GB peak memory; resumable checkpoint 4.59 GB, parked at 0.75 GB |
 | P1, whole run to 500,000 games | 1.26 h of training, 4.49B transitions, 7.3 GB peak memory; parked resumable checkpoint 0.74 GB |
+| P3, whole run to 500,000 games | 1.14 h of training, 4.39B transitions, 6.9 GB peak memory; parked resumable checkpoint 0.69 GB |
 | Smoke runs, 3,000 games | peak memory R1 7.13 GB, F2 7.61 GB, F8 8.00 GB |
-| Disk free | 20 GiB at 09:40; R2's parked resumable checkpoint is 0.69 GB, a milestone's weights 0.13 to 0.2 GB |
+| Disk free | 17 GiB at 10:59 (each arm keeps about 1.3 GB); the trainer script's free-disk guard lowered from 14 to 9 GiB so R5 is not stopped by it; R2's parked resumable checkpoint is 0.69 GB, a milestone's weights 0.13 to 0.2 GB |
 
 ## Log
 
@@ -100,3 +101,5 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 16 Dec 07:57. R5 added at the user's request: N9-C and the central eight both removed (231,702,158 weights, 19.8% fewer than the control). Preflight passes; `smoke r5` and `r5 500000` appended to the queue behind P3 without touching the running arm. Results script extended: N9-C by central-eight two-by-two (control, R3, R1, R5) and R5, P3 and P1 against their neighbours.
 - 16 Dec 08:10. F8 at 500,000 games less R1 of the same age: greedy alone +9,945 ± 3,301, in the reference player +6,211 ± 2,741, chain conversion -1.33 ± 1.16 points, chain512 -0.51 ± 1.11. The factorial is complete. Over all eight cells at 500,000 games: tile limit +4,469 ± 1,392 in the reference player and +2.21 ± 0.60 points of chain conversion; geometry (staircase less A) -2.27 ± 0.59 points; length +5,566 ± 1,669 alone and -1.15 ± 0.58 points; tile limit by length -2.29 ± 0.58 points. Smoke runs of P1 and P3 pass; P1 started.
 - 16 Dec 09:39. P1 at 500,000 games against the control of the same age: greedy alone +9,502 ± 3,288, in the reference player +6,945 ± 2,782, chain conversion +1.21 ± 1.16 points, chain512 +0.54 ± 1.11. Less F3: +5,645 ± 3,301, +4,193 ± 2,716, -0.70 ± 1.15, -0.03 ± 1.11. P3 started.
+- 16 Dec 10:58. P3 at 500,000 games against the control of the same age: greedy alone +12 ± 3,314, in the reference player -42 ± 2,700, chain conversion -4.63 ± 1.18 points, chain512 +0.93 ± 1.11. Less F3 (the central eight kept): chain -6.54 ± 1.20 points. R5's smoke run passes; R5 started 10:59.
+- 16 Dec 10:59. Disk at 17 GiB free. `train.sh` stops a run below 14 GiB, which R5 would have crossed after its 300,000-game checkpoint; the guard is lowered to 9 GiB (the file replaced atomically before R5's trainer started). Nothing is deleted.

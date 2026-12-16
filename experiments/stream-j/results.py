@@ -235,7 +235,7 @@ if __name__ == "__main__":
     for g in MILESTONES:
         for a, b, label in (("r5", "control", "R5 less the control"), ("r5", "r1", "R5 less R1: the central eight removed from R1"), ("r5", "r3", "R5 less R3: N9-C removed from R3"),
                             ("p3", "r5", "P3 less R5: what the replacement eight adds"), ("p3", "r1", "P3 less R1: the replacement eight in place of the central eight"),
-                            ("p3", "control", "P3 less the control"), ("p1", "control", "P1 less the control"), ("p1", "f3", "P1 less F3: the second eight to 128"), ("p1", "f4", "P1 less F4: the second eight to 128")):
+                            ("p3", "f3", "P3 less F3: the central eight removed from F3"), ("p3", "control", "P3 less the control"), ("p1", "control", "P1 less the control"), ("p1", "f3", "P1 less F3: the second eight to 128"), ("p1", "f4", "P1 less F4: the second eight to 128")):
             if (a, g) not in at or (b, g) not in at:
                 continue
             c = {k: contrast([(1, at[a, g].get(k)), (-1, at[b, g].get(k))]) for k in OUTCOMES}
