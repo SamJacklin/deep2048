@@ -9,7 +9,7 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 | J1 existing-table diagnostics | done |
 | J2 exhaustive geometry and tile limits | done: 456 shapes at three tile limits |
 | J3 configurable architectures | done; throughput figures come from the training logs |
-| J4 removal arms | R1, R2, R3 and R4 done to 500,000 games; R5 (requested 16 December) training |
+| J4 removal arms | done: R1 to R4 and R5 (requested 16 December) to 500,000 games |
 | J5 factorial | done: all eight cells to 500,000 games, effects and interactions in the report |
 | J6 allocation candidates | P1 and a P3 on R1's tables done to 500,000 games |
 | Figures | seven of the diagnostics drawn; learning curves, score against transitions and against memory redrawn as arms report |
@@ -44,8 +44,8 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | F8 | R1 + B9 to 128 | 382,697,102 | 500,000 | done: trained 06:38 to 07:59, evaluated by 08:10 |
 | P1 | R1 + A8 to 128 + B8 to 128 | 282,033,806 | 500,000 | done: trained 08:12 to 09:28, evaluated by 09:39 |
 | P3 | R1 with the central eight replaced by A8 to 128 | 248,479,374 | 500,000 | done: trained 09:39 to 10:48, evaluated by 10:58 |
-| R5 | N9-C and the central eight removed | 231,702,158 | to 500,000 | training since 10:59, after its smoke run; not to be extended or promoted before review |
-| P1, carried on | the same run from its 500,000-game checkpoint | 282,033,806 | to 1,000,000 | queued behind R5: the control has a 1M checkpoint to compare with |
+| R5 | N9-C and the central eight removed | 231,702,158 | 500,000 | done: trained 10:59 to 12:07, evaluated by 12:16; not to be extended or promoted before review |
+| P1, carried on | the same run from its 500,000-game checkpoint | 282,033,806 | to 1,000,000 | training since 12:17; at 958,000 games at 13:55 |
 
 ## Resources so far
 
@@ -66,6 +66,7 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | F8, whole run to 500,000 games | 1.36 h of training, 4.47B transitions, 7.4 GB peak memory; resumable checkpoint 4.59 GB, parked at 0.75 GB |
 | P1, whole run to 500,000 games | 1.26 h of training, 4.49B transitions, 7.3 GB peak memory; parked resumable checkpoint 0.74 GB |
 | P3, whole run to 500,000 games | 1.14 h of training, 4.39B transitions, 6.9 GB peak memory; parked resumable checkpoint 0.69 GB |
+| R5, whole run to 500,000 games | 1.12 h of training, 4.26B transitions, 7.5 GB peak memory; parked resumable checkpoint 0.65 GB |
 | Smoke runs, 3,000 games | peak memory R1 7.13 GB, F2 7.61 GB, F8 8.00 GB |
 | Disk free | 17 GiB at 10:59 (each arm keeps about 1.3 GB); the trainer script's free-disk guard lowered from 14 to 9 GiB so R5 is not stopped by it; R2's parked resumable checkpoint is 0.69 GB, a milestone's weights 0.13 to 0.2 GB |
 
@@ -105,3 +106,5 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 16 Dec 10:58. P3 at 500,000 games against the control of the same age: greedy alone +12 ± 3,314, in the reference player -42 ± 2,700, chain conversion -4.63 ± 1.18 points, chain512 +0.93 ± 1.11. Less F3 (the central eight kept): chain -6.54 ± 1.20 points. R5's smoke run passes; R5 started 10:59.
 - 16 Dec 10:59. Disk at 17 GiB free. `train.sh` stops a run below 14 GiB, which R5 would have crossed after its 300,000-game checkpoint; the guard is lowered to 9 GiB (the file replaced atomically before R5's trainer started). Nothing is deleted.
 - 16 Dec 11:00. `p1 1000000` appended to the queue behind R5: P1 is the one arm ahead of the control beyond the yardstick without a loss elsewhere, and the assignment prefers 1M games before architecture conclusions. R5 stays at 500,000 games.
+- 16 Dec 12:16. R5 at 500,000 games against the control of the same age: greedy alone -11,981 ± 3,250, in the reference player -5,903 ± 2,672, chain conversion -7.21 ± 1.18 points, chain512 -0.86 ± 1.12. Interaction of the two removals in chain conversion -6.48 ± 1.64 points. P3 less R5: +11,993 ± 3,259, +5,860 ± 2,672, +2.57 ± 1.20, +1.79 ± 1.11. P1 started on to 1M at 12:17.
+- 16 Dec 13:55. R5's result written up 1 h 40 min after it landed: the waiter I had set watched for the queue to empty, and P1's extension, appended behind R5, kept it from emptying. No run was affected.

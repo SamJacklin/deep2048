@@ -1,6 +1,6 @@
 # Stream J: systematic n-tuple architecture optimisation
 
-Status at 11:00 GMT on 16 December 2026, 19 hours 5 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. The four removal arms of the assignment and all eight factorial cells and both allocation candidates (P1, P3) have trained to 500,000 games and been evaluated; a fifth removal arm (R5) is training, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
+Status at 14:00 GMT on 16 December 2026, 22 hours 5 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. The four removal arms of the assignment and all eight factorial cells both allocation candidates (P1, P3) and a fifth removal arm (R5) have trained to 500,000 games and been evaluated; P1 is being carried on to 1M games, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
 
 Three kinds of statement are kept apart throughout:
 
@@ -44,22 +44,27 @@ Allocation candidates (section 6):
 - The second eight to 128 adds greedy score (about 4,000 to 8,000 over F3 or F4) and no conversion beyond the first's.
 
 - P3 (N9-C removed and the central eight replaced by geometry A's eight to 128, 14.0% fewer weights) does not preserve the control's strength: level in greedy score alone (+12 ± 3,314), in the reference player (-42 ± 2,700) and in chain512 conversion (+0.93 ± 1.11 points), and 4.63 ± 1.18 points behind in chain conversion. Against F3, which differs only in keeping the central eight, it is 6.54 ± 1.20 points behind.
-- So the central eight is not free to remove once N9-C is gone, though each was free to remove alone. R5, training now, tests that directly.
+- So the central eight is not free to remove once N9-C is gone, though each was free to remove alone.
 
-Still running: a fifth removal arm (R5) to 500,000 games.
+R5, both removed and nothing added (section 4):
+
+- R5 (19.8% fewer weights) is behind the control by 7.21 ± 1.18 points of chain conversion and 11,981 ± 3,250 of greedy score alone. The two removals alone cost 1.03 and -0.30 points; together they cost 6.48 ± 1.64 points more than their sum. The removals interact.
+- P3's replacement eight is worth +11,993 ± 3,259 of greedy score alone and +2.57 ± 1.20 points of chain conversion over R5, the same as it was worth over R1 in F3 (+10,303 ± 3,254, +2.94 ± 1.16). It recovers the greedy score and under half of the chain conversion the double removal loses.
+
+Still running: P1 carried on to 1M games.
 
 ## The eleven questions
 
 | # | Question | Answer so far | Basis |
 |---|---|---|---|
 | 1 | Which existing tables are distinctive? | All eight six-cell tables, then E8-A, N9-A and N9-B. E8-B and N9-C are the least distinctive | Measured on the present weights (section 1.3 to 1.5) |
-| 2 | Are the eight-cell tables redundant? | E8-A is not: it is read where the nines are not, and an arm trained without it converts 6 points fewer chain boards at 500,000 games. E8-B nearly is: it covers little that is its own, is unread in the final chain, and an arm trained without it matches the control's conversion at 500,000 games (+0.30 ± 1.18 points) while scoring 6,167 ± 2,620 lower in the reference player, the yardstick's size. With both removed the arm is behind on every measure (3.36 points of each conversion). Over the four combinations, the outer eight kept is worth +5.07 ± 0.84 points of chain conversion and the central eight -1.71 ± 0.83 | Measured coverage; R2, R3, R4 trained, one seed each |
-| 3 | Are the nine-cell tables redundant? | N9-A and N9-B are not (7.6% and 4.7% of late cell pairs are theirs alone). N9-C nearly is (0.65%), and an arm trained without it matches the control at 500,000 games in the reference player (-136 ± 2,693) and in chain conversion (-1.03 ± 1.16 points); alone it scores 6,445 ± 3,253 lower | Measured coverage; R1 trained |
+| 2 | Are the eight-cell tables redundant? | E8-A is not: it is read where the nines are not, and an arm trained without it converts 6 points fewer chain boards at 500,000 games. E8-B nearly is: it covers little that is its own, is unread in the final chain, and an arm trained without it matches the control's conversion at 500,000 games (+0.30 ± 1.18 points) while scoring 6,167 ± 2,620 lower in the reference player, the yardstick's size. With both removed the arm is behind on every measure (3.36 points of each conversion). Over the four combinations, the outer eight kept is worth +5.07 ± 0.84 points of chain conversion and the central eight -1.71 ± 0.83. E8-B is redundant only while N9-C is present: with N9-C gone, removing it costs 6.18 ± 1.17 points of chain conversion (R5 against R1) | Measured coverage; R2 to R5 trained, one seed each |
+| 3 | Are the nine-cell tables redundant? | N9-A and N9-B are not (7.6% and 4.7% of late cell pairs are theirs alone). N9-C nearly is (0.65%), and an arm trained without it matches the control at 500,000 games in the reference player (-136 ± 2,693) and in chain conversion (-1.03 ± 1.16 points); alone it scores 6,445 ± 3,253 lower. N9-C is redundant only while the central eight is present: with that gone, removing N9-C costs 7.51 ± 1.17 points of chain conversion (R5 against R3) | Measured coverage; R1, R3, R5 trained, one seed each |
 | 4 | How important is support for the 128 tile? | In the present weights, modest and early: the eight-cell reads that hold a 128 decide 13% of greedy moves below the 8192 and 0.1% in the final chain. In training it is the clearest lever found: an added table read to 128 instead of 64 is worth +2.21 ± 0.60 points of chain conversion and +4,469 ± 1,392 of greedy score in the reference player over all eight cells, and +4.50 ± 0.84 points in the eight-cell tables | Measured; all eight cells trained, one seed a cell (section 5) |
 | 5 | Does the best geometry depend on the tile limit? | In coverage, yes between 64 and 128 (rank correlation +0.61 and +0.69), no between 32 and 64 (+0.98 and +0.99). In training, not established: geometry A beats the staircase in chain conversion to 64 (3.71 ± 0.85 points) and not to 128 (0.83 ± 0.82), but the interaction (+1.44 ± 0.59) had the opposite sign at 300,000 games | Measured coverage; all eight cells trained |
 | 6 | Does it depend on tuple length? | In coverage, partly: an eight-cell shape's rank and its best nine-cell extension's correlate +0.56 to +0.75. In training, no: the geometry by length interaction is -0.02 ± 0.59 points of chain conversion and clears no threshold on any measure. What does depend on length is the tile limit's worth: +4.50 ± 0.84 points of chain conversion at eight cells, -0.08 ± 0.82 at nine | Measured coverage; all eight cells trained |
 | 7 | Which new geometries are complementary? | The staircase family at both lengths, and at 128 the strip with a three-cell second row and a tail (0-1-2-3-4-5-6-9 and its nine-cell extension) | Measured coverage (section 2) |
-| 8 | Equivalent strength with fewer weights? | Yes at 500,000 games for one removal at a time: without N9-C (R1, 14.0% fewer) or without the central eight (R3, 5.8% fewer) conversion is level, with small greedy deficits near the yardstick. F3 and F4 (8.2% fewer) are level or ahead on every measure. Not for both removals together: P3 (14.0% fewer, N9-C and the central eight out, an eight to 128 in) loses 4.63 ± 1.18 points of chain conversion, and R4 (both eights out) is behind on everything. R5 pending | R1 to R4, F3, F4, P3 trained, one seed each, 500,000 games |
+| 8 | Equivalent strength with fewer weights? | Yes at 500,000 games for one removal at a time: without N9-C (R1, 14.0% fewer) or without the central eight (R3, 5.8% fewer) conversion is level, with small greedy deficits near the yardstick. F3 and F4 (8.2% fewer) are level or ahead on every measure. Not for both removals together: P3 (14.0% fewer, N9-C and the central eight out, an eight to 128 in) loses 4.63 ± 1.18 points of chain conversion, and R4 (both eights out) is behind on everything. R5 (19.8% fewer, both out, nothing in) loses 7.21 ± 1.18 points: the two removals interact, 6.48 ± 1.64 points beyond their sum | R1 to R5, F3, F4, P3 trained, one seed each, 500,000 games |
 | 9 | Stronger at similar memory? | Provisionally yes in greedy score, no worse in conversion: P1 (N9-C replaced by two eights to 128, 2.4% fewer weights) is +9,502 ± 3,288 alone and +6,945 ± 2,782 in the reference player against the control, beyond the yardstick, and +1.21 ± 1.16 points of chain conversion. At the control's own count the staircase nine (F6) gains greedy score and loses 4.06 ± 1.19 points of chain conversion. A third more weights (F7, F8) buy no conversion | P1 and all eight cells trained, one seed, 500,000 games |
 | 10 | Which architecture deserves maturity training? | Provisionally P1: the six-cell tables, both original eights, N9-A, N9-B and two eights to 128 (282,033,806 weights). It is the only arm ahead of the control beyond the yardstick on a measure and behind on none. F3 (one eight to 128, 265,256,590) is the smaller alternative with the best chain conversion. Not P3. None is recommended for promotion before a second seed and a 1M comparison | Interpretation; P1's 1M extension planned in the remaining budget |
 | 11 | Do the learning dynamics suggest a principled learning-rate experiment? | Not for these arms: removing or swapping one small-tile table moves the size of a board's update by 2% to 5%. One would be justified for a collection with many more small tables (section 1.6) | Measured; interpretation |
@@ -323,19 +328,43 @@ Measured, learning step at 500,000 games (`logs/results.log`): R1 and R2 have th
 
 ### R5: N9-C and the central eight both removed (added at the user's request, 16 December 07:50)
 
-| Arm | Small-tile tables | Weights | State |
-|---|---|---:|---|
-| R5 | E8-A, N9-A, N9-B | 231,702,158 (19.8% fewer than the control) | queued to 500,000 games behind P1 and P3, after a smoke run; preflight passes |
+R5 keeps the eight six-cell tables, the outer eight to 128 and N9-A and N9-B to 64: 231,702,158 weights, 19.8% fewer than the control. From zero on the same recipe, seed, milestones and benchmarks as every other arm; trained 10:59 to 12:07 on 16 December (1.12 h, 4.26B transitions, 7.5 GB at peak), evaluated by 12:16. It is not promoted and not extended past 500,000 games.
 
-R5 is from zero on the same recipe, seed and milestones as every other arm, with the same benchmarks and checkpoints kept. What it is for:
+R5's own figures at 500,000 games: greedy alone 324,740 ± 2,298 (a 16384 in 72.9% of games, a 32768 in 14.5%), greedy in the reference player 378,893 ± 2,241, chain conversion 50.9% ± 0.9, chain512 66.0% ± 0.8.
 
-- **Do the two removals interact?** The control, R3, R1 and R5 keep or remove N9-C and the central eight in every combination. The interaction is what N9-C adds with the central eight less without it (the control less R1, less R3 less R5); `results.py` prints it with each table's worth with and without the other.
-- **What does P3's replacement eight add?** P3 is R5 with geometry A's eight to 128 added (248,479,374 weights), so P3 less R5 isolates that table, as F3 less R1 does on R1's tables.
-- Direct comparisons with R0, R1, R3 and P3 of the same age, game for game and board for board.
+| R5 less, at 500,000 games | Greedy alone | Greedy in the reference player | Chain conversion, points | Chain512 conversion, points |
+|---|---:|---:|---:|---:|
+| R0, the control (both tables kept) | -11,981 ± 3,250 | -5,903 ± 2,672 | -7.21 ± 1.18 | -0.86 ± 1.12 |
+| R1 (N9-C removed): the central eight removed from R1 | -5,536 ± 3,250 | -5,767 ± 2,612 | -6.18 ± 1.17 | +0.16 ± 1.10 |
+| R3 (the central eight removed): N9-C removed from R3 | -10,920 ± 3,183 | +264 ± 2,570 | -7.51 ± 1.17 | -1.05 ± 1.11 |
+| P3 (R5 plus A8 to 128) | -11,993 ± 3,259 | -5,860 ± 2,672 | -2.57 ± 1.20 | -1.79 ± 1.11 |
 
-R5 is not promoted and not extended past 500,000 games until the allocation results have been reviewed.
+At 300,000 games R5 less the control was -19,105 ± 2,893 alone, -10,902 ± 2,082 in the reference player, -2.33 ± 1.17 and -2.91 ± 1.16 points of conversion.
 
-Pending, each to 500,000 games: F8, then the two allocation candidates, then R5.
+**Do the two removals interact?** The control, R3, R1 and R5 keep or remove N9-C and the central eight in every combination (`logs/results.log`), at 500,000 games:
+
+| Effect | Greedy alone | Greedy in the reference player | Chain conversion, points | Chain512 conversion, points |
+|---|---:|---:|---:|---:|
+| N9-C kept, with the central eight (control less R1) | +6,445 ± 3,253 | +136 ± 2,693 | +1.03 ± 1.16 | +1.02 ± 1.12 |
+| N9-C kept, without the central eight (R3 less R5) | +10,920 ± 3,183 | -264 ± 2,570 | +7.51 ± 1.17 | +1.05 ± 1.11 |
+| The central eight kept, with N9-C (control less R3) | +1,061 ± 3,294 | +6,167 ± 2,620 | -0.30 ± 1.18 | -0.19 ± 1.09 |
+| The central eight kept, without N9-C (R1 less R5) | +5,536 ± 3,250 | +5,767 ± 2,612 | +6.18 ± 1.17 | -0.16 ± 1.10 |
+| Interaction: what N9-C adds with the central eight less without | -4,475 ± 4,593 | +401 ± 3,667 | -6.48 ± 1.64 | -0.03 ± 1.54 |
+
+Measured:
+
+- In chain conversion the removals interact: each table is worth about nothing while the other is present (+1.03 ± 1.16 and -0.30 ± 1.18 points) and 6 to 7.5 points once the other is gone. The combined removal costs 7.21 points where the two separate costs sum to 0.73; the excess, 6.48 ± 1.64, is four standard errors and six times the yardstick. At 300,000 games the same interaction was -1.54 ± 1.64, the same sign and smaller.
+- In greedy score alone the two costs roughly add (6,445 and 1,061 separately, 11,981 together; interaction -4,475 ± 4,593). In the reference player's greedy score and in chain512 conversion there is no interaction at 500,000 games.
+- **P3's replacement eight**, isolated as P3 less R5: +11,993 ± 3,259 of greedy score alone, +5,860 ± 2,672 in the reference player, +2.57 ± 1.20 points of chain conversion, +1.79 ± 1.11 of chain512. The same table added to R1 (F3 less R1) was worth +10,303 ± 3,254, +2,888 ± 2,697, +2.94 ± 1.16 and +1.60 ± 1.12: the two estimates agree on every measure.
+
+Interpretation:
+
+- N9-C and the central eight are substitutes. They share the cells 4-5-6 and 8-9-10, and with both gone no small-tile table reads the third row's cells together. Either one alone covers what the other would; the diagnostics, which judged each table against all the others present, could only see each as redundant.
+- So the 19.8% saving is not available: R5 is the weakest arm trained in chain conversion (50.9%), level with R2, which lacks the outer eight. Of the two, N9-C costs 40.4 million weights and the central eight 16.8 million, so the central eight is the cheaper one to keep; that is R1, which holds the control's conversion with 14.0% fewer weights.
+- The eight to 128 is worth the same wherever it is added (two separate pairs of runs agree), and it does not stand in for the third-row cover: P3 gets back the greedy score R5 loses and 2.6 of the 7.2 points of chain conversion.
+- One seed an arm at 500,000 games. The interaction rests on four runs and repeats in a fifth and sixth (P3 against F3, 6.54 ± 1.20 points for the same removal), which is what makes it firmer than a single contrast.
+
+
 
 ## 5. The factorial (J5)
 
