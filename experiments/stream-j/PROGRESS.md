@@ -10,7 +10,7 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 | J2 exhaustive geometry and tile limits | done: 456 shapes at three tile limits |
 | J3 configurable architectures | done; throughput figures come from the training logs |
 | J4 removal arms | done: R1, R2, R3 and R4 to 500,000 games |
-| J5 factorial | F1 to F4 and F6 done to 500,000 games; F7 training; F8 queued |
+| J5 factorial | F1 to F4, F6 and F7 done to 500,000 games; F8 training |
 | J6 allocation candidates | two chosen and queued behind F8: P1 and a P3 on R1's tables |
 | Figures | seven of the diagnostics drawn; learning curves, score against transitions and against memory redrawn as arms report |
 | REPORT.md, MANIFEST.md | written; updated as the arms report |
@@ -40,8 +40,8 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | F6 | R1 + B9 to 64 | 288,832,981 | 500,000 | done: trained 01:05 to 02:16, evaluated by 02:28 |
 | R3 | central eight-cell table removed | 272,055,765 | 500,000 | done: trained 02:28 to 03:36, evaluated by 03:47 |
 | R4 | both eight-cell tables removed | 255,278,549 | 500,000 | done: trained 03:47 to 05:00, evaluated by 05:10 |
-| F7 | R1 + A9 to 128 | 382,697,102 | to 500,000 | training since 05:10 |
-| F8 | R1 + B9 to 128 | 382,697,102 | to 500,000 | queued: its smoke run peaked at 8.0 GB |
+| F7 | R1 + A9 to 128 | 382,697,102 | 500,000 | done: trained 05:10 to 06:26, evaluated by 06:37 |
+| F8 | R1 + B9 to 128 | 382,697,102 | to 500,000 | training since 06:38 |
 | P1 | R1 + A8 to 128 + B8 to 128 | 282,033,806 | to 500,000 | queued behind F8, after a smoke run |
 | P3 | R1 with the central eight replaced by A8 to 128 | 248,479,374 | to 500,000 | queued behind P1 |
 
@@ -60,8 +60,9 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | F6, whole run to 500,000 games | 1.17 h of training, 4.43B transitions, 7.3 GB peak memory; parked resumable checkpoint 0.72 GB |
 | R3, whole run to 500,000 games | 1.13 h of training, 4.36B transitions, 7.2 GB peak memory; parked resumable checkpoint 0.69 GB |
 | R4, whole run to 500,000 games | 1.21 h of training, 4.33B transitions, 7.2 GB peak memory; parked resumable checkpoint 0.66 GB |
+| F7, whole run to 500,000 games | 1.26 h of training, 4.44B transitions, 7.4 GB peak memory; resumable checkpoint 4.59 GB, parked at 0.76 GB |
 | Smoke runs, 3,000 games | peak memory R1 7.13 GB, F2 7.61 GB, F8 8.00 GB |
-| Disk free | 25 GiB at 05:10; R2's parked resumable checkpoint is 0.69 GB, a milestone's weights 0.13 to 0.2 GB |
+| Disk free | 23 GiB at 06:38; R2's parked resumable checkpoint is 0.69 GB, a milestone's weights 0.13 to 0.2 GB |
 
 ## Log
 
@@ -92,3 +93,4 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 16 Dec 03:47. R3 at 500,000 games against the control of the same age: greedy alone -1,061 ± 3,294, in the reference player -6,167 ± 2,620, chain conversion +0.30 ± 1.18 points, chain512 +0.19 ± 1.09. Against R2: chain +6.78 ± 1.18 points. R4 started.
 - 16 Dec 04:10. J6: two allocation candidates chosen from the arms trained so far and queued behind F8, each to 500,000 games after a smoke run. P1: N9-C replaced by the two factorial eights to 128 (282,033,806 weights). P3 on R1's tables: N9-C removed and the central eight replaced by A8 to 128 (248,479,374). Preflight passes for both: weight counts as expected, only the small-tile settings differ from the original recipe.
 - 16 Dec 05:10. R4 at 500,000 games against the control of the same age: greedy alone -7,381 ± 3,277, in the reference player -8,299 ± 2,622, chain conversion -3.36 ± 1.18 points, chain512 -3.36 ± 1.12. Over the four arms that keep or remove each eight: the outer eight kept +5.07 ± 0.84 points of chain conversion, the central eight kept -1.71 ± 0.83. F7 started.
+- 16 Dec 06:37. F7 at 500,000 games less R1 of the same age: greedy alone +13,003 ± 3,267, in the reference player +5,163 ± 2,707, chain conversion -0.82 ± 1.17 points, chain512 +0.06 ± 1.12. Less F3 (the eight-cell version to 128): +2,701 ± 3,279, +2,275 ± 2,755, -3.75 ± 1.18, -1.53 ± 1.13. F8 started.

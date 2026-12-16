@@ -1202,6 +1202,111 @@
    "chain conversion, less R1, se": 1.199,
    "chain512 conversion, less R1": 0.671,
    "chain512 conversion, less R1, se": 1.102
+  },
+  {
+   "arm": "f7",
+   "what": "F7: R1 + A9 to 128",
+   "weights": 382697102,
+   "games": 100000,
+   "transitions": 486449693,
+   "training_hours": 0.186,
+   "peak_memory_gb": 7.43,
+   "alone_16384": 25.15,
+   "alone_32768": 0.05,
+   "greedy alone": 184860.986,
+   "greedy alone, se": 1335.087,
+   "greedy in the reference player": 294198.284,
+   "greedy in the reference player, se": 1078.874,
+   "chain conversion": "",
+   "chain conversion, se": "",
+   "chain512 conversion": "",
+   "chain512 conversion, se": "",
+   "greedy alone, less control": -48.617,
+   "greedy alone, less control, se": 1926.104,
+   "greedy in the reference player, less control": 2269.163,
+   "greedy in the reference player, less control, se": 1015.513,
+   "chain conversion, less control": "",
+   "chain conversion, less control, se": "",
+   "chain512 conversion, less control": "",
+   "chain512 conversion, less control, se": "",
+   "greedy alone, less R1": 1942.107,
+   "greedy alone, less R1, se": 1921.387,
+   "greedy in the reference player, less R1": 9862.503,
+   "greedy in the reference player, less R1, se": 995.767,
+   "chain conversion, less R1": "",
+   "chain conversion, less R1, se": "",
+   "chain512 conversion, less R1": "",
+   "chain512 conversion, less R1, se": ""
+  },
+  {
+   "arm": "f7",
+   "what": "F7: R1 + A9 to 128",
+   "weights": 382697102,
+   "games": 300000,
+   "transitions": 2240533561,
+   "training_hours": 0.679,
+   "peak_memory_gb": 7.43,
+   "alone_16384": 66.05,
+   "alone_32768": 8.4,
+   "greedy alone": 291245.889,
+   "greedy alone, se": 2041.424,
+   "greedy in the reference player": 353623.908,
+   "greedy in the reference player, se": 1869.508,
+   "chain conversion": 41.72,
+   "chain conversion, se": 0.858,
+   "chain512 conversion": 60.179,
+   "chain512 conversion, se": 0.875,
+   "greedy alone, less control": -3392.163,
+   "greedy alone, less control, se": 2953.036,
+   "greedy in the reference player, less control": -401.97,
+   "greedy in the reference player, less control, se": 2175.344,
+   "chain conversion, less control": 0.121,
+   "chain conversion, less control, se": 1.189,
+   "chain512 conversion, less control": -0.767,
+   "chain512 conversion, less control, se": 1.154,
+   "greedy alone, less R1": 10678.229,
+   "greedy alone, less R1, se": 2894.392,
+   "greedy in the reference player, less R1": 5158.54,
+   "greedy in the reference player, less R1, se": 2098.816,
+   "chain conversion, less R1": -0.575,
+   "chain conversion, less R1, se": 1.178,
+   "chain512 conversion, less R1": -2.908,
+   "chain512 conversion, less R1, se": 1.152
+  },
+  {
+   "arm": "f7",
+   "what": "F7: R1 + A9 to 128",
+   "weights": 382697102,
+   "games": 500000,
+   "transitions": 4437721541,
+   "training_hours": 1.263,
+   "peak_memory_gb": 7.43,
+   "alone_16384": 76.55,
+   "alone_32768": 17.9,
+   "greedy alone": 343278.546,
+   "greedy alone, se": 2340.372,
+   "greedy in the reference player": 389822.135,
+   "greedy in the reference player, se": 2357.776,
+   "chain conversion": 56.252,
+   "chain conversion, se": 0.863,
+   "chain512 conversion": 65.868,
+   "chain512 conversion, se": 0.848,
+   "greedy alone, less control": 6558.078,
+   "greedy alone, less control, se": 3287.059,
+   "greedy in the reference player, less control": 5026.288,
+   "greedy in the reference player, less control, se": 2764.13,
+   "chain conversion, less control": -1.847,
+   "chain conversion, less control, se": 1.184,
+   "chain512 conversion, less control": -0.959,
+   "chain512 conversion, less control, se": 1.114,
+   "greedy alone, less R1": 13003.473,
+   "greedy alone, less R1, se": 3266.838,
+   "greedy in the reference player, less R1": 5162.577,
+   "greedy in the reference player, less R1, se": 2706.802,
+   "chain conversion, less R1": -0.817,
+   "chain conversion, less R1, se": 1.174,
+   "chain512 conversion, less R1": 0.064,
+   "chain512 conversion, less R1, se": 1.117
   }
  ],
  "control_less_original_run": [
@@ -1621,7 +1726,7 @@
    "n": 4000,
    "z": -6.471,
    "p": 9.765e-11,
-   "p_bonferroni": 1.269e-09
+   "p_bonferroni": 1.758e-09
   },
   {
    "games": 100000,
@@ -1657,7 +1762,7 @@
    "n": 4000,
    "z": -1.808,
    "p": 0.07057,
-   "p_bonferroni": 0.9175
+   "p_bonferroni": 1.0
   },
   {
    "games": 100000,
@@ -1693,7 +1798,7 @@
    "n": 4000,
    "z": -2.224,
    "p": 0.02614,
-   "p_bonferroni": 0.3398
+   "p_bonferroni": 0.4705
   },
   {
    "games": 100000,
@@ -1710,6 +1815,30 @@
   {
    "games": 100000,
    "design": "one factor changed",
+   "effect": "tile limit, 128 less 64: geometry A, nine cells",
+   "outcome": "greedy alone",
+   "mean": -48.617,
+   "se": 1926.1043,
+   "n": 4000,
+   "z": -0.025,
+   "p": 0.9799,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 100000,
+   "design": "one factor changed",
+   "effect": "tile limit, 128 less 64: geometry A, nine cells",
+   "outcome": "greedy in the reference player",
+   "mean": 2269.163,
+   "se": 1015.5132,
+   "n": 4000,
+   "z": 2.234,
+   "p": 0.02545,
+   "p_bonferroni": 0.4581
+  },
+  {
+   "games": 100000,
+   "design": "one factor changed",
    "effect": "tile limit, 128 less 64: geometry B, eight cells",
    "outcome": "greedy alone",
    "mean": 9403.672,
@@ -1717,7 +1846,7 @@
    "n": 4000,
    "z": 4.883,
    "p": 1.042e-06,
-   "p_bonferroni": 1.355e-05
+   "p_bonferroni": 1.876e-05
   },
   {
    "games": 100000,
@@ -1741,7 +1870,7 @@
    "n": 4000,
    "z": -3.287,
    "p": 0.001014,
-   "p_bonferroni": 0.01319
+   "p_bonferroni": 0.01826
   },
   {
    "games": 100000,
@@ -1754,6 +1883,30 @@
    "z": 1.715,
    "p": 0.08628,
    "p_bonferroni": 1.0
+  },
+  {
+   "games": 100000,
+   "design": "one factor changed",
+   "effect": "length, 9 less 8 cells: geometry A, to 128",
+   "outcome": "greedy alone",
+   "mean": -2078.966,
+   "se": 1919.6699,
+   "n": 4000,
+   "z": -1.083,
+   "p": 0.2788,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 100000,
+   "design": "one factor changed",
+   "effect": "length, 9 less 8 cells: geometry A, to 128",
+   "outcome": "greedy in the reference player",
+   "mean": 3913.764,
+   "se": 999.7848,
+   "n": 4000,
+   "z": 3.915,
+   "p": 9.055e-05,
+   "p_bonferroni": 0.00163
   },
   {
    "games": 100000,
@@ -1789,7 +1942,7 @@
    "n": 4000,
    "z": -4.025,
    "p": 5.702e-05,
-   "p_bonferroni": 0.0007413
+   "p_bonferroni": 0.001026
   },
   {
    "games": 100000,
@@ -1813,7 +1966,7 @@
    "n": 4000,
    "z": 1.782,
    "p": 0.0748,
-   "p_bonferroni": 0.9724
+   "p_bonferroni": 1.0
   },
   {
    "games": 100000,
@@ -1837,7 +1990,7 @@
    "n": 4000,
    "z": 4.963,
    "p": 6.946e-07,
-   "p_bonferroni": 9.03e-06
+   "p_bonferroni": 1.25e-05
   },
   {
    "games": 100000,
@@ -1861,7 +2014,7 @@
    "n": 4000,
    "z": -5.838,
    "p": 5.268e-09,
-   "p_bonferroni": 6.849e-08
+   "p_bonferroni": 9.483e-08
   },
   {
    "games": 100000,
@@ -1909,7 +2062,7 @@
    "n": 4000,
    "z": 3.331,
    "p": 0.0008649,
-   "p_bonferroni": 0.01124
+   "p_bonferroni": 0.01557
   },
   {
    "games": 100000,
@@ -1924,6 +2077,78 @@
    "p_bonferroni": 1.0
   },
   {
+   "games": 100000,
+   "design": "geometry A: tile limit by length",
+   "effect": "tile limit, 128 less 64, averaged",
+   "outcome": "greedy alone",
+   "mean": -2258.283,
+   "se": 1401.2132,
+   "n": 4000,
+   "z": -1.612,
+   "p": 0.107,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 100000,
+   "design": "geometry A: tile limit by length",
+   "effect": "tile limit, 128 less 64, averaged",
+   "outcome": "greedy in the reference player",
+   "mean": 1182.456,
+   "se": 709.273,
+   "n": 4000,
+   "z": 1.667,
+   "p": 0.09549,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 100000,
+   "design": "geometry A: tile limit by length",
+   "effect": "length, 9 less 8 cells, averaged",
+   "outcome": "greedy alone",
+   "mean": -4288.632,
+   "se": 1374.0948,
+   "n": 4000,
+   "z": -3.121,
+   "p": 0.001802,
+   "p_bonferroni": 0.03244
+  },
+  {
+   "games": 100000,
+   "design": "geometry A: tile limit by length",
+   "effect": "length, 9 less 8 cells, averaged",
+   "outcome": "greedy in the reference player",
+   "mean": 2827.057,
+   "se": 710.3902,
+   "n": 4000,
+   "z": 3.98,
+   "p": 6.904e-05,
+   "p_bonferroni": 0.001243
+  },
+  {
+   "games": 100000,
+   "design": "geometry A: tile limit by length",
+   "effect": "interaction: the tile limit difference at the higher length less at the lower",
+   "outcome": "greedy alone",
+   "mean": 4419.332,
+   "se": 2763.4752,
+   "n": 4000,
+   "z": 1.599,
+   "p": 0.1098,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 100000,
+   "design": "geometry A: tile limit by length",
+   "effect": "interaction: the tile limit difference at the higher length less at the lower",
+   "outcome": "greedy in the reference player",
+   "mean": 2173.414,
+   "se": 1428.0251,
+   "n": 4000,
+   "z": 1.522,
+   "p": 0.128,
+   "p_bonferroni": 1.0
+  },
+  {
    "games": 300000,
    "design": "one factor changed",
    "effect": "geometry, B less A: eight cells, to 64",
@@ -1933,7 +2158,7 @@
    "n": 4000,
    "z": -4.316,
    "p": 1.592e-05,
-   "p_bonferroni": 0.0002069
+   "p_bonferroni": 0.0002865
   },
   {
    "games": 300000,
@@ -1945,7 +2170,7 @@
    "n": 4000,
    "z": -3.356,
    "p": 0.0007896,
-   "p_bonferroni": 0.01026
+   "p_bonferroni": 0.01421
   },
   {
    "games": 300000,
@@ -2053,7 +2278,7 @@
    "n": 3303,
    "z": -4.582,
    "p": 4.597e-06,
-   "p_bonferroni": 5.975e-05
+   "p_bonferroni": 8.274e-05
   },
   {
    "games": 300000,
@@ -2077,7 +2302,7 @@
    "n": 4000,
    "z": 1.894,
    "p": 0.05826,
-   "p_bonferroni": 0.7573
+   "p_bonferroni": 1.0
   },
   {
    "games": 300000,
@@ -2101,7 +2326,7 @@
    "n": 3303,
    "z": 4.103,
    "p": 4.079e-05,
-   "p_bonferroni": 0.0005303
+   "p_bonferroni": 0.0007342
   },
   {
    "games": 300000,
@@ -2118,6 +2343,54 @@
   {
    "games": 300000,
    "design": "one factor changed",
+   "effect": "tile limit, 128 less 64: geometry A, nine cells",
+   "outcome": "greedy alone",
+   "mean": -3392.163,
+   "se": 2953.0355,
+   "n": 4000,
+   "z": -1.149,
+   "p": 0.2507,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "one factor changed",
+   "effect": "tile limit, 128 less 64: geometry A, nine cells",
+   "outcome": "greedy in the reference player",
+   "mean": -401.97,
+   "se": 2175.3439,
+   "n": 4000,
+   "z": -0.185,
+   "p": 0.8534,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "one factor changed",
+   "effect": "tile limit, 128 less 64: geometry A, nine cells",
+   "outcome": "chain conversion",
+   "mean": 0.1211,
+   "se": 1.189,
+   "n": 3303,
+   "z": 0.102,
+   "p": 0.9189,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "one factor changed",
+   "effect": "tile limit, 128 less 64: geometry A, nine cells",
+   "outcome": "chain512 conversion",
+   "mean": -0.767,
+   "se": 1.1542,
+   "n": 3129,
+   "z": -0.665,
+   "p": 0.5063,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "one factor changed",
    "effect": "tile limit, 128 less 64: geometry B, eight cells",
    "outcome": "greedy alone",
    "mean": 14175.621,
@@ -2125,7 +2398,7 @@
    "n": 4000,
    "z": 5.084,
    "p": 3.703e-07,
-   "p_bonferroni": 4.814e-06
+   "p_bonferroni": 6.665e-06
   },
   {
    "games": 300000,
@@ -2137,7 +2410,7 @@
    "n": 4000,
    "z": 3.461,
    "p": 0.0005387,
-   "p_bonferroni": 0.007003
+   "p_bonferroni": 0.009697
   },
   {
    "games": 300000,
@@ -2173,7 +2446,7 @@
    "n": 4000,
    "z": 2.04,
    "p": 0.04135,
-   "p_bonferroni": 0.5375
+   "p_bonferroni": 0.7442
   },
   {
    "games": 300000,
@@ -2185,7 +2458,7 @@
    "n": 4000,
    "z": 2.408,
    "p": 0.01603,
-   "p_bonferroni": 0.2084
+   "p_bonferroni": 0.2886
   },
   {
    "games": 300000,
@@ -2197,7 +2470,7 @@
    "n": 3303,
    "z": 3.693,
    "p": 0.0002215,
-   "p_bonferroni": 0.002879
+   "p_bonferroni": 0.003987
   },
   {
    "games": 300000,
@@ -2214,6 +2487,54 @@
   {
    "games": 300000,
    "design": "one factor changed",
+   "effect": "length, 9 less 8 cells: geometry A, to 128",
+   "outcome": "greedy alone",
+   "mean": -2936.556,
+   "se": 2891.5095,
+   "n": 4000,
+   "z": -1.016,
+   "p": 0.3098,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "one factor changed",
+   "effect": "length, 9 less 8 cells: geometry A, to 128",
+   "outcome": "greedy in the reference player",
+   "mean": 3766.2,
+   "se": 2087.7904,
+   "n": 4000,
+   "z": 1.804,
+   "p": 0.07124,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "one factor changed",
+   "effect": "length, 9 less 8 cells: geometry A, to 128",
+   "outcome": "chain conversion",
+   "mean": -0.3936,
+   "se": 1.1715,
+   "n": 3303,
+   "z": -0.336,
+   "p": 0.7369,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "one factor changed",
+   "effect": "length, 9 less 8 cells: geometry A, to 128",
+   "outcome": "chain512 conversion",
+   "mean": -1.2784,
+   "se": 1.1777,
+   "n": 3129,
+   "z": -1.085,
+   "p": 0.2777,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "one factor changed",
    "effect": "length, 9 less 8 cells: geometry B, to 64",
    "outcome": "greedy alone",
    "mean": 14393.077,
@@ -2221,7 +2542,7 @@
    "n": 4000,
    "z": 5.015,
    "p": 5.307e-07,
-   "p_bonferroni": 6.9e-06
+   "p_bonferroni": 9.553e-06
   },
   {
    "games": 300000,
@@ -2233,7 +2554,7 @@
    "n": 4000,
    "z": 4.99,
    "p": 6.038e-07,
-   "p_bonferroni": 7.85e-06
+   "p_bonferroni": 1.087e-05
   },
   {
    "games": 300000,
@@ -2245,7 +2566,7 @@
    "n": 3303,
    "z": 3.12,
    "p": 0.001811,
-   "p_bonferroni": 0.02355
+   "p_bonferroni": 0.0326
   },
   {
    "games": 300000,
@@ -2257,7 +2578,7 @@
    "n": 3129,
    "z": 2.621,
    "p": 0.008765,
-   "p_bonferroni": 0.114
+   "p_bonferroni": 0.1578
   },
   {
    "games": 300000,
@@ -2269,7 +2590,7 @@
    "n": 4000,
    "z": -3.769,
    "p": 0.0001638,
-   "p_bonferroni": 0.00213
+   "p_bonferroni": 0.002949
   },
   {
    "games": 300000,
@@ -2281,7 +2602,7 @@
    "n": 4000,
    "z": -2.598,
    "p": 0.009376,
-   "p_bonferroni": 0.1219
+   "p_bonferroni": 0.1688
   },
   {
    "games": 300000,
@@ -2293,7 +2614,7 @@
    "n": 3303,
    "z": -2.715,
    "p": 0.006634,
-   "p_bonferroni": 0.08624
+   "p_bonferroni": 0.1194
   },
   {
    "games": 300000,
@@ -2317,7 +2638,7 @@
    "n": 4000,
    "z": 4.878,
    "p": 1.072e-06,
-   "p_bonferroni": 1.394e-05
+   "p_bonferroni": 1.93e-05
   },
   {
    "games": 300000,
@@ -2329,7 +2650,7 @@
    "n": 4000,
    "z": 2.752,
    "p": 0.005916,
-   "p_bonferroni": 0.0769
+   "p_bonferroni": 0.1065
   },
   {
    "games": 300000,
@@ -2341,7 +2662,7 @@
    "n": 3303,
    "z": 2.007,
    "p": 0.04478,
-   "p_bonferroni": 0.5822
+   "p_bonferroni": 0.8061
   },
   {
    "games": 300000,
@@ -2353,7 +2674,7 @@
    "n": 3129,
    "z": 1.808,
    "p": 0.07055,
-   "p_bonferroni": 0.9172
+   "p_bonferroni": 1.0
   },
   {
    "games": 300000,
@@ -2365,7 +2686,7 @@
    "n": 4000,
    "z": 2.198,
    "p": 0.02796,
-   "p_bonferroni": 0.3634
+   "p_bonferroni": 0.5032
   },
   {
    "games": 300000,
@@ -2377,7 +2698,7 @@
    "n": 4000,
    "z": 2.05,
    "p": 0.04034,
-   "p_bonferroni": 0.5244
+   "p_bonferroni": 0.7261
   },
   {
    "games": 300000,
@@ -2389,7 +2710,7 @@
    "n": 3303,
    "z": -3.872,
    "p": 0.000108,
-   "p_bonferroni": 0.001403
+   "p_bonferroni": 0.001943
   },
   {
    "games": 300000,
@@ -2413,7 +2734,7 @@
    "n": 4000,
    "z": -3.829,
    "p": 0.0001288,
-   "p_bonferroni": 0.001674
+   "p_bonferroni": 0.002318
   },
   {
    "games": 300000,
@@ -2425,7 +2746,7 @@
    "n": 4000,
    "z": -2.831,
    "p": 0.004636,
-   "p_bonferroni": 0.06027
+   "p_bonferroni": 0.08344
   },
   {
    "games": 300000,
@@ -2461,7 +2782,7 @@
    "n": 4000,
    "z": 4.995,
    "p": 5.88e-07,
-   "p_bonferroni": 7.644e-06
+   "p_bonferroni": 1.058e-05
   },
   {
    "games": 300000,
@@ -2473,7 +2794,7 @@
    "n": 4000,
    "z": 5.142,
    "p": 2.717e-07,
-   "p_bonferroni": 3.532e-06
+   "p_bonferroni": 4.89e-06
   },
   {
    "games": 300000,
@@ -2485,7 +2806,7 @@
    "n": 3303,
    "z": 4.706,
    "p": 2.532e-06,
-   "p_bonferroni": 3.292e-05
+   "p_bonferroni": 4.558e-05
   },
   {
    "games": 300000,
@@ -2497,7 +2818,7 @@
    "n": 3129,
    "z": 2.444,
    "p": 0.01454,
-   "p_bonferroni": 0.189
+   "p_bonferroni": 0.2616
   },
   {
    "games": 300000,
@@ -2509,7 +2830,7 @@
    "n": 4000,
    "z": 2.086,
    "p": 0.03699,
-   "p_bonferroni": 0.4808
+   "p_bonferroni": 0.6658
   },
   {
    "games": 300000,
@@ -2548,6 +2869,150 @@
    "p_bonferroni": 1.0
   },
   {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "tile limit, 128 less 64, averaged",
+   "outcome": "greedy alone",
+   "mean": 1018.552,
+   "se": 2059.7518,
+   "n": 4000,
+   "z": 0.495,
+   "p": 0.621,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "tile limit, 128 less 64, averaged",
+   "outcome": "greedy in the reference player",
+   "mean": 278.878,
+   "se": 1489.9174,
+   "n": 4000,
+   "z": 0.187,
+   "p": 0.8515,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "tile limit, 128 less 64, averaged",
+   "outcome": "chain conversion",
+   "mean": 2.4826,
+   "se": 0.8397,
+   "n": 3303,
+   "z": 2.957,
+   "p": 0.00311,
+   "p_bonferroni": 0.05599
+  },
+  {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "tile limit, 128 less 64, averaged",
+   "outcome": "chain512 conversion",
+   "mean": 0.3995,
+   "se": 0.826,
+   "n": 3129,
+   "z": 0.484,
+   "p": 0.6286,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "length, 9 less 8 cells, averaged",
+   "outcome": "greedy alone",
+   "mean": 1474.159,
+   "se": 2028.2781,
+   "n": 4000,
+   "z": 0.727,
+   "p": 0.4673,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "length, 9 less 8 cells, averaged",
+   "outcome": "greedy in the reference player",
+   "mean": 4447.048,
+   "se": 1478.836,
+   "n": 4000,
+   "z": 3.007,
+   "p": 0.002637,
+   "p_bonferroni": 0.04747
+  },
+  {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "length, 9 less 8 cells, averaged",
+   "outcome": "chain conversion",
+   "mean": 1.9679,
+   "se": 0.8213,
+   "n": 3303,
+   "z": 2.396,
+   "p": 0.01657,
+   "p_bonferroni": 0.2983
+  },
+  {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "length, 9 less 8 cells, averaged",
+   "outcome": "chain512 conversion",
+   "mean": -0.1119,
+   "se": 0.8449,
+   "n": 3129,
+   "z": -0.132,
+   "p": 0.8947,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "interaction: the tile limit difference at the higher length less at the lower",
+   "outcome": "greedy alone",
+   "mean": -8821.43,
+   "se": 4112.0324,
+   "n": 4000,
+   "z": -2.145,
+   "p": 0.03193,
+   "p_bonferroni": 0.5748
+  },
+  {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "interaction: the tile limit difference at the higher length less at the lower",
+   "outcome": "greedy in the reference player",
+   "mean": -1361.696,
+   "se": 3006.3485,
+   "n": 4000,
+   "z": -0.453,
+   "p": 0.6506,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "interaction: the tile limit difference at the higher length less at the lower",
+   "outcome": "chain conversion",
+   "mean": -4.723,
+   "se": 1.6719,
+   "n": 3303,
+   "z": -2.825,
+   "p": 0.004729,
+   "p_bonferroni": 0.08513
+  },
+  {
+   "games": 300000,
+   "design": "geometry A: tile limit by length",
+   "effect": "interaction: the tile limit difference at the higher length less at the lower",
+   "outcome": "chain512 conversion",
+   "mean": -2.333,
+   "se": 1.6527,
+   "n": 3129,
+   "z": -1.412,
+   "p": 0.1581,
+   "p_bonferroni": 1.0
+  },
+  {
    "games": 500000,
    "design": "one factor changed",
    "effect": "geometry, B less A: eight cells, to 64",
@@ -2569,7 +3034,7 @@
    "n": 4000,
    "z": -2.779,
    "p": 0.005458,
-   "p_bonferroni": 0.07095
+   "p_bonferroni": 0.09824
   },
   {
    "games": 500000,
@@ -2581,7 +3046,7 @@
    "n": 3303,
    "z": -2.818,
    "p": 0.004835,
-   "p_bonferroni": 0.06286
+   "p_bonferroni": 0.08703
   },
   {
    "games": 500000,
@@ -2605,7 +3070,7 @@
    "n": 4000,
    "z": 2.892,
    "p": 0.003822,
-   "p_bonferroni": 0.04969
+   "p_bonferroni": 0.06879
   },
   {
    "games": 500000,
@@ -2629,7 +3094,7 @@
    "n": 3303,
    "z": -3.396,
    "p": 0.000684,
-   "p_bonferroni": 0.008892
+   "p_bonferroni": 0.01231
   },
   {
    "games": 500000,
@@ -2701,7 +3166,7 @@
    "n": 4000,
    "z": 2.772,
    "p": 0.005572,
-   "p_bonferroni": 0.07243
+   "p_bonferroni": 0.1003
   },
   {
    "games": 500000,
@@ -2725,7 +3190,7 @@
    "n": 3303,
    "z": 2.884,
    "p": 0.003933,
-   "p_bonferroni": 0.05112
+   "p_bonferroni": 0.07079
   },
   {
    "games": 500000,
@@ -2737,6 +3202,54 @@
    "n": 3129,
    "z": 0.451,
    "p": 0.6517,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "one factor changed",
+   "effect": "tile limit, 128 less 64: geometry A, nine cells",
+   "outcome": "greedy alone",
+   "mean": 6558.078,
+   "se": 3287.059,
+   "n": 4000,
+   "z": 1.995,
+   "p": 0.04603,
+   "p_bonferroni": 0.8285
+  },
+  {
+   "games": 500000,
+   "design": "one factor changed",
+   "effect": "tile limit, 128 less 64: geometry A, nine cells",
+   "outcome": "greedy in the reference player",
+   "mean": 5026.288,
+   "se": 2764.1298,
+   "n": 4000,
+   "z": 1.818,
+   "p": 0.069,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "one factor changed",
+   "effect": "tile limit, 128 less 64: geometry A, nine cells",
+   "outcome": "chain conversion",
+   "mean": -1.8468,
+   "se": 1.1836,
+   "n": 3303,
+   "z": -1.56,
+   "p": 0.1187,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "one factor changed",
+   "effect": "tile limit, 128 less 64: geometry A, nine cells",
+   "outcome": "chain512 conversion",
+   "mean": -0.9588,
+   "se": 1.1136,
+   "n": 3129,
+   "z": -0.861,
+   "p": 0.3892,
    "p_bonferroni": 1.0
   },
   {
@@ -2761,7 +3274,7 @@
    "n": 4000,
    "z": 3.146,
    "p": 0.001655,
-   "p_bonferroni": 0.02151
+   "p_bonferroni": 0.02978
   },
   {
    "games": 500000,
@@ -2773,7 +3286,7 @@
    "n": 3303,
    "z": 4.765,
    "p": 1.885e-06,
-   "p_bonferroni": 2.45e-05
+   "p_bonferroni": 3.392e-05
   },
   {
    "games": 500000,
@@ -2838,6 +3351,54 @@
   {
    "games": 500000,
    "design": "one factor changed",
+   "effect": "length, 9 less 8 cells: geometry A, to 128",
+   "outcome": "greedy alone",
+   "mean": 2700.935,
+   "se": 3278.7766,
+   "n": 4000,
+   "z": 0.824,
+   "p": 0.4101,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "one factor changed",
+   "effect": "length, 9 less 8 cells: geometry A, to 128",
+   "outcome": "greedy in the reference player",
+   "mean": 2274.799,
+   "se": 2754.8499,
+   "n": 4000,
+   "z": 0.826,
+   "p": 0.4089,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "one factor changed",
+   "effect": "length, 9 less 8 cells: geometry A, to 128",
+   "outcome": "chain conversion",
+   "mean": -3.7542,
+   "se": 1.1772,
+   "n": 3303,
+   "z": -3.189,
+   "p": 0.001427,
+   "p_bonferroni": 0.02569
+  },
+  {
+   "games": 500000,
+   "design": "one factor changed",
+   "effect": "length, 9 less 8 cells: geometry A, to 128",
+   "outcome": "chain512 conversion",
+   "mean": -1.534,
+   "se": 1.1252,
+   "n": 3129,
+   "z": -1.363,
+   "p": 0.1728,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "one factor changed",
    "effect": "length, 9 less 8 cells: geometry B, to 64",
    "outcome": "greedy alone",
    "mean": 12674.796,
@@ -2845,7 +3406,7 @@
    "n": 4000,
    "z": 3.799,
    "p": 0.0001454,
-   "p_bonferroni": 0.001891
+   "p_bonferroni": 0.002618
   },
   {
    "games": 500000,
@@ -2857,7 +3418,7 @@
    "n": 4000,
    "z": 3.119,
    "p": 0.001812,
-   "p_bonferroni": 0.02355
+   "p_bonferroni": 0.03261
   },
   {
    "games": 500000,
@@ -2905,7 +3466,7 @@
    "n": 4000,
    "z": -1.978,
    "p": 0.04794,
-   "p_bonferroni": 0.6232
+   "p_bonferroni": 0.8629
   },
   {
    "games": 500000,
@@ -2917,7 +3478,7 @@
    "n": 3303,
    "z": -2.67,
    "p": 0.007575,
-   "p_bonferroni": 0.09848
+   "p_bonferroni": 0.1364
   },
   {
    "games": 500000,
@@ -2941,7 +3502,7 @@
    "n": 4000,
    "z": 3.015,
    "p": 0.002567,
-   "p_bonferroni": 0.03336
+   "p_bonferroni": 0.0462
   },
   {
    "games": 500000,
@@ -2953,7 +3514,7 @@
    "n": 4000,
    "z": 2.478,
    "p": 0.0132,
-   "p_bonferroni": 0.1716
+   "p_bonferroni": 0.2376
   },
   {
    "games": 500000,
@@ -2965,7 +3526,7 @@
    "n": 3303,
    "z": 5.375,
    "p": 7.659e-08,
-   "p_bonferroni": 9.956e-07
+   "p_bonferroni": 1.379e-06
   },
   {
    "games": 500000,
@@ -3001,7 +3562,7 @@
    "n": 4000,
    "z": 1.916,
    "p": 0.05543,
-   "p_bonferroni": 0.7206
+   "p_bonferroni": 0.9977
   },
   {
    "games": 500000,
@@ -3037,7 +3598,7 @@
    "n": 4000,
    "z": 2.523,
    "p": 0.01163,
-   "p_bonferroni": 0.1511
+   "p_bonferroni": 0.2093
   },
   {
    "games": 500000,
@@ -3061,7 +3622,7 @@
    "n": 3303,
    "z": -4.365,
    "p": 1.269e-05,
-   "p_bonferroni": 0.0001649
+   "p_bonferroni": 0.0002284
   },
   {
    "games": 500000,
@@ -3085,7 +3646,7 @@
    "n": 4000,
    "z": 3.747,
    "p": 0.000179,
-   "p_bonferroni": 0.002326
+   "p_bonferroni": 0.003221
   },
   {
    "games": 500000,
@@ -3097,7 +3658,7 @@
    "n": 4000,
    "z": 1.786,
    "p": 0.07409,
-   "p_bonferroni": 0.9631
+   "p_bonferroni": 1.0
   },
   {
    "games": 500000,
@@ -3145,7 +3706,7 @@
    "n": 4000,
    "z": 2.649,
    "p": 0.008062,
-   "p_bonferroni": 0.1048
+   "p_bonferroni": 0.1451
   },
   {
    "games": 500000,
@@ -3169,6 +3730,150 @@
    "n": 3129,
    "z": 0.37,
    "p": 0.7117,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "tile limit, 128 less 64, averaged",
+   "outcome": "greedy alone",
+   "mean": 7706.9055,
+   "se": 2269.1454,
+   "n": 4000,
+   "z": 3.396,
+   "p": 0.0006828,
+   "p_bonferroni": 0.01229
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "tile limit, 128 less 64, averaged",
+   "outcome": "greedy in the reference player",
+   "mean": 3055.2685,
+   "se": 1960.9545,
+   "n": 4000,
+   "z": 1.558,
+   "p": 0.1192,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "tile limit, 128 less 64, averaged",
+   "outcome": "chain conversion",
+   "mean": 0.772,
+   "se": 0.8384,
+   "n": 3303,
+   "z": 0.921,
+   "p": 0.3571,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "tile limit, 128 less 64, averaged",
+   "outcome": "chain512 conversion",
+   "mean": -0.2237,
+   "se": 0.793,
+   "n": 3129,
+   "z": -0.282,
+   "p": 0.7779,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "length, 9 less 8 cells, averaged",
+   "outcome": "greedy alone",
+   "mean": 3849.7625,
+   "se": 2344.5864,
+   "n": 4000,
+   "z": 1.642,
+   "p": 0.1006,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "length, 9 less 8 cells, averaged",
+   "outcome": "greedy in the reference player",
+   "mean": 303.7795,
+   "se": 1915.1973,
+   "n": 4000,
+   "z": 0.159,
+   "p": 0.874,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "length, 9 less 8 cells, averaged",
+   "outcome": "chain conversion",
+   "mean": -1.1353,
+   "se": 0.8161,
+   "n": 3303,
+   "z": -1.391,
+   "p": 0.1642,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "length, 9 less 8 cells, averaged",
+   "outcome": "chain512 conversion",
+   "mean": -0.799,
+   "se": 0.7818,
+   "n": 3129,
+   "z": -1.022,
+   "p": 0.3068,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "interaction: the tile limit difference at the higher length less at the lower",
+   "outcome": "greedy alone",
+   "mean": -2297.655,
+   "se": 4628.8174,
+   "n": 4000,
+   "z": -0.496,
+   "p": 0.6196,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "interaction: the tile limit difference at the higher length less at the lower",
+   "outcome": "greedy in the reference player",
+   "mean": 3942.039,
+   "se": 3878.0279,
+   "n": 4000,
+   "z": 1.017,
+   "p": 0.3094,
+   "p_bonferroni": 1.0
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "interaction: the tile limit difference at the higher length less at the lower",
+   "outcome": "chain conversion",
+   "mean": -5.2377,
+   "se": 1.6601,
+   "n": 3303,
+   "z": -3.155,
+   "p": 0.001605,
+   "p_bonferroni": 0.0289
+  },
+  {
+   "games": 500000,
+   "design": "geometry A: tile limit by length",
+   "effect": "interaction: the tile limit difference at the higher length less at the lower",
+   "outcome": "chain512 conversion",
+   "mean": -1.4701,
+   "se": 1.5909,
+   "n": 3129,
+   "z": -0.924,
+   "p": 0.3555,
    "p_bonferroni": 1.0
   }
  ],
@@ -3501,6 +4206,39 @@
     375.7,
     420.7,
     587.6
+   ]
+  },
+  {
+   "name": "f7-500000",
+   "games": 500000,
+   "rate": 0.02,
+   "tables": 13,
+   "reads_a_board": [
+    79.19,
+    77.19,
+    75.85,
+    76.0
+   ],
+   "step": [
+    1.1065,
+    0.9373,
+    0.98,
+    1.6412
+   ],
+   "small_share_of_step": [
+    0.1688,
+    0.1637,
+    0.1345,
+    0.1002
+   ],
+   "coherence_six": 0.4552,
+   "coherence_small": 0.5991,
+   "written_small": 0.0481,
+   "mean_abs_td_error": [
+    311.8,
+    381.1,
+    448.9,
+    601.3
    ]
   }
  ]
