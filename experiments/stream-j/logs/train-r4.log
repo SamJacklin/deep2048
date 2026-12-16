@@ -1,0 +1,604 @@
+== 16 Dec 03:47:24 stream-j-r4-no-eights-seed42 to 100000 games at TC rate 0.02 from zero (26 GiB of disk free)
+Training 8x6 n-tuple network (255,278,549 weights) to 100,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games     1,000  moves      0.8M  avg score    14259  max   40912  ≥2048  12.6%  ≥4096   0.0%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  362.9 games/s
+  games     2,000  moves      2.2M  avg score    24423  max   68784  ≥2048  49.6%  ≥4096   2.5%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  257.3 games/s
+  games     3,000  moves      3.9M  avg score    32665  max   80404  ≥2048  71.1%  ≥4096   9.7%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  205.0 games/s
+  games     4,000  moves      5.8M  avg score    37398  max   88392  ≥2048  77.4%  ≥4096  16.9%  ≥8192   0.0%  ≥16384   0.0%  ≥32768  0.0%  |  182.6 games/s
+  games     5,000  moves      7.9M  avg score    41602  max  120664  ≥2048  82.5%  ≥4096  25.0%  ≥8192   0.3%  ≥16384   0.0%  ≥32768  0.0%  |  168.9 games/s
+  games     6,000  moves      9.9M  avg score    45648  max  122632  ≥2048  86.4%  ≥4096  33.9%  ≥8192   0.4%  ≥16384   0.0%  ≥32768  0.0%  |  168.1 games/s
+  games     7,000  moves     12.0M  avg score    48801  max  133756  ≥2048  86.2%  ≥4096  40.2%  ≥8192   1.0%  ≥16384   0.0%  ≥32768  0.0%  |  163.7 games/s
+  games     8,000  moves     14.3M  avg score    52286  max  152036  ≥2048  88.4%  ≥4096  47.1%  ≥8192   1.0%  ≥16384   0.0%  ≥32768  0.0%  |  152.2 games/s
+  games     9,000  moves     16.7M  avg score    56050  max  148932  ≥2048  91.4%  ≥4096  48.4%  ≥8192   4.3%  ≥16384   0.0%  ≥32768  0.0%  |  143.3 games/s
+  games    10,000  moves     19.2M  avg score    57675  max  169224  ≥2048  91.6%  ≥4096  51.5%  ≥8192   4.7%  ≥16384   0.0%  ≥32768  0.0%  |  139.1 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (10,000 games, 3.06 GB in 3.8 s)
+  games    11,000  moves     21.7M  avg score    59924  max  147456  ≥2048  91.5%  ≥4096  58.5%  ≥8192   3.9%  ≥16384   0.0%  ≥32768  0.0%  |  499.2 games/s
+  games    12,000  moves     24.4M  avg score    64425  max  172460  ≥2048  91.5%  ≥4096  62.6%  ≥8192   6.7%  ≥16384   0.0%  ≥32768  0.0%  |  462.9 games/s
+  games    13,000  moves     27.3M  avg score    68479  max  172264  ≥2048  93.9%  ≥4096  66.6%  ≥8192   8.8%  ≥16384   0.0%  ≥32768  0.0%  |  450.3 games/s
+  games    14,000  moves     30.0M  avg score    67224  max  170116  ≥2048  92.0%  ≥4096  64.1%  ≥8192   9.1%  ≥16384   0.0%  ≥32768  0.0%  |  441.9 games/s
+  games    15,000  moves     32.9M  avg score    71012  max  177104  ≥2048  93.0%  ≥4096  68.0%  ≥8192  10.6%  ≥16384   0.0%  ≥32768  0.0%  |  461.3 games/s
+  games    16,000  moves     36.0M  avg score    74564  max  182168  ≥2048  95.4%  ≥4096  68.9%  ≥8192  15.3%  ≥16384   0.0%  ≥32768  0.0%  |  427.3 games/s
+  games    17,000  moves     38.9M  avg score    71444  max  184168  ≥2048  93.5%  ≥4096  65.2%  ≥8192  14.0%  ≥16384   0.0%  ≥32768  0.0%  |  439.4 games/s
+  games    18,000  moves     42.0M  avg score    74810  max  176244  ≥2048  93.9%  ≥4096  67.0%  ≥8192  16.2%  ≥16384   0.0%  ≥32768  0.0%  |  392.7 games/s
+  games    19,000  moves     45.1M  avg score    75567  max  188452  ≥2048  94.6%  ≥4096  71.4%  ≥8192  16.4%  ≥16384   0.0%  ≥32768  0.0%  |  416.9 games/s
+  games    20,000  moves     48.4M  avg score    79712  max  188072  ≥2048  95.7%  ≥4096  70.2%  ≥8192  21.6%  ≥16384   0.0%  ≥32768  0.0%  |  380.5 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (20,000 games, 3.06 GB in 2.6 s)
+  games    21,000  moves     51.6M  avg score    78702  max  258156  ≥2048  94.6%  ≥4096  69.6%  ≥8192  20.2%  ≥16384   0.1%  ≥32768  0.0%  |  379.4 games/s
+  games    22,000  moves     54.9M  avg score    81033  max  274524  ≥2048  96.5%  ≥4096  72.6%  ≥8192  21.4%  ≥16384   0.1%  ≥32768  0.0%  |  381.2 games/s
+  games    23,000  moves     58.3M  avg score    83763  max  199352  ≥2048  94.3%  ≥4096  75.3%  ≥8192  24.5%  ≥16384   0.0%  ≥32768  0.0%  |  384.7 games/s
+  games    24,000  moves     61.8M  avg score    86612  max  281592  ≥2048  95.8%  ≥4096  76.2%  ≥8192  26.9%  ≥16384   0.2%  ≥32768  0.0%  |  369.1 games/s
+  games    25,000  moves     65.3M  avg score    89569  max  290420  ≥2048  95.6%  ≥4096  76.5%  ≥8192  30.4%  ≥16384   0.3%  ≥32768  0.0%  |  379.0 games/s
+  games    26,000  moves     68.8M  avg score    87439  max  257216  ≥2048  95.2%  ≥4096  77.8%  ≥8192  28.8%  ≥16384   0.3%  ≥32768  0.0%  |  378.2 games/s
+  games    27,000  moves     72.4M  avg score    90627  max  278304  ≥2048  95.6%  ≥4096  78.9%  ≥8192  30.5%  ≥16384   0.4%  ≥32768  0.0%  |  392.7 games/s
+  games    28,000  moves     76.2M  avg score    93827  max  291408  ≥2048  96.6%  ≥4096  80.1%  ≥8192  33.8%  ≥16384   0.4%  ≥32768  0.0%  |  362.4 games/s
+  games    29,000  moves     79.9M  avg score    94550  max  246356  ≥2048  96.5%  ≥4096  77.8%  ≥8192  35.3%  ≥16384   0.5%  ≥32768  0.0%  |  362.5 games/s
+  games    30,000  moves     83.7M  avg score    96617  max  280616  ≥2048  96.2%  ≥4096  81.1%  ≥8192  37.1%  ≥16384   0.5%  ≥32768  0.0%  |  336.7 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (30,000 games, 3.06 GB in 2.8 s)
+  games    31,000  moves     87.5M  avg score    96378  max  288544  ≥2048  96.4%  ≥4096  79.7%  ≥8192  37.2%  ≥16384   0.4%  ≥32768  0.0%  |  252.4 games/s
+  games    32,000  moves     91.4M  avg score    98810  max  254944  ≥2048  97.0%  ≥4096  79.8%  ≥8192  37.7%  ≥16384   0.4%  ≥32768  0.0%  |  286.5 games/s
+  games    33,000  moves     95.3M  avg score   101819  max  291384  ≥2048  96.9%  ≥4096  81.2%  ≥8192  40.3%  ≥16384   1.8%  ≥32768  0.0%  |  326.5 games/s
+  games    34,000  moves     99.4M  avg score   102223  max  383208  ≥2048  97.8%  ≥4096  82.1%  ≥8192  40.2%  ≥16384   1.2%  ≥32768  0.0%  |  303.8 games/s
+  games    35,000  moves    103.4M  avg score   103743  max  329652  ≥2048  97.2%  ≥4096  82.4%  ≥8192  41.9%  ≥16384   1.5%  ≥32768  0.0%  |  325.7 games/s
+  games    36,000  moves    107.6M  avg score   108856  max  323984  ≥2048  98.5%  ≥4096  84.7%  ≥8192  46.1%  ≥16384   1.9%  ≥32768  0.0%  |  330.7 games/s
+  games    37,000  moves    111.8M  avg score   106193  max  301236  ≥2048  96.4%  ≥4096  83.3%  ≥8192  44.9%  ≥16384   1.4%  ≥32768  0.0%  |  334.8 games/s
+  games    38,000  moves    116.0M  avg score   107920  max  295584  ≥2048  98.1%  ≥4096  85.7%  ≥8192  45.5%  ≥16384   1.9%  ≥32768  0.0%  |  308.7 games/s
+  games    39,000  moves    120.3M  avg score   111589  max  295832  ≥2048  97.7%  ≥4096  85.1%  ≥8192  49.7%  ≥16384   2.1%  ≥32768  0.0%  |  287.9 games/s
+  games    40,000  moves    124.8M  avg score   116220  max  321680  ≥2048  97.2%  ≥4096  85.8%  ≥8192  50.1%  ≥16384   3.8%  ≥32768  0.0%  |  292.0 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (40,000 games, 3.06 GB in 2.0 s)
+  games    41,000  moves    129.3M  avg score   115597  max  333540  ≥2048  96.1%  ≥4096  85.7%  ≥8192  49.7%  ≥16384   3.9%  ≥32768  0.0%  |  286.7 games/s
+  games    42,000  moves    133.8M  avg score   116997  max  339128  ≥2048  97.3%  ≥4096  88.7%  ≥8192  51.6%  ≥16384   3.2%  ≥32768  0.0%  |  301.4 games/s
+  games    43,000  moves    138.3M  avg score   116540  max  290000  ≥2048  97.8%  ≥4096  88.3%  ≥8192  51.8%  ≥16384   3.3%  ≥32768  0.0%  |  308.4 games/s
+  games    44,000  moves    142.6M  avg score   114097  max  353680  ≥2048  97.0%  ≥4096  84.5%  ≥8192  50.9%  ≥16384   3.4%  ≥32768  0.0%  |  311.9 games/s
+  games    45,000  moves    147.2M  avg score   117749  max  335904  ≥2048  97.9%  ≥4096  88.1%  ≥8192  52.6%  ≥16384   3.9%  ≥32768  0.0%  |  283.4 games/s
+  games    46,000  moves    151.8M  avg score   122080  max  367400  ≥2048  98.1%  ≥4096  87.9%  ≥8192  56.4%  ≥16384   4.0%  ≥32768  0.0%  |  277.5 games/s
+  games    47,000  moves    156.5M  avg score   121529  max  350120  ≥2048  97.3%  ≥4096  88.3%  ≥8192  55.6%  ≥16384   4.7%  ≥32768  0.0%  |  295.8 games/s
+  games    48,000  moves    161.3M  avg score   125448  max  342836  ≥2048  97.5%  ≥4096  88.6%  ≥8192  56.6%  ≥16384   7.2%  ≥32768  0.0%  |  263.5 games/s
+  games    49,000  moves    166.1M  avg score   124567  max  339648  ≥2048  97.8%  ≥4096  88.4%  ≥8192  56.7%  ≥16384   5.0%  ≥32768  0.0%  |  277.4 games/s
+  games    50,000  moves    171.0M  avg score   127217  max  342948  ≥2048  97.0%  ≥4096  90.0%  ≥8192  60.3%  ≥16384   5.5%  ≥32768  0.0%  |  267.6 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (50,000 games, 3.06 GB in 1.8 s)
+  games    51,000  moves    175.8M  avg score   125970  max  343948  ≥2048  96.6%  ≥4096  86.7%  ≥8192  59.1%  ≥16384   6.2%  ≥32768  0.0%  |  265.3 games/s
+  games    52,000  moves    180.8M  avg score   131641  max  366220  ≥2048  98.1%  ≥4096  90.4%  ≥8192  63.1%  ≥16384   6.1%  ≥32768  0.0%  |  262.6 games/s
+  games    53,000  moves    185.7M  avg score   130605  max  376020  ≥2048  99.0%  ≥4096  90.3%  ≥8192  61.5%  ≥16384   5.7%  ≥32768  0.0%  |  262.9 games/s
+  games    54,000  moves    190.6M  avg score   131133  max  339700  ≥2048  98.2%  ≥4096  89.5%  ≥8192  61.8%  ≥16384   5.9%  ≥32768  0.0%  |  280.9 games/s
+  games    55,000  moves    195.7M  avg score   133532  max  362192  ≥2048  98.4%  ≥4096  90.0%  ≥8192  62.2%  ≥16384   7.5%  ≥32768  0.0%  |  282.3 games/s
+  games    56,000  moves    200.6M  avg score   130996  max  378200  ≥2048  98.1%  ≥4096  88.3%  ≥8192  61.6%  ≥16384   6.9%  ≥32768  0.0%  |  272.1 games/s
+  games    57,000  moves    205.7M  avg score   133341  max  334884  ≥2048  97.3%  ≥4096  89.3%  ≥8192  64.7%  ≥16384   7.5%  ≥32768  0.0%  |  254.5 games/s
+  games    58,000  moves    210.8M  avg score   134463  max  331824  ≥2048  98.5%  ≥4096  89.0%  ≥8192  64.6%  ≥16384   7.1%  ≥32768  0.0%  |  247.0 games/s
+  games    59,000  moves    216.0M  avg score   137556  max  383848  ≥2048  97.9%  ≥4096  90.7%  ≥8192  66.1%  ≥16384   8.1%  ≥32768  0.0%  |  261.3 games/s
+  games    60,000  moves    221.2M  avg score   135880  max  342952  ≥2048  98.8%  ≥4096  90.9%  ≥8192  64.8%  ≥16384   6.4%  ≥32768  0.0%  |  241.7 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (60,000 games, 3.06 GB in 2.0 s)
+  games    61,000  moves    226.5M  avg score   142810  max  383336  ≥2048  98.4%  ≥4096  92.1%  ≥8192  67.5%  ≥16384   7.4%  ≥32768  0.0%  |  243.9 games/s
+  games    62,000  moves    231.8M  avg score   142626  max  381568  ≥2048  98.4%  ≥4096  91.0%  ≥8192  68.4%  ≥16384   8.8%  ≥32768  0.0%  |  245.4 games/s
+  games    63,000  moves    237.2M  avg score   144508  max  358488  ≥2048  97.9%  ≥4096  91.7%  ≥8192  70.2%  ≥16384   9.0%  ≥32768  0.0%  |  252.6 games/s
+  games    64,000  moves    242.7M  avg score   146270  max  342896  ≥2048  97.2%  ≥4096  91.6%  ≥8192  70.0%  ≥16384  10.5%  ≥32768  0.0%  |  230.2 games/s
+  games    65,000  moves    248.2M  avg score   145642  max  378408  ≥2048  99.4%  ≥4096  92.1%  ≥8192  72.1%  ≥16384   9.5%  ≥32768  0.0%  |  238.5 games/s
+  games    66,000  moves    253.5M  avg score   141319  max  378032  ≥2048  98.5%  ≥4096  89.6%  ≥8192  68.2%  ≥16384   8.2%  ≥32768  0.0%  |  242.8 games/s
+  games    67,000  moves    259.0M  avg score   148364  max  375704  ≥2048  97.9%  ≥4096  88.8%  ≥8192  70.7%  ≥16384  11.8%  ≥32768  0.0%  |  245.2 games/s
+  games    68,000  moves    264.3M  avg score   142356  max  427296  ≥2048  97.9%  ≥4096  87.4%  ≥8192  66.7%  ≥16384   9.6%  ≥32768  0.0%  |  227.2 games/s
+  games    69,000  moves    269.9M  avg score   149830  max  387428  ≥2048  98.2%  ≥4096  91.7%  ≥8192  71.1%  ≥16384  11.1%  ≥32768  0.0%  |  243.2 games/s
+  games    70,000  moves    275.7M  avg score   154142  max  420432  ≥2048  98.3%  ≥4096  91.2%  ≥8192  73.8%  ≥16384  13.7%  ≥32768  0.0%  |  242.6 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (70,000 games, 3.06 GB in 1.7 s)
+  games    71,000  moves    281.3M  avg score   152767  max  384132  ≥2048  98.4%  ≥4096  90.4%  ≥8192  71.8%  ≥16384  13.6%  ≥32768  0.0%  |  219.1 games/s
+  games    72,000  moves    287.1M  avg score   152367  max  477664  ≥2048  98.7%  ≥4096  91.5%  ≥8192  72.7%  ≥16384  12.8%  ≥32768  0.1%  |  230.6 games/s
+  games    73,000  moves    293.0M  avg score   159207  max  387264  ≥2048  99.0%  ≥4096  92.4%  ≥8192  73.8%  ≥16384  16.9%  ≥32768  0.0%  |  227.4 games/s
+  games    74,000  moves    298.8M  avg score   157024  max  385024  ≥2048  98.5%  ≥4096  92.9%  ≥8192  75.3%  ≥16384  12.7%  ≥32768  0.0%  |  217.7 games/s
+  games    75,000  moves    304.6M  avg score   153319  max  385684  ≥2048  98.5%  ≥4096  91.1%  ≥8192  71.9%  ≥16384  13.6%  ≥32768  0.0%  |  230.9 games/s
+  games    76,000  moves    310.4M  avg score   154967  max  387576  ≥2048  97.9%  ≥4096  91.2%  ≥8192  73.6%  ≥16384  13.6%  ≥32768  0.0%  |  226.4 games/s
+  games    77,000  moves    316.3M  avg score   159730  max  387128  ≥2048  98.6%  ≥4096  92.9%  ≥8192  75.8%  ≥16384  17.1%  ≥32768  0.0%  |  233.0 games/s
+  games    78,000  moves    322.3M  avg score   163723  max  386904  ≥2048  98.7%  ≥4096  93.4%  ≥8192  76.1%  ≥16384  18.7%  ≥32768  0.0%  |  218.3 games/s
+  games    79,000  moves    328.2M  avg score   160806  max  386752  ≥2048  98.7%  ≥4096  92.8%  ≥8192  75.1%  ≥16384  15.4%  ≥32768  0.0%  |  213.0 games/s
+  games    80,000  moves    334.4M  avg score   165205  max  387388  ≥2048  97.3%  ≥4096  92.6%  ≥8192  76.7%  ≥16384  18.8%  ≥32768  0.0%  |  214.1 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (80,000 games, 3.06 GB in 2.2 s)
+  games    81,000  moves    340.4M  avg score   163050  max  388428  ≥2048  99.1%  ≥4096  92.8%  ≥8192  76.3%  ≥16384  17.2%  ≥32768  0.0%  |  208.1 games/s
+  games    82,000  moves    346.5M  avg score   164387  max  387412  ≥2048  97.8%  ≥4096  91.5%  ≥8192  74.7%  ≥16384  19.9%  ≥32768  0.0%  |  242.1 games/s
+  games    83,000  moves    352.6M  avg score   166424  max  511484  ≥2048  99.0%  ≥4096  92.5%  ≥8192  77.9%  ≥16384  19.6%  ≥32768  0.3%  |  222.4 games/s
+  games    84,000  moves    358.7M  avg score   162923  max  388020  ≥2048  98.1%  ≥4096  93.2%  ≥8192  75.4%  ≥16384  18.9%  ≥32768  0.0%  |  211.8 games/s
+  games    85,000  moves    364.8M  avg score   166543  max  513148  ≥2048  98.7%  ≥4096  92.8%  ≥8192  76.3%  ≥16384  20.0%  ≥32768  0.1%  |  198.9 games/s
+  games    86,000  moves    371.1M  avg score   167302  max  387388  ≥2048  98.5%  ≥4096  93.9%  ≥8192  77.9%  ≥16384  19.3%  ≥32768  0.0%  |  214.9 games/s
+  games    87,000  moves    377.2M  avg score   161681  max  386860  ≥2048  98.9%  ≥4096  92.5%  ≥8192  74.9%  ≥16384  17.7%  ≥32768  0.0%  |  216.2 games/s
+  games    88,000  moves    383.3M  avg score   163950  max  530176  ≥2048  98.7%  ≥4096  92.0%  ≥8192  73.7%  ≥16384  20.4%  ≥32768  0.3%  |  215.8 games/s
+  games    89,000  moves    389.6M  avg score   170986  max  386980  ≥2048  98.3%  ≥4096  92.2%  ≥8192  75.2%  ≥16384  24.6%  ≥32768  0.0%  |  205.7 games/s
+  games    90,000  moves    396.0M  avg score   174163  max  481728  ≥2048  98.5%  ≥4096  92.6%  ≥8192  77.9%  ≥16384  23.3%  ≥32768  0.3%  |  198.7 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (90,000 games, 3.06 GB in 2.1 s)
+  games    91,000  moves    402.4M  avg score   173418  max  532696  ≥2048  98.4%  ≥4096  92.9%  ≥8192  75.8%  ≥16384  24.8%  ≥32768  0.1%  |  198.4 games/s
+  games    92,000  moves    409.0M  avg score   182121  max  488736  ≥2048  98.6%  ≥4096  94.1%  ≥8192  82.0%  ≥16384  25.4%  ≥32768  0.1%  |  190.0 games/s
+  games    93,000  moves    415.6M  avg score   179849  max  387400  ≥2048  98.2%  ≥4096  91.9%  ≥8192  77.8%  ≥16384  28.4%  ≥32768  0.0%  |  195.8 games/s
+  games    94,000  moves    422.0M  avg score   176483  max  387252  ≥2048  98.5%  ≥4096  94.2%  ≥8192  80.3%  ≥16384  25.4%  ≥32768  0.0%  |  203.8 games/s
+  games    95,000  moves    428.5M  avg score   178125  max  387476  ≥2048  99.2%  ≥4096  94.7%  ≥8192  78.1%  ≥16384  25.7%  ≥32768  0.0%  |  204.9 games/s
+  games    96,000  moves    435.0M  avg score   177023  max  510052  ≥2048  99.0%  ≥4096  92.6%  ≥8192  78.4%  ≥16384  25.1%  ≥32768  0.1%  |  203.2 games/s
+  games    97,000  moves    441.6M  avg score   180383  max  477344  ≥2048  99.2%  ≥4096  94.1%  ≥8192  79.4%  ≥16384  26.1%  ≥32768  0.1%  |  189.3 games/s
+  games    98,000  moves    448.2M  avg score   177295  max  498080  ≥2048  98.9%  ≥4096  93.7%  ≥8192  78.9%  ≥16384  23.4%  ≥32768  0.1%  |  194.9 games/s
+  games    99,000  moves    454.9M  avg score   180011  max  533012  ≥2048  98.9%  ≥4096  93.3%  ≥8192  79.2%  ≥16384  26.5%  ≥32768  0.1%  |  199.3 games/s
+  games   100,000  moves    461.7M  avg score   184908  max  387040  ≥2048  98.8%  ≥4096  93.5%  ≥8192  81.2%  ≥16384  29.3%  ≥32768  0.0%  |  205.9 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (100,000 games, 3.06 GB in 2.2 s)
+Training complete
+{
+}
+      430.13 real      2673.92 user        19.86 sys
+          6947110912  maximum resident set size
+                   0  average shared memory size
+            11207256  peak memory footprint
+kept checkpoints/ntuple/stream-j-r4-no-eights-seed42/games_100000.npz: 100,000 games, 461,723,290 moves, 27,599,572 of 255,278,549 weights not zero, sha256 3c7fe2a242d87531484496d7efdce379ee05fd1bbeb7a224315d95c8e3edaa79
+== 16 Dec 03:54:41 stream-j-r4-no-eights-seed42 to 200000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (23 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz at 100,000 games
+Training 8x6 n-tuple network (255,278,549 weights) to 200,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   101,000  moves    469.0M  avg score   179839  max  387284  ≥2048  98.8%  ≥4096  93.0%  ≥8192  78.8%  ≥16384  27.3%  ≥32768  0.0%  |  126.1 games/s
+  games   102,000  moves    475.7M  avg score   184402  max  388008  ≥2048  98.9%  ≥4096  95.0%  ≥8192  83.4%  ≥16384  27.6%  ≥32768  0.0%  |  149.4 games/s
+  games   103,000  moves    482.3M  avg score   179736  max  469812  ≥2048  99.2%  ≥4096  94.2%  ≥8192  79.9%  ≥16384  24.6%  ≥32768  0.1%  |  133.5 games/s
+  games   104,000  moves    489.3M  avg score   189331  max  500680  ≥2048  98.2%  ≥4096  95.3%  ≥8192  83.8%  ≥16384  29.1%  ≥32768  0.1%  |  120.0 games/s
+  games   105,000  moves    496.1M  avg score   184659  max  492524  ≥2048  99.6%  ≥4096  93.7%  ≥8192  80.1%  ≥16384  28.6%  ≥32768  0.1%  |  146.5 games/s
+  games   106,000  moves    502.9M  avg score   188411  max  484724  ≥2048  99.4%  ≥4096  94.9%  ≥8192  81.8%  ≥16384  29.2%  ≥32768  0.1%  |  132.8 games/s
+  games   107,000  moves    509.7M  avg score   186798  max  389536  ≥2048  98.6%  ≥4096  92.5%  ≥8192  80.8%  ≥16384  29.6%  ≥32768  0.0%  |  139.1 games/s
+  games   108,000  moves    516.7M  avg score   189458  max  516960  ≥2048  98.6%  ≥4096  94.2%  ≥8192  79.2%  ≥16384  31.6%  ≥32768  0.2%  |  116.7 games/s
+  games   109,000  moves    523.5M  avg score   188970  max  388968  ≥2048  99.1%  ≥4096  93.9%  ≥8192  81.1%  ≥16384  30.3%  ≥32768  0.0%  |  134.6 games/s
+  games   110,000  moves    530.3M  avg score   188017  max  520088  ≥2048  98.7%  ≥4096  94.5%  ≥8192  80.8%  ≥16384  30.4%  ≥32768  0.1%  |  137.8 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (110,000 games, 3.06 GB in 2.8 s)
+  games   111,000  moves    537.3M  avg score   189778  max  389532  ≥2048  98.5%  ≥4096  94.7%  ≥8192  80.3%  ≥16384  32.2%  ≥32768  0.0%  |  122.4 games/s
+  games   112,000  moves    544.4M  avg score   195878  max  575020  ≥2048  99.2%  ≥4096  94.0%  ≥8192  83.1%  ≥16384  34.6%  ≥32768  0.1%  |  130.0 games/s
+  games   113,000  moves    551.4M  avg score   193613  max  389264  ≥2048  97.9%  ≥4096  93.3%  ≥8192  83.0%  ≥16384  33.7%  ≥32768  0.0%  |  131.9 games/s
+  games   114,000  moves    558.7M  avg score   201547  max  534192  ≥2048  98.6%  ≥4096  94.1%  ≥8192  83.3%  ≥16384  36.3%  ≥32768  0.4%  |  143.8 games/s
+  games   115,000  moves    565.8M  avg score   199388  max  582980  ≥2048  99.0%  ≥4096  94.1%  ≥8192  83.1%  ≥16384  35.9%  ≥32768  0.3%  |  164.1 games/s
+  games   116,000  moves    573.2M  avg score   203183  max  386456  ≥2048  98.2%  ≥4096  93.2%  ≥8192  83.1%  ≥16384  39.8%  ≥32768  0.0%  |  127.0 games/s
+  games   117,000  moves    580.4M  avg score   200042  max  389068  ≥2048  98.2%  ≥4096  92.2%  ≥8192  82.1%  ≥16384  36.4%  ≥32768  0.0%  |  113.6 games/s
+  games   118,000  moves    587.6M  avg score   200144  max  387404  ≥2048  98.9%  ≥4096  92.4%  ≥8192  81.6%  ≥16384  36.6%  ≥32768  0.0%  |  118.5 games/s
+  games   119,000  moves    594.9M  avg score   200077  max  387060  ≥2048  99.4%  ≥4096  95.3%  ≥8192  85.0%  ≥16384  35.8%  ≥32768  0.0%  |  137.8 games/s
+  games   120,000  moves    602.3M  avg score   203307  max  387292  ≥2048  98.8%  ≥4096  93.7%  ≥8192  81.7%  ≥16384  37.2%  ≥32768  0.0%  |  129.5 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (120,000 games, 3.06 GB in 3.0 s)
+  games   121,000  moves    609.8M  avg score   204588  max  386952  ≥2048  99.0%  ≥4096  95.8%  ≥8192  84.2%  ≥16384  37.6%  ≥32768  0.0%  |  120.2 games/s
+  games   122,000  moves    617.3M  avg score   209746  max  387240  ≥2048  98.6%  ≥4096  94.3%  ≥8192  85.0%  ≥16384  42.9%  ≥32768  0.0%  |  124.2 games/s
+  games   123,000  moves    624.7M  avg score   206189  max  386984  ≥2048  99.2%  ≥4096  94.1%  ≥8192  85.0%  ≥16384  38.9%  ≥32768  0.0%  |  143.2 games/s
+  games   124,000  moves    632.2M  avg score   208656  max  386828  ≥2048  99.0%  ≥4096  95.3%  ≥8192  84.5%  ≥16384  40.9%  ≥32768  0.0%  |  132.7 games/s
+  games   125,000  moves    639.6M  avg score   205357  max  389340  ≥2048  98.9%  ≥4096  93.8%  ≥8192  84.4%  ≥16384  39.5%  ≥32768  0.0%  |  133.5 games/s
+  games   126,000  moves    647.0M  avg score   208409  max  386876  ≥2048  98.5%  ≥4096  94.6%  ≥8192  83.3%  ≥16384  40.6%  ≥32768  0.0%  |  119.8 games/s
+  games   127,000  moves    654.6M  avg score   208130  max  387520  ≥2048  99.4%  ≥4096  94.5%  ≥8192  85.1%  ≥16384  38.8%  ≥32768  0.0%  |  119.2 games/s
+  games   128,000  moves    662.5M  avg score   219222  max  386240  ≥2048  99.1%  ≥4096  96.4%  ≥8192  86.3%  ≥16384  45.5%  ≥32768  0.0%  |  120.3 games/s
+  games   129,000  moves    669.9M  avg score   205592  max  387136  ≥2048  98.6%  ≥4096  94.0%  ≥8192  82.7%  ≥16384  38.4%  ≥32768  0.0%  |  140.7 games/s
+  games   130,000  moves    677.4M  avg score   208630  max  387324  ≥2048  98.6%  ≥4096  94.0%  ≥8192  85.5%  ≥16384  39.9%  ≥32768  0.0%  |  122.1 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (130,000 games, 3.06 GB in 2.3 s)
+  games   131,000  moves    684.9M  avg score   204803  max  386656  ≥2048  99.1%  ≥4096  95.6%  ≥8192  83.3%  ≥16384  38.5%  ≥32768  0.0%  |  136.4 games/s
+  games   132,000  moves    692.3M  avg score   206254  max  387068  ≥2048  99.1%  ≥4096  94.1%  ≥8192  83.2%  ≥16384  39.3%  ≥32768  0.0%  |  137.3 games/s
+  games   133,000  moves    699.9M  avg score   212775  max  386860  ≥2048  98.5%  ≥4096  94.2%  ≥8192  84.0%  ≥16384  42.5%  ≥32768  0.0%  |  140.2 games/s
+  games   134,000  moves    707.5M  avg score   209247  max  386968  ≥2048  98.7%  ≥4096  93.5%  ≥8192  83.4%  ≥16384  41.8%  ≥32768  0.0%  |  129.8 games/s
+  games   135,000  moves    715.1M  avg score   211633  max  387044  ≥2048  99.2%  ≥4096  94.8%  ≥8192  85.8%  ≥16384  41.2%  ≥32768  0.0%  |  130.2 games/s
+  games   136,000  moves    722.8M  avg score   212178  max  387416  ≥2048  99.3%  ≥4096  92.9%  ≥8192  83.7%  ≥16384  42.3%  ≥32768  0.0%  |  126.3 games/s
+  games   137,000  moves    730.4M  avg score   211073  max  385580  ≥2048  98.8%  ≥4096  94.4%  ≥8192  84.2%  ≥16384  42.2%  ≥32768  0.0%  |  124.3 games/s
+  games   138,000  moves    738.3M  avg score   219735  max  386428  ≥2048  99.7%  ≥4096  95.2%  ≥8192  84.1%  ≥16384  46.8%  ≥32768  0.0%  |  131.5 games/s
+  games   139,000  moves    746.2M  avg score   217524  max  387064  ≥2048  99.0%  ≥4096  95.4%  ≥8192  86.5%  ≥16384  43.9%  ≥32768  0.0%  |  116.4 games/s
+  games   140,000  moves    753.9M  avg score   213105  max  386460  ≥2048  98.6%  ≥4096  94.6%  ≥8192  83.8%  ≥16384  42.8%  ≥32768  0.0%  |  127.2 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (140,000 games, 3.06 GB in 4.0 s)
+  games   141,000  moves    761.7M  avg score   220455  max  387240  ≥2048  99.2%  ≥4096  94.6%  ≥8192  84.2%  ≥16384  48.0%  ≥32768  0.0%  |  121.9 games/s
+  games   142,000  moves    769.7M  avg score   220512  max  386756  ≥2048  98.8%  ≥4096  94.4%  ≥8192  86.3%  ≥16384  44.6%  ≥32768  0.0%  |  120.2 games/s
+  games   143,000  moves    777.6M  avg score   220379  max  386864  ≥2048  99.6%  ≥4096  95.9%  ≥8192  86.6%  ≥16384  46.4%  ≥32768  0.0%  |  108.1 games/s
+  games   144,000  moves    785.5M  avg score   222500  max  386968  ≥2048  99.1%  ≥4096  95.4%  ≥8192  87.3%  ≥16384  45.4%  ≥32768  0.0%  |  119.2 games/s
+  games   145,000  moves    793.4M  avg score   216671  max  386704  ≥2048  99.0%  ≥4096  94.4%  ≥8192  84.5%  ≥16384  44.3%  ≥32768  0.0%  |  142.4 games/s
+  games   146,000  moves    801.3M  avg score   220555  max  386816  ≥2048  98.9%  ≥4096  96.4%  ≥8192  84.2%  ≥16384  45.4%  ≥32768  0.0%  |  132.1 games/s
+  games   147,000  moves    809.4M  avg score   222718  max  387416  ≥2048  99.1%  ≥4096  95.9%  ≥8192  86.0%  ≥16384  46.0%  ≥32768  0.0%  |  124.3 games/s
+  games   148,000  moves    817.3M  avg score   221310  max  386756  ≥2048  98.5%  ≥4096  94.4%  ≥8192  84.6%  ≥16384  45.6%  ≥32768  0.0%  |  132.9 games/s
+  games   149,000  moves    825.5M  avg score   227186  max  387316  ≥2048  98.8%  ≥4096  96.3%  ≥8192  86.7%  ≥16384  48.1%  ≥32768  0.0%  |  128.3 games/s
+  games   150,000  moves    833.6M  avg score   227714  max  387632  ≥2048  99.0%  ≥4096  95.7%  ≥8192  87.1%  ≥16384  48.9%  ≥32768  0.0%  |  121.0 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (150,000 games, 3.06 GB in 2.8 s)
+  games   151,000  moves    841.6M  avg score   224219  max  386884  ≥2048  99.4%  ≥4096  95.4%  ≥8192  84.8%  ≥16384  47.9%  ≥32768  0.0%  |  117.1 games/s
+  games   152,000  moves    849.7M  avg score   224384  max  387080  ≥2048  99.1%  ≥4096  94.8%  ≥8192  85.8%  ≥16384  48.1%  ≥32768  0.0%  |  123.3 games/s
+  games   153,000  moves    857.6M  avg score   222029  max  387544  ≥2048  99.4%  ≥4096  94.4%  ≥8192  85.7%  ≥16384  47.2%  ≥32768  0.0%  |  127.1 games/s
+  games   154,000  moves    865.6M  avg score   220527  max  388916  ≥2048  98.9%  ≥4096  94.5%  ≥8192  84.3%  ≥16384  45.5%  ≥32768  0.0%  |  127.8 games/s
+  games   155,000  moves    873.7M  avg score   223781  max  387004  ≥2048  99.0%  ≥4096  95.4%  ≥8192  85.9%  ≥16384  47.5%  ≥32768  0.0%  |  121.8 games/s
+  games   156,000  moves    881.8M  avg score   224262  max  386880  ≥2048  99.6%  ≥4096  96.0%  ≥8192  87.1%  ≥16384  46.5%  ≥32768  0.0%  |  129.0 games/s
+  games   157,000  moves    890.1M  avg score   232163  max  504948  ≥2048  99.3%  ≥4096  95.8%  ≥8192  85.8%  ≥16384  51.2%  ≥32768  0.2%  |  118.2 games/s
+  games   158,000  moves    898.4M  avg score   235146  max  391216  ≥2048  99.6%  ≥4096  96.1%  ≥8192  90.1%  ≥16384  51.1%  ≥32768  0.0%  |  114.6 games/s
+  games   159,000  moves    906.7M  avg score   231988  max  386712  ≥2048  99.1%  ≥4096  95.8%  ≥8192  88.3%  ≥16384  49.6%  ≥32768  0.0%  |  122.0 games/s
+  games   160,000  moves    914.8M  avg score   228866  max  387024  ≥2048  99.0%  ≥4096  96.1%  ≥8192  86.1%  ≥16384  48.3%  ≥32768  0.0%  |  125.7 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (160,000 games, 3.06 GB in 2.1 s)
+  games   161,000  moves    923.0M  avg score   229897  max  387336  ≥2048  98.9%  ≥4096  94.7%  ≥8192  86.1%  ≥16384  51.4%  ≥32768  0.0%  |  102.2 games/s
+  games   162,000  moves    931.2M  avg score   228366  max  386708  ≥2048  99.8%  ≥4096  95.2%  ≥8192  86.4%  ≥16384  49.4%  ≥32768  0.0%  |  111.4 games/s
+  games   163,000  moves    939.3M  avg score   224702  max  389076  ≥2048  98.9%  ≥4096  95.2%  ≥8192  85.0%  ≥16384  47.2%  ≥32768  0.0%  |  115.7 games/s
+  games   164,000  moves    947.6M  avg score   232678  max  387432  ≥2048  99.4%  ≥4096  96.4%  ≥8192  87.2%  ≥16384  49.8%  ≥32768  0.0%  |  129.8 games/s
+  games   165,000  moves    955.7M  avg score   225800  max  387128  ≥2048  99.4%  ≥4096  95.5%  ≥8192  84.2%  ≥16384  48.4%  ≥32768  0.0%  |  124.9 games/s
+  games   166,000  moves    963.9M  avg score   229349  max  386944  ≥2048  99.2%  ≥4096  94.6%  ≥8192  86.4%  ≥16384  48.9%  ≥32768  0.0%  |  120.9 games/s
+  games   167,000  moves    972.1M  avg score   232896  max  469364  ≥2048  99.2%  ≥4096  96.3%  ≥8192  86.9%  ≥16384  49.6%  ≥32768  0.1%  |  122.3 games/s
+  games   168,000  moves    980.4M  avg score   229897  max  387088  ≥2048  98.8%  ≥4096  94.9%  ≥8192  86.6%  ≥16384  49.3%  ≥32768  0.0%  |  115.7 games/s
+  games   169,000  moves    988.3M  avg score   222836  max  388380  ≥2048  99.2%  ≥4096  95.7%  ≥8192  85.6%  ≥16384  46.9%  ≥32768  0.0%  |  112.6 games/s
+  games   170,000  moves    996.7M  avg score   233322  max  389020  ≥2048  99.0%  ≥4096  95.7%  ≥8192  87.6%  ≥16384  49.8%  ≥32768  0.0%  |  114.5 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (170,000 games, 3.06 GB in 2.4 s)
+  games   171,000  moves   1004.9M  avg score   234177  max  392920  ≥2048  99.0%  ≥4096  95.5%  ≥8192  86.8%  ≥16384  52.3%  ≥32768  0.0%  |  111.0 games/s
+  games   172,000  moves   1013.2M  avg score   232573  max  387456  ≥2048  99.0%  ≥4096  95.0%  ≥8192  85.7%  ≥16384  52.4%  ≥32768  0.0%  |  117.9 games/s
+  games   173,000  moves   1021.5M  avg score   232803  max  387168  ≥2048  99.5%  ≥4096  96.1%  ≥8192  87.4%  ≥16384  50.3%  ≥32768  0.0%  |  126.0 games/s
+  games   174,000  moves   1029.9M  avg score   239188  max  508572  ≥2048  99.5%  ≥4096  97.7%  ≥8192  89.0%  ≥16384  52.7%  ≥32768  0.1%  |  116.0 games/s
+  games   175,000  moves   1038.1M  avg score   231193  max  388748  ≥2048  98.7%  ≥4096  95.0%  ≥8192  86.4%  ≥16384  48.9%  ≥32768  0.0%  |  109.1 games/s
+  games   176,000  moves   1046.2M  avg score   228076  max  386992  ≥2048  98.7%  ≥4096  95.0%  ≥8192  86.2%  ≥16384  49.5%  ≥32768  0.0%  |  115.7 games/s
+  games   177,000  moves   1054.4M  avg score   231205  max  556204  ≥2048  98.7%  ≥4096  95.6%  ≥8192  86.4%  ≥16384  50.4%  ≥32768  0.1%  |  130.7 games/s
+  games   178,000  moves   1062.5M  avg score   226252  max  488888  ≥2048  98.3%  ≥4096  94.6%  ≥8192  86.2%  ≥16384  47.1%  ≥32768  0.1%  |  130.5 games/s
+  games   179,000  moves   1071.0M  avg score   236785  max  387052  ≥2048  99.3%  ≥4096  95.7%  ≥8192  88.5%  ≥16384  51.1%  ≥32768  0.0%  |  105.7 games/s
+  games   180,000  moves   1079.6M  avg score   240541  max  387332  ≥2048  99.3%  ≥4096  96.1%  ≥8192  87.9%  ≥16384  54.0%  ≥32768  0.0%  |  114.6 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (180,000 games, 3.06 GB in 3.2 s)
+  games   181,000  moves   1087.7M  avg score   228961  max  387460  ≥2048  99.2%  ≥4096  94.0%  ≥8192  86.1%  ≥16384  48.5%  ≥32768  0.0%  |  114.2 games/s
+  games   182,000  moves   1096.4M  avg score   245200  max  386904  ≥2048  99.6%  ≥4096  97.1%  ≥8192  89.1%  ≥16384  54.7%  ≥32768  0.0%  |  101.1 games/s
+  games   183,000  moves   1104.8M  avg score   237992  max  480104  ≥2048  99.0%  ≥4096  96.1%  ≥8192  89.1%  ≥16384  51.2%  ≥32768  0.1%  |  110.0 games/s
+  games   184,000  moves   1113.4M  avg score   240195  max  489744  ≥2048  99.5%  ≥4096  95.8%  ≥8192  87.7%  ≥16384  54.3%  ≥32768  0.1%  |  117.2 games/s
+  games   185,000  moves   1122.1M  avg score   246086  max  387264  ≥2048  98.9%  ≥4096  96.5%  ≥8192  90.1%  ≥16384  55.0%  ≥32768  0.0%  |  121.3 games/s
+  games   186,000  moves   1130.6M  avg score   239396  max  569784  ≥2048  99.0%  ≥4096  95.7%  ≥8192  87.6%  ≥16384  53.8%  ≥32768  0.3%  |  104.5 games/s
+  games   187,000  moves   1138.9M  avg score   231987  max  388576  ≥2048  98.9%  ≥4096  95.9%  ≥8192  88.0%  ≥16384  50.0%  ≥32768  0.0%  |  136.5 games/s
+  games   188,000  moves   1147.3M  avg score   236137  max  387336  ≥2048  99.2%  ≥4096  95.0%  ≥8192  88.3%  ≥16384  50.6%  ≥32768  0.0%  |  119.7 games/s
+  games   189,000  moves   1156.0M  avg score   243076  max  524008  ≥2048  99.3%  ≥4096  94.9%  ≥8192  87.5%  ≥16384  57.0%  ≥32768  0.1%  |  109.1 games/s
+  games   190,000  moves   1164.6M  avg score   241468  max  510192  ≥2048  99.1%  ≥4096  95.1%  ≥8192  88.0%  ≥16384  53.9%  ≥32768  0.1%  |  110.9 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (190,000 games, 3.06 GB in 2.9 s)
+  games   191,000  moves   1173.1M  avg score   241941  max  388492  ≥2048  98.9%  ≥4096  95.5%  ≥8192  87.0%  ≥16384  52.8%  ≥32768  0.0%  |  111.7 games/s
+  games   192,000  moves   1181.9M  avg score   241253  max  488304  ≥2048  99.0%  ≥4096  95.7%  ≥8192  89.3%  ≥16384  53.5%  ≥32768  0.1%  |  109.4 games/s
+  games   193,000  moves   1190.6M  avg score   245379  max  418240  ≥2048  98.9%  ≥4096  96.4%  ≥8192  88.4%  ≥16384  56.0%  ≥32768  0.0%  |  114.0 games/s
+  games   194,000  moves   1199.2M  avg score   240937  max  582976  ≥2048  99.3%  ≥4096  96.4%  ≥8192  86.8%  ≥16384  53.8%  ≥32768  0.2%  |  104.0 games/s
+  games   195,000  moves   1207.9M  avg score   245540  max  387348  ≥2048  99.9%  ≥4096  96.8%  ≥8192  88.8%  ≥16384  55.9%  ≥32768  0.0%  |  106.0 games/s
+  games   196,000  moves   1216.7M  avg score   242166  max  498592  ≥2048  99.4%  ≥4096  96.9%  ≥8192  90.1%  ≥16384  52.6%  ≥32768  0.1%  |  115.5 games/s
+  games   197,000  moves   1225.3M  avg score   238099  max  386560  ≥2048  99.4%  ≥4096  96.8%  ≥8192  88.7%  ≥16384  51.4%  ≥32768  0.0%  |  117.0 games/s
+  games   198,000  moves   1234.1M  avg score   250480  max  387380  ≥2048  99.3%  ≥4096  95.9%  ≥8192  89.4%  ≥16384  57.2%  ≥32768  0.0%  |  102.3 games/s
+  games   199,000  moves   1242.8M  avg score   245824  max  386884  ≥2048  99.1%  ≥4096  96.3%  ≥8192  89.7%  ≥16384  54.8%  ≥32768  0.0%  |  115.9 games/s
+  games   200,000  moves   1251.4M  avg score   241359  max  479544  ≥2048  99.0%  ≥4096  95.9%  ≥8192  86.5%  ≥16384  53.5%  ≥32768  0.1%  |   95.6 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (200,000 games, 3.06 GB in 2.9 s)
+Training complete
+{
+}
+      862.57 real      6378.10 user        24.78 sys
+          7093223424  maximum resident set size
+                   0  average shared memory size
+            11207256  peak memory footprint
+== 16 Dec 04:09:03 stream-j-r4-no-eights-seed42 to 300000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (23 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz at 200,000 games
+Training 8x6 n-tuple network (255,278,549 weights) to 300,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   201,000  moves   1261.1M  avg score   247847  max  387920  ≥2048  99.2%  ≥4096  97.3%  ≥8192  90.0%  ≥16384  55.8%  ≥32768  0.0%  |  154.1 games/s
+  games   202,000  moves   1269.8M  avg score   244761  max  513928  ≥2048  99.8%  ≥4096  97.8%  ≥8192  89.4%  ≥16384  54.2%  ≥32768  0.2%  |  166.0 games/s
+  games   203,000  moves   1278.4M  avg score   240309  max  387092  ≥2048  98.8%  ≥4096  95.9%  ≥8192  88.6%  ≥16384  53.5%  ≥32768  0.0%  |  156.5 games/s
+  games   204,000  moves   1287.0M  avg score   244424  max  508976  ≥2048  99.5%  ≥4096  97.2%  ≥8192  89.5%  ≥16384  53.8%  ≥32768  0.1%  |  159.7 games/s
+  games   205,000  moves   1295.6M  avg score   242549  max  387568  ≥2048  99.6%  ≥4096  96.0%  ≥8192  87.2%  ≥16384  54.7%  ≥32768  0.0%  |  168.9 games/s
+  games   206,000  moves   1304.4M  avg score   244846  max  557160  ≥2048  99.4%  ≥4096  95.9%  ≥8192  89.7%  ≥16384  54.2%  ≥32768  0.1%  |  145.7 games/s
+  games   207,000  moves   1313.1M  avg score   246641  max  531144  ≥2048  99.4%  ≥4096  97.2%  ≥8192  89.9%  ≥16384  55.0%  ≥32768  0.1%  |  153.1 games/s
+  games   208,000  moves   1321.7M  avg score   240377  max  388612  ≥2048  99.1%  ≥4096  95.2%  ≥8192  89.2%  ≥16384  53.4%  ≥32768  0.0%  |  169.1 games/s
+  games   209,000  moves   1330.5M  avg score   251061  max  508824  ≥2048  99.4%  ≥4096  96.5%  ≥8192  90.7%  ≥16384  57.1%  ≥32768  0.3%  |  154.2 games/s
+  games   210,000  moves   1339.2M  avg score   245999  max  388072  ≥2048  99.6%  ≥4096  97.6%  ≥8192  88.0%  ≥16384  55.0%  ≥32768  0.0%  |  148.7 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (210,000 games, 3.06 GB in 2.3 s)
+  games   211,000  moves   1348.2M  avg score   255022  max  534904  ≥2048  99.2%  ≥4096  97.0%  ≥8192  89.4%  ≥16384  59.2%  ≥32768  0.4%  |  145.0 games/s
+  games   212,000  moves   1357.0M  avg score   247072  max  483712  ≥2048  99.4%  ≥4096  96.5%  ≥8192  89.9%  ≥16384  54.6%  ≥32768  0.1%  |  154.8 games/s
+  games   213,000  moves   1365.8M  avg score   250268  max  388708  ≥2048  99.6%  ≥4096  97.7%  ≥8192  89.6%  ≥16384  56.7%  ≥32768  0.0%  |  158.6 games/s
+  games   214,000  moves   1374.4M  avg score   243532  max  534828  ≥2048  98.6%  ≥4096  95.4%  ≥8192  89.2%  ≥16384  54.0%  ≥32768  0.1%  |  160.5 games/s
+  games   215,000  moves   1382.9M  avg score   242042  max  511296  ≥2048  99.5%  ≥4096  95.6%  ≥8192  88.0%  ≥16384  53.6%  ≥32768  0.5%  |  143.3 games/s
+  games   216,000  moves   1391.6M  avg score   242811  max  580628  ≥2048  99.0%  ≥4096  95.5%  ≥8192  86.9%  ≥16384  54.6%  ≥32768  0.4%  |  142.1 games/s
+  games   217,000  moves   1400.6M  avg score   251126  max  526856  ≥2048  99.1%  ≥4096  96.2%  ≥8192  88.8%  ≥16384  56.3%  ≥32768  0.1%  |  149.8 games/s
+  games   218,000  moves   1409.5M  avg score   249710  max  531576  ≥2048  99.1%  ≥4096  95.5%  ≥8192  86.5%  ≥16384  56.8%  ≥32768  0.2%  |  135.9 games/s
+  games   219,000  moves   1418.4M  avg score   247728  max  479376  ≥2048  99.0%  ≥4096  96.4%  ≥8192  88.0%  ≥16384  56.1%  ≥32768  0.2%  |  144.5 games/s
+  games   220,000  moves   1427.2M  avg score   248696  max  563916  ≥2048  99.9%  ≥4096  96.5%  ≥8192  88.6%  ≥16384  56.9%  ≥32768  0.8%  |  123.4 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (220,000 games, 3.06 GB in 2.7 s)
+  games   221,000  moves   1436.2M  avg score   251112  max  585240  ≥2048  99.3%  ≥4096  96.4%  ≥8192  90.6%  ≥16384  56.5%  ≥32768  0.6%  |  145.0 games/s
+  games   222,000  moves   1445.1M  avg score   254163  max  553196  ≥2048  99.2%  ≥4096  97.2%  ≥8192  90.1%  ≥16384  59.0%  ≥32768  0.6%  |  134.5 games/s
+  games   223,000  moves   1454.0M  avg score   252083  max  529204  ≥2048  99.1%  ≥4096  97.0%  ≥8192  90.3%  ≥16384  57.5%  ≥32768  0.2%  |  135.1 games/s
+  games   224,000  moves   1463.1M  avg score   259842  max  524316  ≥2048  99.5%  ≥4096  96.9%  ≥8192  90.3%  ≥16384  59.5%  ≥32768  0.8%  |  147.2 games/s
+  games   225,000  moves   1472.2M  avg score   258585  max  629628  ≥2048  99.7%  ≥4096  97.5%  ≥8192  89.0%  ≥16384  58.7%  ≥32768  1.8%  |  119.3 games/s
+  games   226,000  moves   1481.3M  avg score   257862  max  587520  ≥2048  99.5%  ≥4096  96.8%  ≥8192  89.5%  ≥16384  60.1%  ≥32768  0.6%  |  125.0 games/s
+  games   227,000  moves   1490.3M  avg score   253687  max  586520  ≥2048  99.1%  ≥4096  96.2%  ≥8192  88.2%  ≥16384  57.0%  ≥32768  0.8%  |  145.6 games/s
+  games   228,000  moves   1499.5M  avg score   259356  max  583552  ≥2048  99.3%  ≥4096  96.9%  ≥8192  89.2%  ≥16384  60.0%  ≥32768  1.7%  |  131.7 games/s
+  games   229,000  moves   1508.6M  avg score   257287  max  575052  ≥2048  99.2%  ≥4096  96.9%  ≥8192  89.6%  ≥16384  60.0%  ≥32768  1.0%  |  149.1 games/s
+  games   230,000  moves   1517.8M  avg score   256739  max  547968  ≥2048  98.9%  ≥4096  96.5%  ≥8192  90.0%  ≥16384  59.0%  ≥32768  0.8%  |  117.1 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (230,000 games, 3.06 GB in 2.6 s)
+  games   231,000  moves   1526.6M  avg score   250755  max  587476  ≥2048  98.7%  ≥4096  94.8%  ≥8192  88.3%  ≥16384  57.2%  ≥32768  1.1%  |   99.7 games/s
+  games   232,000  moves   1535.7M  avg score   256240  max  532860  ≥2048  99.5%  ≥4096  96.5%  ≥8192  89.7%  ≥16384  59.4%  ≥32768  1.0%  |  111.5 games/s
+  games   233,000  moves   1544.8M  avg score   257517  max  569340  ≥2048  99.4%  ≥4096  96.7%  ≥8192  88.6%  ≥16384  59.6%  ≥32768  1.5%  |  155.8 games/s
+  games   234,000  moves   1553.7M  avg score   249461  max  571340  ≥2048  99.4%  ≥4096  96.7%  ≥8192  89.0%  ≥16384  55.5%  ≥32768  0.7%  |  114.4 games/s
+  games   235,000  moves   1562.9M  avg score   261109  max  576408  ≥2048  99.2%  ≥4096  96.4%  ≥8192  89.8%  ≥16384  61.0%  ≥32768  1.4%  |  125.1 games/s
+  games   236,000  moves   1572.1M  avg score   258034  max  628024  ≥2048  99.1%  ≥4096  96.4%  ≥8192  90.0%  ≥16384  57.1%  ≥32768  3.7%  |  124.7 games/s
+  games   237,000  moves   1581.1M  avg score   256828  max  585168  ≥2048  99.4%  ≥4096  96.5%  ≥8192  90.2%  ≥16384  58.4%  ≥32768  2.6%  |  115.3 games/s
+  games   238,000  moves   1590.1M  avg score   255625  max  610436  ≥2048  99.2%  ≥4096  96.8%  ≥8192  90.0%  ≥16384  55.6%  ≥32768  3.7%  |  121.4 games/s
+  games   239,000  moves   1599.5M  avg score   265332  max  626128  ≥2048  98.9%  ≥4096  96.2%  ≥8192  90.3%  ≥16384  59.6%  ≥32768  4.4%  |  140.3 games/s
+  games   240,000  moves   1608.8M  avg score   262818  max  631536  ≥2048  99.1%  ≥4096  95.9%  ≥8192  88.8%  ≥16384  60.6%  ≥32768  3.9%  |  124.9 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (240,000 games, 3.06 GB in 2.9 s)
+  games   241,000  moves   1618.0M  avg score   260801  max  617936  ≥2048  99.0%  ≥4096  95.7%  ≥8192  89.7%  ≥16384  58.4%  ≥32768  4.1%  |  122.2 games/s
+  games   242,000  moves   1627.2M  avg score   257956  max  594316  ≥2048  99.5%  ≥4096  95.6%  ≥8192  89.0%  ≥16384  57.7%  ≥32768  3.7%  |  120.9 games/s
+  games   243,000  moves   1636.3M  avg score   254227  max  611980  ≥2048  99.3%  ≥4096  97.3%  ≥8192  90.1%  ≥16384  55.4%  ≥32768  3.1%  |  141.5 games/s
+  games   244,000  moves   1645.8M  avg score   270718  max  616940  ≥2048  99.6%  ≥4096  96.6%  ≥8192  91.4%  ≥16384  62.2%  ≥32768  4.1%  |  124.7 games/s
+  games   245,000  moves   1655.0M  avg score   263944  max  621024  ≥2048  98.7%  ≥4096  96.8%  ≥8192  90.4%  ≥16384  59.6%  ≥32768  3.7%  |  110.7 games/s
+  games   246,000  moves   1664.5M  avg score   264026  max  607964  ≥2048  99.4%  ≥4096  96.2%  ≥8192  90.3%  ≥16384  60.8%  ≥32768  3.3%  |  111.2 games/s
+  games   247,000  moves   1674.0M  avg score   269011  max  629768  ≥2048  98.9%  ≥4096  96.6%  ≥8192  90.1%  ≥16384  60.1%  ≥32768  5.5%  |  123.3 games/s
+  games   248,000  moves   1683.4M  avg score   265362  max  628012  ≥2048  99.3%  ≥4096  96.5%  ≥8192  89.7%  ≥16384  61.4%  ≥32768  3.6%  |  121.0 games/s
+  games   249,000  moves   1692.8M  avg score   265676  max  609992  ≥2048  99.3%  ≥4096  96.9%  ≥8192  89.9%  ≥16384  61.1%  ≥32768  4.0%  |  103.2 games/s
+  games   250,000  moves   1702.3M  avg score   271981  max  682612  ≥2048  99.9%  ≥4096  96.8%  ≥8192  90.2%  ≥16384  62.3%  ≥32768  5.0%  |  139.2 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (250,000 games, 3.06 GB in 2.4 s)
+  games   251,000  moves   1711.9M  avg score   271106  max  605472  ≥2048  99.5%  ≥4096  96.4%  ≥8192  90.1%  ≥16384  62.1%  ≥32768  5.3%  |  126.3 games/s
+  games   252,000  moves   1721.4M  avg score   267843  max  610008  ≥2048  99.2%  ≥4096  96.5%  ≥8192  90.7%  ≥16384  59.8%  ≥32768  5.3%  |  128.4 games/s
+  games   253,000  moves   1730.8M  avg score   270313  max  627484  ≥2048  99.5%  ≥4096  96.7%  ≥8192  89.0%  ≥16384  61.4%  ≥32768  5.5%  |  124.6 games/s
+  games   254,000  moves   1740.1M  avg score   263151  max  621284  ≥2048  99.1%  ≥4096  96.5%  ≥8192  90.2%  ≥16384  59.9%  ≥32768  4.2%  |  117.0 games/s
+  games   255,000  moves   1749.8M  avg score   274941  max  629100  ≥2048  99.1%  ≥4096  96.1%  ≥8192  90.6%  ≥16384  63.5%  ≥32768  6.3%  |  110.3 games/s
+  games   256,000  moves   1759.2M  avg score   264095  max  630988  ≥2048  99.6%  ≥4096  96.6%  ≥8192  90.3%  ≥16384  59.9%  ≥32768  3.8%  |  116.3 games/s
+  games   257,000  moves   1768.7M  avg score   272496  max  618888  ≥2048  99.6%  ≥4096  96.8%  ≥8192  89.1%  ≥16384  61.4%  ≥32768  6.0%  |  114.4 games/s
+  games   258,000  moves   1778.1M  avg score   267320  max  630504  ≥2048  99.4%  ≥4096  96.1%  ≥8192  89.3%  ≥16384  60.2%  ≥32768  5.2%  |  115.9 games/s
+  games   259,000  moves   1787.7M  avg score   272630  max  626072  ≥2048  99.8%  ≥4096  97.3%  ≥8192  91.3%  ≥16384  61.2%  ≥32768  6.2%  |  107.7 games/s
+  games   260,000  moves   1797.3M  avg score   274454  max  630204  ≥2048  99.4%  ≥4096  95.8%  ≥8192  90.0%  ≥16384  62.5%  ≥32768  6.4%  |  109.9 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (260,000 games, 3.06 GB in 3.1 s)
+  games   261,000  moves   1806.5M  avg score   263650  max  627916  ≥2048  99.1%  ≥4096  95.6%  ≥8192  89.4%  ≥16384  59.3%  ≥32768  5.2%  |  131.6 games/s
+  games   262,000  moves   1816.3M  avg score   278220  max  631592  ≥2048  99.6%  ≥4096  97.4%  ≥8192  91.2%  ≥16384  64.0%  ≥32768  6.0%  |  121.1 games/s
+  games   263,000  moves   1826.0M  avg score   278694  max  629716  ≥2048  99.8%  ≥4096  97.1%  ≥8192  91.0%  ≥16384  63.5%  ≥32768  7.2%  |  114.9 games/s
+  games   264,000  moves   1835.8M  avg score   274607  max  615356  ≥2048  99.8%  ≥4096  97.3%  ≥8192  91.0%  ≥16384  62.7%  ≥32768  6.3%  |  115.8 games/s
+  games   265,000  moves   1845.3M  avg score   272936  max  631068  ≥2048  99.4%  ≥4096  96.8%  ≥8192  91.5%  ≥16384  62.4%  ≥32768  6.1%  |  142.3 games/s
+  games   266,000  moves   1855.0M  avg score   275786  max  628200  ≥2048  98.9%  ≥4096  97.1%  ≥8192  89.8%  ≥16384  63.6%  ≥32768  5.5%  |  142.6 games/s
+  games   267,000  moves   1864.8M  avg score   277583  max  629844  ≥2048  99.3%  ≥4096  97.0%  ≥8192  91.8%  ≥16384  64.3%  ≥32768  5.6%  |  125.4 games/s
+  games   268,000  moves   1874.2M  avg score   270375  max  627916  ≥2048  99.4%  ≥4096  96.4%  ≥8192  89.4%  ≥16384  59.5%  ≥32768  7.0%  |  130.5 games/s
+  games   269,000  moves   1884.0M  avg score   276794  max  633296  ≥2048  99.2%  ≥4096  97.4%  ≥8192  91.5%  ≥16384  63.1%  ≥32768  6.4%  |  102.8 games/s
+  games   270,000  moves   1893.6M  avg score   271867  max  680088  ≥2048  99.4%  ≥4096  96.0%  ≥8192  89.0%  ≥16384  62.1%  ≥32768  5.7%  |  103.7 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (270,000 games, 3.06 GB in 2.9 s)
+  games   271,000  moves   1903.0M  avg score   267179  max  631580  ≥2048  99.5%  ≥4096  96.1%  ≥8192  91.2%  ≥16384  59.9%  ≥32768  4.7%  |  119.3 games/s
+  games   272,000  moves   1912.5M  avg score   269361  max  630016  ≥2048  99.4%  ≥4096  97.1%  ≥8192  91.7%  ≥16384  60.6%  ≥32768  4.5%  |  113.6 games/s
+  games   273,000  moves   1922.1M  avg score   272582  max  629616  ≥2048  99.5%  ≥4096  97.4%  ≥8192  90.9%  ≥16384  61.7%  ≥32768  6.3%  |  124.6 games/s
+  games   274,000  moves   1931.7M  avg score   274550  max  629248  ≥2048  99.2%  ≥4096  97.0%  ≥8192  90.7%  ≥16384  62.6%  ≥32768  4.9%  |  109.2 games/s
+  games   275,000  moves   1941.5M  avg score   276731  max  630064  ≥2048  99.2%  ≥4096  95.7%  ≥8192  89.7%  ≥16384  62.8%  ≥32768  7.1%  |  121.1 games/s
+  games   276,000  moves   1951.2M  avg score   273776  max  626292  ≥2048  99.3%  ≥4096  97.2%  ≥8192  91.6%  ≥16384  60.9%  ≥32768  5.7%  |  106.2 games/s
+  games   277,000  moves   1960.9M  avg score   277179  max  666828  ≥2048  99.6%  ≥4096  96.8%  ≥8192  88.9%  ≥16384  63.9%  ≥32768  7.5%  |  110.1 games/s
+  games   278,000  moves   1970.7M  avg score   277327  max  629528  ≥2048  99.1%  ≥4096  96.0%  ≥8192  88.6%  ≥16384  62.9%  ≥32768  7.0%  |  125.0 games/s
+  games   279,000  moves   1980.3M  avg score   274467  max  627620  ≥2048  99.9%  ≥4096  97.8%  ≥8192  91.9%  ≥16384  61.1%  ≥32768  6.5%  |  120.0 games/s
+  games   280,000  moves   1989.9M  avg score   271921  max  618608  ≥2048  99.5%  ≥4096  96.7%  ≥8192  88.6%  ≥16384  62.5%  ≥32768  6.1%  |  109.0 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (280,000 games, 3.06 GB in 3.0 s)
+  games   281,000  moves   1999.8M  avg score   280080  max  627432  ≥2048  99.1%  ≥4096  96.8%  ≥8192  91.7%  ≥16384  63.1%  ≥32768  7.2%  |  122.2 games/s
+  games   282,000  moves   2009.5M  avg score   281300  max  648036  ≥2048  99.6%  ≥4096  97.8%  ≥8192  91.4%  ≥16384  64.5%  ≥32768  6.9%  |  121.2 games/s
+  games   283,000  moves   2019.2M  avg score   279885  max  633960  ≥2048  99.2%  ≥4096  97.0%  ≥8192  90.6%  ≥16384  63.7%  ≥32768  7.2%  |  118.5 games/s
+  games   284,000  moves   2028.9M  avg score   277900  max  675440  ≥2048  99.5%  ≥4096  96.4%  ≥8192  90.2%  ≥16384  63.2%  ≥32768  6.8%  |  136.5 games/s
+  games   285,000  moves   2038.7M  avg score   283634  max  629232  ≥2048  99.2%  ≥4096  97.1%  ≥8192  91.3%  ≥16384  65.1%  ≥32768  7.1%  |  132.0 games/s
+  games   286,000  moves   2048.4M  avg score   277955  max  629932  ≥2048  99.7%  ≥4096  97.1%  ≥8192  91.0%  ≥16384  62.2%  ≥32768  7.9%  |  100.1 games/s
+  games   287,000  moves   2058.1M  avg score   274776  max  689892  ≥2048  99.4%  ≥4096  97.2%  ≥8192  92.0%  ≥16384  62.3%  ≥32768  5.2%  |  143.8 games/s
+  games   288,000  moves   2068.3M  avg score   289762  max  667544  ≥2048  99.6%  ≥4096  98.1%  ≥8192  93.3%  ≥16384  67.7%  ≥32768  7.2%  |  111.9 games/s
+  games   289,000  moves   2078.3M  avg score   286932  max  684092  ≥2048  99.1%  ≥4096  96.7%  ≥8192  92.1%  ≥16384  65.0%  ≥32768  8.6%  |  129.8 games/s
+  games   290,000  moves   2088.2M  avg score   283167  max  629204  ≥2048  99.2%  ≥4096  97.1%  ≥8192  92.0%  ≥16384  64.4%  ≥32768  7.4%  |   93.5 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (290,000 games, 3.06 GB in 2.4 s)
+  games   291,000  moves   2097.8M  avg score   273650  max  721452  ≥2048  99.5%  ≥4096  96.7%  ≥8192  91.9%  ≥16384  62.2%  ≥32768  5.7%  |  121.8 games/s
+  games   292,000  moves   2107.6M  avg score   282346  max  663672  ≥2048  99.8%  ≥4096  97.3%  ≥8192  92.2%  ≥16384  63.5%  ≥32768  8.0%  |  135.5 games/s
+  games   293,000  moves   2117.4M  avg score   277014  max  632204  ≥2048  99.3%  ≥4096  96.7%  ≥8192  89.3%  ≥16384  61.9%  ≥32768  7.5%  |  136.5 games/s
+  games   294,000  moves   2127.3M  avg score   282962  max  706560  ≥2048  99.4%  ≥4096  97.9%  ≥8192  93.0%  ≥16384  63.3%  ≥32768  7.3%  |  128.7 games/s
+  games   295,000  moves   2136.9M  avg score   276185  max  700584  ≥2048  99.0%  ≥4096  96.1%  ≥8192  89.1%  ≥16384  62.0%  ≥32768  6.7%  |  103.2 games/s
+  games   296,000  moves   2146.8M  avg score   283492  max  629684  ≥2048  99.1%  ≥4096  96.4%  ≥8192  89.2%  ≥16384  65.3%  ≥32768  8.1%  |  107.9 games/s
+  games   297,000  moves   2157.0M  avg score   291104  max  630188  ≥2048  99.1%  ≥4096  97.4%  ≥8192  91.5%  ≥16384  66.3%  ≥32768  8.6%  |  110.6 games/s
+  games   298,000  moves   2167.1M  avg score   289912  max  629992  ≥2048  99.2%  ≥4096  96.5%  ≥8192  90.4%  ≥16384  66.7%  ≥32768  9.1%  |  129.5 games/s
+  games   299,000  moves   2177.0M  avg score   283932  max  630860  ≥2048  99.9%  ≥4096  97.1%  ≥8192  91.4%  ≥16384  64.6%  ≥32768  8.2%  |   89.8 games/s
+  games   300,000  moves   2187.0M  avg score   281799  max  711148  ≥2048  98.9%  ≥4096  97.1%  ≥8192  91.2%  ≥16384  63.1%  ≥32768  8.3%  |  111.4 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (300,000 games, 3.06 GB in 3.2 s)
+Training complete
+{
+}
+      838.38 real      6170.80 user        24.32 sys
+          7169835008  maximum resident set size
+                   0  average shared memory size
+            11207256  peak memory footprint
+kept checkpoints/ntuple/stream-j-r4-no-eights-seed42/games_300000.npz: 300,000 games, 2,186,987,843 moves, 41,788,151 of 255,278,549 weights not zero, sha256 421755195ed49e17390cd7b16e33a787b4aa4cf95043c78fe0d27867a90dbdcb
+== 16 Dec 04:23:11 stream-j-r4-no-eights-seed42 to 400000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (23 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz at 300,000 games
+Training 8x6 n-tuple network (255,278,549 weights) to 400,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   301,000  moves   2197.9M  avg score   284800  max  689416  ≥2048  99.4%  ≥4096  97.6%  ≥8192  91.5%  ≥16384  65.2%  ≥32768  6.9%  |   94.3 games/s
+  games   302,000  moves   2207.6M  avg score   276173  max  629308  ≥2048  99.4%  ≥4096  96.6%  ≥8192  90.2%  ≥16384  63.6%  ≥32768  5.9%  |   93.1 games/s
+  games   303,000  moves   2217.7M  avg score   286665  max  629372  ≥2048  99.4%  ≥4096  96.4%  ≥8192  91.4%  ≥16384  65.1%  ≥32768  7.2%  |   95.9 games/s
+  games   304,000  moves   2227.5M  avg score   284833  max  710588  ≥2048  99.9%  ≥4096  97.2%  ≥8192  90.9%  ≥16384  65.5%  ≥32768  6.6%  |   93.7 games/s
+  games   305,000  moves   2237.9M  avg score   299135  max  629768  ≥2048  99.4%  ≥4096  97.5%  ≥8192  92.9%  ≥16384  69.3%  ≥32768  9.5%  |   93.7 games/s
+  games   306,000  moves   2247.7M  avg score   278918  max  629776  ≥2048  98.8%  ≥4096  95.8%  ≥8192  90.4%  ≥16384  63.5%  ≥32768  6.3%  |  100.2 games/s
+  games   307,000  moves   2257.6M  avg score   280286  max  662232  ≥2048  99.4%  ≥4096  97.0%  ≥8192  90.5%  ≥16384  63.9%  ≥32768  5.9%  |   87.0 games/s
+  games   308,000  moves   2267.5M  avg score   283482  max  632400  ≥2048  99.4%  ≥4096  97.9%  ≥8192  92.9%  ≥16384  65.3%  ≥32768  7.0%  |   92.5 games/s
+  games   309,000  moves   2277.4M  avg score   280913  max  665572  ≥2048  99.6%  ≥4096  97.1%  ≥8192  91.9%  ≥16384  64.4%  ≥32768  5.7%  |   93.3 games/s
+  games   310,000  moves   2287.4M  avg score   283890  max  677880  ≥2048  99.1%  ≥4096  96.8%  ≥8192  91.0%  ≥16384  64.0%  ≥32768  7.0%  |   96.1 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (310,000 games, 3.06 GB in 3.1 s)
+  games   311,000  moves   2297.5M  avg score   286061  max  629576  ≥2048  98.8%  ≥4096  97.0%  ≥8192  90.6%  ≥16384  66.9%  ≥32768  7.9%  |   89.2 games/s
+  games   312,000  moves   2307.6M  avg score   285855  max  629904  ≥2048  99.4%  ≥4096  95.6%  ≥8192  91.3%  ≥16384  65.8%  ≥32768  6.5%  |   91.0 games/s
+  games   313,000  moves   2317.6M  avg score   288725  max  631636  ≥2048  99.3%  ≥4096  97.6%  ≥8192  92.5%  ≥16384  66.4%  ≥32768  6.7%  |   91.5 games/s
+  games   314,000  moves   2327.8M  avg score   291729  max  630580  ≥2048  99.5%  ≥4096  98.1%  ≥8192  93.0%  ≥16384  68.0%  ≥32768  7.7%  |   92.2 games/s
+  games   315,000  moves   2337.7M  avg score   284867  max  629476  ≥2048  99.2%  ≥4096  97.4%  ≥8192  90.8%  ≥16384  64.8%  ≥32768  7.7%  |  102.5 games/s
+  games   316,000  moves   2348.0M  avg score   289586  max  629024  ≥2048  99.5%  ≥4096  97.4%  ≥8192  92.4%  ≥16384  65.9%  ≥32768  7.6%  |   98.8 games/s
+  games   317,000  moves   2358.2M  avg score   287689  max  679448  ≥2048  99.8%  ≥4096  97.7%  ≥8192  92.5%  ≥16384  65.1%  ≥32768  7.0%  |   88.8 games/s
+  games   318,000  moves   2368.0M  avg score   283550  max  716676  ≥2048  99.9%  ≥4096  98.0%  ≥8192  91.0%  ≥16384  64.6%  ≥32768  7.5%  |  102.9 games/s
+  games   319,000  moves   2378.1M  avg score   286491  max  687520  ≥2048  99.6%  ≥4096  97.6%  ≥8192  91.6%  ≥16384  64.5%  ≥32768  7.9%  |   98.2 games/s
+  games   320,000  moves   2388.0M  avg score   278961  max  629584  ≥2048  99.3%  ≥4096  96.7%  ≥8192  90.7%  ≥16384  64.0%  ≥32768  6.4%  |  104.2 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (320,000 games, 3.06 GB in 3.1 s)
+  games   321,000  moves   2398.3M  avg score   295097  max  630020  ≥2048  99.5%  ≥4096  97.1%  ≥8192  92.4%  ≥16384  68.8%  ≥32768  8.2%  |   89.4 games/s
+  games   322,000  moves   2408.5M  avg score   291758  max  684172  ≥2048  99.4%  ≥4096  97.4%  ≥8192  93.0%  ≥16384  66.5%  ≥32768  8.1%  |   91.3 games/s
+  games   323,000  moves   2418.5M  avg score   287777  max  678928  ≥2048  99.4%  ≥4096  96.8%  ≥8192  91.9%  ≥16384  65.4%  ≥32768  8.6%  |   90.2 games/s
+  games   324,000  moves   2428.6M  avg score   292464  max  679860  ≥2048  99.1%  ≥4096  97.6%  ≥8192  92.5%  ≥16384  67.4%  ≥32768  8.4%  |   96.6 games/s
+  games   325,000  moves   2438.9M  avg score   294684  max  681572  ≥2048  99.4%  ≥4096  97.6%  ≥8192  92.4%  ≥16384  66.4%  ≥32768  9.8%  |   92.6 games/s
+  games   326,000  moves   2449.0M  avg score   297719  max  629680  ≥2048  99.6%  ≥4096  97.1%  ≥8192  92.3%  ≥16384  70.2%  ≥32768  8.2%  |   89.4 games/s
+  games   327,000  moves   2459.2M  avg score   290921  max  710044  ≥2048  99.5%  ≥4096  97.7%  ≥8192  91.9%  ≥16384  65.3%  ≥32768  8.7%  |   93.5 games/s
+  games   328,000  moves   2469.6M  avg score   295811  max  666060  ≥2048  99.3%  ≥4096  96.9%  ≥8192  92.2%  ≥16384  68.9%  ≥32768  8.3%  |   89.7 games/s
+  games   329,000  moves   2479.5M  avg score   284949  max  638236  ≥2048  99.6%  ≥4096  96.3%  ≥8192  90.6%  ≥16384  63.6%  ≥32768  8.7%  |   90.6 games/s
+  games   330,000  moves   2489.6M  avg score   291168  max  630408  ≥2048  99.2%  ≥4096  97.2%  ≥8192  91.8%  ≥16384  68.6%  ≥32768  7.2%  |   92.5 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (330,000 games, 3.06 GB in 2.9 s)
+  games   331,000  moves   2499.8M  avg score   291739  max  630296  ≥2048  99.4%  ≥4096  96.6%  ≥8192  90.7%  ≥16384  68.4%  ≥32768  7.8%  |   98.7 games/s
+  games   332,000  moves   2510.2M  avg score   292234  max  682144  ≥2048  99.4%  ≥4096  96.8%  ≥8192  91.2%  ≥16384  67.9%  ≥32768  8.1%  |   87.9 games/s
+  games   333,000  moves   2520.5M  avg score   295336  max  677216  ≥2048  99.3%  ≥4096  97.4%  ≥8192  92.5%  ≥16384  68.8%  ≥32768  8.5%  |   92.0 games/s
+  games   334,000  moves   2531.0M  avg score   296157  max  630092  ≥2048  99.9%  ≥4096  97.8%  ≥8192  92.7%  ≥16384  67.2%  ≥32768  9.9%  |   90.6 games/s
+  games   335,000  moves   2541.5M  avg score   298141  max  718784  ≥2048  99.3%  ≥4096  97.1%  ≥8192  92.7%  ≥16384  68.5%  ≥32768  9.0%  |   84.8 games/s
+  games   336,000  moves   2551.8M  avg score   291485  max  683908  ≥2048  99.1%  ≥4096  97.3%  ≥8192  92.1%  ≥16384  66.1%  ≥32768  9.0%  |   96.0 games/s
+  games   337,000  moves   2561.7M  avg score   287301  max  629800  ≥2048  99.5%  ≥4096  97.0%  ≥8192  91.6%  ≥16384  64.3%  ≥32768  8.9%  |   92.7 games/s
+  games   338,000  moves   2571.9M  avg score   286952  max  671408  ≥2048  99.6%  ≥4096  97.0%  ≥8192  92.4%  ≥16384  66.5%  ≥32768  7.3%  |   99.7 games/s
+  games   339,000  moves   2582.1M  avg score   298529  max  629876  ≥2048  99.2%  ≥4096  97.8%  ≥8192  93.8%  ≥16384  67.9%  ≥32768 10.7%  |   90.3 games/s
+  games   340,000  moves   2592.4M  avg score   294332  max  629912  ≥2048  99.3%  ≥4096  96.8%  ≥8192  91.3%  ≥16384  66.6%  ≥32768  9.3%  |   95.8 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (340,000 games, 3.06 GB in 3.0 s)
+  games   341,000  moves   2602.7M  avg score   291907  max  629980  ≥2048  99.6%  ≥4096  97.3%  ≥8192  90.2%  ≥16384  67.2%  ≥32768  8.1%  |   94.8 games/s
+  games   342,000  moves   2613.1M  avg score   298533  max  684492  ≥2048  99.6%  ≥4096  97.3%  ≥8192  91.4%  ≥16384  69.4%  ≥32768  9.1%  |  104.4 games/s
+  games   343,000  moves   2623.2M  avg score   289184  max  681744  ≥2048  99.0%  ≥4096  97.1%  ≥8192  91.9%  ≥16384  66.0%  ≥32768  8.5%  |  111.0 games/s
+  games   344,000  moves   2633.2M  avg score   293700  max  652016  ≥2048  99.7%  ≥4096  97.7%  ≥8192  92.4%  ≥16384  68.3%  ≥32768  8.9%  |  105.8 games/s
+  games   345,000  moves   2643.4M  avg score   294091  max  653296  ≥2048  99.4%  ≥4096  96.4%  ≥8192  91.8%  ≥16384  68.0%  ≥32768  9.6%  |   99.1 games/s
+  games   346,000  moves   2653.6M  avg score   298587  max  695104  ≥2048  99.9%  ≥4096  98.1%  ≥8192  93.6%  ≥16384  68.9%  ≥32768  9.8%  |   96.8 games/s
+  games   347,000  moves   2663.9M  avg score   295567  max  663720  ≥2048  99.6%  ≥4096  97.6%  ≥8192  92.8%  ≥16384  66.7%  ≥32768  9.2%  |   90.6 games/s
+  games   348,000  moves   2674.2M  avg score   303217  max  697340  ≥2048  99.7%  ≥4096  97.7%  ≥8192  93.7%  ≥16384  70.1%  ≥32768 10.9%  |   89.0 games/s
+  games   349,000  moves   2684.7M  avg score   296319  max  678304  ≥2048  99.8%  ≥4096  99.1%  ≥8192  92.8%  ≥16384  67.9%  ≥32768  9.1%  |   91.2 games/s
+  games   350,000  moves   2695.1M  avg score   296542  max  629956  ≥2048  99.6%  ≥4096  96.6%  ≥8192  93.2%  ≥16384  67.0%  ≥32768  8.0%  |   96.8 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (350,000 games, 3.06 GB in 2.9 s)
+  games   351,000  moves   2705.4M  avg score   293812  max  629904  ≥2048  99.1%  ≥4096  96.4%  ≥8192  90.9%  ≥16384  67.2%  ≥32768  9.3%  |   96.7 games/s
+  games   352,000  moves   2715.9M  avg score   298648  max  698180  ≥2048  99.6%  ≥4096  97.0%  ≥8192  91.9%  ≥16384  69.1%  ≥32768  9.1%  |   87.2 games/s
+  games   353,000  moves   2726.4M  avg score   303602  max  718184  ≥2048  99.1%  ≥4096  96.5%  ≥8192  91.4%  ≥16384  69.6%  ≥32768 10.9%  |   88.8 games/s
+  games   354,000  moves   2736.6M  avg score   293003  max  728308  ≥2048  99.4%  ≥4096  97.3%  ≥8192  92.4%  ≥16384  67.8%  ≥32768  7.7%  |   92.8 games/s
+  games   355,000  moves   2746.8M  avg score   290381  max  678368  ≥2048  99.6%  ≥4096  96.5%  ≥8192  90.1%  ≥16384  67.9%  ≥32768  8.2%  |   88.0 games/s
+  games   356,000  moves   2757.3M  avg score   302294  max  659900  ≥2048  99.6%  ≥4096  97.1%  ≥8192  93.4%  ≥16384  70.4%  ≥32768  9.6%  |   96.5 games/s
+  games   357,000  moves   2767.6M  avg score   293475  max  738232  ≥2048  99.2%  ≥4096  95.8%  ≥8192  89.9%  ≥16384  66.4%  ≥32768 10.1%  |   95.4 games/s
+  games   358,000  moves   2778.1M  avg score   304194  max  716084  ≥2048  99.4%  ≥4096  97.1%  ≥8192  92.6%  ≥16384  69.9%  ≥32768 10.2%  |   88.2 games/s
+  games   359,000  moves   2788.7M  avg score   302432  max  697436  ≥2048  99.8%  ≥4096  97.7%  ≥8192  93.4%  ≥16384  69.8%  ≥32768  9.8%  |   89.0 games/s
+  games   360,000  moves   2799.1M  avg score   297094  max  718916  ≥2048  99.4%  ≥4096  97.8%  ≥8192  93.4%  ≥16384  68.2%  ≥32768  9.1%  |   84.6 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (360,000 games, 3.06 GB in 2.9 s)
+  games   361,000  moves   2809.7M  avg score   299405  max  732240  ≥2048  99.3%  ≥4096  96.9%  ≥8192  90.8%  ≥16384  68.8%  ≥32768 10.3%  |   80.8 games/s
+  games   362,000  moves   2820.0M  avg score   295566  max  629956  ≥2048  99.9%  ≥4096  97.3%  ≥8192  91.0%  ≥16384  68.4%  ≥32768  9.8%  |   92.6 games/s
+  games   363,000  moves   2830.5M  avg score   301719  max  632384  ≥2048 100.0%  ≥4096  98.1%  ≥8192  94.0%  ≥16384  69.8%  ≥32768  8.4%  |  102.3 games/s
+  games   364,000  moves   2840.6M  avg score   289206  max  681856  ≥2048  98.8%  ≥4096  97.9%  ≥8192  91.3%  ≥16384  66.1%  ≥32768  8.4%  |  103.4 games/s
+  games   365,000  moves   2850.9M  avg score   292777  max  695164  ≥2048  99.5%  ≥4096  97.3%  ≥8192  91.5%  ≥16384  65.6%  ≥32768  9.5%  |   92.8 games/s
+  games   366,000  moves   2861.1M  avg score   295555  max  652572  ≥2048  99.7%  ≥4096  96.9%  ≥8192  91.6%  ≥16384  65.2%  ≥32768 11.2%  |   93.0 games/s
+  games   367,000  moves   2871.5M  avg score   301115  max  629256  ≥2048  99.7%  ≥4096  97.7%  ≥8192  92.3%  ≥16384  69.3%  ≥32768  9.7%  |   91.6 games/s
+  games   368,000  moves   2881.9M  avg score   301016  max  730588  ≥2048  99.7%  ≥4096  97.4%  ≥8192  93.0%  ≥16384  68.6%  ≥32768 10.2%  |   94.3 games/s
+  games   369,000  moves   2892.7M  avg score   304884  max  697192  ≥2048  99.6%  ≥4096  98.4%  ≥8192  94.3%  ≥16384  68.7%  ≥32768 10.7%  |   95.5 games/s
+  games   370,000  moves   2903.2M  avg score   306137  max  719392  ≥2048  99.2%  ≥4096  97.7%  ≥8192  92.4%  ≥16384  69.3%  ≥32768 12.1%  |   94.3 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (370,000 games, 3.06 GB in 3.5 s)
+  games   371,000  moves   2913.6M  avg score   298943  max  630020  ≥2048  99.5%  ≥4096  97.1%  ≥8192  92.8%  ≥16384  67.3%  ≥32768 10.5%  |   98.9 games/s
+  games   372,000  moves   2924.3M  avg score   308124  max  656260  ≥2048  99.1%  ≥4096  96.9%  ≥8192  92.3%  ≥16384  70.8%  ≥32768 12.3%  |   86.6 games/s
+  games   373,000  moves   2934.5M  avg score   296863  max  730060  ≥2048  99.5%  ≥4096  97.6%  ≥8192  92.8%  ≥16384  66.5%  ≥32768 10.6%  |   94.0 games/s
+  games   374,000  moves   2945.1M  avg score   309316  max  678676  ≥2048  99.6%  ≥4096  96.7%  ≥8192  93.1%  ≥16384  71.8%  ≥32768 11.6%  |   89.5 games/s
+  games   375,000  moves   2955.6M  avg score   298680  max  630128  ≥2048  99.4%  ≥4096  97.5%  ≥8192  92.4%  ≥16384  68.5%  ≥32768  9.2%  |  104.2 games/s
+  games   376,000  moves   2966.1M  avg score   299428  max  731784  ≥2048  99.8%  ≥4096  97.8%  ≥8192  91.7%  ≥16384  69.1%  ≥32768 10.3%  |   85.3 games/s
+  games   377,000  moves   2977.1M  avg score   315034  max  742972  ≥2048  99.6%  ≥4096  97.8%  ≥8192  93.5%  ≥16384  71.4%  ≥32768 13.0%  |   79.2 games/s
+  games   378,000  moves   2987.7M  avg score   309087  max  738216  ≥2048  99.7%  ≥4096  96.8%  ≥8192  92.0%  ≥16384  71.6%  ≥32768 11.3%  |   85.9 games/s
+  games   379,000  moves   2997.9M  avg score   291725  max  704368  ≥2048  99.0%  ≥4096  95.7%  ≥8192  90.8%  ≥16384  64.7%  ≥32768  9.2%  |   91.7 games/s
+  games   380,000  moves   3008.6M  avg score   307342  max  732588  ≥2048  99.8%  ≥4096  97.9%  ≥8192  93.7%  ≥16384  69.8%  ≥32768 11.3%  |   89.2 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (380,000 games, 3.06 GB in 2.5 s)
+  games   381,000  moves   3019.3M  avg score   305747  max  742616  ≥2048  99.4%  ≥4096  96.9%  ≥8192  92.6%  ≥16384  68.6%  ≥32768 11.8%  |   83.8 games/s
+  games   382,000  moves   3030.1M  avg score   309890  max  630936  ≥2048  99.9%  ≥4096  98.3%  ≥8192  93.5%  ≥16384  69.9%  ≥32768 12.1%  |   92.8 games/s
+  games   383,000  moves   3040.5M  avg score   300226  max  736096  ≥2048  99.1%  ≥4096  96.7%  ≥8192  90.6%  ≥16384  68.9%  ≥32768 10.2%  |   85.8 games/s
+  games   384,000  moves   3051.4M  avg score   309080  max  629816  ≥2048  99.6%  ≥4096  98.1%  ≥8192  93.6%  ≥16384  70.3%  ≥32768 11.9%  |   83.2 games/s
+  games   385,000  moves   3061.9M  avg score   298680  max  630268  ≥2048  99.1%  ≥4096  97.0%  ≥8192  90.2%  ≥16384  67.5%  ≥32768 11.9%  |   89.0 games/s
+  games   386,000  moves   3072.3M  avg score   305227  max  669752  ≥2048  99.6%  ≥4096  97.3%  ≥8192  92.3%  ≥16384  70.6%  ≥32768 10.1%  |   93.3 games/s
+  games   387,000  moves   3083.1M  avg score   304141  max  765980  ≥2048  99.5%  ≥4096  96.6%  ≥8192  91.8%  ≥16384  69.9%  ≥32768  9.8%  |   86.4 games/s
+  games   388,000  moves   3093.9M  avg score   310512  max  710116  ≥2048  99.3%  ≥4096  97.0%  ≥8192  92.9%  ≥16384  70.8%  ≥32768 12.0%  |   85.1 games/s
+  games   389,000  moves   3104.4M  avg score   297620  max  631132  ≥2048  99.1%  ≥4096  97.7%  ≥8192  91.6%  ≥16384  68.1%  ≥32768  9.2%  |   87.7 games/s
+  games   390,000  moves   3114.9M  avg score   306523  max  639068  ≥2048  99.9%  ≥4096  97.9%  ≥8192  94.2%  ≥16384  70.4%  ≥32768 10.8%  |   98.0 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (390,000 games, 3.06 GB in 3.2 s)
+  games   391,000  moves   3125.8M  avg score   312931  max  648272  ≥2048  99.4%  ≥4096  98.3%  ≥8192  93.0%  ≥16384  71.4%  ≥32768 11.8%  |   73.9 games/s
+  games   392,000  moves   3136.3M  avg score   304818  max  678604  ≥2048  99.7%  ≥4096  98.4%  ≥8192  93.3%  ≥16384  70.1%  ≥32768  9.6%  |   80.7 games/s
+  games   393,000  moves   3146.9M  avg score   303715  max  698396  ≥2048  99.5%  ≥4096  97.9%  ≥8192  92.8%  ≥16384  69.8%  ≥32768 10.2%  |   95.3 games/s
+  games   394,000  moves   3157.6M  avg score   308397  max  677256  ≥2048  99.5%  ≥4096  97.5%  ≥8192  92.4%  ≥16384  70.4%  ≥32768 10.8%  |   93.8 games/s
+  games   395,000  moves   3168.3M  avg score   312016  max  697968  ≥2048  99.7%  ≥4096  98.3%  ≥8192  94.1%  ≥16384  70.4%  ≥32768 13.2%  |   86.8 games/s
+  games   396,000  moves   3179.0M  avg score   307090  max  721260  ≥2048  99.4%  ≥4096  97.1%  ≥8192  93.2%  ≥16384  70.4%  ≥32768 10.7%  |   87.3 games/s
+  games   397,000  moves   3189.6M  avg score   309092  max  697124  ≥2048  99.5%  ≥4096  98.0%  ≥8192  93.0%  ≥16384  70.2%  ≥32768 11.7%  |   88.2 games/s
+  games   398,000  moves   3200.6M  avg score   314792  max  681632  ≥2048  99.8%  ≥4096  96.9%  ≥8192  92.1%  ≥16384  72.0%  ≥32768 13.6%  |   81.9 games/s
+  games   399,000  moves   3211.3M  avg score   310023  max  630268  ≥2048  99.9%  ≥4096  98.4%  ≥8192  93.8%  ≥16384  70.2%  ≥32768 10.9%  |   84.7 games/s
+  games   400,000  moves   3221.9M  avg score   307448  max  629796  ≥2048  99.5%  ≥4096  97.4%  ≥8192  91.6%  ≥16384  69.2%  ≥32768 12.5%  |   87.1 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (400,000 games, 3.06 GB in 3.1 s)
+Training complete
+{
+}
+     1133.07 real      8474.06 user        27.92 sys
+          7001063424  maximum resident set size
+                   0  average shared memory size
+            11190848  peak memory footprint
+== 16 Dec 04:42:04 stream-j-r4-no-eights-seed42 to 500000 games at TC rate 0.02 --resume checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (23 GiB of disk free)
+Resuming from checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz at 400,000 games
+Training 8x6 n-tuple network (255,278,549 weights) to 500,000 games, lr 0.02, temporal coherence, 8 threads after 10,000 games
+  games   401,000  moves   3233.4M  avg score   303677  max  631192  ≥2048  99.4%  ≥4096  97.1%  ≥8192  92.9%  ≥16384  69.1%  ≥32768 10.3%  |   92.9 games/s
+  games   402,000  moves   3244.4M  avg score   318621  max  709632  ≥2048  99.7%  ≥4096  98.0%  ≥8192  93.6%  ≥16384  73.8%  ≥32768 12.3%  |   87.4 games/s
+  games   403,000  moves   3255.1M  avg score   314647  max  663172  ≥2048  99.5%  ≥4096  97.2%  ≥8192  93.4%  ≥16384  71.9%  ≥32768 13.0%  |   94.4 games/s
+  games   404,000  moves   3266.0M  avg score   314619  max  708512  ≥2048  99.4%  ≥4096  97.9%  ≥8192  93.2%  ≥16384  71.2%  ≥32768 12.4%  |  100.7 games/s
+  games   405,000  moves   3276.6M  avg score   308928  max  685968  ≥2048  99.0%  ≥4096  97.2%  ≥8192  92.9%  ≥16384  69.7%  ≥32768 12.7%  |   97.2 games/s
+  games   406,000  moves   3287.3M  avg score   305933  max  644776  ≥2048  99.4%  ≥4096  98.0%  ≥8192  92.4%  ≥16384  72.1%  ≥32768 10.1%  |   97.9 games/s
+  games   407,000  moves   3297.8M  avg score   304271  max  631180  ≥2048  99.2%  ≥4096  96.8%  ≥8192  92.8%  ≥16384  68.7%  ≥32768 11.1%  |   91.0 games/s
+  games   408,000  moves   3308.8M  avg score   312884  max  629972  ≥2048 100.0%  ≥4096  98.2%  ≥8192  94.1%  ≥16384  72.2%  ≥32768 12.2%  |   88.6 games/s
+  games   409,000  moves   3319.4M  avg score   307227  max  628248  ≥2048  99.1%  ≥4096  97.1%  ≥8192  92.0%  ≥16384  71.5%  ≥32768 11.4%  |   99.0 games/s
+  games   410,000  moves   3330.2M  avg score   313835  max  682836  ≥2048  99.5%  ≥4096  97.1%  ≥8192  91.7%  ≥16384  69.4%  ≥32768 15.1%  |   89.9 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (410,000 games, 3.06 GB in 3.2 s)
+  games   411,000  moves   3340.8M  avg score   304467  max  630020  ≥2048  99.4%  ≥4096  96.1%  ≥8192  91.6%  ≥16384  69.6%  ≥32768 10.2%  |   92.6 games/s
+  games   412,000  moves   3351.8M  avg score   316290  max  676844  ≥2048  99.6%  ≥4096  97.2%  ≥8192  94.7%  ≥16384  71.1%  ≥32768 13.9%  |   96.2 games/s
+  games   413,000  moves   3362.6M  avg score   311966  max  735796  ≥2048  99.5%  ≥4096  98.0%  ≥8192  93.7%  ≥16384  70.9%  ≥32768 11.6%  |   91.2 games/s
+  games   414,000  moves   3373.5M  avg score   312720  max  696784  ≥2048  99.6%  ≥4096  98.0%  ≥8192  93.9%  ≥16384  72.1%  ≥32768 12.3%  |   87.6 games/s
+  games   415,000  moves   3384.1M  avg score   310083  max  629068  ≥2048  99.2%  ≥4096  97.3%  ≥8192  92.6%  ≥16384  68.4%  ≥32768 13.5%  |  102.8 games/s
+  games   416,000  moves   3395.2M  avg score   311265  max  720268  ≥2048  99.4%  ≥4096  97.0%  ≥8192  92.7%  ≥16384  70.7%  ≥32768 12.2%  |   91.5 games/s
+  games   417,000  moves   3406.0M  avg score   309658  max  629500  ≥2048  99.4%  ≥4096  97.5%  ≥8192  92.3%  ≥16384  72.7%  ≥32768 10.8%  |   89.3 games/s
+  games   418,000  moves   3416.8M  avg score   317050  max  630692  ≥2048  99.8%  ≥4096  97.6%  ≥8192  93.7%  ≥16384  70.9%  ≥32768 14.3%  |   93.2 games/s
+  games   419,000  moves   3427.8M  avg score   310261  max  742804  ≥2048  99.5%  ≥4096  97.9%  ≥8192  94.0%  ≥16384  71.8%  ≥32768 10.6%  |   91.7 games/s
+  games   420,000  moves   3438.7M  avg score   314506  max  698556  ≥2048  99.1%  ≥4096  97.4%  ≥8192  92.4%  ≥16384  71.8%  ≥32768 13.5%  |   98.1 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (420,000 games, 3.06 GB in 2.9 s)
+  games   421,000  moves   3449.4M  avg score   311013  max  717444  ≥2048  99.1%  ≥4096  97.8%  ≥8192  94.2%  ≥16384  71.2%  ≥32768 12.2%  |  100.7 games/s
+  games   422,000  moves   3460.4M  avg score   322021  max  698616  ≥2048  99.5%  ≥4096  98.4%  ≥8192  93.0%  ≥16384  73.4%  ≥32768 14.1%  |   92.2 games/s
+  games   423,000  moves   3471.0M  avg score   306091  max  714860  ≥2048  99.1%  ≥4096  96.5%  ≥8192  92.4%  ≥16384  67.5%  ≥32768 12.2%  |   96.8 games/s
+  games   424,000  moves   3481.9M  avg score   316521  max  631484  ≥2048  99.9%  ≥4096  97.9%  ≥8192  93.0%  ≥16384  72.7%  ≥32768 12.7%  |   93.5 games/s
+  games   425,000  moves   3493.1M  avg score   321008  max  629036  ≥2048  99.5%  ≥4096  98.2%  ≥8192  94.5%  ≥16384  72.1%  ≥32768 13.3%  |   85.7 games/s
+  games   426,000  moves   3504.0M  avg score   313708  max  629128  ≥2048  99.3%  ≥4096  97.6%  ≥8192  92.7%  ≥16384  71.1%  ≥32768 12.9%  |   89.0 games/s
+  games   427,000  moves   3515.0M  avg score   319019  max  699676  ≥2048  98.7%  ≥4096  97.4%  ≥8192  94.1%  ≥16384  72.4%  ≥32768 14.1%  |   91.9 games/s
+  games   428,000  moves   3525.9M  avg score   315479  max  690764  ≥2048  99.6%  ≥4096  97.5%  ≥8192  92.5%  ≥16384  70.8%  ≥32768 13.5%  |   99.2 games/s
+  games   429,000  moves   3536.8M  avg score   315426  max  629688  ≥2048  99.5%  ≥4096  98.1%  ≥8192  93.2%  ≥16384  70.8%  ≥32768 14.0%  |   95.3 games/s
+  games   430,000  moves   3547.4M  avg score   304572  max  769976  ≥2048  99.4%  ≥4096  96.9%  ≥8192  92.1%  ≥16384  69.0%  ≥32768 11.0%  |   99.2 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (430,000 games, 3.06 GB in 2.7 s)
+  games   431,000  moves   3558.2M  avg score   312172  max  688788  ≥2048  99.5%  ≥4096  98.1%  ≥8192  93.5%  ≥16384  68.9%  ≥32768 12.0%  |   96.0 games/s
+  games   432,000  moves   3568.8M  avg score   309456  max  698328  ≥2048  99.7%  ≥4096  97.4%  ≥8192  92.1%  ≥16384  70.2%  ≥32768 12.1%  |   99.9 games/s
+  games   433,000  moves   3579.6M  avg score   309928  max  723100  ≥2048  99.4%  ≥4096  97.7%  ≥8192  93.0%  ≥16384  72.6%  ≥32768 11.0%  |  100.9 games/s
+  games   434,000  moves   3590.5M  avg score   315178  max  741572  ≥2048  99.5%  ≥4096  98.3%  ≥8192  92.1%  ≥16384  68.7%  ≥32768 14.7%  |   96.4 games/s
+  games   435,000  moves   3601.5M  avg score   314501  max  709376  ≥2048  99.5%  ≥4096  97.5%  ≥8192  93.6%  ≥16384  71.8%  ≥32768 12.9%  |   97.8 games/s
+  games   436,000  moves   3612.3M  avg score   312814  max  678728  ≥2048 100.0%  ≥4096  98.4%  ≥8192  94.5%  ≥16384  71.8%  ≥32768 10.6%  |   94.8 games/s
+  games   437,000  moves   3623.4M  avg score   315665  max  689944  ≥2048  99.8%  ≥4096  97.8%  ≥8192  93.7%  ≥16384  73.1%  ≥32768 12.4%  |   88.3 games/s
+  games   438,000  moves   3634.5M  avg score   320835  max  629796  ≥2048  99.9%  ≥4096  97.2%  ≥8192  93.1%  ≥16384  72.4%  ≥32768 13.9%  |   87.0 games/s
+  games   439,000  moves   3645.5M  avg score   317926  max  740020  ≥2048  99.5%  ≥4096  97.4%  ≥8192  92.4%  ≥16384  72.4%  ≥32768 13.4%  |   88.6 games/s
+  games   440,000  moves   3656.4M  avg score   317798  max  743080  ≥2048  99.7%  ≥4096  97.3%  ≥8192  93.9%  ≥16384  72.1%  ≥32768 13.4%  |   88.5 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (440,000 games, 3.06 GB in 2.4 s)
+  games   441,000  moves   3667.5M  avg score   320786  max  630056  ≥2048  99.6%  ≥4096  97.6%  ≥8192  93.4%  ≥16384  73.6%  ≥32768 12.9%  |   84.9 games/s
+  games   442,000  moves   3678.6M  avg score   320821  max  697392  ≥2048  99.6%  ≥4096  98.0%  ≥8192  94.2%  ≥16384  74.1%  ≥32768 13.1%  |   95.7 games/s
+  games   443,000  moves   3689.4M  avg score   312047  max  782188  ≥2048  99.7%  ≥4096  98.2%  ≥8192  94.0%  ≥16384  69.7%  ≥32768 12.1%  |   92.4 games/s
+  games   444,000  moves   3700.6M  avg score   323209  max  737696  ≥2048  99.8%  ≥4096  97.9%  ≥8192  93.8%  ≥16384  73.5%  ≥32768 14.9%  |   90.0 games/s
+  games   445,000  moves   3711.2M  avg score   309189  max  684908  ≥2048  99.9%  ≥4096  97.7%  ≥8192  93.4%  ≥16384  69.6%  ≥32768 12.7%  |   97.3 games/s
+  games   446,000  moves   3722.5M  avg score   325204  max  630052  ≥2048  99.0%  ≥4096  97.4%  ≥8192  94.5%  ≥16384  73.8%  ≥32768 14.6%  |   96.7 games/s
+  games   447,000  moves   3733.4M  avg score   315583  max  720528  ≥2048  99.3%  ≥4096  96.4%  ≥8192  91.6%  ≥16384  70.9%  ≥32768 14.1%  |   96.3 games/s
+  games   448,000  moves   3744.3M  avg score   319059  max  715056  ≥2048  99.2%  ≥4096  96.9%  ≥8192  93.6%  ≥16384  72.9%  ≥32768 13.8%  |  102.9 games/s
+  games   449,000  moves   3755.3M  avg score   323729  max  722748  ≥2048  99.7%  ≥4096  98.6%  ≥8192  94.1%  ≥16384  73.0%  ≥32768 14.9%  |  108.1 games/s
+  games   450,000  moves   3766.4M  avg score   320916  max  697804  ≥2048  99.7%  ≥4096  98.0%  ≥8192  93.0%  ≥16384  72.3%  ≥32768 13.3%  |   98.7 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (450,000 games, 3.06 GB in 3.0 s)
+  games   451,000  moves   3777.3M  avg score   315204  max  722036  ≥2048  99.5%  ≥4096  97.7%  ≥8192  93.2%  ≥16384  69.6%  ≥32768 14.8%  |   91.2 games/s
+  games   452,000  moves   3788.3M  avg score   317307  max  630068  ≥2048  99.3%  ≥4096  98.1%  ≥8192  92.9%  ≥16384  71.5%  ≥32768 14.6%  |   97.8 games/s
+  games   453,000  moves   3799.4M  avg score   325234  max  733516  ≥2048  99.5%  ≥4096  97.3%  ≥8192  93.8%  ≥16384  74.5%  ≥32768 14.5%  |   98.2 games/s
+  games   454,000  moves   3810.4M  avg score   319543  max  774604  ≥2048  99.4%  ≥4096  97.6%  ≥8192  93.5%  ≥16384  74.0%  ≥32768 12.6%  |   93.9 games/s
+  games   455,000  moves   3821.7M  avg score   328825  max  700608  ≥2048  99.8%  ≥4096  98.3%  ≥8192  95.0%  ≥16384  75.8%  ≥32768 14.3%  |   90.4 games/s
+  games   456,000  moves   3833.0M  avg score   327153  max  629804  ≥2048  99.9%  ≥4096  97.6%  ≥8192  93.2%  ≥16384  74.4%  ≥32768 15.7%  |   94.3 games/s
+  games   457,000  moves   3844.3M  avg score   324848  max  742580  ≥2048  98.7%  ≥4096  96.6%  ≥8192  93.1%  ≥16384  73.9%  ≥32768 15.0%  |   89.8 games/s
+  games   458,000  moves   3855.7M  avg score   325801  max  714732  ≥2048  99.6%  ≥4096  97.3%  ≥8192  93.3%  ≥16384  76.1%  ≥32768 14.0%  |   86.7 games/s
+  games   459,000  moves   3866.5M  avg score   311156  max  689456  ≥2048  99.1%  ≥4096  97.2%  ≥8192  92.7%  ≥16384  68.7%  ≥32768 13.1%  |   96.5 games/s
+  games   460,000  moves   3877.7M  avg score   326652  max  684484  ≥2048  99.6%  ≥4096  98.1%  ≥8192  94.1%  ≥16384  74.3%  ≥32768 14.5%  |   94.6 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (460,000 games, 3.06 GB in 2.3 s)
+  games   461,000  moves   3888.9M  avg score   322773  max  629976  ≥2048  99.4%  ≥4096  97.7%  ≥8192  92.9%  ≥16384  75.3%  ≥32768 12.7%  |   93.1 games/s
+  games   462,000  moves   3899.9M  avg score   326083  max  629988  ≥2048  99.7%  ≥4096  98.6%  ≥8192  93.6%  ≥16384  75.7%  ≥32768 13.9%  |  103.0 games/s
+  games   463,000  moves   3911.2M  avg score   324266  max  634196  ≥2048  99.9%  ≥4096  97.8%  ≥8192  94.0%  ≥16384  74.3%  ≥32768 13.2%  |  102.2 games/s
+  games   464,000  moves   3922.3M  avg score   319152  max  630452  ≥2048  99.2%  ≥4096  97.6%  ≥8192  93.5%  ≥16384  72.8%  ≥32768 13.4%  |   99.3 games/s
+  games   465,000  moves   3933.4M  avg score   325176  max  687768  ≥2048  99.9%  ≥4096  98.5%  ≥8192  94.3%  ≥16384  74.1%  ≥32768 14.4%  |  103.3 games/s
+  games   466,000  moves   3944.9M  avg score   333539  max  767448  ≥2048  99.4%  ≥4096  97.9%  ≥8192  94.3%  ≥16384  76.2%  ≥32768 16.2%  |   89.0 games/s
+  games   467,000  moves   3955.9M  avg score   322266  max  675288  ≥2048 100.0%  ≥4096  97.7%  ≥8192  94.7%  ≥16384  73.3%  ≥32768 13.6%  |   98.7 games/s
+  games   468,000  moves   3967.2M  avg score   325985  max  631464  ≥2048  99.6%  ≥4096  97.1%  ≥8192  92.1%  ≥16384  73.1%  ≥32768 14.9%  |   91.2 games/s
+  games   469,000  moves   3978.5M  avg score   327208  max  631772  ≥2048  99.9%  ≥4096  98.2%  ≥8192  93.6%  ≥16384  74.7%  ≥32768 15.0%  |   93.3 games/s
+  games   470,000  moves   3989.9M  avg score   327241  max  653628  ≥2048  99.5%  ≥4096  98.2%  ≥8192  94.0%  ≥16384  74.6%  ≥32768 14.4%  |   92.8 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (470,000 games, 3.06 GB in 3.0 s)
+  games   471,000  moves   4001.1M  avg score   323465  max  678844  ≥2048  99.8%  ≥4096  97.3%  ≥8192  94.0%  ≥16384  73.8%  ≥32768 13.9%  |   93.4 games/s
+  games   472,000  moves   4012.4M  avg score   328314  max  714236  ≥2048 100.0%  ≥4096  98.7%  ≥8192  94.9%  ≥16384  72.9%  ≥32768 16.8%  |   89.8 games/s
+  games   473,000  moves   4023.4M  avg score   321858  max  630008  ≥2048  99.6%  ≥4096  97.6%  ≥8192  93.0%  ≥16384  73.5%  ≥32768 14.3%  |   89.8 games/s
+  games   474,000  moves   4034.7M  avg score   325511  max  743260  ≥2048  98.9%  ≥4096  96.7%  ≥8192  92.6%  ≥16384  73.7%  ≥32768 15.4%  |   90.8 games/s
+  games   475,000  moves   4046.1M  avg score   332705  max  648356  ≥2048  99.1%  ≥4096  96.7%  ≥8192  93.8%  ≥16384  75.4%  ≥32768 16.7%  |   91.9 games/s
+  games   476,000  moves   4057.4M  avg score   327153  max  630036  ≥2048  99.9%  ≥4096  98.5%  ≥8192  94.1%  ≥16384  73.4%  ≥32768 15.8%  |   93.1 games/s
+  games   477,000  moves   4068.8M  avg score   329283  max  722684  ≥2048  99.5%  ≥4096  98.5%  ≥8192  94.5%  ≥16384  75.2%  ≥32768 15.5%  |   96.5 games/s
+  games   478,000  moves   4079.9M  avg score   320705  max  738880  ≥2048  99.5%  ≥4096  96.6%  ≥8192  93.0%  ≥16384  71.3%  ≥32768 15.6%  |  103.3 games/s
+  games   479,000  moves   4091.0M  avg score   319210  max  710452  ≥2048  99.8%  ≥4096  98.0%  ≥8192  91.9%  ≥16384  74.2%  ≥32768 13.0%  |   94.7 games/s
+  games   480,000  moves   4102.2M  avg score   323262  max  735944  ≥2048  99.1%  ≥4096  96.9%  ≥8192  92.3%  ≥16384  73.2%  ≥32768 15.0%  |   85.4 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (480,000 games, 3.06 GB in 3.3 s)
+  games   481,000  moves   4113.5M  avg score   329713  max  721916  ≥2048  99.0%  ≥4096  97.8%  ≥8192  93.4%  ≥16384  75.0%  ≥32768 14.7%  |   96.5 games/s
+  games   482,000  moves   4124.9M  avg score   326811  max  629848  ≥2048  99.0%  ≥4096  97.4%  ≥8192  93.4%  ≥16384  75.2%  ≥32768 14.5%  |   84.2 games/s
+  games   483,000  moves   4136.2M  avg score   328310  max  721460  ≥2048  99.7%  ≥4096  98.0%  ≥8192  93.5%  ≥16384  74.4%  ≥32768 15.7%  |   89.1 games/s
+  games   484,000  moves   4147.4M  avg score   323755  max  629800  ≥2048  99.6%  ≥4096  98.5%  ≥8192  92.5%  ≥16384  73.0%  ≥32768 14.9%  |   93.4 games/s
+  games   485,000  moves   4158.6M  avg score   327247  max  716384  ≥2048  99.1%  ≥4096  96.9%  ≥8192  93.6%  ≥16384  73.8%  ≥32768 15.1%  |   88.5 games/s
+  games   486,000  moves   4169.9M  avg score   328618  max  652208  ≥2048  99.5%  ≥4096  97.8%  ≥8192  94.4%  ≥16384  75.9%  ≥32768 14.6%  |   91.4 games/s
+  games   487,000  moves   4181.3M  avg score   335966  max  684968  ≥2048  99.7%  ≥4096  97.9%  ≥8192  93.8%  ≥16384  76.4%  ≥32768 16.0%  |   94.5 games/s
+  games   488,000  moves   4192.6M  avg score   326183  max  696724  ≥2048  99.5%  ≥4096  97.6%  ≥8192  94.7%  ≥16384  75.0%  ≥32768 13.1%  |   91.5 games/s
+  games   489,000  moves   4203.9M  avg score   328962  max  722840  ≥2048  99.4%  ≥4096  97.5%  ≥8192  94.3%  ≥16384  75.1%  ≥32768 14.7%  |   91.1 games/s
+  games   490,000  moves   4215.3M  avg score   331828  max  731356  ≥2048  99.4%  ≥4096  97.2%  ≥8192  94.3%  ≥16384  75.7%  ≥32768 15.9%  |   96.5 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (490,000 games, 3.06 GB in 3.5 s)
+  games   491,000  moves   4226.7M  avg score   331822  max  630124  ≥2048  99.9%  ≥4096  98.4%  ≥8192  93.5%  ≥16384  74.4%  ≥32768 17.4%  |   92.1 games/s
+  games   492,000  moves   4238.0M  avg score   326736  max  629376  ≥2048  99.4%  ≥4096  97.0%  ≥8192  92.6%  ≥16384  75.3%  ≥32768 13.9%  |   95.6 games/s
+  games   493,000  moves   4249.4M  avg score   326623  max  630056  ≥2048  99.8%  ≥4096  97.9%  ≥8192  93.4%  ≥16384  75.7%  ≥32768 14.3%  |  100.9 games/s
+  games   494,000  moves   4260.4M  avg score   319678  max  629780  ≥2048  99.1%  ≥4096  95.8%  ≥8192  91.7%  ≥16384  70.9%  ≥32768 14.9%  |  103.0 games/s
+  games   495,000  moves   4271.9M  avg score   331241  max  628232  ≥2048  99.9%  ≥4096  98.4%  ≥8192  93.9%  ≥16384  74.4%  ≥32768 15.4%  |   89.2 games/s
+  games   496,000  moves   4283.3M  avg score   332930  max  734128  ≥2048  99.4%  ≥4096  97.6%  ≥8192  93.5%  ≥16384  76.4%  ≥32768 15.0%  |   90.5 games/s
+  games   497,000  moves   4294.8M  avg score   332350  max  629176  ≥2048  99.9%  ≥4096  97.8%  ≥8192  93.8%  ≥16384  73.8%  ≥32768 16.9%  |   92.4 games/s
+  games   498,000  moves   4305.8M  avg score   321257  max  629852  ≥2048  99.7%  ≥4096  97.3%  ≥8192  92.9%  ≥16384  72.7%  ≥32768 13.2%  |  100.6 games/s
+  games   499,000  moves   4317.3M  avg score   329650  max  629872  ≥2048  99.7%  ≥4096  97.3%  ≥8192  94.1%  ≥16384  76.4%  ≥32768 14.3%  |   96.7 games/s
+  games   500,000  moves   4328.6M  avg score   326756  max  628968  ≥2048  99.8%  ≥4096  97.8%  ≥8192  94.1%  ≥16384  74.3%  ≥32768 14.6%  |   91.6 games/s
+  saved checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz (500,000 games, 3.06 GB in 3.1 s)
+Training complete
+{
+}
+     1108.15 real      8261.30 user        28.03 sys
+          6985203712  maximum resident set size
+                   0  average shared memory size
+            11223616  peak memory footprint
+kept checkpoints/ntuple/stream-j-r4-no-eights-seed42/games_500000.npz: 500,000 games, 4,328,568,637 moves, 50,057,474 of 255,278,549 weights not zero, sha256 0a5ebedde3c6736fa676bed978b2ce801dcd28357e447888cf9a43c46b1a33c6
+parked checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz: 3.06 GB to 0.66 GB, every array equal, sha256 726a6ede4672532553af0e181eba89ebc690dcb87d9ffa525188d264191eafe2
+== 16 Dec 05:01:12 stream-j-r4-no-eights-seed42 at 500000 games

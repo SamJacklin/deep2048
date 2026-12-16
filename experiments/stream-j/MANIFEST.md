@@ -130,4 +130,8 @@ Not in git. Each run's folder under `checkpoints/ntuple/` holds `games_N.npz` at
 | R3 | 300,000 | 2,203,243,886 | `checkpoints/ntuple/stream-j-r3-no-central-eight-seed42/games_300000.npz` | weights | 43,300,129 | 0.19 GB | `b6d67975184314044996a47267423f8102c035af5b9824ee20274e3f02aa4977` |
 | R3 | 500,000 | 4,364,385,021 | `checkpoints/ntuple/stream-j-r3-no-central-eight-seed42/games_500000.npz` | weights | 51,917,138 | 0.23 GB | `80e15ca23d274e3ea3a9fb14923c354c9f1dbb7e344feb0d24c10f3a3feb0933` |
 | R3 | 500,000 |  | `checkpoints/ntuple/stream-j-r3-no-central-eight-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.69 GB | `46105701dbfd1be7ca22157a782f980a716358ab70a98e9d2a71082cdb09d903` |
+| R4 | 100,000 | 461,723,290 | `checkpoints/ntuple/stream-j-r4-no-eights-seed42/games_100000.npz` | weights | 27,599,572 | 0.13 GB | `3c7fe2a242d87531484496d7efdce379ee05fd1bbeb7a224315d95c8e3edaa79` |
+| R4 | 300,000 | 2,186,987,843 | `checkpoints/ntuple/stream-j-r4-no-eights-seed42/games_300000.npz` | weights | 41,788,151 | 0.19 GB | `421755195ed49e17390cd7b16e33a787b4aa4cf95043c78fe0d27867a90dbdcb` |
+| R4 | 500,000 | 4,328,568,637 | `checkpoints/ntuple/stream-j-r4-no-eights-seed42/games_500000.npz` | weights | 50,057,474 | 0.22 GB | `0a5ebedde3c6736fa676bed978b2ce801dcd28357e447888cf9a43c46b1a33c6` |
+| R4 | 500,000 |  | `checkpoints/ntuple/stream-j-r4-no-eights-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.66 GB | `726a6ede4672532553af0e181eba89ebc690dcb87d9ffa525188d264191eafe2` |
 <!-- end checkpoints -->

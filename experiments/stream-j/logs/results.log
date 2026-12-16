@@ -15,6 +15,9 @@ Every arm and milestone evaluated (± one standard error; conversion is the shar
 | R3: central eight removed | 272,055,765 | 100,000 | 0.47B | 0.19 h | 7.2 GB | 184,504 ± 1,352 | 25.8%, 0.1% | 292,249 ± 1,079 |  |  |
 | R3: central eight removed | 272,055,765 | 300,000 | 2.20B | 0.62 h | 7.2 GB | 287,112 ± 2,002 | 64.7%, 7.5% | 346,661 ± 1,759 | 40.1% ± 0.9 | 60.4% ± 0.9 |
 | R3: central eight removed | 272,055,765 | 500,000 | 4.36B | 1.13 h | 7.2 GB | 335,660 ± 2,295 | 74.8%, 16.5% | 378,629 ± 2,184 | 58.4% ± 0.9 | 67.0% ± 0.8 |
+| R4: both eights removed | 255,278,549 | 100,000 | 0.46B | 0.12 h | 6.9 GB | 183,442 ± 1,401 | 28.0%, 0.1% | 287,617 ± 1,029 |  |  |
+| R4: both eights removed | 255,278,549 | 300,000 | 2.19B | 0.59 h | 7.2 GB | 285,015 ± 2,045 | 64.9%, 7.4% | 348,852 ± 1,822 | 37.7% ± 0.8 | 59.7% ± 0.9 |
+| R4: both eights removed | 255,278,549 | 500,000 | 4.33B | 1.21 h | 7.2 GB | 329,339 ± 2,301 | 74.5%, 15.5% | 376,497 ± 2,163 | 54.7% ± 0.9 | 63.5% ± 0.9 |
 | F1: R1 + A8 to 64 | 254,244,175 | 100,000 | 0.48B | 0.13 h | 7.0 GB | 191,408 ± 1,424 | 32.1%, 0.1% | 290,189 ± 1,061 |  |  |
 | F1: R1 + A8 to 64 | 254,244,175 | 300,000 | 2.23B | 0.64 h | 7.1 GB | 288,753 ± 2,004 | 66.4%, 7.8% | 348,898 ± 1,808 | 37.3% ± 0.8 | 59.9% ± 0.9 |
 | F1: R1 + A8 to 64 | 254,244,175 | 500,000 | 4.40B | 1.28 h | 7.1 GB | 331,722 ± 2,274 | 74.9%, 16.0% | 386,463 ± 2,312 | 56.6% ± 0.9 | 66.9% ± 0.8 |
@@ -44,6 +47,9 @@ Each arm less the control (R0) of the same age, game for game and board for boar
 | R3: central eight removed | 100,000 | -405 ± 1,915 | -4,158 to +3,348 | +320 ± 1,034 | -1,708 to +2,347 |  |  |
 | R3: central eight removed | 300,000 | -7,526 ± 2,916 | -13,242 to -1,810 | -7,365 ± 2,115 | -11,511 to -3,219 | -1.48 ± 1.16 | -0.58 ± 1.14 |
 | R3: central eight removed | 500,000 | -1,061 ± 3,294 | -7,518 to +5,396 | -6,167 ± 2,620 | -11,302 to -1,032 | +0.30 ± 1.18 | +0.19 ± 1.09 |
+| R4: both eights removed | 100,000 | -1,468 ± 1,942 | -5,273 to +2,338 | -4,312 ± 1,002 | -6,277 to -2,347 |  |  |
+| R4: both eights removed | 300,000 | -9,623 ± 2,918 | -15,342 to -3,904 | -5,174 ± 2,127 | -9,344 to -1,005 | -3.88 ± 1.17 | -1.28 ± 1.18 |
+| R4: both eights removed | 500,000 | -7,381 ± 3,277 | -13,804 to -958 | -8,299 ± 2,622 | -13,438 to -3,160 | -3.36 ± 1.18 | -3.36 ± 1.12 |
 | F1: R1 + A8 to 64 | 100,000 | +6,498 ± 1,977 | +2,623 to +10,374 | -1,740 ± 1,015 | -3,729 to +248 |  |  |
 | F1: R1 + A8 to 64 | 300,000 | -5,885 ± 2,885 | -11,539 to -231 | -5,128 ± 2,129 | -9,301 to -954 | -4.33 ± 1.17 | -1.05 ± 1.19 |
 | F1: R1 + A8 to 64 | 500,000 | -4,999 ± 3,310 | -11,486 to +1,489 | +1,667 ± 2,696 | -3,616 to +6,951 | -1.48 ± 1.15 | +0.06 ± 1.11 |
@@ -144,6 +150,32 @@ Factorial effects at 500,000 games on the cells trained (F1, F2, F3, F4, F6, R0 
 | to 64: geometry by length | length, 9 less 8 cells, averaged | +8,837 ± 2,358** | +3,419 ± 1,914 | +1.14 ± 0.81 | +0.22 ± 0.79 |
 | to 64: geometry by length | interaction: the geometry difference at the higher length less at the lower | +7,676 ± 4,683 | +10,173 ± 3,840* | -0.70 ± 1.68 | +0.58 ± 1.56 |
 
+The two eight-cell tables, kept or removed (the control has both, R3 the outer only, R2 the central only, R4 neither), game for game and board for board
+
+| Games | Effect | greedy alone | greedy in the reference player | chain conversion | chain512 conversion |
+|---:|---|---:|---:|---:|---:|
+| 100,000 | the outer eight kept, with the central eight | +4,171 ± 1,906 | +5,988 ± 1,016 |  |  |
+| 100,000 | the outer eight kept, without the central eight | +1,062 ± 1,963 | +4,632 ± 976 |  |  |
+| 100,000 | the outer eight kept, averaged | +2,617 ± 1,369 | +5,310 ± 709 |  |  |
+| 100,000 | the central eight kept, with the outer eight | +405 ± 1,915 | -320 ± 1,034 |  |  |
+| 100,000 | the central eight kept, without the outer eight | -2,704 ± 1,935 | -1,676 ± 964 |  |  |
+| 100,000 | the central eight kept, averaged | -1,149 ± 1,355 | -998 ± 714 |  |  |
+| 100,000 | interaction: what the outer eight adds with the central eight less without | +3,109 ± 2,734 | +1,357 ± 1,399 |  |  |
+| 300,000 | the outer eight kept, with the central eight | +13,551 ± 2,868 | +5,671 ± 2,129 | +5.72 ± 1.15 | +0.22 ± 1.15 |
+| 300,000 | the outer eight kept, without the central eight | +2,097 ± 2,870 | -2,191 ± 2,064 | +2.39 ± 1.18 | +0.70 ± 1.17 |
+| 300,000 | the outer eight kept, averaged | +7,824 ± 2,003 | +1,740 ± 1,459 | +4.06 ± 0.84 | +0.46 ± 0.82 |
+| 300,000 | the central eight kept, with the outer eight | +7,526 ± 2,916 | +7,365 ± 2,115 | +1.48 ± 1.16 | +0.58 ± 1.14 |
+| 300,000 | the central eight kept, without the outer eight | -3,929 ± 2,848 | -497 ± 2,084 | -1.85 ± 1.15 | +1.05 ± 1.18 |
+| 300,000 | the central eight kept, averaged | +1,799 ± 2,022 | +3,434 ± 1,464 | -0.18 ± 0.82 | +0.81 ± 0.83 |
+| 300,000 | interaction: what the outer eight adds with the central eight less without | +11,454 ± 4,109 | +7,862 ± 3,010 | +3.33 ± 1.62 | -0.48 ± 1.63 |
+| 500,000 | the outer eight kept, with the central eight | +2,998 ± 3,297 | +6,583 ± 2,650 | +6.48 ± 1.18 | +0.51 ± 1.10 |
+| 500,000 | the outer eight kept, without the central eight | +6,321 ± 3,239 | +2,132 ± 2,507 | +3.66 ± 1.19 | +3.55 ± 1.11 |
+| 500,000 | the outer eight kept, averaged | +4,659 ± 2,312 | +4,357 ± 1,817 | +5.07 ± 0.84 | +2.03 ± 0.79 |
+| 500,000 | the central eight kept, with the outer eight | +1,061 ± 3,294 | +6,167 ± 2,620 | -0.30 ± 1.18 | -0.19 ± 1.09 |
+| 500,000 | the central eight kept, without the outer eight | +4,383 ± 3,231 | +1,717 ± 2,575 | -3.12 ± 1.18 | +2.84 ± 1.12 |
+| 500,000 | the central eight kept, averaged | +2,722 ± 2,304 | +3,942 ± 1,843 | -1.71 ± 0.83 | +1.33 ± 0.79 |
+| 500,000 | interaction: what the outer eight adds with the central eight less without | -3,322 ± 4,620 | +4,451 ± 3,662 | +2.82 ± 1.69 | -3.04 ± 1.54 |
+
 Training resources by session end
 
 | Arm | Games | Transitions | Wall-clock | CPU | Peak resident memory | Transitions a second | Games a second |
@@ -161,6 +193,9 @@ Training resources by session end
 | R3: central eight removed | 100,000 | 471,736,121 | 0.19 h | 1.3 h | 7.23 GB | 689,251 | 146.1 |
 | R3: central eight removed | 300,000 | 2,203,243,886 | 0.62 h | 4.5 h | 7.23 GB | 979,738 | 133.4 |
 | R3: central eight removed | 500,000 | 4,364,385,021 | 1.13 h | 8.2 h | 7.23 GB | 1,075,901 | 123.3 |
+| R4: both eights removed | 100,000 | 461,723,290 | 0.12 h | 0.7 h | 6.95 GB | 1,077,374 | 233.3 |
+| R4: both eights removed | 300,000 | 2,186,987,843 | 0.59 h | 4.2 h | 7.17 GB | 1,030,426 | 141.3 |
+| R4: both eights removed | 500,000 | 4,328,568,637 | 1.21 h | 8.9 h | 7.17 GB | 993,668 | 114.8 |
 | F1: R1 + A8 to 64 | 100,000 | 483,003,184 | 0.13 h | 0.8 h | 7.00 GB | 1,018,356 | 210.8 |
 | F1: R1 + A8 to 64 | 300,000 | 2,230,464,494 | 0.64 h | 4.7 h | 7.12 GB | 960,719 | 129.2 |
 | F1: R1 + A8 to 64 | 500,000 | 4,403,594,624 | 1.28 h | 9.5 h | 7.12 GB | 955,292 | 108.5 |
@@ -185,6 +220,7 @@ Learning-step check (J7.1): the checkpoint's own greedy play, by stage (below 81
 | r1-500000 | 12 | 74.6, 73.5, 72.5, 72.7 | 1.076, 0.923, 0.990, 1.657 | 12%, 12%, 10%, 7% | 0.457, 0.590 | 6.5% | 334, 386, 467, 629 |
 | r2-500000 | 12 | 75.8, 74.3, 73.1, 73.1 | 1.076, 0.892, 0.946, 1.691 | 14%, 14%, 11%, 8% | 0.457, 0.592 | 5.9% | 309, 364, 446, 650 |
 | r3-500000 | 12 | 75.4, 73.1, 72.3, 72.6 | 1.080, 0.915, 0.987, 1.768 | 13%, 11%, 9%, 6% | 0.455, 0.600 | 5.6% | 313, 389, 472, 658 |
+| r4-500000 | 11 | 71.9, 70.7, 70.1, 70.2 | 0.999, 0.864, 0.904, 1.598 | 10%, 9%, 8%, 6% | 0.458, 0.605 | 5.2% | 307, 382, 438, 645 |
 | f1-500000 | 13 | 78.7, 76.9, 75.5, 75.5 | 1.063, 0.933, 0.948, 1.879 | 15%, 15%, 13%, 9% | 0.455, 0.578 | 7.1% | 312, 367, 442, 706 |
 | f2-500000 | 13 | 78.4, 75.3, 74.2, 73.9 | 1.140, 0.926, 1.016, 1.890 | 16%, 15%, 12%, 8% | 0.453, 0.576 | 7.1% | 311, 360, 454, 684 |
 | f3-500000 | 13 | 79.2, 77.5, 76.1, 76.2 | 1.088, 0.968, 0.996, 1.743 | 16%, 16%, 14%, 10% | 0.457, 0.582 | 7.3% | 318, 396, 462, 673 |

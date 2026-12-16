@@ -574,6 +574,111 @@
    "chain512 conversion, less R1, se": 1.123
   },
   {
+   "arm": "r4",
+   "what": "R4: both eights removed",
+   "weights": 255278549,
+   "games": 100000,
+   "transitions": 461723290,
+   "training_hours": 0.119,
+   "peak_memory_gb": 6.95,
+   "alone_16384": 28.0,
+   "alone_32768": 0.05,
+   "greedy alone": 183441.991,
+   "greedy alone, se": 1401.261,
+   "greedy in the reference player": 287616.926,
+   "greedy in the reference player, se": 1028.626,
+   "chain conversion": "",
+   "chain conversion, se": "",
+   "chain512 conversion": "",
+   "chain512 conversion, se": "",
+   "greedy alone, less control": -1467.612,
+   "greedy alone, less control, se": 1941.735,
+   "greedy in the reference player, less control": -4312.195,
+   "greedy in the reference player, less control, se": 1002.475,
+   "chain conversion, less control": "",
+   "chain conversion, less control, se": "",
+   "chain512 conversion, less control": "",
+   "chain512 conversion, less control, se": "",
+   "greedy alone, less R1": 523.112,
+   "greedy alone, less R1, se": 1966.222,
+   "greedy in the reference player, less R1": 3281.145,
+   "greedy in the reference player, less R1, se": 981.721,
+   "chain conversion, less R1": "",
+   "chain conversion, less R1, se": "",
+   "chain512 conversion, less R1": "",
+   "chain512 conversion, less R1, se": ""
+  },
+  {
+   "arm": "r4",
+   "what": "R4: both eights removed",
+   "weights": 255278549,
+   "games": 300000,
+   "transitions": 2186987843,
+   "training_hours": 0.59,
+   "peak_memory_gb": 7.17,
+   "alone_16384": 64.88,
+   "alone_32768": 7.4,
+   "greedy alone": 285015.252,
+   "greedy alone, se": 2045.166,
+   "greedy in the reference player": 348851.644,
+   "greedy in the reference player, se": 1822.307,
+   "chain conversion": 37.723,
+   "chain conversion, se": 0.843,
+   "chain512 conversion": 59.668,
+   "chain512 conversion, se": 0.877,
+   "greedy alone, less control": -9622.8,
+   "greedy alone, less control, se": 2917.986,
+   "greedy in the reference player, less control": -5174.234,
+   "greedy in the reference player, less control, se": 2127.376,
+   "chain conversion, less control": -3.875,
+   "chain conversion, less control, se": 1.17,
+   "chain512 conversion, less control": -1.278,
+   "chain512 conversion, less control, se": 1.177,
+   "greedy alone, less R1": 4447.592,
+   "greedy alone, less R1, se": 2881.152,
+   "greedy in the reference player, less R1": 386.276,
+   "greedy in the reference player, less R1, se": 2074.945,
+   "chain conversion, less R1": -4.572,
+   "chain conversion, less R1, se": 1.161,
+   "chain512 conversion, less R1": -3.42,
+   "chain512 conversion, less R1, se": 1.162
+  },
+  {
+   "arm": "r4",
+   "what": "R4: both eights removed",
+   "weights": 255278549,
+   "games": 500000,
+   "transitions": 4328568637,
+   "training_hours": 1.21,
+   "peak_memory_gb": 7.17,
+   "alone_16384": 74.5,
+   "alone_32768": 15.5,
+   "greedy alone": 329339.268,
+   "greedy alone, se": 2300.853,
+   "greedy in the reference player": 376496.57,
+   "greedy in the reference player, se": 2163.462,
+   "chain conversion": 54.738,
+   "chain conversion, se": 0.866,
+   "chain512 conversion": 63.471,
+   "chain512 conversion, se": 0.861,
+   "greedy alone, less control": -7381.2,
+   "greedy alone, less control, se": 3276.937,
+   "greedy in the reference player, less control": -8299.277,
+   "greedy in the reference player, less control, se": 2621.845,
+   "chain conversion, less control": -3.361,
+   "chain conversion, less control, se": 1.184,
+   "chain512 conversion, less control": -3.356,
+   "chain512 conversion, less control, se": 1.124,
+   "greedy alone, less R1": -935.805,
+   "greedy alone, less R1, se": 3250.487,
+   "greedy in the reference player, less R1": -8162.988,
+   "greedy in the reference player, less R1, se": 2635.015,
+   "chain conversion, less R1": -2.331,
+   "chain conversion, less R1, se": 1.186,
+   "chain512 conversion, less R1": -2.333,
+   "chain512 conversion, less R1, se": 1.143
+  },
+  {
    "arm": "f1",
    "what": "F1: R1 + A8 to 64",
    "weights": 254244175,
@@ -1136,6 +1241,372 @@
    "chain512 conversion": [
     1.246,
     1.051
+   ]
+  }
+ ],
+ "eight_cell_tables_kept_or_removed": [
+  {
+   "games": 100000,
+   "effect": "the outer eight kept, with the central eight",
+   "greedy alone": [
+    4171.44,
+    1906.091
+   ],
+   "greedy in the reference player": [
+    5988.317,
+    1015.897
+   ]
+  },
+  {
+   "games": 100000,
+   "effect": "the outer eight kept, without the central eight",
+   "greedy alone": [
+    1062.222,
+    1962.801
+   ],
+   "greedy in the reference player": [
+    4631.768,
+    976.238
+   ]
+  },
+  {
+   "games": 100000,
+   "effect": "the outer eight kept, averaged",
+   "greedy alone": [
+    2616.831,
+    1369.106
+   ],
+   "greedy in the reference player": [
+    5310.042,
+    709.486
+   ]
+  },
+  {
+   "games": 100000,
+   "effect": "the central eight kept, with the outer eight",
+   "greedy alone": [
+    405.39,
+    1914.756
+   ],
+   "greedy in the reference player": [
+    -319.573,
+    1034.35
+   ]
+  },
+  {
+   "games": 100000,
+   "effect": "the central eight kept, without the outer eight",
+   "greedy alone": [
+    -2703.828,
+    1934.724
+   ],
+   "greedy in the reference player": [
+    -1676.122,
+    963.855
+   ]
+  },
+  {
+   "games": 100000,
+   "effect": "the central eight kept, averaged",
+   "greedy alone": [
+    -1149.219,
+    1355.098
+   ],
+   "greedy in the reference player": [
+    -997.847,
+    714.335
+   ]
+  },
+  {
+   "games": 100000,
+   "effect": "interaction: what the outer eight adds with the central eight less without",
+   "greedy alone": [
+    3109.218,
+    2733.813
+   ],
+   "greedy in the reference player": [
+    1356.549,
+    1398.82
+   ]
+  },
+  {
+   "games": 300000,
+   "effect": "the outer eight kept, with the central eight",
+   "greedy alone": [
+    13551.378,
+    2868.439
+   ],
+   "greedy in the reference player": [
+    5670.99,
+    2128.778
+   ],
+   "chain conversion": [
+    5.722,
+    1.153
+   ],
+   "chain512 conversion": [
+    0.224,
+    1.146
+   ]
+  },
+  {
+   "games": 300000,
+   "effect": "the outer eight kept, without the central eight",
+   "greedy alone": [
+    2096.98,
+    2870.074
+   ],
+   "greedy in the reference player": [
+    -2190.784,
+    2063.799
+   ],
+   "chain conversion": [
+    2.392,
+    1.179
+   ],
+   "chain512 conversion": [
+    0.703,
+    1.171
+   ]
+  },
+  {
+   "games": 300000,
+   "effect": "the outer eight kept, averaged",
+   "greedy alone": [
+    7824.179,
+    2002.819
+   ],
+   "greedy in the reference player": [
+    1740.103,
+    1459.486
+   ],
+   "chain conversion": [
+    4.057,
+    0.837
+   ],
+   "chain512 conversion": [
+    0.463,
+    0.824
+   ]
+  },
+  {
+   "games": 300000,
+   "effect": "the central eight kept, with the outer eight",
+   "greedy alone": [
+    7525.82,
+    2916.324
+   ],
+   "greedy in the reference player": [
+    7365.018,
+    2115.171
+   ],
+   "chain conversion": [
+    1.483,
+    1.159
+   ],
+   "chain512 conversion": [
+    0.575,
+    1.14
+   ]
+  },
+  {
+   "games": 300000,
+   "effect": "the central eight kept, without the outer eight",
+   "greedy alone": [
+    -3928.578,
+    2848.029
+   ],
+   "greedy in the reference player": [
+    -496.756,
+    2083.62
+   ],
+   "chain conversion": [
+    -1.847,
+    1.146
+   ],
+   "chain512 conversion": [
+    1.055,
+    1.183
+   ]
+  },
+  {
+   "games": 300000,
+   "effect": "the central eight kept, averaged",
+   "greedy alone": [
+    1798.621,
+    2021.574
+   ],
+   "greedy in the reference player": [
+    3434.131,
+    1463.67
+   ],
+   "chain conversion": [
+    -0.182,
+    0.818
+   ],
+   "chain512 conversion": [
+    0.815,
+    0.829
+   ]
+  },
+  {
+   "games": 300000,
+   "effect": "interaction: what the outer eight adds with the central eight less without",
+   "greedy alone": [
+    11454.398,
+    4109.184
+   ],
+   "greedy in the reference player": [
+    7861.774,
+    3010.237
+   ],
+   "chain conversion": [
+    3.33,
+    1.624
+   ],
+   "chain512 conversion": [
+    -0.479,
+    1.629
+   ]
+  },
+  {
+   "games": 500000,
+   "effect": "the outer eight kept, with the central eight",
+   "greedy alone": [
+    2998.424,
+    3297.468
+   ],
+   "greedy in the reference player": [
+    6582.614,
+    2650.156
+   ],
+   "chain conversion": [
+    6.479,
+    1.184
+   ],
+   "chain512 conversion": [
+    0.511,
+    1.099
+   ]
+  },
+  {
+   "games": 500000,
+   "effect": "the outer eight kept, without the central eight",
+   "greedy alone": [
+    6320.541,
+    3238.502
+   ],
+   "greedy in the reference player": [
+    2132.005,
+    2506.663
+   ],
+   "chain conversion": [
+    3.663,
+    1.195
+   ],
+   "chain512 conversion": [
+    3.547,
+    1.114
+   ]
+  },
+  {
+   "games": 500000,
+   "effect": "the outer eight kept, averaged",
+   "greedy alone": [
+    4659.483,
+    2311.852
+   ],
+   "greedy in the reference player": [
+    4357.31,
+    1816.834
+   ],
+   "chain conversion": [
+    5.071,
+    0.839
+   ],
+   "chain512 conversion": [
+    2.029,
+    0.792
+   ]
+  },
+  {
+   "games": 500000,
+   "effect": "the central eight kept, with the outer eight",
+   "greedy alone": [
+    1060.659,
+    3294.431
+   ],
+   "greedy in the reference player": [
+    6167.272,
+    2619.842
+   ],
+   "chain conversion": [
+    -0.303,
+    1.184
+   ],
+   "chain512 conversion": [
+    -0.192,
+    1.091
+   ]
+  },
+  {
+   "games": 500000,
+   "effect": "the central eight kept, without the outer eight",
+   "greedy alone": [
+    4382.776,
+    3231.069
+   ],
+   "greedy in the reference player": [
+    1716.663,
+    2575.114
+   ],
+   "chain conversion": [
+    -3.118,
+    1.184
+   ],
+   "chain512 conversion": [
+    2.844,
+    1.119
+   ]
+  },
+  {
+   "games": 500000,
+   "effect": "the central eight kept, averaged",
+   "greedy alone": [
+    2721.718,
+    2304.475
+   ],
+   "greedy in the reference player": [
+    3941.968,
+    1842.534
+   ],
+   "chain conversion": [
+    -1.711,
+    0.831
+   ],
+   "chain512 conversion": [
+    1.326,
+    0.79
+   ]
+  },
+  {
+   "games": 500000,
+   "effect": "interaction: what the outer eight adds with the central eight less without",
+   "greedy alone": [
+    -3322.117,
+    4619.929
+   ],
+   "greedy in the reference player": [
+    4450.609,
+    3661.945
+   ],
+   "chain conversion": [
+    2.816,
+    1.687
+   ],
+   "chain512 conversion": [
+    -3.036,
+    1.545
    ]
   }
  ],
@@ -2832,6 +3303,39 @@
     389.3,
     471.9,
     658.2
+   ]
+  },
+  {
+   "name": "r4-500000",
+   "games": 500000,
+   "rate": 0.02,
+   "tables": 11,
+   "reads_a_board": [
+    71.9,
+    70.74,
+    70.09,
+    70.16
+   ],
+   "step": [
+    0.9989,
+    0.8644,
+    0.9045,
+    1.5977
+   ],
+   "small_share_of_step": [
+    0.1043,
+    0.0932,
+    0.0787,
+    0.0552
+   ],
+   "coherence_six": 0.4582,
+   "coherence_small": 0.6051,
+   "written_small": 0.0525,
+   "mean_abs_td_error": [
+    307.2,
+    381.7,
+    438.3,
+    645.0
    ]
   },
   {

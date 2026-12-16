@@ -206,6 +206,22 @@ if __name__ == "__main__":
                                   "p_bonferroni": float(f"{min(1.0, p * len(found[k])):.4g}")})
             print(f"| {d} | {e} | " + " | ".join(cellsout) + " |")
 
+    print("\nThe two eight-cell tables, kept or removed (the control has both, R3 the outer only, R2 the central only, R4 neither), game for game and board for board\n\n"
+          "| Games | Effect | " + " | ".join(OUTCOMES) + " |\n|---:|---|---:|---:|---:|---:|")
+    removal = []
+    for g in MILESTONES:
+        if not all((a, g) in at for a in ("control", "r2", "r3", "r4")):
+            continue
+        both, outer, central, neither = (at[a, g] for a in ("control", "r3", "r2", "r4"))
+        for effect, terms in (("the outer eight kept, with the central eight", ((1, both), (-1, central))), ("the outer eight kept, without the central eight", ((1, outer), (-1, neither))),
+                              ("the outer eight kept, averaged", ((.5, both), (-.5, central), (.5, outer), (-.5, neither))),
+                              ("the central eight kept, with the outer eight", ((1, both), (-1, outer))), ("the central eight kept, without the outer eight", ((1, central), (-1, neither))),
+                              ("the central eight kept, averaged", ((.5, both), (-.5, outer), (.5, central), (-.5, neither))),
+                              ("interaction: what the outer eight adds with the central eight less without", ((1, both), (-1, central), (-1, outer), (1, neither)))):
+            c = {k: contrast([(w, x.get(k)) for w, x in terms]) for k in OUTCOMES}
+            removal.append({"games": g, "effect": effect, **{k: [round(v, 3) for v in c[k][:2]] for k in OUTCOMES if c[k]}})
+            print(f"| {g:,} | {effect} | " + " | ".join(shown(c[k], 2 if "conversion" in k else 0) for k in OUTCOMES) + " |")
+
     print("\nTraining resources by session end\n\n| Arm | Games | Transitions | Wall-clock | CPU | Peak resident memory | Transitions a second | Games a second |\n|---|---:|---:|---:|---:|---:|---:|---:|")
     for arm in ARMS:
         for g in sorted(trained[arm]):
@@ -247,7 +263,7 @@ if __name__ == "__main__":
         with open(DATA + "contrasts.csv", "w", newline="") as f:
             out = csv.DictWriter(f, fieldnames=list(contrasts[0]))
             out.writeheader(); out.writerows(contrasts)
-    json.dump({"arms": {a: {"run": s[0], "what": s[1], "weights": s[2], "cell": s[3]} for a, s in ARMS.items()}, "results": records, "control_less_original_run": repeats, "contrasts": contrasts, "learning": learning}, open(DATA + "results.json", "w"), indent=1)
+    json.dump({"arms": {a: {"run": s[0], "what": s[1], "weights": s[2], "cell": s[3]} for a, s in ARMS.items()}, "results": records, "control_less_original_run": repeats, "eight_cell_tables_kept_or_removed": removal, "contrasts": contrasts, "learning": learning}, open(DATA + "results.json", "w"), indent=1)
 
     if "figures" in sys.argv[1:]:
         import matplotlib
