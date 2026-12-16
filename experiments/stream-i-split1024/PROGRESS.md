@@ -67,3 +67,20 @@ checkpoints `checkpoints/ntuple/stream-i-split1024-42/`. Watcher `watch.sh 50000
   H's report corrected and pushed on its branch (57d75a0) and brought here. When stopping evaluations, kill the
   Python child PIDs too.
 - 11:10 watch2.sh started (4.0M to 6.6M).
+- 14:30 Results to 5.2M (logs/compare-5.2M.log, searchgain-5.2M.log, compare-late-4.6M.log, d3-paired-4.6M.log,
+  anatomy-s1024-4600k.log). Split512 has no evaluations between 3.3M and 6.6M, so these are bracketed by Split512 3.3M
+  (base) and the 6.6M reference; age-matched Split512 4.6M / 5.2M runs are not yet done.
+  - Greedy, vs Split512 3.3M: alone −1,025 (4.0M), +12,432 (4.6M), +20,202 (5.2M) ± 4,300 (ref 6.6M +21,084);
+    Main + net +62, +7,339, +10,847 ± 3,500 (ref +24,932).
+  - chain / chain512 at depth 3: 4.0M 68.9 / 71.5%, 4.6M 69.6 / 74.0%, 5.2M 70.0 / 73.7% (Split512 3.3M 68.8 / 73.7,
+    ref 71.4 / 75.3). Depth 3 benefit +9.0 / +4.6, +8.3 / +6.4, +7.8 / +5.3 (Split512 3.3M +9.1 / +6.7, ref +8.7 / +6.8).
+  - Late at 4.6M vs Split512 3.3M: q4 −0.2, q4b +2.2 ± 1.1, after 32768 −3,299 ± 2,476 (707,531; ref 715,878, so
+    −8,347 against the ref). The after-32768 gap to Split512 3.3M narrowed from −7,973 at 3.3M.
+  - Depth 3 whole games after Main (0-999) at 4.6M: 551,472, −1,362 ± 7,860 vs Split512 3.3M; −9,785 ± 7,768 vs the champion.
+  - Anatomy 4.6M: symbol-15 share 14.8%; cross-stage 46.3%; late 1024 creation margin median 7,374; agreement 70.4%.
+- 14:30 PAUSED at the user's request, at the next session boundary: train.sh (loop) and watch2.sh stopped; the
+  5.3M -> 5.4M session left to finish and save latest.npz at 5,400,000 (full resumable state: weights and both
+  coherence sums). Because rate, reset and snapshots follow the game count, resuming reproduces the uninterrupted
+  schedule. Resume: `nohup bash experiments/stream-i-split1024/resume.sh > /dev/null 2>&1 &` (training to 6.6M,
+  about 3.5 hours; watcher for 5.6, 6.1, 6.6M; the 6.6M set adds about 5 hours of depth 3 and late runs).
+- 14:47 Paused: the 5.4M session exited 0 (17 min, peak 8.3 GB); latest.npz at 5,400,000 games. No processes left.
