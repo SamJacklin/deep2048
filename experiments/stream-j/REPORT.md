@@ -1,6 +1,6 @@
 # Stream J: systematic n-tuple architecture optimisation
 
-Status at 08:15 GMT on 16 December 2026, 16 hours 20 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. The four removal arms of the assignment and all eight factorial cells have trained to 500,000 games and been evaluated; two allocation candidates and a fifth removal arm (R5) are queued, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
+Status at 09:50 GMT on 16 December 2026, 17 hours 55 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. The four removal arms of the assignment and all eight factorial cells and the first allocation candidate (P1) have trained to 500,000 games and been evaluated; the second candidate (P3) and a fifth removal arm (R5) are queued, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
 
 Three kinds of statement are kept apart throughout:
 
@@ -38,7 +38,12 @@ How much to trust a difference:
 - Two trainings of the same architecture and seed differ by up to 5,600 of greedy score in the reference player and about 1 point of conversion (section 4). Several effects here change sign between 300,000 and 500,000 games. A single arm's lead of that size is not evidence; an effect that keeps its sign across ages or repeats in separately trained arms is.
 - Coverage is a screen. It predicted the tile limit's direction and the redundancy of N9-C and the central eight, and mis-ranked the shapes.
 
-Still running: two allocation candidates (P1, P3) and a fifth removal arm (R5), each to 500,000 games.
+Allocation candidates (section 6):
+
+- P1 (N9-C replaced by both eights to 128, 2.4% fewer weights than the control) is ahead of the control on all four measures: +9,502 ± 3,288 of greedy score alone, +6,945 ± 2,782 in the reference player, +1.21 ± 1.16 and +0.54 ± 1.11 points of conversion. It has the highest greedy score in the reference player of any arm (391,741) and the joint highest alone (346,222). The two greedy leads are beyond the yardstick's; the conversion leads are not.
+- The second eight to 128 adds greedy score (about 4,000 to 8,000 over F3 or F4) and no conversion beyond the first's.
+
+Still running: the second allocation candidate (P3) and a fifth removal arm (R5), each to 500,000 games.
 
 ## The eleven questions
 
@@ -52,7 +57,7 @@ Still running: two allocation candidates (P1, P3) and a fifth removal arm (R5), 
 | 6 | Does it depend on tuple length? | In coverage, partly: an eight-cell shape's rank and its best nine-cell extension's correlate +0.56 to +0.75. In training, no: the geometry by length interaction is -0.02 ± 0.59 points of chain conversion and clears no threshold on any measure. What does depend on length is the tile limit's worth: +4.50 ± 0.84 points of chain conversion at eight cells, -0.08 ± 0.82 at nine | Measured coverage; all eight cells trained |
 | 7 | Which new geometries are complementary? | The staircase family at both lengths, and at 128 the strip with a three-cell second row and a tail (0-1-2-3-4-5-6-9 and its nine-cell extension) | Measured coverage (section 2) |
 | 8 | Equivalent strength with fewer weights? | So far yes at 500,000 games for the 12 tables without N9-C (14% fewer weights) on every measure but greedy score alone, where it trails by about two standard errors. The same holds without the central eight (R3, 5.8% fewer), which is level on conversion and greedy score alone and 6,167 ± 2,620 behind in the reference player. Not without both eights (R4, 11.6% fewer): behind on every measure. Not established beyond 500,000 games | R1, R3, R4 trained, one seed each |
-| 9 | Stronger at similar memory? | Not established. F3 and F4 (an eight to 128 in N9-C's place, 8.2% fewer weights) are ahead of the control on all four measures, each inside the yardstick. At the control's own count, the staircase nine (F6) scores 9,543 ± 3,299 more alone and converts 4.06 ± 1.19 points fewer chain boards. A third more weights (F7, F8) buy about 5,000 to 6,000 in the reference player and no conversion. P1 (2.4% fewer weights) pending | All eight cells trained, one seed |
+| 9 | Stronger at similar memory? | Provisionally yes in greedy score, no worse in conversion: P1 (N9-C replaced by two eights to 128, 2.4% fewer weights) is +9,502 ± 3,288 alone and +6,945 ± 2,782 in the reference player against the control, beyond the yardstick, and +1.21 ± 1.16 points of chain conversion. At the control's own count the staircase nine (F6) gains greedy score and loses 4.06 ± 1.19 points of chain conversion. A third more weights (F7, F8) buy no conversion | P1 and all eight cells trained, one seed, 500,000 games |
 | 10 | Which architecture deserves maturity training? | Provisionally the family of F3: the six-cell tables, the outer eight, N9-A, N9-B and one or two eights to 128, with or without the central eight. Which member is what P1, P3 and R5 are for; none is recommended before they report and none before a second seed | Interpretation; pending |
 | 11 | Do the learning dynamics suggest a principled learning-rate experiment? | Not for these arms: removing or swapping one small-tile table moves the size of a board's update by 2% to 5%. One would be justified for a collection with many more small tables (section 1.6) | Measured; interpretation |
 
@@ -444,12 +449,33 @@ Interpretation:
 
 ## 6. Allocation candidates (J6)
 
-Two candidates are chosen and queued to 500,000 games behind F7 and F8 (decided at 04:10 on 16 December, from the arms trained by then; neither has trained yet):
+Two candidates were chosen at 04:10 on 16 December, from the arms trained by then, and queued to 500,000 games behind F7 and F8. P1 has trained; P3 is training.
 
 | Candidate | Small-tile tables | Weights | What it asks | Evidence for choosing it |
 |---|---|---:|---|---|
 | P1: N9-C replaced by two eights to 128 | E8-A, E8-B, N9-A, N9-B, A8 to 128, B8 to 128 | 282,033,806 (2.4% fewer than the control) | Do the gains of F3 and F4 add? Stronger at similar memory? | Each eight to 128 is worth about 3 points of chain conversion and 8,000 to 10,000 of greedy score alone over R1 (section 5) |
 | P3 on R1's tables: N9-C removed, the central eight replaced by A8 to 128 | E8-A, N9-A, N9-B, A8 to 128 | 248,479,374 (14.0% fewer, R1's count) | Equivalent strength with fewer weights? A same-memory change of one table's shape against R1 | N9-C and the central eight can each be removed without a conversion cost (R1, R3); A8 to 128 is the best single addition (F3) |
+
+### P1 at 500,000 games
+
+| P1 less | Greedy alone | Greedy in the reference player | Chain conversion, points | Chain512 conversion, points |
+|---|---:|---:|---:|---:|
+| the control (6.8 million more weights, N9-C in place of the two eights) | +9,502 ± 3,288 | +6,945 ± 2,782 | +1.21 ± 1.16 | +0.54 ± 1.11 |
+| R1 (neither eight to 128) | +15,947 ± 3,244 | +7,081 ± 2,710 | +2.24 ± 1.19 | +1.57 ± 1.12 |
+| F3 (A8 to 128 only): what B8 to 128 adds | +5,645 ± 3,301 | +4,193 ± 2,716 | -0.70 ± 1.15 | -0.03 ± 1.11 |
+| F4 (B8 to 128 only): what A8 to 128 adds | +7,891 ± 3,358 | +4,251 ± 2,732 | +0.45 ± 1.17 | +0.48 ± 1.12 |
+
+P1's own figures: greedy alone 346,222 ± 2,330 (a 16384 in 77.2% of games, a 32768 in 17.9%), greedy in the reference player 391,741 ± 2,346, chain conversion 59.3% ± 0.9, chain512 67.4% ± 0.8. At 300,000 games it was level with the control on every measure (-1,905 ± 2,928 alone, -1.67 ± 1.18 points of chain conversion). Training took 1.26 h and 7.3 GB at peak.
+
+Measured: P1 is ahead of the control on all four measures at 500,000 games with 2.4% fewer weights. Its lead in greedy score alone is 2.9 standard errors and three times the yardstick's largest (2,763); its lead in the reference player is 2.5 standard errors and a little over the yardstick's (5,637). Its conversion leads are inside one standard error or so.
+
+Interpretation:
+
+- The two eights' gains add in greedy score and not in conversion. Each alone was worth 8,000 to 10,000 of greedy score over R1 and together they are worth 15,947; each alone was worth 2 to 3 points of chain conversion and together 2.24. The first eight to 128 takes the conversion there is to take; the second buys greedy play.
+- P1 is the first arm that is better than the control beyond the yardstick on a measure without being worse on another (F6 and F7 had the greedy lead and lost conversion). On this evidence it answers "stronger at similar memory" with a provisional yes for greedy score and "no worse" for conversion.
+- It is one seed at one age, and at 300,000 games the same run was level with the control. A second seed, or the 1M checkpoint, is what would turn this into a result.
+
+### Choosing the candidates
 
 Decisions and their limits:
 

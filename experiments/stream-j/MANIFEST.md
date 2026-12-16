@@ -127,6 +127,10 @@ Not in git. Each run's folder under `checkpoints/ntuple/` holds `games_N.npz` at
 | F8 | 300,000 | 2,253,580,086 | `checkpoints/ntuple/stream-j-f8-b9-128-seed42/games_300000.npz` | weights | 46,629,309 | 0.21 GB | `3ebbfd396aa312f5beab77d22c0198b2f593eacb7fd0413200da3d88963dedf7` |
 | F8 | 500,000 | 4,474,571,806 | `checkpoints/ntuple/stream-j-f8-b9-128-seed42/games_500000.npz` | weights | 56,072,460 | 0.25 GB | `e8dbe97b25fb2377dd222b1bb9b6ec0bc35ff94e024550f4a3f5665001d87a9c` |
 | F8 | 500,000 |  | `checkpoints/ntuple/stream-j-f8-b9-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.75 GB | `e54d0782b4d7f593b3100cc6351178204a6c6f58d59ad9f21b669bd8a0720b38` |
+| P1 | 100,000 | 470,676,633 | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/games_100000.npz` | weights | 31,584,125 | 0.15 GB | `85d534fb415dc085e950a3f1ae2a272a3032a45bf790c96e63239665b4f387b8` |
+| P1 | 300,000 | 2,237,964,794 | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/games_300000.npz` | weights | 46,763,247 | 0.21 GB | `9bee95bce1681ac35f7b66b53f6ec8117e4c8b254f463e439a03945579e2a494` |
+| P1 | 500,000 | 4,492,110,244 | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/games_500000.npz` | weights | 55,819,475 | 0.25 GB | `455861f0eeb6f6870616c832298a971d248b0cefea65ce643967e00423728097` |
+| P1 | 500,000 |  | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.74 GB | `1698a99681e6cb9f0f3b476a7b54af34474bd0f34ec613808a87c7d449da93db` |
 | R1 | 100,000 | 469,851,466 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_100000.npz` | weights | 28,352,437 | 0.13 GB | `b16394fdcf605372118362497e1efaa121a2252b5c24986d22be60528b6b0abc` |
 | R1 | 300,000 | 2,200,109,519 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_300000.npz` | weights | 43,110,414 | 0.19 GB | `a1f04a354d128e3e0498e47c14bf784f0e61630daf3940694c75e6b30cbf9e37` |
 | R1 | 500,000 | 4,369,188,730 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_500000.npz` | weights | 51,703,756 | 0.23 GB | `a8c978b366ec2854a37b51c990fc82e26ce56558e791745074ea007da6613f26` |
