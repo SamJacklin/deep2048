@@ -9,8 +9,8 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 | J1 existing-table diagnostics | done |
 | J2 exhaustive geometry and tile limits | done: 456 shapes at three tile limits |
 | J3 configurable architectures | done; throughput figures come from the training logs |
-| J4 removal arms | R2 and R1 done to 500,000 games; R3 and R4 queued |
-| J5 factorial | F1 to F4 done to 500,000 games; F6 training; F7 and F8 queued |
+| J4 removal arms | R2 and R1 done to 500,000 games; R3 training; R4 queued |
+| J5 factorial | F1 to F4 and F6 done to 500,000 games; F7 and F8 queued |
 | J6 allocation candidates | not started: waits on J4 and J5 |
 | Figures | seven of the diagnostics drawn; learning curves, score against transitions and against memory redrawn as arms report |
 | REPORT.md, MANIFEST.md | written; updated as the arms report |
@@ -37,8 +37,8 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | F2 | R1 + B8 to 64 | 254,244,175 | 500,000 | done: trained 20:38 to 21:52, evaluated by 22:03 |
 | F3 | R1 + A8 to 128 | 265,256,590 | 500,000 | done: trained 22:04 to 23:19, evaluated by 23:30 |
 | F4 | R1 + B8 to 128 | 265,256,590 | 500,000 | done: trained 23:30 to 00:55, evaluated by 01:05 |
-| F6 | R1 + B9 to 64 | 288,832,981 | to 500,000 | training since 01:05 |
-| R3 | central eight-cell table removed | 272,055,765 | to 500,000 | queued |
+| F6 | R1 + B9 to 64 | 288,832,981 | 500,000 | done: trained 01:05 to 02:16, evaluated by 02:28 |
+| R3 | central eight-cell table removed | 272,055,765 | to 500,000 | training since 02:28 |
 | R4 | both eight-cell tables removed | 255,278,549 | to 500,000 | queued |
 | F7, F8 | R1 + A9 or B9 to 128 | 382,697,102 | to 500,000 | queued last: F8's smoke run peaked at 8.0 GB |
 
@@ -54,6 +54,7 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | F2, whole run to 500,000 games | 1.22 h of training, 4.31B transitions, 7.0 GB peak memory; parked resumable checkpoint 0.69 GB |
 | F3, whole run to 500,000 games | 1.25 h of training, 4.45B transitions, 7.1 GB peak memory; parked resumable checkpoint 0.72 GB |
 | F4, whole run to 500,000 games | 1.40 h of training, 4.44B transitions, 7.2 GB peak memory; parked resumable checkpoint 0.71 GB |
+| F6, whole run to 500,000 games | 1.17 h of training, 4.43B transitions, 7.3 GB peak memory; parked resumable checkpoint 0.72 GB |
 | Smoke runs, 3,000 games | peak memory R1 7.13 GB, F2 7.61 GB, F8 8.00 GB |
 | Disk free | 30 GiB at 23:30; R2's parked resumable checkpoint is 0.69 GB, a milestone's weights 0.13 to 0.2 GB |
 
@@ -82,3 +83,4 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 15 Dec 22:20. Yardstick added to the results: the control less the original Split512 run (same architecture and seed) differs by +5,637 ± 2,653 in the reference player and -1.15 ± 1.17 points of chain conversion at 500,000 games, +383 ± 3,121 and -0.91 ± 1.12 at 1M. Factorial effects relabelled so each single-factor difference is listed once.
 - 15 Dec 23:30. F3 at 500,000 games less R1 of the same age: greedy alone +10,303 ± 3,254, in the reference player +2,888 ± 2,697, chain conversion +2.94 ± 1.16 points, chain512 +1.60 ± 1.12. Less the control: +3,857 ± 3,278, +2,751 ± 2,733, +1.91 ± 1.15, +0.58 ± 1.11. F4 started.
 - 16 Dec 01:05. F4 at 500,000 games less R1 of the same age: greedy alone +8,056 ± 3,308, in the reference player +2,830 ± 2,671, chain conversion +1.79 ± 1.17 points, chain512 +1.09 ± 1.12. Eight-cell half of the factorial complete: tile limit, 128 less 64, averaged over geometry +6,799 ± 2,255 alone and +4.50 ± 0.84 points of chain conversion; interaction +2.21 ± 1.65 points. F6 started.
+- 16 Dec 02:28. F6 at 500,000 games less R1 of the same age: greedy alone +15,989 ± 3,304, in the reference player +2,891 ± 2,712, chain conversion -3.03 ± 1.20 points, chain512 +0.67 ± 1.10. Less the control: +9,543 ± 3,299, +2,754 ± 2,729, -4.06 ± 1.19, -0.35 ± 1.10. To 64, the staircase less geometry A averaged over length: chain -3.71 ± 0.85 points. R3 started.
