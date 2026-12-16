@@ -300,7 +300,21 @@ Interpretation, the two eights together:
 
 Measured, learning step at 500,000 games (`logs/results.log`): R1 and R2 have the same board-level step to within 4% at every stage (1.08, 0.92, 0.99, 1.66 against 1.08, 0.89, 0.95, 1.69), so the difference between them is not a difference in effective learning rate.
 
-Pending, each to 500,000 games: F7 and F8, then the two allocation candidates.
+### R5: N9-C and the central eight both removed (added at the user's request, 16 December 07:50)
+
+| Arm | Small-tile tables | Weights | State |
+|---|---|---:|---|
+| R5 | E8-A, N9-A, N9-B | 231,702,158 (19.8% fewer than the control) | queued to 500,000 games behind P1 and P3, after a smoke run; preflight passes |
+
+R5 is from zero on the same recipe, seed and milestones as every other arm, with the same benchmarks and checkpoints kept. What it is for:
+
+- **Do the two removals interact?** The control, R3, R1 and R5 keep or remove N9-C and the central eight in every combination. The interaction is what N9-C adds with the central eight less without it (the control less R1, less R3 less R5); `results.py` prints it with each table's worth with and without the other.
+- **What does P3's replacement eight add?** P3 is R5 with geometry A's eight to 128 added (248,479,374 weights), so P3 less R5 isolates that table, as F3 less R1 does on R1's tables.
+- Direct comparisons with R0, R1, R3 and P3 of the same age, game for game and board for board.
+
+R5 is not promoted and not extended past 500,000 games until the allocation results have been reviewed.
+
+Pending, each to 500,000 games: F8, then the two allocation candidates, then R5.
 
 ## 5. The factorial (J5)
 

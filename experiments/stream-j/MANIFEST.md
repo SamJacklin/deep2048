@@ -59,6 +59,7 @@ Cells are numbered 4 x row + column. Six-cell tables read every tile; `@64` and 
 | R2 | `stream-j-r2-no-outer-eight-seed42` | E8-B, three nines | 272,055,765 | `NTUPLE_SMALL_STRIPS=middle` |
 | R3 | `stream-j-r3-no-central-eight-seed42` | E8-A, three nines | 272,055,765 | `NTUPLE_SMALL_STRIPS=top` |
 | R4 | `stream-j-r4-no-eights-seed42` | three nines | 255,278,549 | `NTUPLE_SMALL_STRIPS=none` |
+| R5 | `stream-j-r5-outer-eight-two-nines-seed42` | E8-A, N9-A, N9-B | 231,702,158 | `NTUPLE_SMALL_STRIPS=top NTUPLE_SMALL_SHAPES=0-1-2-3-4-5-6-7-8@64,0-1-2-3-4-5-6-7-9@64` |
 | F1 | `stream-j-f1-a8-64-seed42` | R1's + 0-1-2-4-5-6-9-10@64 | 254,244,175 | R1's shapes and the added one |
 | F2 | `stream-j-f2-b8-64-seed42` | R1's + 0-1-5-6-7-9-10-11@64 | 254,244,175 | as F1 |
 | F3 | `stream-j-f3-a8-128-seed42` | R1's + 0-1-2-4-5-6-9-10@128 | 265,256,590 | as F1 |

@@ -9,7 +9,7 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 | J1 existing-table diagnostics | done |
 | J2 exhaustive geometry and tile limits | done: 456 shapes at three tile limits |
 | J3 configurable architectures | done; throughput figures come from the training logs |
-| J4 removal arms | done: R1, R2, R3 and R4 to 500,000 games |
+| J4 removal arms | R1, R2, R3 and R4 done to 500,000 games; R5 (requested 16 December) queued |
 | J5 factorial | F1 to F4, F6 and F7 done to 500,000 games; F8 training |
 | J6 allocation candidates | two chosen and queued behind F8: P1 and a P3 on R1's tables |
 | Figures | seven of the diagnostics drawn; learning curves, score against transitions and against memory redrawn as arms report |
@@ -44,6 +44,7 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | F8 | R1 + B9 to 128 | 382,697,102 | to 500,000 | training since 06:38 |
 | P1 | R1 + A8 to 128 + B8 to 128 | 282,033,806 | to 500,000 | queued behind F8, after a smoke run |
 | P3 | R1 with the central eight replaced by A8 to 128 | 248,479,374 | to 500,000 | queued behind P1 |
+| R5 | N9-C and the central eight removed | 231,702,158 | to 500,000 | queued behind P3, after a smoke run; not to be extended or promoted before review |
 
 ## Resources so far
 
@@ -94,3 +95,4 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 16 Dec 04:10. J6: two allocation candidates chosen from the arms trained so far and queued behind F8, each to 500,000 games after a smoke run. P1: N9-C replaced by the two factorial eights to 128 (282,033,806 weights). P3 on R1's tables: N9-C removed and the central eight replaced by A8 to 128 (248,479,374). Preflight passes for both: weight counts as expected, only the small-tile settings differ from the original recipe.
 - 16 Dec 05:10. R4 at 500,000 games against the control of the same age: greedy alone -7,381 ± 3,277, in the reference player -8,299 ± 2,622, chain conversion -3.36 ± 1.18 points, chain512 -3.36 ± 1.12. Over the four arms that keep or remove each eight: the outer eight kept +5.07 ± 0.84 points of chain conversion, the central eight kept -1.71 ± 0.83. F7 started.
 - 16 Dec 06:37. F7 at 500,000 games less R1 of the same age: greedy alone +13,003 ± 3,267, in the reference player +5,163 ± 2,707, chain conversion -0.82 ± 1.17 points, chain512 +0.06 ± 1.12. Less F3 (the eight-cell version to 128): +2,701 ± 3,279, +2,275 ± 2,755, -3.75 ± 1.18, -1.53 ± 1.13. F8 started.
+- 16 Dec 07:57. R5 added at the user's request: N9-C and the central eight both removed (231,702,158 weights, 19.8% fewer than the control). Preflight passes; `smoke r5` and `r5 500000` appended to the queue behind P3 without touching the running arm. Results script extended: N9-C by central-eight two-by-two (control, R3, R1, R5) and R5, P3 and P1 against their neighbours.

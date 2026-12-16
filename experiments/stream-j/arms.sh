@@ -10,6 +10,7 @@ arm_run() {
     r2) echo stream-j-r2-no-outer-eight-seed42 ;;
     r3) echo stream-j-r3-no-central-eight-seed42 ;;
     r4) echo stream-j-r4-no-eights-seed42 ;;
+    r5) echo stream-j-r5-outer-eight-two-nines-seed42 ;;
     f1|f2|f3|f4|f6|f7|f8) echo stream-j-$1-$(slot_name $1)-seed42 ;;
     p1) echo stream-j-p1-two-eights-128-seed42 ;;
     p3) echo stream-j-p3-compact-a8-128-seed42 ;;
@@ -36,6 +37,7 @@ arm_settings() {
     r2) echo "NTUPLE_SMALL_STRIPS=middle" ;;
     r3) echo "NTUPLE_SMALL_STRIPS=top" ;;
     r4) echo "NTUPLE_SMALL_STRIPS=none" ;;
+    r5) echo "NTUPLE_SMALL_STRIPS=top NTUPLE_SMALL_SHAPES=$BACKGROUND" ;;
     f1|f2|f3|f4|f6|f7|f8) echo "NTUPLE_SMALL_SHAPES=$BACKGROUND,$(slot_shape ${1#smoke-})" ;;
     # J6: N9-C replaced by both factorial eights to 128; and the smaller one, N9-C removed and the central eight replaced by A8 to 128
     p1) echo "NTUPLE_SMALL_SHAPES=$BACKGROUND,$A8@128,$B8@128" ;;

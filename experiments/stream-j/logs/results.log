@@ -200,6 +200,16 @@ The two eight-cell tables, kept or removed (the control has both, R3 the outer o
 | 500,000 | the central eight kept, averaged | +2,722 ± 2,304 | +3,942 ± 1,843 | -1.71 ± 0.83 | +1.33 ± 0.79 |
 | 500,000 | interaction: what the outer eight adds with the central eight less without | -3,322 ± 4,620 | +4,451 ± 3,662 | +2.82 ± 1.69 | -3.04 ± 1.54 |
 
+N9-C and the central eight, kept or removed (the control has both, R3 N9-C only, R1 the central eight only, R5 neither), game for game and board for board
+
+| Games | Effect | greedy alone | greedy in the reference player | chain conversion | chain512 conversion |
+|---:|---|---:|---:|---:|---:|
+
+R5 and P3 against their neighbours of the same age (P3 is R5 with the eight of geometry A to 128 added)
+
+| Games | Difference | greedy alone | greedy in the reference player | chain conversion | chain512 conversion |
+|---:|---|---:|---:|---:|---:|
+
 Training resources by session end
 
 | Arm | Games | Transitions | Wall-clock | CPU | Peak resident memory | Transitions a second | Games a second |
@@ -238,6 +248,8 @@ Training resources by session end
 | F7: R1 + A9 to 128 | 100,000 | 486,449,693 | 0.19 h | 1.2 h | 7.43 GB | 726,653 | 149.4 |
 | F7: R1 + A9 to 128 | 300,000 | 2,240,533,561 | 0.68 h | 4.8 h | 7.43 GB | 917,022 | 122.8 |
 | F7: R1 + A9 to 128 | 500,000 | 4,437,721,541 | 1.26 h | 9.0 h | 7.43 GB | 976,055 | 110.0 |
+| F8: R1 + B9 to 128 | 100,000 | 473,065,710 | 0.16 h | 1.0 h | 7.38 GB | 803,826 | 169.9 |
+| F8: R1 + B9 to 128 | 300,000 | 2,253,580,086 | 0.74 h | 5.2 h | 7.43 GB | 847,899 | 112.9 |
 
 Learning-step check (J7.1): the checkpoint's own greedy play, by stage (below 8192, 8192, 16384, after the 32768). The step is the sum over a board's weights of multiplicity squared times coherence: the rate times it is the share of an error that one update moves the board's own value by.
 

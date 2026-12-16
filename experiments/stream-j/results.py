@@ -25,6 +25,7 @@ ARMS = {
     "r2": ("stream-j-r2-no-outer-eight-seed42", "R2: outer eight removed", 272_055_765, None),
     "r3": ("stream-j-r3-no-central-eight-seed42", "R3: central eight removed", 272_055_765, None),
     "r4": ("stream-j-r4-no-eights-seed42", "R4: both eights removed", 255_278_549, None),
+    "r5": ("stream-j-r5-outer-eight-two-nines-seed42", "R5: N9-C and the central eight removed", 231_702_158, None),
     "f1": ("stream-j-f1-a8-64-seed42", "F1: R1 + A8 to 64", 254_244_175, ("A", 64, 8)),
     "f2": ("stream-j-f2-b8-64-seed42", "F2: R1 + B8 to 64", 254_244_175, ("B", 64, 8)),
     "f3": ("stream-j-f3-a8-128-seed42", "F3: R1 + A8 to 128", 265_256_590, ("A", 128, 8)),
@@ -206,21 +207,40 @@ if __name__ == "__main__":
                                   "p_bonferroni": float(f"{min(1.0, p * len(found[k])):.4g}")})
             print(f"| {d} | {e} | " + " | ".join(cellsout) + " |")
 
-    print("\nThe two eight-cell tables, kept or removed (the control has both, R3 the outer only, R2 the central only, R4 neither), game for game and board for board\n\n"
-          "| Games | Effect | " + " | ".join(OUTCOMES) + " |\n|---:|---|---:|---:|---:|---:|")
     removal = []
+
+    def kept_or_removed(title, first, second, both, first_only, second_only, neither):
+        """What each of two tables is worth with and without the other, over the four arms that keep or remove them."""
+        print(f"\n{title}, game for game and board for board\n\n| Games | Effect | " + " | ".join(OUTCOMES) + " |\n|---:|---|---:|---:|---:|---:|")
+        for g in MILESTONES:
+            if not all((a, g) in at for a in (both, first_only, second_only, neither)):
+                continue
+            b, f, s2, n = (at[a, g] for a in (both, first_only, second_only, neither))
+            for effect, terms in ((f"{first} kept, with {second}", ((1, b), (-1, s2))), (f"{first} kept, without {second}", ((1, f), (-1, n))),
+                                  (f"{first} kept, averaged", ((.5, b), (-.5, s2), (.5, f), (-.5, n))),
+                                  (f"{second} kept, with {first}", ((1, b), (-1, f))), (f"{second} kept, without {first}", ((1, s2), (-1, n))),
+                                  (f"{second} kept, averaged", ((.5, b), (-.5, f), (.5, s2), (-.5, n))),
+                                  (f"interaction: what {first} adds with {second} less without", ((1, b), (-1, s2), (-1, f), (1, n)))):
+                c = {k: contrast([(w, x.get(k)) for w, x in terms]) for k in OUTCOMES}
+                removal.append({"design": title, "games": g, "effect": effect, **{k: [round(v, 3) for v in c[k][:2]] for k in OUTCOMES if c[k]}})
+                print(f"| {g:,} | {effect} | " + " | ".join(shown(c[k], 2 if "conversion" in k else 0) for k in OUTCOMES) + " |")
+
+    kept_or_removed("The two eight-cell tables, kept or removed (the control has both, R3 the outer only, R2 the central only, R4 neither)",
+                    "the outer eight", "the central eight", "control", "r3", "r2", "r4")
+    kept_or_removed("N9-C and the central eight, kept or removed (the control has both, R3 N9-C only, R1 the central eight only, R5 neither)",
+                    "N9-C", "the central eight", "control", "r3", "r1", "r5")
+
+    print("\nR5 and P3 against their neighbours of the same age (P3 is R5 with the eight of geometry A to 128 added)\n\n| Games | Difference | " + " | ".join(OUTCOMES) + " |\n|---:|---|---:|---:|---:|---:|")
+    neighbours = []
     for g in MILESTONES:
-        if not all((a, g) in at for a in ("control", "r2", "r3", "r4")):
-            continue
-        both, outer, central, neither = (at[a, g] for a in ("control", "r3", "r2", "r4"))
-        for effect, terms in (("the outer eight kept, with the central eight", ((1, both), (-1, central))), ("the outer eight kept, without the central eight", ((1, outer), (-1, neither))),
-                              ("the outer eight kept, averaged", ((.5, both), (-.5, central), (.5, outer), (-.5, neither))),
-                              ("the central eight kept, with the outer eight", ((1, both), (-1, outer))), ("the central eight kept, without the outer eight", ((1, central), (-1, neither))),
-                              ("the central eight kept, averaged", ((.5, both), (-.5, outer), (.5, central), (-.5, neither))),
-                              ("interaction: what the outer eight adds with the central eight less without", ((1, both), (-1, central), (-1, outer), (1, neither)))):
-            c = {k: contrast([(w, x.get(k)) for w, x in terms]) for k in OUTCOMES}
-            removal.append({"games": g, "effect": effect, **{k: [round(v, 3) for v in c[k][:2]] for k in OUTCOMES if c[k]}})
-            print(f"| {g:,} | {effect} | " + " | ".join(shown(c[k], 2 if "conversion" in k else 0) for k in OUTCOMES) + " |")
+        for a, b, label in (("r5", "control", "R5 less the control"), ("r5", "r1", "R5 less R1: the central eight removed from R1"), ("r5", "r3", "R5 less R3: N9-C removed from R3"),
+                            ("p3", "r5", "P3 less R5: what the replacement eight adds"), ("p3", "r1", "P3 less R1: the replacement eight in place of the central eight"),
+                            ("p3", "control", "P3 less the control"), ("p1", "control", "P1 less the control"), ("p1", "f3", "P1 less F3: the second eight to 128"), ("p1", "f4", "P1 less F4: the second eight to 128")):
+            if (a, g) not in at or (b, g) not in at:
+                continue
+            c = {k: contrast([(1, at[a, g].get(k)), (-1, at[b, g].get(k))]) for k in OUTCOMES}
+            neighbours.append({"games": g, "difference": label, **{k: [round(v, 3) for v in c[k][:2]] for k in OUTCOMES if c[k]}})
+            print(f"| {g:,} | {label} | " + " | ".join(shown(c[k], 2 if "conversion" in k else 0) for k in OUTCOMES) + " |")
 
     print("\nTraining resources by session end\n\n| Arm | Games | Transitions | Wall-clock | CPU | Peak resident memory | Transitions a second | Games a second |\n|---|---:|---:|---:|---:|---:|---:|---:|")
     for arm in ARMS:
@@ -263,7 +283,7 @@ if __name__ == "__main__":
         with open(DATA + "contrasts.csv", "w", newline="") as f:
             out = csv.DictWriter(f, fieldnames=list(contrasts[0]))
             out.writeheader(); out.writerows(contrasts)
-    json.dump({"arms": {a: {"run": s[0], "what": s[1], "weights": s[2], "cell": s[3]} for a, s in ARMS.items()}, "results": records, "control_less_original_run": repeats, "eight_cell_tables_kept_or_removed": removal, "contrasts": contrasts, "learning": learning}, open(DATA + "results.json", "w"), indent=1)
+    json.dump({"arms": {a: {"run": s[0], "what": s[1], "weights": s[2], "cell": s[3]} for a, s in ARMS.items()}, "results": records, "control_less_original_run": repeats, "tables_kept_or_removed": removal, "candidates_and_neighbours": neighbours, "contrasts": contrasts, "learning": learning}, open(DATA + "results.json", "w"), indent=1)
 
     if "figures" in sys.argv[1:]:
         import matplotlib
@@ -271,11 +291,13 @@ if __name__ == "__main__":
         import matplotlib.pyplot as plt
         import figures as F
         style = {"control": (F.INK, "-", "o"), "r1": (F.BLUE, "-", "o"), "r2": (F.ORANGE, "-", "o"), "r3": (F.AQUA, "-", "o"), "r4": (F.YELLOW, "-", "o"),
-                 "p1": (F.BLUE, (0, (4, 2)), "s"), "p3": (F.ORANGE, (0, (4, 2)), "s")}
+                 "r5": (F.SOFT, (0, (4, 2)), "o"), "p1": (F.BLUE, "-", "s"), "p3": (F.ORANGE, "-", "s"), "f3": (F.AQUA, (0, (4, 2)), "o")}
         for arm, spec in ARMS.items():
             if arm.startswith("f"):
                 style[arm] = (F.BLUE if spec[3][0] == "A" else F.ORANGE, "-" if spec[3][1] == 64 else (0, (4, 2)), "o" if spec[3][2] == 8 else "s")
-        groups = [("Removal arms, and allocation candidates (dashes, squares)", ["control", "r1", "r2", "r3", "r4", "p1", "p3"]), ("Factorial arms (colour: geometry; dashes: to 128; squares: nine cells)", ["r1", "f1", "f2", "f3", "f4", "control", "f6", "f7", "f8"])]
+        groups = [("Removal arms", ["control", "r1", "r2", "r3", "r4", "r5"]), ("Factorial arms (colour: geometry; dashes: to 128; squares: nine cells)", ["r1", "f1", "f2", "f3", "f4", "control", "f6", "f7", "f8"]),
+                  ("Allocation candidates and their neighbours", ["control", "r5", "f3", "p1", "p3"])]
+        base_style = {**style, "f3": (F.AQUA, "-", "o")}
         short = lambda arm, factorial=False: "F5" if arm == "control" and factorial else "R0" if arm == "control" else ARMS[arm][1].split(":")[0]
         factorial_style = {"r1": ("#9a9a9a", "-", "o"), "control": (F.BLUE, "-", "s")}
         curves = {arm: history(ARMS[arm][0]) for arm in ARMS}
@@ -287,25 +309,32 @@ if __name__ == "__main__":
             return h[window - 1:], np.convolve(h[:, 2], k, mode="valid")
 
         # learning curves: the trainer's own games, and each arm less the control at the same games
-        fig, axes = plt.subplots(2, 2, figsize=(12.4, 8.6), sharex=True, gridspec_kw={"wspace": 0.16, "hspace": 0.2, "left": 0.07, "right": 0.9, "top": 0.89, "bottom": 0.09})
+        fig, axes = plt.subplots(2, 3, figsize=(17.4, 8.6), sharex=True, gridspec_kw={"wspace": 0.17, "hspace": 0.2, "left": 0.05, "right": 0.955, "top": 0.89, "bottom": 0.09})
         limit = max((len(curves[a]) for a in ARMS if a != "control"), default=0) * 1000
         base_h, base_y = rolling(curves["control"])
         for c, (title, arms) in enumerate(groups):
             ends = []
             for arm in arms:
-                colour, dash, marker = factorial_style.get(arm, style[arm]) if c else style[arm]
+                colour, dash, marker = factorial_style.get(arm, style[arm]) if c == 1 else base_style[arm]
                 h, y = rolling(curves[arm])
                 keep = h[:, 0] <= max(limit, 100_000)
                 if not keep.sum():
                     continue
-                axes[0, c].plot(h[keep, 0] / 1e3, y[keep] / 1e3, color=colour, linestyle=dash, linewidth=1.6, marker=marker, markevery=[int(keep.sum()) - 1], markersize=5, label=short(arm, c))
+                axes[0, c].plot(h[keep, 0] / 1e3, y[keep] / 1e3, color=colour, linestyle=dash, linewidth=1.6, marker=marker, markevery=[int(keep.sum()) - 1], markersize=5, label=short(arm, c == 1))
                 n = min(int(keep.sum()), len(base_y))
                 if arm != "control":
                     axes[1, c].plot(h[:n, 0] / 1e3, (y[:n] - base_y[:n]) / 1e3, color=colour, linestyle=dash, linewidth=1.6, marker=marker, markevery=[n - 1], markersize=5)
-                    ends.append((float((y[:n] - base_y[:n])[-1]) / 1e3, h[n - 1, 0] / 1e3, short(arm, c)))
+                    ends.append((float((y[:n] - base_y[:n])[-1]) / 1e3, h[n - 1, 0] / 1e3, short(arm, c == 1)))
             ends.sort()
-            for k, (v, xx, label) in enumerate(ends):
-                axes[1, c].annotate(label, (xx, v), xytext=(8, 0), textcoords="offset points", fontsize=8, va="center", color=F.INK)
+            # end labels are set at least a line apart, in order, so that close curves stay named
+            low, high = axes[1, c].get_ylim()
+            gap, placed = (high - low) * 0.045, []
+            for v, xx, label in ends:
+                placed.append(max(v, placed[-1] + gap) if placed else v)
+            shift = max(0.0, placed[-1] - (high - gap / 2)) if placed else 0.0
+            for (v, xx, label), y_at in zip(ends, placed):
+                axes[1, c].annotate(label, (xx, v), xytext=(xx + 14, y_at - shift), textcoords="data", fontsize=8, va="center", color=F.INK, annotation_clip=False,
+                                    arrowprops={"arrowstyle": "-", "color": F.GRID, "linewidth": 0.8})
             axes[1, c].axhline(0, color=F.INK, linewidth=0.8)
             axes[0, c].set_title(title, fontsize=10, pad=8); axes[0, c].legend(fontsize=8, ncol=3, loc="lower right", handlelength=2.6)
             for r in range(2):
@@ -317,16 +346,16 @@ if __name__ == "__main__":
                  "differences between arms include that seed's luck.")
 
         # score against transitions and against memory, from the evaluations
-        fig, axes = plt.subplots(2, 2, figsize=(12.4, 8.6), sharex=True, gridspec_kw={"wspace": 0.16, "hspace": 0.16, "left": 0.07, "right": 0.9, "top": 0.89, "bottom": 0.09})
+        fig, axes = plt.subplots(2, 3, figsize=(17.4, 8.6), sharex=True, gridspec_kw={"wspace": 0.17, "hspace": 0.16, "left": 0.05, "right": 0.985, "top": 0.89, "bottom": 0.09})
         for c, (title, arms) in enumerate(groups):
             for r, k in enumerate(("greedy alone", "greedy in the reference player")):
                 ax = axes[r, c]
                 for arm in arms:
-                    colour, dash, marker = factorial_style.get(arm, style[arm]) if c else style[arm]
+                    colour, dash, marker = factorial_style.get(arm, style[arm]) if c == 1 else base_style[arm]
                     pts = [(trained[arm][g][0] / 1e9, at[arm, g][k].mean() / 1e3, se(at[arm, g][k]) / 1e3) for g in MILESTONES if (arm, g) in at and g in trained[arm]]
                     if pts:
                         p = np.array(pts)
-                        ax.errorbar(p[:, 0], p[:, 1], yerr=p[:, 2], color=colour, linestyle=dash, linewidth=1.6, marker=marker, markersize=5, capsize=2, label=short(arm, c))
+                        ax.errorbar(p[:, 0], p[:, 1], yerr=p[:, 2], color=colour, linestyle=dash, linewidth=1.6, marker=marker, markersize=5, capsize=2, label=short(arm, c == 1))
                 F.clean(ax, "y"); ax.tick_params(labelsize=8)
                 if r == 0:
                     ax.set_title(title, fontsize=10, pad=8); ax.legend(fontsize=8, ncol=3, loc="lower right", handlelength=2.6)
