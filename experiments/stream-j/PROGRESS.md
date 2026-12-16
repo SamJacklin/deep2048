@@ -42,7 +42,7 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | R4 | both eight-cell tables removed | 255,278,549 | 500,000 | done: trained 03:47 to 05:00, evaluated by 05:10 |
 | F7 | R1 + A9 to 128 | 382,697,102 | 500,000 | done: trained 05:10 to 06:26, evaluated by 06:37 |
 | F8 | R1 + B9 to 128 | 382,697,102 | 500,000 | done: trained 06:38 to 07:59, evaluated by 08:10 |
-| P1 | R1 + A8 to 128 + B8 to 128 | 282,033,806 | to 500,000 | training since 08:11, after its smoke run (7.4 GB peak) |
+| P1 | R1 + A8 to 128 + B8 to 128 | 282,033,806 | to 500,000 | training since 08:12, after its smoke run (7.4 GB peak; P3's 7.7 GB) |
 | P3 | R1 with the central eight replaced by A8 to 128 | 248,479,374 | to 500,000 | queued behind P1 |
 | R5 | N9-C and the central eight removed | 231,702,158 | to 500,000 | queued behind P3, after a smoke run; not to be extended or promoted before review |
 
