@@ -15,7 +15,7 @@ from deep_2048.agents.ntuple.train import _load_or_create, _load_or_create_trace
 
 ORIGINAL = "experiments/methods-8x6-scratch-stall-small-three-split512/manifest.json"
 EXPECTED = {"control": 288_832_981, "r1": 248_479_374, "r2": 272_055_765, "r3": 272_055_765, "r4": 255_278_549, "f1": 254_244_175, "f2": 254_244_175,
-            "f3": 265_256_590, "f4": 265_256_590, "f6": 288_832_981, "f7": 382_697_102, "f8": 382_697_102}
+            "f3": 265_256_590, "f4": 265_256_590, "f6": 288_832_981, "f7": 382_697_102, "f8": 382_697_102, "p1": 282_033_806, "p3": 248_479_374}
 # Settings added to the trainer since the original run, and the value at which each is off
 ADDED_OFF = {"UPDATE_ALL": False, "TARGET_SYNC_GAMES": 0, "LAP_TILE": None, "LAP_TABLES": None, "GLOBAL_FEATURES": False, "SMALL_STRIPS": "both"}
 PER_RUN = ("TRAINING_GAMES", "SNAPSHOT_AT", "CHECKPOINT_DIR", "OUTPUT_DIR")

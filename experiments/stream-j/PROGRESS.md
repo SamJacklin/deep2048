@@ -11,7 +11,7 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 | J3 configurable architectures | done; throughput figures come from the training logs |
 | J4 removal arms | R2, R1 and R3 done to 500,000 games; R4 training |
 | J5 factorial | F1 to F4 and F6 done to 500,000 games; F7 and F8 queued |
-| J6 allocation candidates | not started: waits on J4 and J5 |
+| J6 allocation candidates | two chosen and queued behind F8: P1 and a P3 on R1's tables |
 | Figures | seven of the diagnostics drawn; learning curves, score against transitions and against memory redrawn as arms report |
 | REPORT.md, MANIFEST.md | written; updated as the arms report |
 
@@ -41,6 +41,8 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | R3 | central eight-cell table removed | 272,055,765 | 500,000 | done: trained 02:28 to 03:36, evaluated by 03:47 |
 | R4 | both eight-cell tables removed | 255,278,549 | to 500,000 | training since 03:47 |
 | F7, F8 | R1 + A9 or B9 to 128 | 382,697,102 | to 500,000 | queued last: F8's smoke run peaked at 8.0 GB |
+| P1 | R1 + A8 to 128 + B8 to 128 | 282,033,806 | to 500,000 | queued behind F8, after a smoke run |
+| P3 | R1 with the central eight replaced by A8 to 128 | 248,479,374 | to 500,000 | queued behind P1 |
 
 ## Resources so far
 
@@ -86,3 +88,4 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 16 Dec 01:05. F4 at 500,000 games less R1 of the same age: greedy alone +8,056 ± 3,308, in the reference player +2,830 ± 2,671, chain conversion +1.79 ± 1.17 points, chain512 +1.09 ± 1.12. Eight-cell half of the factorial complete: tile limit, 128 less 64, averaged over geometry +6,799 ± 2,255 alone and +4.50 ± 0.84 points of chain conversion; interaction +2.21 ± 1.65 points. F6 started.
 - 16 Dec 02:28. F6 at 500,000 games less R1 of the same age: greedy alone +15,989 ± 3,304, in the reference player +2,891 ± 2,712, chain conversion -3.03 ± 1.20 points, chain512 +0.67 ± 1.10. Less the control: +9,543 ± 3,299, +2,754 ± 2,729, -4.06 ± 1.19, -0.35 ± 1.10. To 64, the staircase less geometry A averaged over length: chain -3.71 ± 0.85 points. R3 started.
 - 16 Dec 03:47. R3 at 500,000 games against the control of the same age: greedy alone -1,061 ± 3,294, in the reference player -6,167 ± 2,620, chain conversion +0.30 ± 1.18 points, chain512 +0.19 ± 1.09. Against R2: chain +6.78 ± 1.18 points. R4 started.
+- 16 Dec 04:10. J6: two allocation candidates chosen from the arms trained so far and queued behind F8, each to 500,000 games after a smoke run. P1: N9-C replaced by the two factorial eights to 128 (282,033,806 weights). P3 on R1's tables: N9-C removed and the central eight replaced by A8 to 128 (248,479,374). Preflight passes for both: weight counts as expected, only the small-tile settings differ from the original recipe.

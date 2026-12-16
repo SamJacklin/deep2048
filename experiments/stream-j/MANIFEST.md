@@ -66,6 +66,8 @@ Cells are numbered 4 x row + column. Six-cell tables read every tile; `@64` and 
 | F6 | `stream-j-f6-b9-64-seed42` | R1's + 0-1-2-5-6-7-9-10-11@64 | 288,832,981 | as F1 |
 | F7 | `stream-j-f7-a9-128-seed42` | R1's + 0-1-2-4-5-6-8-9-10@128 | 382,697,102 | as F1 |
 | F8 | `stream-j-f8-b9-128-seed42` | R1's + 0-1-2-5-6-7-9-10-11@128 | 382,697,102 | as F1 |
+| P1 | `stream-j-p1-two-eights-128-seed42` | R1's + 0-1-2-4-5-6-9-10@128 + 0-1-5-6-7-9-10-11@128 | 282,033,806 | `NTUPLE_SMALL_SHAPES=$BACKGROUND,$A8@128,$B8@128` |
+| P3 | `stream-j-p3-compact-a8-128-seed42` | outer eight, N9-A, N9-B + 0-1-2-4-5-6-9-10@128 | 248,479,374 | `NTUPLE_SMALL_STRIPS=top NTUPLE_SMALL_SHAPES=$BACKGROUND,$A8@128` |
 
 Table names: E8-A 0-1-2-3-4-5-6-7, E8-B 4-5-6-7-8-9-10-11 (both to 128); N9-A 0-1-2-3-4-5-6-7-8, N9-B 0-1-2-3-4-5-6-7-9, N9-C 0-1-2-4-5-6-8-9-10 (all to 64). The choices of the removed nine and of geometries A and B are in `choices.sh`, written by `j5_select.py` before any arm they affect trained (`logs/j5-select.log`).
 

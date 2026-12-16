@@ -349,7 +349,20 @@ Interpretation:
 
 ## 6. Allocation candidates (J6)
 
-No candidate has been trained. The coverage measure names a table for each option (`logs/j2-collections.log`); it does not say any of them plays better.
+Two candidates are chosen and queued to 500,000 games behind F7 and F8 (decided at 04:10 on 16 December, from the arms trained by then; neither has trained yet):
+
+| Candidate | Small-tile tables | Weights | What it asks | Evidence for choosing it |
+|---|---|---:|---|---|
+| P1: N9-C replaced by two eights to 128 | E8-A, E8-B, N9-A, N9-B, A8 to 128, B8 to 128 | 282,033,806 (2.4% fewer than the control) | Do the gains of F3 and F4 add? Stronger at similar memory? | Each eight to 128 is worth about 3 points of chain conversion and 8,000 to 10,000 of greedy score alone over R1 (section 5) |
+| P3 on R1's tables: N9-C removed, the central eight replaced by A8 to 128 | E8-A, N9-A, N9-B, A8 to 128 | 248,479,374 (14.0% fewer, R1's count) | Equivalent strength with fewer weights? A same-memory change of one table's shape against R1 | N9-C and the central eight can each be removed without a conversion cost (R1, R3); A8 to 128 is the best single addition (F3) |
+
+Decisions and their limits:
+
+- The shapes are the two the factorial trained, not the ones the coverage measure names below. The trained arms showed the measure ranks the tile limit correctly and the shape wrongly (section 5), so a shape with a trained result behind it is the better-supported choice.
+- The assignment's P3 keeps all three nines (288,832,981 weights). The version queued also leaves out N9-C, since R1 showed that table adds nothing measurable; it has R1's weight count, so R1 is its same-memory comparison.
+- P2 and P5 (a further nine to 64) are not chosen: coverage gives them a third of an eight to 128's gain at 2.4 times the weights, and the staircase nine to 64 (F6) lost chain conversion. P4 (an eight to 128 added to all 13) is P1 with N9-C kept, and N9-C is the table R1 showed to be dead weight. P6 (many short tables to 32) has no trained evidence for or against, and no max-32 arm is trained: nothing measured gives the specific support the assignment asks for (J5.5).
+
+What the coverage measure names for each option (`logs/j2-collections.log`); it does not say any of them plays better.
 
 | Option | Start | Table the coverage measure adds | Late cell pairs added | Pairs held after (present five: 89.98%) |
 |---|---|---|---:|---:|

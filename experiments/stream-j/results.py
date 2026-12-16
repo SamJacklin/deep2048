@@ -32,6 +32,8 @@ ARMS = {
     "f6": ("stream-j-f6-b9-64-seed42", "F6: R1 + B9 to 64", 288_832_981, ("B", 64, 9)),
     "f7": ("stream-j-f7-a9-128-seed42", "F7: R1 + A9 to 128", 382_697_102, ("A", 128, 9)),
     "f8": ("stream-j-f8-b9-128-seed42", "F8: R1 + B9 to 128", 382_697_102, ("B", 128, 9)),
+    "p1": ("stream-j-p1-two-eights-128-seed42", "P1: R1 + A8 and B8 to 128", 282_033_806, None),
+    "p3": ("stream-j-p3-compact-a8-128-seed42", "P3: R1 with the central eight replaced by A8 to 128", 248_479_374, None),
 }
 MILESTONES = (100_000, 300_000, 500_000, 1_000_000, 2_000_000)
 KINDS = ("chain", "chain512")
@@ -158,10 +160,10 @@ if __name__ == "__main__":
         records.append(record)
 
     for other, title in (("control", "Each arm less the control (R0) of the same age, game for game and board for board"),
-                         ("r1", "Each factorial arm less R1, its background, of the same age: what the added table is worth")):
+                         ("r1", "Each factorial arm and allocation candidate less R1, their background, of the same age: what the added table is worth")):
         print(f"\n{title}\n\n| Arm | Games | Greedy alone | 95% interval | Greedy in the reference player | 95% interval | Chain, points | Chain512, points |\n|---|---:|---:|---:|---:|---:|---:|---:|")
         for (arm, g), o in at.items():
-            if arm == other or (other, g) not in at or (other == "r1" and ARMS[arm][3] is None):
+            if arm == other or (other, g) not in at or (other == "r1" and ARMS[arm][3] is None and not arm.startswith("p")):
                 continue
             c = {k: contrast([(1, o.get(k)), (-1, at[other, g].get(k))]) for k in OUTCOMES}
             interval = lambda k: f"{c[k][0] - 1.96 * c[k][1]:+,.0f} to {c[k][0] + 1.96 * c[k][1]:+,.0f}" if c[k] else ""
@@ -252,11 +254,12 @@ if __name__ == "__main__":
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         import figures as F
-        style = {"control": (F.INK, "-", "o"), "r1": (F.BLUE, "-", "o"), "r2": (F.ORANGE, "-", "o"), "r3": (F.AQUA, "-", "o"), "r4": (F.YELLOW, "-", "o")}
+        style = {"control": (F.INK, "-", "o"), "r1": (F.BLUE, "-", "o"), "r2": (F.ORANGE, "-", "o"), "r3": (F.AQUA, "-", "o"), "r4": (F.YELLOW, "-", "o"),
+                 "p1": (F.BLUE, (0, (4, 2)), "s"), "p3": (F.ORANGE, (0, (4, 2)), "s")}
         for arm, spec in ARMS.items():
             if arm.startswith("f"):
                 style[arm] = (F.BLUE if spec[3][0] == "A" else F.ORANGE, "-" if spec[3][1] == 64 else (0, (4, 2)), "o" if spec[3][2] == 8 else "s")
-        groups = [("Removal arms", ["control", "r1", "r2", "r3", "r4"]), ("Factorial arms (colour: geometry; dashes: to 128; squares: nine cells)", ["r1", "f1", "f2", "f3", "f4", "control", "f6", "f7", "f8"])]
+        groups = [("Removal arms, and allocation candidates (dashes, squares)", ["control", "r1", "r2", "r3", "r4", "p1", "p3"]), ("Factorial arms (colour: geometry; dashes: to 128; squares: nine cells)", ["r1", "f1", "f2", "f3", "f4", "control", "f6", "f7", "f8"])]
         short = lambda arm, factorial=False: "F5" if arm == "control" and factorial else "R0" if arm == "control" else ARMS[arm][1].split(":")[0]
         factorial_style = {"r1": ("#9a9a9a", "-", "o"), "control": (F.BLUE, "-", "s")}
         curves = {arm: history(ARMS[arm][0]) for arm in ARMS}
@@ -332,10 +335,10 @@ if __name__ == "__main__":
                 for arm in shown_arms:
                     if k not in at[arm, latest]:
                         continue
-                    colour = F.INK if arm == "control" else F.BLUE if arm.startswith("r") else F.ORANGE
+                    colour = F.INK if arm == "control" else F.BLUE if arm.startswith("r") else F.AQUA if arm.startswith("p") else F.ORANGE
                     x, y, e = ARMS[arm][2] / 1e6 + nudge[arm], at[arm, latest][k].mean() / unit, se(at[arm, latest][k]) / unit
                     ax.errorbar(x, y, yerr=e, color=colour, marker="o", markersize=7, capsize=2, linewidth=1.2, markeredgecolor="white", markeredgewidth=1.2,
-                                label={"c": "control", "r": "removal arm", "f": "factorial arm"}[arm[0]])
+                                label={"c": "control", "r": "removal arm", "f": "factorial arm", "p": "allocation candidate"}[arm[0]])
                     ax.annotate(short(arm), (x, y), xytext=(-7 if nudge[arm] < 0 else 7, -3), textcoords="offset points", fontsize=8.4, color=F.INK, ha="right" if nudge[arm] < 0 else "left")
                 F.clean(ax, "y"); ax.tick_params(labelsize=8); ax.set_xlabel("weights (millions)", fontsize=8.6)
                 ax.set_title(title, fontsize=10, pad=8)
