@@ -317,22 +317,31 @@ if __name__ == "__main__":
         F.finish(fig, "score-vs-transitions", "Score against training transitions: 4,000 greedy games at each milestone",
                  "Bars are one standard error over the 4,000 evaluation games (seeds 600,000 on, the same for every arm). In the reference player the main network plays to the first 16384 and the arm after it.")
 
-        latest = max((g for g in MILESTONES if sum((arm, g) in at for arm in ARMS) >= 2), default=None)
+        counts = {g: sum((arm, g) in at for arm in ARMS) for g in MILESTONES}
+        latest = max((g for g in MILESTONES if counts[g] >= 2), key=lambda g: (counts[g], g), default=None)
         if latest:
-            fig, axes = plt.subplots(1, 2, figsize=(12.4, 5.4), gridspec_kw={"wspace": 0.2, "left": 0.07, "right": 0.985, "top": 0.82, "bottom": 0.17})
-            for ax, k in zip(axes, ("greedy alone", "greedy in the reference player")):
-                for arm in ARMS:
-                    if (arm, latest) not in at:
+            shown_arms = [arm for arm in ARMS if (arm, latest) in at]
+            # arms of equal weight count are set a little apart so that their bars do not hide each other
+            nudge, span = {}, (max(ARMS[a][2] for a in shown_arms) - min(ARMS[a][2] for a in shown_arms)) / 1e6
+            for arm in shown_arms:
+                same = [a for a in shown_arms if ARMS[a][2] == ARMS[arm][2]]
+                nudge[arm] = (same.index(arm) - (len(same) - 1) / 2) * 0.04 * span
+            panels = [("greedy alone", "Greedy alone (thousands)", 1e3), ("greedy in the reference player", "Greedy in the reference player (thousands)", 1e3), ("chain conversion", "Chain boards carried to the 32768 (%)", 1)]
+            fig, axes = plt.subplots(1, 3, figsize=(13.6, 5.4), gridspec_kw={"wspace": 0.2, "left": 0.05, "right": 0.985, "top": 0.82, "bottom": 0.17})
+            for ax, (k, title, unit) in zip(axes, panels):
+                for arm in shown_arms:
+                    if k not in at[arm, latest]:
                         continue
                     colour = F.INK if arm == "control" else F.BLUE if arm.startswith("r") else F.ORANGE
-                    x, y, e = ARMS[arm][2] / 1e6, at[arm, latest][k].mean() / 1e3, se(at[arm, latest][k]) / 1e3
+                    x, y, e = ARMS[arm][2] / 1e6 + nudge[arm], at[arm, latest][k].mean() / unit, se(at[arm, latest][k]) / unit
                     ax.errorbar(x, y, yerr=e, color=colour, marker="o", markersize=7, capsize=2, linewidth=1.2, markeredgecolor="white", markeredgewidth=1.2,
                                 label={"c": "control", "r": "removal arm", "f": "factorial arm"}[arm[0]])
-                    ax.annotate(short(arm), (x, y), xytext=(7, 4), textcoords="offset points", fontsize=8.4, color=F.INK)
-                F.clean(ax, "y"); ax.tick_params(labelsize=8); ax.set_xlabel("weights (millions; four bytes each to play, eight to train)", fontsize=8.6)
-                ax.set_title(k[0].upper() + k[1:] + " (thousands)", fontsize=10, pad=8)
+                    ax.annotate(short(arm), (x, y), xytext=(-7 if nudge[arm] < 0 else 7, -3), textcoords="offset points", fontsize=8.4, color=F.INK, ha="right" if nudge[arm] < 0 else "left")
+                F.clean(ax, "y"); ax.tick_params(labelsize=8); ax.set_xlabel("weights (millions)", fontsize=8.6)
+                ax.set_title(title, fontsize=10, pad=8)
             handles, labels = axes[0].get_legend_handles_labels()
             keep = {l: h for h, l in zip(handles, labels)}
-            fig.legend(keep.values(), keep.keys(), loc="upper left", bbox_to_anchor=(0.06, 0.93), ncol=3, fontsize=8.6, handletextpad=0.3, columnspacing=1.6)
+            fig.legend(keep.values(), keep.keys(), loc="upper left", bbox_to_anchor=(0.045, 0.93), ncol=3, fontsize=8.6, handletextpad=0.3, columnspacing=1.6)
             F.finish(fig, "score-vs-memory", f"Score against memory at {latest:,} training games",
-                     "Bars are one standard error over 4,000 evaluation games on the same seeds. Arms of equal weight count sit at the same place across: F1 and F2, F3 and F4, R2 and R3, the control and F6.")
+                     "Bars are one standard error over the same 4,000 games or chain boards for every arm. A weight is four bytes to play and eight to train. "
+                     "Arms of equal weight count are drawn a little apart.")
