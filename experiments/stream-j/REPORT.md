@@ -1,6 +1,6 @@
 # Stream J: systematic n-tuple architecture optimisation
 
-Final status at 15:35 GMT on 16 December 2026, 23 hours 40 minutes into a 24-hour budget; every run has finished and nothing is running. The diagnostics (J1, J2), the configurable trainer (J3), five removal arms (J4), all eight factorial cells (J5) and two allocation candidates (J6) are done to 500,000 games, and the leading candidate (P1) to 1M with a whole-game depth-3 comparison. Nothing is promoted and the reference player is unchanged.
+Final status at 15:27 GMT on 16 December 2026, 23 hours 33 minutes into a 24-hour budget; every run has finished and nothing is running. The diagnostics (J1, J2), the configurable trainer (J3), five removal arms (J4), all eight factorial cells (J5) and two allocation candidates (J6) are done to 500,000 games, and the leading candidate (P1) to 1M with a whole-game depth-3 comparison. Nothing is promoted and the reference player is unchanged.
 
 Three kinds of statement are kept apart throughout:
 
@@ -8,7 +8,7 @@ Three kinds of statement are kept apart throughout:
 - **Interpretation**: what I take the measurements to mean.
 - **Open**: a hypothesis the measurements suggest and do not test.
 
-## Verdict so far
+## Verdict
 
 Every figure below is at 500,000 training games unless it says 1M, on one training seed an arm, against arms of the same age. Nothing is established about maturity.
 
@@ -59,7 +59,7 @@ P1 at 1M games (section 6):
 
 ## The eleven questions
 
-| # | Question | Answer so far | Basis |
+| # | Question | Answer | Basis |
 |---|---|---|---|
 | 1 | Which existing tables are distinctive? | All eight six-cell tables, then E8-A, N9-A and N9-B. E8-B and N9-C are the least distinctive | Measured on the present weights (section 1.3 to 1.5) |
 | 2 | Are the eight-cell tables redundant? | E8-A is not: it is read where the nines are not, and an arm trained without it converts 6 points fewer chain boards at 500,000 games. E8-B nearly is: it covers little that is its own, is unread in the final chain, and an arm trained without it matches the control's conversion at 500,000 games (+0.30 ± 1.18 points) while scoring 6,167 ± 2,620 lower in the reference player, the yardstick's size. With both removed the arm is behind on every measure (3.36 points of each conversion). Over the four combinations, the outer eight kept is worth +5.07 ± 0.84 points of chain conversion and the central eight -1.71 ± 0.83. E8-B is redundant only while N9-C is present: with N9-C gone, removing it costs 6.18 ± 1.17 points of chain conversion (R5 against R1) | Measured coverage; R2 to R5 trained, one seed each |
