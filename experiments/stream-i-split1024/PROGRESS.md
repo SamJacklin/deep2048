@@ -50,3 +50,20 @@ checkpoints `checkpoints/ntuple/stream-i-split1024-42/`. Watcher `watch.sh 50000
   coherence reset ("Temporal coherence sums reset"). The watcher (waiting for 3.31M) now proceeds to the 3.3M set.
   Plan: watcher for 4.0, 4.6 (late set), 5.2, 5.6, 6.1, 6.6M; at 6.6M a paired 4,000-game depth 3 comparison with
   the champion and a confirmation on fresh development seeds.
+- 10:30 3.3M results (logs/compare-3.3M.log, d3-paired-3.3M.log; Split512 3.3M's depth 3 run, deferred by Stream H,
+  done here): Split1024 minus Split512 at 3.3M: greedy alone −9,608 ± 4,280, Main + net −2,088 ± 3,490; chain +2.0 ±
+  1.1, chain512 −0.7 ± 1.0; depth 3 benefit +1.1 / +0.4 (± 1.6); depth 3 whole games after Main (0-999) 553,310 vs
+  552,834, +475 ± 7,761 (32768 −0.2 ± 2.1); both about −8,000 ± 7,800 behind the champion on these seeds. Anatomy
+  3.3M: late 1024 creation margin median 8,188; late 512 2,834; symbol-15 share 14.7%; cross-stage 47.6%; agreement 71.6%.
+- 10:35 d3.sh (Stream I copy with a PREFIX choice) and watch2.sh for 4.0-6.6M. Held-out path checked: Main's
+  holdout prefix (seeds 100,000+) then the champion network reproduces the champion's saved games 16 of 16
+  (logs/d3-holdout-parity.log). watch2 queued behind the first watcher (Split512 3.3M late run still going).
+- 11:10 Split512 3.3M late set done (logs/compare-late-3.3M.log). Split1024 minus Split512 at 3.3M: q4 −1.0 ± 1.1,
+  q4b +0.1 ± 1.1, after the 32768 −7,973 ± 2,467 (702,857 against 710,830). Split256: −8.3, −5.1, −12,445.
+  The after-32768 score is the one late measure where Split1024 trails (about 3 standard errors at 3.3M; −2,171 ±
+  ~2,500 against Split512 at 2M, from −3,166 and −994 against the G control).
+- 11:15 Stream H correction: its 3.3M after-32768 run, reported as cancelled, had completed (killing the parent
+  scripts left the Python child running; finished 22:41 on 15 Dec, while Split1024 training ran on CPUs 0-7). Stream
+  H's report corrected and pushed on its branch (57d75a0) and brought here. When stopping evaluations, kill the
+  Python child PIDs too.
+- 11:10 watch2.sh started (4.0M to 6.6M).

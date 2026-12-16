@@ -99,10 +99,12 @@ Late benchmarks at depth 3 (conversion of the first-16384 arrivals to the 32768,
 | G control 2M | 61.3% | | 61.0% | | 705,514 | |
 | Split512 2M | 61.3% | −0.1 ± 1.2 | 58.9% | −2.1 ± 1.1 | 704,519 | −994 ± 2,544 |
 | Split256 2M | 55.2% | −6.1 ± 1.1 | 54.5% | −6.5 ± 1.1 | 695,298 | −10,216 ± 2,497 |
-| Split256 3.3M | 54.1% | | 56.5% | | (deferred) | |
+| Split256 3.3M | 54.1% | | 56.5% | | 698,385 | |
 | Champion network 6.6M | 64.5% | +3.2 ± 1.2 | 65.0% | +4.0 ± 1.1 | 715,878 | +10,364 ± 2,520 |
 
-Split256 at 3.3M against Split512 at 2M: q4 −7.1 ± 1.2, q4b −2.4 ± 1.2.
+Split256 at 3.3M against Split512 at 2M: q4 −7.1 ± 1.2, q4b −2.4 ± 1.2. Against Split512 at 3.3M (its late set was run
+later, in Stream I: `experiments/stream-i-split1024/logs/compare-late-3.3M.log`): q4 −8.3 ± 1.1, q4b −5.1 ± 1.1, after
+the 32768 698,385 against 710,830, −12,445 ± 2,448.
 
 **Depth dependence** at 1M, chain / chain512 conversion (`logs/chain-depth1-1M.log`, `searchvar-1M.log`):
 
@@ -142,7 +144,6 @@ Split256 at 3.3M against Split512 at 2M: q4 −7.1 ± 1.2, q4b −2.4 ± 1.2.
 
 Stopped at the instruction closing Stream H (the depth 3 deficit was judged sufficient evidence):
 - 3.3M depth 3 whole games (1,000 seeds) for Split256 and Split512, and Split512's 3.3M late benchmarks;
-- Split256's 3.3M after-32768 benchmark (cancelled after q4 and q4b had finished);
 - 4,000-game paired depth 3 confirmation and fresh-seed confirmation (only called for if competitive; it was not);
 - the 4.0M to 6.6M checkpoints and their benchmarks (training stopped at 3.3M under H6);
 - the cross-stage interference measurement (`experiments/interference/measure.py`, ~10 GB): the anatomy's visitation
@@ -165,6 +166,9 @@ Stopped at the instruction closing Stream H (the depth 3 deficit was judged suff
 - Comparisons at 2.5M and 3.0M are against Split512 at 3.3M (no original Split512 checkpoint exists at those ages);
   the original Split512 run is on an Apple M4, Split256 from 1M on the tower. Stream G's control (tower) is the
   same-machine check at 1M to 2M.
+- Correction: Split256's 3.3M after-32768 run was reported here as cancelled. Killing `final-3.3M.sh` and
+  `eval-late.sh` by PID did not stop their running Python child, which completed all 4,000 games at 22:41
+  (`post32-g-h-s256-3300k-d3-4000.npy`). The result is complete and is now in the late table above.
 - The training loop was stopped by PID between sessions; the running 3.3M → 3.4M session was left to finish and save.
 
 ## Reproduce
