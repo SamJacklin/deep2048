@@ -45,6 +45,7 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | P1 | R1 + A8 to 128 + B8 to 128 | 282,033,806 | 500,000 | done: trained 08:12 to 09:28, evaluated by 09:39 |
 | P3 | R1 with the central eight replaced by A8 to 128 | 248,479,374 | 500,000 | done: trained 09:39 to 10:48, evaluated by 10:58 |
 | R5 | N9-C and the central eight removed | 231,702,158 | to 500,000 | training since 10:59, after its smoke run; not to be extended or promoted before review |
+| P1, carried on | the same run from its 500,000-game checkpoint | 282,033,806 | to 1,000,000 | queued behind R5: the control has a 1M checkpoint to compare with |
 
 ## Resources so far
 
@@ -103,3 +104,4 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 16 Dec 09:39. P1 at 500,000 games against the control of the same age: greedy alone +9,502 ± 3,288, in the reference player +6,945 ± 2,782, chain conversion +1.21 ± 1.16 points, chain512 +0.54 ± 1.11. Less F3: +5,645 ± 3,301, +4,193 ± 2,716, -0.70 ± 1.15, -0.03 ± 1.11. P3 started.
 - 16 Dec 10:58. P3 at 500,000 games against the control of the same age: greedy alone +12 ± 3,314, in the reference player -42 ± 2,700, chain conversion -4.63 ± 1.18 points, chain512 +0.93 ± 1.11. Less F3 (the central eight kept): chain -6.54 ± 1.20 points. R5's smoke run passes; R5 started 10:59.
 - 16 Dec 10:59. Disk at 17 GiB free. `train.sh` stops a run below 14 GiB, which R5 would have crossed after its 300,000-game checkpoint; the guard is lowered to 9 GiB (the file replaced atomically before R5's trainer started). Nothing is deleted.
+- 16 Dec 11:20. `p1 1000000` appended to the queue behind R5: P1 is the one arm ahead of the control beyond the yardstick without a loss elsewhere, and the assignment prefers 1M games before architecture conclusions. R5 stays at 500,000 games.
