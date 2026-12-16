@@ -1,6 +1,6 @@
 # Stream J: systematic n-tuple architecture optimisation
 
-Status at 14:00 GMT on 16 December 2026, 22 hours 5 minutes into a 24-hour budget. The diagnostics (J1, J2), the configurable trainer (J3) and the choice of geometries are finished. The four removal arms of the assignment and all eight factorial cells both allocation candidates (P1, P3) and a fifth removal arm (R5) have trained to 500,000 games and been evaluated; P1 is being carried on to 1M games, so most answers that depend on training are still pending. Nothing is promoted and the reference player is unchanged.
+Status at 14:30 GMT on 16 December 2026, 22 hours 35 minutes into a 24-hour budget; every queued run has finished. The diagnostics (J1, J2), the configurable trainer (J3), five removal arms (J4), all eight factorial cells (J5) and two allocation candidates (J6) are done to 500,000 games, and the leading candidate (P1) to 1M. Nothing is promoted and the reference player is unchanged.
 
 Three kinds of statement are kept apart throughout:
 
@@ -10,7 +10,7 @@ Three kinds of statement are kept apart throughout:
 
 ## Verdict so far
 
-Every figure below is at 500,000 training games on one training seed an arm, against arms of the same age. Nothing is established about maturity.
+Every figure below is at 500,000 training games unless it says 1M, on one training seed an arm, against arms of the same age. Nothing is established about maturity.
 
 Diagnostics (measured on the reference weights):
 
@@ -51,7 +51,10 @@ R5, both removed and nothing added (section 4):
 - R5 (19.8% fewer weights) is behind the control by 7.21 ± 1.18 points of chain conversion and 11,981 ± 3,250 of greedy score alone. The two removals alone cost 1.03 and -0.30 points; together they cost 6.48 ± 1.64 points more than their sum. The removals interact.
 - P3's replacement eight is worth +11,993 ± 3,259 of greedy score alone and +2.57 ± 1.20 points of chain conversion over R5, the same as it was worth over R1 in F3 (+10,303 ± 3,254, +2.94 ± 1.16). It recovers the greedy score and under half of the chain conversion the double removal loses.
 
-Still running: P1 carried on to 1M games.
+P1 at 1M games (section 6):
+
+- Against the control at 1M: +18,522 ± 3,390 of greedy score alone (397,907 against 379,385), +6,512 ± 3,210 in the reference player, +0.70 ± 1.12 and -0.83 ± 1.06 points of conversion. The lead in greedy score alone doubled from 500,000 games and is thirteen times the yardstick at that age; conversion stayed level.
+- So the architecture that most deserves a longer run is P1, for its greedy score, with conversion no worse than the control's. It is not shown to convert better.
 
 ## The eleven questions
 
@@ -65,9 +68,9 @@ Still running: P1 carried on to 1M games.
 | 6 | Does it depend on tuple length? | In coverage, partly: an eight-cell shape's rank and its best nine-cell extension's correlate +0.56 to +0.75. In training, no: the geometry by length interaction is -0.02 ± 0.59 points of chain conversion and clears no threshold on any measure. What does depend on length is the tile limit's worth: +4.50 ± 0.84 points of chain conversion at eight cells, -0.08 ± 0.82 at nine | Measured coverage; all eight cells trained |
 | 7 | Which new geometries are complementary? | The staircase family at both lengths, and at 128 the strip with a three-cell second row and a tail (0-1-2-3-4-5-6-9 and its nine-cell extension) | Measured coverage (section 2) |
 | 8 | Equivalent strength with fewer weights? | Yes at 500,000 games for one removal at a time: without N9-C (R1, 14.0% fewer) or without the central eight (R3, 5.8% fewer) conversion is level, with small greedy deficits near the yardstick. F3 and F4 (8.2% fewer) are level or ahead on every measure. Not for both removals together: P3 (14.0% fewer, N9-C and the central eight out, an eight to 128 in) loses 4.63 ± 1.18 points of chain conversion, and R4 (both eights out) is behind on everything. R5 (19.8% fewer, both out, nothing in) loses 7.21 ± 1.18 points: the two removals interact, 6.48 ± 1.64 points beyond their sum | R1 to R5, F3, F4, P3 trained, one seed each, 500,000 games |
-| 9 | Stronger at similar memory? | Provisionally yes in greedy score, no worse in conversion: P1 (N9-C replaced by two eights to 128, 2.4% fewer weights) is +9,502 ± 3,288 alone and +6,945 ± 2,782 in the reference player against the control, beyond the yardstick, and +1.21 ± 1.16 points of chain conversion. At the control's own count the staircase nine (F6) gains greedy score and loses 4.06 ± 1.19 points of chain conversion. A third more weights (F7, F8) buy no conversion | P1 and all eight cells trained, one seed, 500,000 games |
-| 10 | Which architecture deserves maturity training? | Provisionally P1: the six-cell tables, both original eights, N9-A, N9-B and two eights to 128 (282,033,806 weights). It is the only arm ahead of the control beyond the yardstick on a measure and behind on none. F3 (one eight to 128, 265,256,590) is the smaller alternative with the best chain conversion. Not P3. None is recommended for promotion before a second seed and a 1M comparison | Interpretation; P1's 1M extension planned in the remaining budget |
-| 11 | Do the learning dynamics suggest a principled learning-rate experiment? | Not for these arms: removing or swapping one small-tile table moves the size of a board's update by 2% to 5%. One would be justified for a collection with many more small tables (section 1.6) | Measured; interpretation |
+| 9 | Stronger at similar memory? | Yes in greedy score, no in conversion. P1 (N9-C replaced by two eights to 128, 2.4% fewer weights) against the control: +9,502 ± 3,288 alone at 500,000 games and +18,522 ± 3,390 at 1M, +6,512 ± 3,210 in the reference player at 1M, and conversion level at both ages (+0.70 ± 1.12 and -0.83 ± 1.06 points at 1M). At the control's own count the staircase nine (F6) gains greedy score and loses 4.06 ± 1.19 points of chain conversion. A third more weights (F7, F8) buy no conversion | P1 at 500,000 and 1M; all eight cells at 500,000; one seed |
+| 10 | Which architecture deserves maturity training? | P1: the eight six-cell tables, both original eights, N9-A, N9-B and two eights read to 128 (0-1-2-4-5-6-9-10 and 0-1-5-6-7-9-10-11), 282,033,806 weights. It is the only arm ahead of the control beyond the yardstick on a measure and behind on none, and its lead grew to 1M. F3 (one eight to 128, 265,256,590) is the smaller alternative with the best chain conversion at 500,000 games. Not P3 or R5. A second seed of P1 and of the control should come first; nothing is recommended for promotion on one seed | Interpretation of sections 4 to 6 |
+| 11 | Do the learning dynamics suggest a principled learning-rate experiment? | Not one driven by architecture: across 11 to 14 tables the board-level step differs by a few per cent (16% at the extreme) at equal age, against a 30% fall within a run from 500,000 to 1M games. One that is not about architecture: the step after the 32768 is 1.5 to 2 times the step before it in every checkpoint, so holding the board-level step constant across stages is a single-factor test on a fixed architecture. Not run here | Measured on every arm (section 7); interpretation |
 
 ## 1. The existing architecture (J1)
 
@@ -260,7 +263,28 @@ B was chosen among 1,145 nested pairs as the one closest to the best score in al
 - Preflight of all eleven arms: every weight count equals the assignment's, every weight and coherence sum starts at zero, and the only settings that differ from the original run's are the small-tile tables' own.
 - Smoke runs (2,000 games, save, resume to 3,000): R2, R3 and R4 pass; R1, F2 and F8 run at the head of the queue.
 
-Throughput: pending (`logs/throughput.log`, and the training logs).
+Inference speed, one thread, each architecture filled with noise so that only its shape is timed (`logs/throughput.log`, run from 14:11 to 14:15 on 16 December with nothing else running; the control, timed first, in the middle and last, gives 1,515, 1,516 and 1,501 decisions a second):
+
+| Architecture | Weights | Tables | Afterstate values a second | Depth-3 decisions a second | Against the control |
+|---|---:|---:|---:|---:|---:|
+| Control | 288,832,981 | 13 | 2.27M | 1,515 | |
+| Control, its two eights declared as general shapes | 288,832,981 | 13 | 2.22M | 1,489 | -2% |
+| R1 | 248,479,374 | 12 | 2.58M | 1,585 | +5% |
+| R2 | 272,055,765 | 12 | 2.51M | 1,570 | +4% |
+| R3 | 272,055,765 | 12 | 2.55M | 1,561 | +3% |
+| R4 | 255,278,549 | 11 | 2.72M | 1,631 | +8% |
+| R5 | 231,702,158 | 11 | 2.85M | 1,658 | +9% |
+| F1, F2 | 254,244,175 | 13 | 2.33M, 2.36M | 1,505, 1,525 | -1%, +1% |
+| F3, F4 | 265,256,590 | 13 | 2.29M, 2.32M | 1,511, 1,495 | 0%, -1% |
+| F6 | 288,832,981 | 13 | 2.38M | 1,515 | 0% |
+| F7, F8 | 382,697,102 | 13 | 2.12M, 2.25M | 1,481, 1,474 | -2%, -3% |
+| P1 | 282,033,806 | 14 | 2.03M | 1,435 | -5% |
+| P3 | 248,479,374 | 12 | 2.56M | 1,544 | +2% |
+
+- Speed follows the number of tables, not their size: each table removed is worth 3% to 5% of depth-3 decisions a second, and P1's fourteenth table costs 5%. A third more weights (F7, F8) cost 2% to 3%.
+- The optimised strip tables are 2% faster than the same cells declared as general shapes.
+- An earlier run beside training (`logs/throughput-under-load.log`) is kept and marked not comparable: there the control timed 872 and 1,189.
+- Training throughput is in section 9: 0.88M to 1.08M transitions a second for every arm at 500,000 games, with no ordering by architecture that exceeds the run-to-run spread.
 
 ## 4. Removal arms (J4)
 
@@ -458,6 +482,8 @@ The same effects inside each half of the design, at 500,000 games:
 | geometry B | tile limit, 128 less 64 | -651 ± 2,350 | +5,883 ± 1,944* | +3.65 ± 0.84** | -0.13 ± 0.79 |
 | geometry B | length, 9 less 8 cells | +7,282 ± 2,374* | +5,944 ± 1,914* | -1.17 ± 0.85 | -0.54 ± 0.79 |
 
+![Score against memory](figures/score-vs-memory.png)
+
 ### 5.3 What the factorial shows
 
 Measured:
@@ -507,6 +533,31 @@ Interpretation:
 - P1 is the first arm that is better than the control beyond the yardstick on a measure without being worse on another (F6 and F7 had the greedy lead and lost conversion). On this evidence it answers "stronger at similar memory" with a provisional yes for greedy score and "no worse" for conversion.
 - It is one seed at one age, and at 300,000 games the same run was level with the control. A second seed, or the 1M checkpoint, is what would turn this into a result.
 
+### P1 at 1M games
+
+P1 was carried on from its own 500,000-game checkpoint in the same sessions of 100,000 games (12:17 to 13:59 on 16 December; 3.06 h of training in all, 10.91B transitions, 7.3 GB at peak) and compared with the control's 1M checkpoint.
+
+| | Greedy alone | 16384, 32768 alone | Greedy in the reference player | Chain conversion | Chain512 conversion |
+|---|---:|---:|---:|---:|---:|
+| P1 at 1M | 397,907 ± 2,401 | 85.6%, 30.6% | 430,053 ± 2,727 | 65.2% ± 0.8 | 70.6% ± 0.8 |
+| Control at 1M | 379,385 ± 2,406 | 82.8%, 26.7% | 423,541 ± 2,665 | 64.5% ± 0.8 | 71.5% ± 0.8 |
+| P1 less the control, paired | +18,522 ± 3,390 | | +6,512 ± 3,210 | +0.70 ± 1.12 points | -0.83 ± 1.06 points |
+| Yardstick at 1M: the control less the original run | +1,420 ± 3,409 | | +383 ± 3,121 | -0.91 ± 1.12 points | +1.25 ± 1.05 points |
+| P1 less the control at 500,000 games | +9,502 ± 3,288 | | +6,945 ± 2,782 | +1.21 ± 1.16 points | +0.54 ± 1.11 points |
+
+Measured:
+
+- P1's lead in greedy score alone grew from 9,502 to 18,522 between 500,000 and 1M games: 5.5 standard errors, with a 95% interval of +11,878 to +25,166, against a yardstick of 1,420 at this age. P1 reaches a 32768 in 30.6% of greedy games against the control's 26.7%.
+- Its lead in the reference player's greedy score held (+6,512 ± 3,210, two standard errors).
+- Conversion is level at both ages: no difference in chain or chain512 conversion exceeds one standard error at 1M.
+- Against the reference (6.6M games) P1 at 1M is 6.21 ± 1.09 points of chain conversion and 4.70 ± 1.05 of chain512 behind (`logs/eval-p1.log`); the control at 1M converts 64.5% and 71.5% against the reference's 71.4% and 75.3%. Neither is near the reference at this age, as expected.
+
+Interpretation:
+
+- P1 is a better greedy player than the control at equal training, by a margin that grew and is well outside every noise measure here, on 2.4% fewer weights. This is the stream's one positive architecture result that survived a second milestone.
+- It is not a better converter. The reference player uses the second network for conversion from the 16384 on, so on the measure that matters most to the present composite P1 is "no worse", not "better". Its gain would show most in a player that uses one network throughout, or in the first network's seat, which this stream did not test.
+- Still one training seed. The lead's size against the yardstick (thirteen times) and its growth make seed luck an unlikely whole explanation, but a second seed is the proper test before any promotion.
+
 ### P3 at 500,000 games
 
 | P3 less | Greedy alone | Greedy in the reference player | Chain conversion, points | Chain512 conversion, points |
@@ -548,10 +599,90 @@ What the coverage measure names for each option (`logs/j2-collections.log`); it 
 
 Interpretation: the options that add an eight-cell table to 128 (P1, P3, P4) gain three to four times what the options that add a nine to 64 gain (P2, P5), at 40% of the weights. P6 says the pairs the present five hold could be held in under two fifths of their weights; it is the least tested claim here, since a pair held by a short table to 32 carries far less than the same pair held by a nine to 64.
 
-## 7. Not established
+## 7. Learning dynamics across the arms (J7.1)
 
-- Every training-dependent answer but R1's and R2's: the other arms have not been evaluated.
-- R2's deficit and R1's parity are measured to 500,000 games. Whether either persists to maturity is not known.
+![Learning curves](figures/learning-curves.png)
+
+![Score against transitions](figures/score-vs-transitions.png)
+
+Each arm's 500,000-game checkpoint, and P1's and the control's at 1M, on the checkpoint's own greedy play (`logs/learning-*.log`, summarised in `logs/results.log`). The step is the sum over a board's weights of multiplicity squared times coherence; the rate (0.02) times it is the share of a TD error that one update moves the board's own value by. Stages: below the 8192, 8192, 16384, after the 32768.
+
+| Checkpoint | Tables | Weights read a board | Step by stage | Small-tile tables' share of the step | Mean coherence: six-cell, small-tile | Small-tile weights written | Mean size of a TD error by stage |
+|---|---:|---|---|---|---:|---:|---|
+| R5 at 500,000 | 11 | 71.1, 70.1, 69.7, 69.8 | 1.023, 0.908, 0.954, 1.726 | 9%, 7%, 6%, 4% | 0.454, 0.604 | 5.7% | 306, 389, 449, 639 |
+| R4 at 500,000 | 11 | 71.9, 70.7, 70.1, 70.2 | 0.999, 0.864, 0.904, 1.598 | 10%, 9%, 8%, 6% | 0.458, 0.605 | 5.2% | 307, 382, 438, 645 |
+| R1 at 500,000 | 12 | 74.6, 73.5, 72.5, 72.7 | 1.076, 0.923, 0.990, 1.657 | 12%, 12%, 10%, 7% | 0.457, 0.590 | 6.5% | 334, 386, 467, 629 |
+| R2 at 500,000 | 12 | 75.8, 74.3, 73.1, 73.1 | 1.076, 0.892, 0.946, 1.691 | 14%, 14%, 11%, 8% | 0.457, 0.592 | 5.9% | 309, 364, 446, 650 |
+| R3 at 500,000 | 12 | 75.4, 73.1, 72.3, 72.6 | 1.080, 0.915, 0.987, 1.768 | 13%, 11%, 9%, 6% | 0.455, 0.600 | 5.6% | 313, 389, 472, 658 |
+| P3 at 500,000 | 12 | 76.2, 74.1, 73.3, 73.5 | 1.092, 0.932, 0.983, 1.787 | 13%, 12%, 10%, 7% | 0.454, 0.596 | 6.4% | 300, 377, 445, 658 |
+| F1 at 500,000 | 13 | 78.7, 76.9, 75.5, 75.5 | 1.063, 0.933, 0.948, 1.879 | 15%, 15%, 13%, 9% | 0.455, 0.578 | 7.1% | 312, 367, 442, 706 |
+| F2 at 500,000 | 13 | 78.4, 75.3, 74.2, 73.9 | 1.140, 0.926, 1.016, 1.890 | 16%, 15%, 12%, 8% | 0.453, 0.576 | 7.1% | 311, 360, 454, 684 |
+| F3 at 500,000 | 13 | 79.2, 77.5, 76.1, 76.2 | 1.088, 0.968, 0.996, 1.743 | 16%, 16%, 14%, 10% | 0.457, 0.582 | 7.3% | 318, 396, 462, 673 |
+| F4 at 500,000 | 13 | 78.0, 76.1, 74.7, 74.9 | 1.086, 0.907, 0.986, 1.734 | 16%, 16%, 13%, 10% | 0.458, 0.580 | 7.4% | 311, 348, 459, 691 |
+| F6 at 500,000 | 13 | 77.4, 75.3, 74.2, 74.3 | 1.097, 0.951, 0.959, 1.588 | 16%, 14%, 12%, 9% | 0.457, 0.589 | 6.4% | 306, 376, 421, 588 |
+| F7 at 500,000 | 13 | 79.2, 77.2, 75.8, 76.0 | 1.107, 0.937, 0.980, 1.641 | 17%, 16%, 13%, 10% | 0.455, 0.599 | 4.8% | 312, 381, 449, 601 |
+| F8 at 500,000 | 13 | 78.0, 76.0, 74.7, 75.0 | 1.091, 0.912, 0.969, 1.692 | 17%, 17%, 13%, 10% | 0.459, 0.603 | 4.9% | 311, 340, 438, 631 |
+| P1 at 500,000 | 14 | 82.7, 79.9, 78.3, 78.5 | 1.161, 1.008, 0.988, 1.743 | 20%, 19%, 16%, 12% | 0.457, 0.581 | 7.7% | 289, 379, 417, 638 |
+| P1 at 1M | 14 | 82.8, 80.1, 78.1, 78.3 | 0.804, 0.663, 0.707, 1.299 | 22%, 21%, 16%, 12% | 0.421, 0.559 | 9.3% | 260, 289, 421, 701 |
+| Control at 1M | 13 | 78.5, 76.8, 75.2, 75.2 | 0.758, 0.653, 0.672, 1.229 | 18%, 16%, 13%, 10% | 0.420, 0.566 | 7.7% | 268, 351, 442, 646 |
+
+The control's sums were not kept at 500,000 games, so the arms at that age are compared with each other, and P1 with the control at 1M.
+
+Measured:
+
+- Across fourteen architectures of 11 to 14 tables at 500,000 games the step before the 32768 runs from 0.86 to 1.16: the widest pair differs by 16% below the 8192 (R4 against P1) and most differ by under 5%. Adding a table raises the step by about its share of a board's reads.
+- At equal age the step tracks the table count and not the tables' size: F7 and F8 (nines to 128) have the step of F3 and F4 (eights to 128) to within 4% before the 32768.
+- P1 against the control at 1M: 6% more step below the 8192 (0.804 against 0.758), 2% to 6% more later.
+- The step falls by about 30% from 500,000 to 1M games in the same run (P1: 1.161 to 0.804) as coherence decays (0.457 to 0.421 in the six-cell tables). Age moves the step about twice as much as the widest architecture difference here.
+- In every checkpoint the step after the 32768 is about 1.5 to 2 times the step before it, and TD errors there are the largest of any stage (1.4 to 2.7 times the earlier stages').
+- Six-cell coherence is the same in every arm of an age (0.453 to 0.459 at 500,000 games); small-tile coherence is higher where the small tables are fewer or larger (0.576 to 0.605).
+- Learning was stable in every run: the mean training score rose in every 100,000-game session of all fourteen runs, every milestone's weights are finite (checked when each is kept), and no run stopped early (`training_history.csv` of each run, `logs/train-*.log`).
+
+Interpretation:
+
+- The comparisons in sections 4 to 6 were made at a common per-weight rate, and the board-level step that follows differs between arms by a few per cent, 16% at the extreme. That is small beside the 30% drift within a run, so differences in effective learning rate are not a material confound of the architecture results, and no arm needs a compensating rate.
+- An architecture-driven learning-rate experiment is therefore not indicated: nothing here suggests P1 or F3 is held back or helped by its step.
+- One principled experiment is indicated, and it is not about architecture: the step is nearly double after the 32768, where errors are also largest. Holding the board-level step constant across stages (a rate scaled by the inverse of the measured step, changing only boards after the 32768) is a single-factor test on a fixed architecture. This stream was told not to run rate experiments and did not.
+
+## 8. Not established, and negative and incomplete results
+
+Not established:
+
+- Maturity. Every comparison is at 500,000 games, and one at 1M. The reference is 6.6M games; an ordering at 500,000 games need not hold there, and several effects here changed sign between 300,000 and 500,000.
+- Seed. Every arm trained once on seed 42. The paired standard errors measure evaluation games and boards, not the difference between two trainings; the one same-architecture pair available puts that at up to 5,600 of greedy score in the reference player and about 1 point of conversion at 500,000 games.
+- Whole-game depth 3. No arm was played through whole games at depth 3: the assignment reserves that for promising candidates at 1M and 2M, P1 reached 1M with 1 h 45 min of budget left, and it leads on greedy score, not on the depth-3 conversion screens. Chain and chain512 conversion are depth-3 measures from benchmark boards, not whole games.
+- Whether P1's greedy lead carries into the reference player's first-network seat or a single-network player. It was evaluated alone and as the second network only.
+- Whether nine cells to 128 are worse than eight or only slower to fill.
+- Why the staircase to 64 loses chain conversion; why N9-C and the central eight substitute for each other (the shared third-row cells are an explanation offered, not tested).
 - Sensitivity on the present weights is not a training ablation (section 1.5).
-- Coverage counts which cells a table reads together. It does not weigh what a table learns from them, so a higher coverage score is a reason to train a candidate, not evidence that it is stronger.
-- Every arm trains on one seed. Differences between arms include that seed's luck, which the paired standard errors over evaluation games do not measure.
+
+Negative results:
+
+- The coverage measure did not rank shapes usefully: its first choice, the staircase, was no better than geometry A to 128 and worse to 64.
+- The diagnostics' one-table-at-a-time redundancy did not predict the double removal: N9-C and the central eight each looked removable and together cost 7.21 ± 1.18 points of chain conversion (R5).
+- No architecture tested converts chain or chain512 boards better than the control beyond the yardstick. The best, F3, is +1.91 ± 1.15 points.
+- The compact candidate (P3, 14.0% fewer weights) and the smallest network (R5, 19.8% fewer) both lose chain conversion.
+- Nine-cell tables to 128 (F7, F8), at a third more weights than the control, add no conversion.
+- An eight-cell table to 64 added to R1 gains nothing (F1) or loses chain conversion (F2).
+
+Incomplete:
+
+- No arm but P1 reached 1M games; none reached 2M. Every run is resumable from its parked `latest.npz` (weights and coherence sums) with `bash experiments/stream-j/train.sh ARM STOP`.
+- P2, P4, P5, P6 and any max-32 arm were not trained (section 6 gives the reasons).
+- J1's learning dynamics for the control exist at 1M only, so the control is missing from the 500,000-game comparison of section 7.
+
+## 9. Resources used
+
+| Item | Figure |
+|---|---|
+| Wall-clock | 15:54 on 15 December to 14:11 on 16 December for all training and evaluation, of a 24-hour budget ending 15:54 |
+| Training runs | 14 from zero (R1 to R5, F1 to F4, F6 to F8, P1, P3), one process at a time, eight threads; the control was reused |
+| Training time | 19.1 h in all: 1.12 to 1.40 h for each run to 500,000 games, 3.06 h for P1 to 1M |
+| Environment transitions | 67.9 billion in all: 4.26B to 4.49B a run to 500,000 games, 10.91B for P1 to 1M |
+| Training throughput | 0.88M to 1.08M transitions a second at 500,000 games (99 to 123 games a second), falling as games lengthen; P1 to 1M averaged 0.99M |
+| Peak memory in training | 6.9 to 7.7 GB resident for every arm, the 382.7 million weight arms included (7.4 GB) |
+| Evaluation | about 10 minutes an arm for three milestones: 4,000 greedy games alone and in the reference player, and from 300,000 games the chain and chain512 screens at depth 3 |
+| Disk | 17 GB of checkpoints kept under `checkpoints/ntuple/stream-j-*` (not in git): each run's milestone weights and its resumable `latest.npz`, compressed to 0.65 to 0.89 GB; 18 GiB free at the end |
+| Evaluation seeds | greedy games 600,000 on; benchmark boards from seeds 300,000 on. Seeds 200,000 to 209,999 and anything derived from them were not read |
+
+Per-run figures are in `logs/results.log` and `data/results.csv`; checkpoints, their hashes and the commands are in `MANIFEST.md`.

@@ -8,10 +8,10 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 |---|---|
 | J1 existing-table diagnostics | done |
 | J2 exhaustive geometry and tile limits | done: 456 shapes at three tile limits |
-| J3 configurable architectures | done; throughput figures come from the training logs |
+| J3 configurable architectures | done; inference speed timed on a quiet machine at the end (`logs/throughput.log`) |
 | J4 removal arms | done: R1 to R4 and R5 (requested 16 December) to 500,000 games |
 | J5 factorial | done: all eight cells to 500,000 games, effects and interactions in the report |
-| J6 allocation candidates | P1 and a P3 on R1's tables done to 500,000 games |
+| J6 allocation candidates | P1 and a P3 on R1's tables done to 500,000 games; P1 carried on to 1M |
 | Figures | seven of the diagnostics drawn; learning curves, score against transitions and against memory redrawn as arms report |
 | REPORT.md, MANIFEST.md | written; updated as the arms report |
 
@@ -45,7 +45,7 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | P1 | R1 + A8 to 128 + B8 to 128 | 282,033,806 | 500,000 | done: trained 08:12 to 09:28, evaluated by 09:39 |
 | P3 | R1 with the central eight replaced by A8 to 128 | 248,479,374 | 500,000 | done: trained 09:39 to 10:48, evaluated by 10:58 |
 | R5 | N9-C and the central eight removed | 231,702,158 | 500,000 | done: trained 10:59 to 12:07, evaluated by 12:16; not to be extended or promoted before review |
-| P1, carried on | the same run from its 500,000-game checkpoint | 282,033,806 | to 1,000,000 | training since 12:17; at 958,000 games at 13:55 |
+| P1, carried on | the same run from its 500,000-game checkpoint | 282,033,806 | 1,000,000 | done: trained 12:17 to 13:59, evaluated by 14:10 |
 
 ## Resources so far
 
@@ -67,8 +67,10 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | P1, whole run to 500,000 games | 1.26 h of training, 4.49B transitions, 7.3 GB peak memory; parked resumable checkpoint 0.74 GB |
 | P3, whole run to 500,000 games | 1.14 h of training, 4.39B transitions, 6.9 GB peak memory; parked resumable checkpoint 0.69 GB |
 | R5, whole run to 500,000 games | 1.12 h of training, 4.26B transitions, 7.5 GB peak memory; parked resumable checkpoint 0.65 GB |
+| P1, 500,000 to 1M games | 1.80 h of training (3.06 h in all), 10.91B transitions in all, 7.3 GB peak memory; parked resumable checkpoint 0.89 GB |
+| All training | 14 runs, 19.1 h, 67.9B transitions, one process at a time |
 | Smoke runs, 3,000 games | peak memory R1 7.13 GB, F2 7.61 GB, F8 8.00 GB |
-| Disk free | 17 GiB at 10:59 (each arm keeps about 1.3 GB); the trainer script's free-disk guard lowered from 14 to 9 GiB so R5 is not stopped by it; R2's parked resumable checkpoint is 0.69 GB, a milestone's weights 0.13 to 0.2 GB |
+| Disk free | 18 GiB at 14:10 after the last run was parked; 17 GiB at 10:59 (each arm keeps about 1.3 GB); the trainer script's free-disk guard lowered from 14 to 9 GiB so R5 is not stopped by it; R2's parked resumable checkpoint is 0.69 GB, a milestone's weights 0.13 to 0.2 GB |
 
 ## Log
 
@@ -108,3 +110,6 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 16 Dec 11:00. `p1 1000000` appended to the queue behind R5: P1 is the one arm ahead of the control beyond the yardstick without a loss elsewhere, and the assignment prefers 1M games before architecture conclusions. R5 stays at 500,000 games.
 - 16 Dec 12:16. R5 at 500,000 games against the control of the same age: greedy alone -11,981 ± 3,250, in the reference player -5,903 ± 2,672, chain conversion -7.21 ± 1.18 points, chain512 -0.86 ± 1.12. Interaction of the two removals in chain conversion -6.48 ± 1.64 points. P3 less R5: +11,993 ± 3,259, +5,860 ± 2,672, +2.57 ± 1.20, +1.79 ± 1.11. P1 started on to 1M at 12:17.
 - 16 Dec 13:55. R5's result written up 1 h 40 min after it landed: the waiter I had set watched for the queue to empty, and P1's extension, appended behind R5, kept it from emptying. No run was affected.
+- 16 Dec 14:10. The queue is empty. P1 at 1M games against the control at 1M: greedy alone +18,522 ± 3,390, in the reference player +6,512 ± 3,210, chain conversion +0.70 ± 1.12 points, chain512 -0.83 ± 1.06.
+- 16 Dec 14:15. Inference speed timed with nothing else running: the control 1,515, 1,516 and 1,501 depth-3 decisions a second on one thread (first, middle, last); 11 tables +8% to +9%, 12 tables +2% to +5%, P1's 14 tables -5%, the nines to 128 -2% to -3%.
+- 16 Dec 14:16. Whole games at depth 3 in the reference player started for the control and P1 at 1M, 700 games each on the same seeds (0 on): the assignment reserves whole-game depth 3 for a promising candidate at 1M.

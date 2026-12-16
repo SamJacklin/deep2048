@@ -89,6 +89,7 @@ All from the repository root.
 | J2 shapes, coverage, rankings, collections | `j2_shapes.py`, `j2_coverage.py`, `j2_report.py`, `j2_collections.py` | `logs/j2-*.log`, `data/j2-*` |
 | Geometry choice | `j5_select.py` | `logs/j5-select.log`, `choices.sh` |
 | Inference speed | `bash experiments/stream-j/throughput.sh` | `logs/throughput.log` |
+| Whole games at depth 3 in the reference player (seeds 0 on) | `uv run python experiments/stream-j/screen.py CHECKPOINT NAME whole --games 700 [--against NAME]` | `logs/whole-1000000.log`, `data/screen-whole-NAME.npy` |
 | Results, contrasts, curves | `uv run python experiments/stream-j/results.py figures` | `logs/results.log`, `data/results.csv`, `data/contrasts.csv`, `data/results.json`, `figures/` |
 | Diagnostics figures | `uv run python experiments/stream-j/figures.py` | `figures/` |
 
@@ -130,7 +131,8 @@ Not in git. Each run's folder under `checkpoints/ntuple/` holds `games_N.npz` at
 | P1 | 100,000 | 470,676,633 | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/games_100000.npz` | weights | 31,584,125 | 0.15 GB | `85d534fb415dc085e950a3f1ae2a272a3032a45bf790c96e63239665b4f387b8` |
 | P1 | 300,000 | 2,237,964,794 | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/games_300000.npz` | weights | 46,763,247 | 0.21 GB | `9bee95bce1681ac35f7b66b53f6ec8117e4c8b254f463e439a03945579e2a494` |
 | P1 | 500,000 | 4,492,110,244 | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/games_500000.npz` | weights | 55,819,475 | 0.25 GB | `455861f0eeb6f6870616c832298a971d248b0cefea65ce643967e00423728097` |
-| P1 | 500,000 |  | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 3.38 GB | `1698a99681e6cb9f0f3b476a7b54af34474bd0f34ec613808a87c7d449da93db` |
+| P1 | 1,000,000 | 10,905,578,359 | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/games_1000000.npz` | weights | 68,315,221 | 0.30 GB | `cc76d71d55b3021c2c8433cc56bb6d07677b272b1b8572a7ef6c70cb7f5dd441` |
+| P1 | 1,000,000 |  | `checkpoints/ntuple/stream-j-p1-two-eights-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.89 GB | `ff177676b1d7704b791e6154e7480ff49b043b9af2f66e1d64a95935bb8b994a` |
 | P3 | 100,000 | 475,900,421 | `checkpoints/ntuple/stream-j-p3-compact-a8-128-seed42/games_100000.npz` | weights | 28,903,616 | 0.13 GB | `0147b0efbb7141a88911a2de01f0d5fbb938c06aa1bd88df74a34cb97d72127b` |
 | P3 | 300,000 | 2,204,389,371 | `checkpoints/ntuple/stream-j-p3-compact-a8-128-seed42/games_300000.npz` | weights | 43,305,484 | 0.19 GB | `1a9bf1f4d737ad7954d4e7923c6e76663198041c32b2d6d8fdff73f2037ff06e` |
 | P3 | 500,000 | 4,385,980,345 | `checkpoints/ntuple/stream-j-p3-compact-a8-128-seed42/games_500000.npz` | weights | 52,093,828 | 0.23 GB | `ef778b53de3ad4c219900854db29539b39e6d434372d1ac5b21c49d428276c61` |

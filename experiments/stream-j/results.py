@@ -375,21 +375,23 @@ if __name__ == "__main__":
                 same = [a for a in shown_arms if ARMS[a][2] == ARMS[arm][2]]
                 nudge[arm] = (same.index(arm) - (len(same) - 1) / 2) * 0.04 * span
             panels = [("greedy alone", "Greedy alone (thousands)", 1e3), ("greedy in the reference player", "Greedy in the reference player (thousands)", 1e3), ("chain conversion", "Chain boards carried to the 32768 (%)", 1)]
-            fig, axes = plt.subplots(1, 3, figsize=(13.6, 5.4), gridspec_kw={"wspace": 0.2, "left": 0.05, "right": 0.985, "top": 0.82, "bottom": 0.17})
+            fig, axes = plt.subplots(1, 3, figsize=(18.4, 6.2), gridspec_kw={"wspace": 0.16, "left": 0.04, "right": 0.985, "top": 0.82, "bottom": 0.15})
             for ax, (k, title, unit) in zip(axes, panels):
-                for arm in shown_arms:
-                    if k not in at[arm, latest]:
-                        continue
+                pts = {arm: (ARMS[arm][2] / 1e6 + nudge[arm], at[arm, latest][k].mean() / unit, se(at[arm, latest][k]) / unit) for arm in shown_arms if k in at[arm, latest]}
+                tall = max(v[1] for v in pts.values()) - min(v[1] for v in pts.values())
+                for arm, (x, y, e) in pts.items():
                     colour = F.INK if arm == "control" else F.BLUE if arm.startswith("r") else F.AQUA if arm.startswith("p") else F.ORANGE
-                    x, y, e = ARMS[arm][2] / 1e6 + nudge[arm], at[arm, latest][k].mean() / unit, se(at[arm, latest][k]) / unit
                     ax.errorbar(x, y, yerr=e, color=colour, marker="o", markersize=7, capsize=2, linewidth=1.2, markeredgecolor="white", markeredgewidth=1.2,
                                 label={"c": "control", "r": "removal arm", "f": "factorial arm", "p": "allocation candidate"}[arm[0]])
-                    ax.annotate(short(arm), (x, y), xytext=(-7 if nudge[arm] < 0 else 7, -3), textcoords="offset points", fontsize=8.4, color=F.INK, ha="right" if nudge[arm] < 0 else "left")
+                    # the label goes on the side with fewer other points close by
+                    near = lambda lo, hi: sum(1 for a, (x2, y2, _) in pts.items() if a != arm and lo < x2 - x <= hi and abs(y2 - y) < 0.07 * tall)
+                    left = near(-0.09 * span, 0) < near(0, 0.09 * span)
+                    ax.annotate(short(arm), (x, y), xytext=(-7 if left else 7, -3), textcoords="offset points", fontsize=8.4, color=F.INK, ha="right" if left else "left")
                 F.clean(ax, "y"); ax.tick_params(labelsize=8); ax.set_xlabel("weights (millions)", fontsize=8.6)
                 ax.set_title(title, fontsize=10, pad=8)
             handles, labels = axes[0].get_legend_handles_labels()
             keep = {l: h for h, l in zip(handles, labels)}
-            fig.legend(keep.values(), keep.keys(), loc="upper left", bbox_to_anchor=(0.045, 0.93), ncol=3, fontsize=8.6, handletextpad=0.3, columnspacing=1.6)
+            fig.legend(keep.values(), keep.keys(), loc="upper left", bbox_to_anchor=(0.035, 0.94), ncol=4, fontsize=8.6, handletextpad=0.3, columnspacing=1.6)
             F.finish(fig, "score-vs-memory", f"Score against memory at {latest:,} training games",
                      "Bars are one standard error over the same 4,000 games or chain boards for every arm. A weight is four bytes to play and eight to train. "
                      "Arms of equal weight count are drawn a little apart.")

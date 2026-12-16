@@ -1630,6 +1630,41 @@
    "chain512 conversion, less R1, se": 1.117
   },
   {
+   "arm": "p1",
+   "what": "P1: R1 + A8 and B8 to 128",
+   "weights": 282033806,
+   "games": 1000000,
+   "transitions": 10905578359,
+   "training_hours": 3.063,
+   "peak_memory_gb": 7.35,
+   "alone_16384": 85.6,
+   "alone_32768": 30.65,
+   "greedy alone": 397906.856,
+   "greedy alone, se": 2401.339,
+   "greedy in the reference player": 430053.36,
+   "greedy in the reference player, se": 2727.383,
+   "chain conversion": 65.153,
+   "chain conversion, se": 0.829,
+   "chain512 conversion": 70.63,
+   "chain512 conversion, se": 0.814,
+   "greedy alone, less control": 18522.283,
+   "greedy alone, less control, se": 3389.743,
+   "greedy in the reference player, less control": 6512.365,
+   "greedy in the reference player, less control, se": 3209.986,
+   "chain conversion, less control": 0.696,
+   "chain conversion, less control, se": 1.123,
+   "chain512 conversion, less control": -0.831,
+   "chain512 conversion, less control, se": 1.056,
+   "greedy alone, less R1": "",
+   "greedy alone, less R1, se": "",
+   "greedy in the reference player, less R1": "",
+   "greedy in the reference player, less R1, se": "",
+   "chain conversion, less R1": "",
+   "chain conversion, less R1, se": "",
+   "chain512 conversion, less R1": "",
+   "chain512 conversion, less R1, se": ""
+  },
+  {
    "arm": "p3",
    "what": "P3: R1 with the central eight replaced by A8 to 128",
    "weights": 248479374,
@@ -3066,6 +3101,26 @@
    "chain512 conversion": [
     0.479,
     1.118
+   ]
+  },
+  {
+   "games": 1000000,
+   "difference": "P1 less the control",
+   "greedy alone": [
+    18522.283,
+    3389.743
+   ],
+   "greedy in the reference player": [
+    6512.365,
+    3209.986
+   ],
+   "chain conversion": [
+    0.696,
+    1.123
+   ],
+   "chain512 conversion": [
+    -0.831,
+    1.056
    ]
   }
  ],
@@ -7972,6 +8027,39 @@
     378.9,
     417.1,
     638.5
+   ]
+  },
+  {
+   "name": "p1-1000000",
+   "games": 1000000,
+   "rate": 0.02,
+   "tables": 14,
+   "reads_a_board": [
+    82.78,
+    80.09,
+    78.14,
+    78.34
+   ],
+   "step": [
+    0.8045,
+    0.6627,
+    0.707,
+    1.2987
+   ],
+   "small_share_of_step": [
+    0.2181,
+    0.2067,
+    0.1635,
+    0.1228
+   ],
+   "coherence_six": 0.4215,
+   "coherence_small": 0.5592,
+   "written_small": 0.093,
+   "mean_abs_td_error": [
+    259.6,
+    288.7,
+    421.2,
+    701.3
    ]
   },
   {
