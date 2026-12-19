@@ -110,8 +110,8 @@ def main():
         print("| | " + " | ".join(o.capitalize() for o in OUTCOMES) + " |")
         print("|---|" + "---:|" * len(OUTCOMES))
         mine = outcomes(arm, g)
-        print(f"| {short(arm)} | " + " | ".join(f"{mine[o].mean():,.1f}" if "conversion" in o else f"{mine[o].mean():,.0f}"
-                                               if o in mine else "pending" for o in OUTCOMES) + " |")
+        print(f"| {short(arm)} | " + " | ".join(("pending" if o not in mine else f"{mine[o].mean():,.1f}" if "conversion" in o
+                                                else f"{mine[o].mean():,.0f}") for o in OUTCOMES) + " |")
         for a in COMPARED.get(arm, ["control"]):
             theirs = outcomes(a, g)
             if theirs is None:
