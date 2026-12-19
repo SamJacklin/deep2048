@@ -121,6 +121,18 @@
    "what": "P3: R1 with the central eight replaced by A8 to 128",
    "weights": 248479374,
    "cell": null
+  },
+  "p7": {
+   "run": "stream-j-p7-r5-two-eights-128-seed42",
+   "what": "P7: R5 + A8 and B8 to 128",
+   "weights": 265256590,
+   "cell": null
+  },
+  "p8": {
+   "run": "stream-j-p8-r5-three-eights-128-seed42",
+   "what": "P8: P7 + 0-1-2-3-4-5-8-9 to 128",
+   "weights": 282033806,
+   "cell": null
   }
  },
  "results": [
@@ -2704,6 +2716,18 @@
    ]
   },
   {
+   "games": 100000,
+   "difference": "F3 less the control",
+   "greedy alone": [
+    2030.349,
+    1972.578
+   ],
+   "greedy in the reference player": [
+    -1644.601,
+    1012.475
+   ]
+  },
+  {
    "games": 300000,
    "difference": "R5 less the control",
    "greedy alone": [
@@ -2904,6 +2928,26 @@
    ]
   },
   {
+   "games": 300000,
+   "difference": "F3 less the control",
+   "greedy alone": [
+    -455.607,
+    2924.529
+   ],
+   "greedy in the reference player": [
+    -4168.17,
+    2125.829
+   ],
+   "chain conversion": [
+    0.515,
+    1.183
+   ],
+   "chain512 conversion": [
+    0.511,
+    1.191
+   ]
+  },
+  {
    "games": 500000,
    "difference": "R5 less the control",
    "greedy alone": [
@@ -3101,6 +3145,26 @@
    "chain512 conversion": [
     0.479,
     1.118
+   ]
+  },
+  {
+   "games": 500000,
+   "difference": "F3 less the control",
+   "greedy alone": [
+    3857.143,
+    3277.997
+   ],
+   "greedy in the reference player": [
+    2751.489,
+    2732.78
+   ],
+   "chain conversion": [
+    1.907,
+    1.155
+   ],
+   "chain512 conversion": [
+    0.575,
+    1.11
    ]
   },
   {

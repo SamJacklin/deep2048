@@ -12,7 +12,7 @@ while [ -s $Q ]; do
   if [ "$1" = smoke ]; then
     shift; bash experiments/stream-j/smoke.sh "$@" >> experiments/stream-j/logs/smoke.log 2>&1
   else
-    OTHERS="r1 r2 r3 r4" bash experiments/stream-j/phase1.sh $1 $2 || { echo "== $(date '+%d %b %H:%M:%S') $line failed: the queue stops"; exit 1; }
+    OTHERS="r1 r5 f3 p1 p3" bash experiments/stream-j/phase1.sh $1 $2 || { echo "== $(date '+%d %b %H:%M:%S') $line failed: the queue stops"; exit 1; }
   fi
 done
 echo "== $(date '+%d %b %H:%M:%S') the queue is empty"

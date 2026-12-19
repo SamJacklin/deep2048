@@ -2,6 +2,8 @@
 
 Final status at 15:27 GMT on 16 December 2026, 23 hours 33 minutes into a 24-hour budget; every run has finished and nothing is running. The diagnostics (J1, J2), the configurable trainer (J3), five removal arms (J4), all eight factorial cells (J5) and two allocation candidates (J6) are done to 500,000 games, and the leading candidate (P1) to 1M with a whole-game depth-3 comparison. Nothing is promoted and the reference player is unchanged.
 
+Resumed on 19 December 2026 for an architectural exploration phase (section 10): F3 carried on to 1M games, then two new arms, P7 and P8, to 500,000 games. Sections 1 to 9 are as they stood at the end of the first budget until section 10 reports.
+
 Three kinds of statement are kept apart throughout:
 
 - **Measured**: a number read off the existing weights, the boards or a trained arm.
@@ -707,3 +709,40 @@ Incomplete:
 | Evaluation seeds | greedy games 600,000 on; benchmark boards from seeds 300,000 on. Seeds 200,000 to 209,999 and anything derived from them were not read |
 
 Per-run figures are in `logs/results.log` and `data/results.csv`; checkpoints, their hashes and the commands are in `MANIFEST.md`.
+
+## 10. Architectural exploration (resumed 19 December 2026)
+
+Requested on 19 December: F3 carried on to 1M games and compared with the control at 1M; then two new arms from zero to 500,000 games on the unchanged recipe, seed, milestones and benchmarks. Second seeds, 2M extensions, learning-rate changes and merging are deferred until these results are reviewed. Every existing checkpoint is kept, and seeds 200,000 to 209,999 are not used.
+
+| Arm | Small-tile tables | Weights | Compared with, at the same age |
+|---|---|---:|---|
+| F3, carried on | E8-A, E8-B, N9-A, N9-B, A8 to 128 | 265,256,590 | the control at 1M |
+| P7: R5 + A8 and B8 to 128 | E8-A, N9-A, N9-B, A8 to 128, B8 to 128 | 265,256,590 | F3: the same weight count, B8 to 128 in place of the central eight |
+| P8: P7 + a third eight to 128 | E8-A, N9-A, N9-B, A8, B8 and 0-1-2-3-4-5-8-9, each to 128 | 282,033,806 | P1: the same weight count, the third eight in place of the central eight |
+
+### 10.1 P8's third eight, chosen before P8 trained
+
+`p8_select.py` (`logs/p8-select.log`) scores every connected eight-cell shape read to 128 by the late cell pairs it adds to P7's five small-tile tables, on the selection half of the reference player's boards, and reads it again on the confirmation half. Shapes that are already in P7, and the central eight (with which P8 would be P1), are left out.
+
+| Rank | Shape to 128 | Late pairs added: selection, confirmation |
+|---:|---|---:|
+| 1, chosen | 0-1-2-3-4-5-8-9 (the top row and the 2x2 block below the corner) | 2.06%, 2.01% |
+| 2 | 0-1-2-3-5-6-8-9 | 2.03%, 1.97% |
+| 3 | 0-1-2-3-4-6-8-9 | 2.03%, 1.97% |
+| 94 | the central eight, 4 to 11 (left out) | 0.88%, 0.88% |
+
+```
+ # # # .     # # . .     # # # #
+ # # # .     . # # #     # # . .
+ . # # .     . # # #     # # . .
+ . . . .     . . . .     . . . .
+ A8           B8           P8's third eight
+```
+
+- The same shape was the coverage measure's second pick for P1 in J2 (`logs/j2-collections.log`). It reads the first column below the corner, which neither the staircase nor geometry A's eight reads in full.
+- The first three shapes are within 0.03% of each other, so the measure does not separate them; the first is taken as the rule says. In J5 this measure ranked the tile limit correctly and shapes wrongly, so the choice is a principled default, not a prediction.
+- With P7's tables the central eight adds 0.88% of late pairs, under half of the chosen shape's 2.06%. P8 against P1 therefore asks whether a table that covers more beats the one it replaces.
+
+### 10.2 Results
+
+Pending: F3 to 1M started at 08:46 on 19 December, then smoke runs of P7 and P8, then P7 and P8 to 500,000 games.

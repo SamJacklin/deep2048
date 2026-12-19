@@ -14,6 +14,8 @@ arm_run() {
     f1|f2|f3|f4|f6|f7|f8) echo stream-j-$1-$(slot_name $1)-seed42 ;;
     p1) echo stream-j-p1-two-eights-128-seed42 ;;
     p3) echo stream-j-p3-compact-a8-128-seed42 ;;
+    p7) echo stream-j-p7-r5-two-eights-128-seed42 ;;
+    p8) echo stream-j-p8-r5-three-eights-128-seed42 ;;
     smoke-*) echo stream-j-$1 ;;
     *) echo "unknown arm $1" >&2; return 1 ;;
   esac
@@ -42,6 +44,9 @@ arm_settings() {
     # J6: N9-C replaced by both factorial eights to 128; and the smaller one, N9-C removed and the central eight replaced by A8 to 128
     p1) echo "NTUPLE_SMALL_SHAPES=$BACKGROUND,$A8@128,$B8@128" ;;
     p3) echo "NTUPLE_SMALL_STRIPS=top NTUPLE_SMALL_SHAPES=$BACKGROUND,$A8@128" ;;
+    # R5 plus both factorial eights to 128; and the same with a third eight to 128, chosen by p8_select.py before P8 trained
+    p7) echo "NTUPLE_SMALL_STRIPS=top NTUPLE_SMALL_SHAPES=$BACKGROUND,$A8@128,$B8@128" ;;
+    p8) echo "NTUPLE_SMALL_STRIPS=top NTUPLE_SMALL_SHAPES=$BACKGROUND,$A8@128,$B8@128,0-1-2-3-4-5-8-9@128" ;;
   esac
 }
 # The original run's settings, every one named (experiments/methods-8x6-scratch-stall-small-three-split512/manifest.json);

@@ -69,6 +69,8 @@ Cells are numbered 4 x row + column. Six-cell tables read every tile; `@64` and 
 | F8 | `stream-j-f8-b9-128-seed42` | R1's + 0-1-2-5-6-7-9-10-11@128 | 382,697,102 | as F1 |
 | P1 | `stream-j-p1-two-eights-128-seed42` | R1's + 0-1-2-4-5-6-9-10@128 + 0-1-5-6-7-9-10-11@128 | 282,033,806 | `NTUPLE_SMALL_SHAPES=$BACKGROUND,$A8@128,$B8@128` |
 | P3 | `stream-j-p3-compact-a8-128-seed42` | outer eight, N9-A, N9-B + 0-1-2-4-5-6-9-10@128 | 248,479,374 | `NTUPLE_SMALL_STRIPS=top NTUPLE_SMALL_SHAPES=$BACKGROUND,$A8@128` |
+| P7 | `stream-j-p7-r5-two-eights-128-seed42` | E8-A, N9-A, N9-B + 0-1-2-4-5-6-9-10@128 + 0-1-5-6-7-9-10-11@128 | 265,256,590 | `NTUPLE_SMALL_STRIPS=top NTUPLE_SMALL_SHAPES=$BACKGROUND,$A8@128,$B8@128` |
+| P8 | `stream-j-p8-r5-three-eights-128-seed42` | P7's + 0-1-2-3-4-5-8-9@128 | 282,033,806 | `NTUPLE_SMALL_STRIPS=top NTUPLE_SMALL_SHAPES=$BACKGROUND,$A8@128,$B8@128,0-1-2-3-4-5-8-9@128` |
 
 Table names: E8-A 0-1-2-3-4-5-6-7, E8-B 4-5-6-7-8-9-10-11 (both to 128); N9-A 0-1-2-3-4-5-6-7-8, N9-B 0-1-2-3-4-5-6-7-9, N9-C 0-1-2-4-5-6-8-9-10 (all to 64). The choices of the removed nine and of geometries A and B are in `choices.sh`, written by `j5_select.py` before any arm they affect trained (`logs/j5-select.log`).
 
@@ -88,6 +90,7 @@ All from the repository root.
 | J1 learning dynamics | `j1_learning.py CHECKPOINT NAME [GAMES or tables]` | `logs/j1-learning-*.log`, `data/j1-learning-*.json` |
 | J2 shapes, coverage, rankings, collections | `j2_shapes.py`, `j2_coverage.py`, `j2_report.py`, `j2_collections.py` | `logs/j2-*.log`, `data/j2-*` |
 | Geometry choice | `j5_select.py` | `logs/j5-select.log`, `choices.sh` |
+| P8's third eight | `uv run python experiments/stream-j/p8_select.py` | `logs/p8-select.log`, `data/p8-select.json` |
 | Inference speed | `bash experiments/stream-j/throughput.sh` | `logs/throughput.log` |
 | Whole games at depth 3 in the reference player (seeds 0 on) | `uv run python experiments/stream-j/screen.py CHECKPOINT NAME whole --games 700 [--against NAME]` | `logs/whole-1000000.log`, `data/screen-whole-NAME.npy` |
 | Results, contrasts, curves | `uv run python experiments/stream-j/results.py figures` | `logs/results.log`, `data/results.csv`, `data/contrasts.csv`, `data/results.json`, `figures/` |

@@ -35,6 +35,8 @@ ARMS = {
     "f8": ("stream-j-f8-b9-128-seed42", "F8: R1 + B9 to 128", 382_697_102, ("B", 128, 9)),
     "p1": ("stream-j-p1-two-eights-128-seed42", "P1: R1 + A8 and B8 to 128", 282_033_806, None),
     "p3": ("stream-j-p3-compact-a8-128-seed42", "P3: R1 with the central eight replaced by A8 to 128", 248_479_374, None),
+    "p7": ("stream-j-p7-r5-two-eights-128-seed42", "P7: R5 + A8 and B8 to 128", 265_256_590, None),
+    "p8": ("stream-j-p8-r5-three-eights-128-seed42", "P8: P7 + 0-1-2-3-4-5-8-9 to 128", 282_033_806, None),
 }
 MILESTONES = (100_000, 300_000, 500_000, 1_000_000, 2_000_000)
 KINDS = ("chain", "chain512")
@@ -230,12 +232,16 @@ if __name__ == "__main__":
     kept_or_removed("N9-C and the central eight, kept or removed (the control has both, R3 N9-C only, R1 the central eight only, R5 neither)",
                     "N9-C", "the central eight", "control", "r3", "r1", "r5")
 
-    print("\nR5 and P3 against their neighbours of the same age (P3 is R5 with the eight of geometry A to 128 added)\n\n| Games | Difference | " + " | ".join(OUTCOMES) + " |\n|---:|---|---:|---:|---:|---:|")
+    print("\nR5, P3, P1, P7 and P8 against their neighbours of the same age (P3 is R5 with A8 to 128 added; P7 is P3 with B8 to 128 added; P8 is P7 with a third eight to 128)\n\n| Games | Difference | " + " | ".join(OUTCOMES) + " |\n|---:|---|---:|---:|---:|---:|")
     neighbours = []
     for g in MILESTONES:
         for a, b, label in (("r5", "control", "R5 less the control"), ("r5", "r1", "R5 less R1: the central eight removed from R1"), ("r5", "r3", "R5 less R3: N9-C removed from R3"),
                             ("p3", "r5", "P3 less R5: what the replacement eight adds"), ("p3", "r1", "P3 less R1: the replacement eight in place of the central eight"),
-                            ("p3", "f3", "P3 less F3: the central eight removed from F3"), ("p3", "control", "P3 less the control"), ("p1", "control", "P1 less the control"), ("p1", "f3", "P1 less F3: the second eight to 128"), ("p1", "f4", "P1 less F4: the second eight to 128")):
+                            ("p3", "f3", "P3 less F3: the central eight removed from F3"), ("p3", "control", "P3 less the control"), ("p1", "control", "P1 less the control"), ("p1", "f3", "P1 less F3: the second eight to 128"), ("p1", "f4", "P1 less F4: the second eight to 128"),
+                            ("f3", "control", "F3 less the control"), ("p7", "f3", "P7 less F3, the same weights: B8 to 128 in place of the central eight"),
+                            ("p7", "control", "P7 less the control"), ("p7", "r5", "P7 less R5: the two eights to 128"), ("p7", "p3", "P7 less P3: B8 to 128"),
+                            ("p8", "p1", "P8 less P1, the same weights: the third eight in place of the central eight"), ("p8", "p7", "P8 less P7: the third eight to 128"),
+                            ("p8", "control", "P8 less the control"), ("p8", "f3", "P8 less F3")):
             if (a, g) not in at or (b, g) not in at:
                 continue
             c = {k: contrast([(1, at[a, g].get(k)), (-1, at[b, g].get(k))]) for k in OUTCOMES}
@@ -291,12 +297,13 @@ if __name__ == "__main__":
         import matplotlib.pyplot as plt
         import figures as F
         style = {"control": (F.INK, "-", "o"), "r1": (F.BLUE, "-", "o"), "r2": (F.ORANGE, "-", "o"), "r3": (F.AQUA, "-", "o"), "r4": (F.YELLOW, "-", "o"),
-                 "r5": (F.SOFT, (0, (4, 2)), "o"), "p1": (F.BLUE, "-", "s"), "p3": (F.ORANGE, "-", "s"), "f3": (F.AQUA, (0, (4, 2)), "o")}
+                 "r5": (F.SOFT, (0, (4, 2)), "o"), "p1": (F.BLUE, "-", "s"), "p3": (F.ORANGE, "-", "s"), "f3": (F.AQUA, (0, (4, 2)), "o"),
+                 "p7": (F.ORANGE, (0, (4, 2)), "s"), "p8": (F.BLUE, (0, (4, 2)), "s")}
         for arm, spec in ARMS.items():
             if arm.startswith("f"):
                 style[arm] = (F.BLUE if spec[3][0] == "A" else F.ORANGE, "-" if spec[3][1] == 64 else (0, (4, 2)), "o" if spec[3][2] == 8 else "s")
         groups = [("Removal arms", ["control", "r1", "r2", "r3", "r4", "r5"]), ("Factorial arms (colour: geometry; dashes: to 128; squares: nine cells)", ["r1", "f1", "f2", "f3", "f4", "control", "f6", "f7", "f8"]),
-                  ("Allocation candidates and their neighbours", ["control", "r5", "f3", "p1", "p3"])]
+                  ("Allocation candidates and their neighbours", ["control", "r5", "f3", "p1", "p3", "p7", "p8"])]
         base_style = {**style, "f3": (F.AQUA, "-", "o")}
         short = lambda arm, factorial=False: "F5" if arm == "control" and factorial else "R0" if arm == "control" else ARMS[arm][1].split(":")[0]
         factorial_style = {"r1": ("#9a9a9a", "-", "o"), "control": (F.BLUE, "-", "s")}
