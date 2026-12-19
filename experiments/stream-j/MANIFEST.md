@@ -114,7 +114,8 @@ Not in git. Each run's folder under `checkpoints/ntuple/` holds `games_N.npz` at
 | F3 | 100,000 | 474,897,245 | `checkpoints/ntuple/stream-j-f3-a8-128-seed42/games_100000.npz` | weights | 30,188,797 | 0.14 GB | `e4c149e6812eee3f03aa4bbb46389028fd656f376c7a0af769bce035abf0a747` |
 | F3 | 300,000 | 2,243,246,038 | `checkpoints/ntuple/stream-j-f3-a8-128-seed42/games_300000.npz` | weights | 45,603,535 | 0.20 GB | `b31a24c273674b7bf20b8543ef57696b11d826bdca9ddd6d65caf36efd345348` |
 | F3 | 500,000 | 4,448,494,829 | `checkpoints/ntuple/stream-j-f3-a8-128-seed42/games_500000.npz` | weights | 54,267,502 | 0.24 GB | `ad2e602affc3ed318c690a7426af69bc799ce5372cd8b82ecee29b92b8e73acb` |
-| F3 | 500,000 |  | `checkpoints/ntuple/stream-j-f3-a8-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.72 GB | `0e26cb57c6fb6301573eaa9d58ea53d91dab3c83ef770e217f404c056becbe32` |
+| F3 | 1,000,000 | 10,671,805,001 | `checkpoints/ntuple/stream-j-f3-a8-128-seed42/games_1000000.npz` | weights | 66,435,225 | 0.29 GB | `cf925626da0ae79a43ca028e870b273a94eefdf1ba98a011bbce25937e7f5f70` |
+| F3 | 1,000,000 |  | `checkpoints/ntuple/stream-j-f3-a8-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.86 GB | `40ebec78dbc634f2343f995d980a38cd8e7c54db7dbdeda88bfa2d5eb1742c60` |
 | F4 | 100,000 | 475,849,275 | `checkpoints/ntuple/stream-j-f4-b8-128-seed42/games_100000.npz` | weights | 29,508,968 | 0.14 GB | `5fb1767d1b957eccc7fccc2b341cd032daccb468fb95946553a03f976077865e` |
 | F4 | 300,000 | 2,229,563,623 | `checkpoints/ntuple/stream-j-f4-b8-128-seed42/games_300000.npz` | weights | 43,963,316 | 0.20 GB | `9bbff8acc2f96f4f5b8795d51be2d9cfe4601cf9c9de533a32ee551eb5d4cc41` |
 | F4 | 500,000 | 4,438,374,067 | `checkpoints/ntuple/stream-j-f4-b8-128-seed42/games_500000.npz` | weights | 53,348,495 | 0.24 GB | `1f416ac31c70281b402cf453faf1f0b2e7de959982e72997ab3b88a99f532242` |
@@ -140,6 +141,12 @@ Not in git. Each run's folder under `checkpoints/ntuple/` holds `games_N.npz` at
 | P3 | 300,000 | 2,204,389,371 | `checkpoints/ntuple/stream-j-p3-compact-a8-128-seed42/games_300000.npz` | weights | 43,305,484 | 0.19 GB | `1a9bf1f4d737ad7954d4e7923c6e76663198041c32b2d6d8fdff73f2037ff06e` |
 | P3 | 500,000 | 4,385,980,345 | `checkpoints/ntuple/stream-j-p3-compact-a8-128-seed42/games_500000.npz` | weights | 52,093,828 | 0.23 GB | `ef778b53de3ad4c219900854db29539b39e6d434372d1ac5b21c49d428276c61` |
 | P3 | 500,000 |  | `checkpoints/ntuple/stream-j-p3-compact-a8-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.69 GB | `16d2c5353cfcd82c72c3c6073213f841869c372d496386a6cc5571c9907bd735` |
+| P7 | 100,000 | 492,791,260 | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_100000.npz` | weights | 30,347,522 | 0.14 GB | `e8ed823b41b222b016b6e72029d5c8441143eba20350e0c0a1e87cfbc2f2f067` |
+| P7 | 300,000 | 2,303,237,176 | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_300000.npz` | weights | 45,627,988 | 0.21 GB | `cd93a8f6ed03da53e8f1b2ada97df65ff4c6dd2bffbe24e0679914c0819278e0` |
+| P7 | 500,000 | 4,567,079,014 | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_500000.npz` | weights | 54,208,648 | 0.24 GB | `25db1d0ed46ab10a639d523de7b35f92b08e2bf49bab16f54d14d1c767edd55e` |
+| P7 | 500,000 |  | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.72 GB | `300089a692072c0343dbee94fae86e7abf2080256f6b4416a631014af7de9ce2` |
+| P8 | 100,000 | 480,644,817 | `checkpoints/ntuple/stream-j-p8-r5-three-eights-128-seed42/games_100000.npz` | weights | 31,062,850 | 0.14 GB | `71181c595dca06fb7a9947763ddaaae6b1930ac52764101763627befe8cf61b6` |
+| P8 | 300,000 | 2,279,689,879 | `checkpoints/ntuple/stream-j-p8-r5-three-eights-128-seed42/games_300000.npz` | weights | 46,338,079 | 0.21 GB | `f56ca8a0688fd4a76651eb24049dc05104eca5897279882dbdccd6db4ec18957` |
 | R1 | 100,000 | 469,851,466 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_100000.npz` | weights | 28,352,437 | 0.13 GB | `b16394fdcf605372118362497e1efaa121a2252b5c24986d22be60528b6b0abc` |
 | R1 | 300,000 | 2,200,109,519 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_300000.npz` | weights | 43,110,414 | 0.19 GB | `a1f04a354d128e3e0498e47c14bf784f0e61630daf3940694c75e6b30cbf9e37` |
 | R1 | 500,000 | 4,369,188,730 | `checkpoints/ntuple/stream-j-r1-two-nines-seed42/games_500000.npz` | weights | 51,703,756 | 0.23 GB | `a8c978b366ec2854a37b51c990fc82e26ce56558e791745074ea007da6613f26` |

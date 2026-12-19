@@ -745,4 +745,67 @@ Requested on 19 December: F3 carried on to 1M games and compared with the contro
 
 ### 10.2 Results
 
-Pending: F3 to 1M started at 08:46 on 19 December, then smoke runs of P7 and P8, then P7 and P8 to 500,000 games.
+Paired contrasts, ± one standard error. Conversion is the share of benchmark boards carried on to the 32768 at depth 3 in the reference player, in points. The yardstick is the control less the original Split512 run of the same architecture and seed, the size of a difference between two runs that should be equal.
+
+**F3 at 1M against the control at 1M** (`logs/eval-f3.log`). F3 trained from 500,000 games 08:46 to 10:44 on 19 December, and was evaluated by 10:49.
+
+| At 1M | Greedy alone | Greedy in the reference player | Chain conversion | Chain512 conversion |
+|---|---:|---:|---:|---:|
+| Control | 379,385 ± 2,406 | 423,541 ± 2,665 | 64.5% | 71.5% |
+| F3 | 381,673 ± 2,403 | 419,289 ± 2,649 | 64.5% | 72.4% |
+| F3 less the control | +2,289 ± 3,401 | −4,252 ± 3,138 | +0.06 ± 1.13 | +0.93 ± 1.06 |
+| P1 less F3 | +16,234 ± 3,383 | +10,765 ± 3,135 | +0.64 ± 1.11 | −1.76 ± 1.05 |
+| Yardstick at 1M | +1,420 ± 3,409 | +383 ± 3,121 | −0.91 ± 1.12 | +1.25 ± 1.05 |
+
+- F3 is level with the control at 1M on every outcome, with 8.2% fewer weights. Its lead in chain conversion at 500,000 games (+1.91 ± 1.15) has gone. No whole-game depth-3 comparison was run, as the plan required a chain lead for one.
+- P1, F3 plus B8 to 128, leads F3 by +16,234 greedy alone at 1M. The second eight helps greedy play, but as with P1 against the control it does not carry to chain conversion.
+
+**P7 at 500,000 games** (R5's tables, A8 and B8 to 128; F3's weight count). Smoke run passed (3,000 games, peak 5.43 GB); trained 10:52 to 12:11, evaluated by 12:21.
+
+| P7 less | Games | Greedy alone | Greedy in the reference player | Chain conversion | Chain512 conversion |
+|---|---:|---:|---:|---:|---:|
+| F3: B8 to 128 in place of the central eight | 100,000 | +3,950 ± 1,954 | +1,953 ± 993 | | |
+| | 300,000 | +4,292 ± 2,931 | +11,357 ± 2,183 | +3.24 ± 1.19 | −0.51 ± 1.16 |
+| | 500,000 | +8,379 ± 3,278 | +8,418 ± 2,785 | −1.21 ± 1.17 | +0.22 ± 1.11 |
+| the control | 500,000 | +12,236 ± 3,307 | +11,170 ± 2,784 | +0.70 ± 1.18 | +0.80 ± 1.10 |
+| R5: the two eights to 128 | 500,000 | +24,217 ± 3,269 | +17,072 ± 2,753 | +7.90 ± 1.15 | +1.66 ± 1.10 |
+| P3: B8 to 128 | 500,000 | +12,224 ± 3,289 | +11,212 ± 2,801 | +5.33 ± 1.19 | −0.13 ± 1.10 |
+| Yardstick | 500,000 | +2,763 ± 3,303 | +5,637 ± 2,653 | −1.15 ± 1.17 | −0.80 ± 1.10 |
+
+- P7 is the strongest arm at 500,000 games on greedy play: 348,957 alone and 395,965 in the reference player, against P1's 346,222 and 391,741, with 6% fewer weights than P1 and 8.2% fewer than the control. Its lead over the control in the reference player is four standard errors and twice the yardstick.
+- Against F3, at the same weight count, swapping the central eight for B8 to 128 is worth +8,418 ± 2,785 in the reference player. Chain conversion does not move: P7 is level with the control and F3 there.
+- R5's loss of chain conversion (−7.21 against the control) is fully recovered by the two eights to 128 (+7.90 against R5). B8 to 128 is what does it: P3, with A8 alone, stayed 4.63 points behind the control.
+- Caution: P1 also led the control greedily at 500,000 and 1M but lost to it in whole games at depth 3 (−14,359 ± 9,384). A greedy lead is not yet a depth-3 lead.
+
+**Tuple utilisation** (`logs/learning-*.log`; reads are the average number of tables' weights a board reads from each table, and written is the share of the table's weights trained at least once).
+
+| Table in P7 at 500,000 | Written | Reads a board | Mean coherence |
+|---|---:|---:|---:|
+| Eight six-cell tables | 29% to 36% | 8.00 each | 0.43 to 0.49 |
+| E8-A | 9.2% | 2.43 | 0.598 |
+| N9-A, N9-B | 4.5%, 5.0% | 1.81, 2.02 | 0.608, 0.599 |
+| A8 to 128 | 12.0% | 3.85 | 0.576 |
+| B8 to 128 | 13.4% | 2.61 | 0.561 |
+
+| Checkpoint | Tables | Step: below 8192, 8192, 16384, 32768 | Small-tile share of the step | Small-tile weights written |
+|---|---:|---|---|---:|
+| F3 at 500,000 | 13 | 1.088, 0.968, 0.996, 1.743 | 16%, 16%, 14%, 10% | 7.3% |
+| P7 at 500,000 | 13 | 1.087, 0.942, 0.958, 1.644 | 16%, 16%, 14%, 10% | 7.3% |
+| R5 at 500,000 | 11 | 1.023, 0.908, 0.954, 1.726 | 9%, 7%, 6%, 4% | 5.7% |
+| F3 at 1M | 13 | 0.767, 0.667, 0.662, 1.309 | 17%, 17%, 14%, 10% | 8.8% |
+| Control at 1M | 13 | 0.758, 0.653, 0.672, 1.229 | 18%, 16%, 13%, 10% | 7.7% |
+
+- P7 and F3 share their table count and weight count, and their learning steps match within 6%. P7's gain is not a larger effective step; its two eights to 128 are read often (A8 3.85 a board) and written more widely than the tables they replace.
+
+**Training resources** (session totals; speed varied with what else ran on the laptop).
+
+| Arm | Games | Transitions | Training time | Peak memory | Transitions a second |
+|---|---:|---:|---:|---:|---:|
+| Control | 500,000 | 4.44B | 1.56 h | 5.7 GB | 790,205 |
+| F3 | 500,000 | 4.45B | 1.25 h | 7.1 GB | 986,640 |
+| P7 | 500,000 | 4.57B | 1.30 h | 6.2 GB | 978,641 |
+| P1 | 500,000 | 4.49B | 1.26 h | 7.3 GB | 986,965 |
+| F3 | 1,000,000 | 10.67B | 3.19 h | 7.1 GB | 929,539 |
+| Control | 1,000,000 | 10.66B | 3.20 h | 7.6 GB | 926,625 |
+
+P8 is training (started 12:21). Inference speed for P7 and P8 is timed on a quiet machine after P8.

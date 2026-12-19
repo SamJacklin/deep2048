@@ -12,7 +12,7 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 | J4 removal arms | done: R1 to R4 and R5 (requested 16 December) to 500,000 games |
 | J5 factorial | done: all eight cells to 500,000 games, effects and interactions in the report |
 | J6 allocation candidates | P1 and a P3 on R1's tables done to 500,000 games; P1 carried on to 1M |
-| Exploration phase (19 December) | F3 to 1M training; P7 and P8 queued to 500,000 games |
+| Exploration phase (19 December) | F3 to 1M and P7 to 500,000 done; P8 training to 500,000 games |
 | Figures | seven of the diagnostics drawn; learning curves, score against transitions and against memory redrawn as arms report |
 | REPORT.md, MANIFEST.md | written; updated as the arms report |
 
@@ -47,9 +47,9 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | P3 | R1 with the central eight replaced by A8 to 128 | 248,479,374 | 500,000 | done: trained 09:39 to 10:48, evaluated by 10:58 |
 | R5 | N9-C and the central eight removed | 231,702,158 | 500,000 | done: trained 10:59 to 12:07, evaluated by 12:16; not to be extended or promoted before review |
 | P1, carried on | the same run from its 500,000-game checkpoint | 282,033,806 | 1,000,000 | done: trained 12:17 to 13:59, evaluated by 14:10 |
-| F3, carried on | the same run from its 500,000-game checkpoint | 265,256,590 | to 1,000,000 | training since 08:46 on 19 December |
-| P7 | R5 + A8 to 128 + B8 to 128 | 265,256,590 | to 500,000 | queued behind F3, after a smoke run |
-| P8 | P7 + 0-1-2-3-4-5-8-9 to 128 | 282,033,806 | to 500,000 | queued behind P7 |
+| F3, carried on | the same run from its 500,000-game checkpoint | 265,256,590 | 1,000,000 | done: trained 08:46 to 10:44 on 19 December, evaluated by 10:49 |
+| P7 | R5 + A8 to 128 + B8 to 128 | 265,256,590 | 500,000 | done: smoke run 10:49, trained 10:52 to 12:11, evaluated by 12:21 |
+| P8 | P7 + 0-1-2-3-4-5-8-9 to 128 | 282,033,806 | to 500,000 | training since 12:21 |
 
 ## Resources so far
 
@@ -121,3 +121,6 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 16 Dec 15:27. End of the budgeted work. Nothing is running. Every run is parked resumable (`latest.npz` with its coherence sums); nothing is promoted, merged or deleted; the reference checkpoints are untouched. To carry an arm on: `bash experiments/stream-j/phase1.sh ARM NEW_STOP`.
 - 19 Dec 08:46. Resumed for an exploration phase. 18 GiB of disk free. The laptop is on battery with sleep enabled, so the queue runs under `caffeinate -i`. F3 carried on from 500,000 to 1M games. The queue's paired comparisons now name R1, R5, F3, P1 and P3.
 - 19 Dec 08:50. P8's third eight chosen by `p8_select.py` before P8 trains: 0-1-2-3-4-5-8-9 to 128, 2.06% of late cell pairs added to P7's tables (confirmation half 2.01%); the central eight, left out, would add 0.88%. Preflight of P7 (265,256,590 weights, F3's count) and P8 (282,033,806, P1's) passes. `smoke p7 p8`, `p7 500000` and `p8 500000` queued behind F3, with 18 GiB free.
+- 19 Dec 10:49. F3 at 1M evaluated: level with the control on every outcome (greedy alone +2,289 ± 3,401, in the reference player −4,252 ± 3,138, chain +0.06 ± 1.13 points, chain512 +0.93 ± 1.06 points). Its chain lead at 500,000 games has gone, so no whole-game depth-3 run. P1 leads F3 by +16,234 ± 3,383 greedy alone.
+- 19 Dec 10:49. Smoke runs of P7 and P8 pass (peaks 5.43 GB and 5.95 GB).
+- 19 Dec 12:21. P7 at 500,000 games evaluated: the strongest arm at this age greedily, 348,957 alone and 395,965 in the reference player. Less the control +12,236 ± 3,307 and +11,170 ± 2,784, chain +0.70 ± 1.18 points; less F3, the same weights, +8,379 ± 3,278 and +8,418 ± 2,785, chain −1.21 ± 1.17 points; less R5 chain +7.90 ± 1.15 points. Trained in 1.30 h, peak 6.2 GB. P8 started.
