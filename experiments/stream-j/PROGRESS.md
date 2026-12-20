@@ -12,7 +12,7 @@ Times are GMT on the MacBook (10 cores, 16 GB). The initial budget is 24 hours f
 | J4 removal arms | done: R1 to R4 and R5 (requested 16 December) to 500,000 games |
 | J5 factorial | done: all eight cells to 500,000 games, effects and interactions in the report |
 | J6 allocation candidates | P1 and a P3 on R1's tables done to 500,000 games; P1 carried on to 1M |
-| Exploration phase (19 December) | F3 to 1M and P7 to 500,000 done; P8 training to 500,000 games |
+| Exploration phase (19 December) | done: F3 to 1M, P7 and P8 to 500,000 games; inference speed timed after |
 | Figures | seven of the diagnostics drawn; learning curves, score against transitions and against memory redrawn as arms report |
 | REPORT.md, MANIFEST.md | written; updated as the arms report |
 
@@ -49,7 +49,7 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | P1, carried on | the same run from its 500,000-game checkpoint | 282,033,806 | 1,000,000 | done: trained 12:17 to 13:59, evaluated by 14:10 |
 | F3, carried on | the same run from its 500,000-game checkpoint | 265,256,590 | 1,000,000 | done: trained 08:46 to 10:44 on 19 December, evaluated by 10:49 |
 | P7 | R5 + A8 to 128 + B8 to 128 | 265,256,590 | 500,000 | done: smoke run 10:49, trained 10:52 to 12:11, evaluated by 12:21 |
-| P8 | P7 + 0-1-2-3-4-5-8-9 to 128 | 282,033,806 | to 500,000 | training since 12:21 |
+| P8 | P7 + 0-1-2-3-4-5-8-9 to 128 | 282,033,806 | 500,000 | done: trained 12:21 to 13:47, evaluated by 13:57 |
 
 ## Resources so far
 
@@ -124,3 +124,5 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 19 Dec 10:49. F3 at 1M evaluated: level with the control on every outcome (greedy alone +2,289 ± 3,401, in the reference player −4,252 ± 3,138, chain +0.06 ± 1.13 points, chain512 +0.93 ± 1.06 points). Its chain lead at 500,000 games has gone, so no whole-game depth-3 run. P1 leads F3 by +16,234 ± 3,383 greedy alone.
 - 19 Dec 10:49. Smoke runs of P7 and P8 pass (peaks 5.43 GB and 5.95 GB).
 - 19 Dec 12:21. P7 at 500,000 games evaluated: the strongest arm at this age greedily, 348,957 alone and 395,965 in the reference player. Less the control +12,236 ± 3,307 and +11,170 ± 2,784, chain +0.70 ± 1.18 points; less F3, the same weights, +8,379 ± 3,278 and +8,418 ± 2,785, chain −1.21 ± 1.17 points; less R5 chain +7.90 ± 1.15 points. Trained in 1.30 h, peak 6.2 GB. P8 started.
+- 19 Dec 13:57. P8 at 500,000 games evaluated: level with P1 at the same weights (greedy alone +2,925 ± 3,280, in the reference player +791 ± 2,741, chain +1.00 ± 1.15 points, chain512 −2.21 ± 1.11 points) and with P7 (in the reference player −3,433 ± 2,833). The third eight adds nothing. P7 less P1 at 500,000: +2,734 ± 3,299 and +4,225 ± 2,791 with 6% fewer weights. The queue is empty; inference speed timed with nothing else running.
+- 19 Dec 14:05. Inference speed on the quiet machine, depth-3 decisions a second on one thread: the control 1,508, 1,551 and 1,541; F3 1,596; P7 1,572; P1 1,532; P8 1,510. End of the exploration phase; nothing is running, nothing is promoted, extended or merged.

@@ -240,7 +240,7 @@ if __name__ == "__main__":
                             ("p3", "f3", "P3 less F3: the central eight removed from F3"), ("p3", "control", "P3 less the control"), ("p1", "control", "P1 less the control"), ("p1", "f3", "P1 less F3: the second eight to 128"), ("p1", "f4", "P1 less F4: the second eight to 128"),
                             ("f3", "control", "F3 less the control"), ("p7", "f3", "P7 less F3, the same weights: B8 to 128 in place of the central eight"),
                             ("p7", "control", "P7 less the control"), ("p7", "r5", "P7 less R5: the two eights to 128"), ("p7", "p3", "P7 less P3: B8 to 128"),
-                            ("p8", "p1", "P8 less P1, the same weights: the third eight in place of the central eight"), ("p8", "p7", "P8 less P7: the third eight to 128"),
+                            ("p8", "p1", "P8 less P1, the same weights: the third eight in place of the central eight"), ("p8", "p7", "P8 less P7: the third eight to 128"), ("p7", "p1", "P7 less P1: B8 to 128 and A8 to 128 without the central eight and N9-C"),
                             ("p8", "control", "P8 less the control"), ("p8", "f3", "P8 less F3")):
             if (a, g) not in at or (b, g) not in at:
                 continue

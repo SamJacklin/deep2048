@@ -2,7 +2,7 @@
 
 Final status at 15:27 GMT on 16 December 2026, 23 hours 33 minutes into a 24-hour budget; every run has finished and nothing is running. The diagnostics (J1, J2), the configurable trainer (J3), five removal arms (J4), all eight factorial cells (J5) and two allocation candidates (J6) are done to 500,000 games, and the leading candidate (P1) to 1M with a whole-game depth-3 comparison. Nothing is promoted and the reference player is unchanged.
 
-Resumed on 19 December 2026 for an architectural exploration phase (section 10): F3 carried on to 1M games, then two new arms, P7 and P8, to 500,000 games. Sections 1 to 9 are as they stood at the end of the first budget until section 10 reports.
+Resumed on 19 December 2026 for an architectural exploration phase (section 10): F3 carried on to 1M games, then two new arms, P7 and P8, to 500,000 games. Sections 1 to 9 are as they stood at the end of the first budget; section 10 and the verdict's last part report the new phase, finished at 13:57 on 19 December.
 
 Three kinds of statement are kept apart throughout:
 
@@ -58,6 +58,13 @@ P1 at 1M games (section 6):
 - Against the control at 1M: +18,522 ± 3,390 of greedy score alone (397,907 against 379,385), +6,512 ± 3,210 in the reference player, +0.70 ± 1.12 and -0.83 ± 1.06 points of conversion. The lead in greedy score alone doubled from 500,000 games and is thirteen times the yardstick at that age; conversion stayed level.
 - Whole games at depth 3 in the reference player, 700 on the same seeds, do not show that lead: P1 at 1M scores 509,163 ± 7,051 against the control's 523,522 ± 7,268, a paired difference of -14,359 ± 9,384 (1.5 standard errors against P1), and reaches a 32768 in 46.6% of games against 49.4% (-2.86 ± 2.64 points).
 - So P1 is the better greedy player and is not shown to be a better second network at depth 3. It deserves a longer run and a second seed as a candidate, not as a replacement: on the measure the reference player is judged by, it is level at best.
+
+Exploration phase, 19 December (section 10):
+
+- F3 at 1M is level with the control on every measure (greedy alone +2,289 ± 3,401, in the reference player −4,252 ± 3,138, chain conversion +0.06 ± 1.13 points), with 8.2% fewer weights. Its chain lead at 500,000 games did not last.
+- P7 (R5's tables plus A8 and B8 to 128: N9-C and the central eight out, 8.2% fewer weights than the control) is the strongest arm at 500,000 games in the reference player: +11,170 ± 2,784 against the control, +8,418 ± 2,785 against F3 at the same weights, +4,225 ± 2,791 against P1 with 6% fewer weights. Its chain conversion is level with the control (+0.70 ± 1.18 points). The staircase eight to 128 recovers all of R5's chain loss (+7.90 ± 1.15 points over R5).
+- P8 (P7 plus a third eight to 128, chosen by coverage) is level with P1 at the same weights and adds nothing to P7. Coverage mis-ranked the shape again.
+- P7 is the candidate to review: the best greedy player in the reference player at 500,000 games with the second-fewest weights. P1's greedy lead did not survive whole games at depth 3, so P7's needs 1M games and that comparison before it means more.
 
 ## The eleven questions
 
@@ -808,4 +815,65 @@ Paired contrasts, ± one standard error. Conversion is the share of benchmark bo
 | F3 | 1,000,000 | 10.67B | 3.19 h | 7.1 GB | 929,539 |
 | Control | 1,000,000 | 10.66B | 3.20 h | 7.6 GB | 926,625 |
 
-P8 is training (started 12:21). Inference speed for P7 and P8 is timed on a quiet machine after P8.
+**P8 at 500,000 games** (P7 plus 0-1-2-3-4-5-8-9 to 128; P1's weight count). Smoke run passed (3,000 games, peak 5.95 GB); trained 12:21 to 13:47, evaluated by 13:57.
+
+| P8 less | Games | Greedy alone | Greedy in the reference player | Chain conversion | Chain512 conversion |
+|---|---:|---:|---:|---:|---:|
+| P1: the third eight in place of the central eight | 100,000 | +10,360 ± 1,952 | +2,278 ± 980 | | |
+| | 300,000 | +4,565 ± 2,830 | −317 ± 2,052 | +0.94 ± 1.17 | +0.64 ± 1.15 |
+| | 500,000 | +2,925 ± 3,280 | +791 ± 2,741 | +1.00 ± 1.15 | −2.21 ± 1.11 |
+| P7: the third eight to 128 | 300,000 | −1,176 ± 2,950 | −8,986 ± 2,183 | −4.48 ± 1.21 | +0.19 ± 1.17 |
+| | 500,000 | +191 ± 3,272 | −3,433 ± 2,833 | +1.51 ± 1.17 | −2.46 ± 1.11 |
+| the control | 500,000 | +12,427 ± 3,291 | +7,736 ± 2,758 | +2.21 ± 1.17 | −1.66 ± 1.13 |
+| F3 | 500,000 | +8,570 ± 3,205 | +4,985 ± 2,748 | +0.30 ± 1.16 | −2.24 ± 1.10 |
+
+| P7 less P1 | Games | Greedy alone | Greedy in the reference player | Chain conversion | Chain512 conversion |
+|---|---:|---:|---:|---:|---:|
+| 6% fewer weights: N9-C and the central eight out | 100,000 | +5,185 ± 1,979 | +2,763 ± 993 | | |
+| | 300,000 | +5,741 ± 2,946 | +8,669 ± 2,192 | +5.42 ± 1.19 | +0.45 ± 1.16 |
+| | 500,000 | +2,734 ± 3,299 | +4,225 ± 2,791 | −0.51 ± 1.15 | +0.26 ± 1.09 |
+
+- P8 is level with P1 at the same weight count on every outcome at 500,000 games. The third eight, chosen for covering 2.3 times as many late cell pairs as the central eight, does no better than the central eight.
+- P8 adds nothing to P7: level greedily, −3,433 ± 2,833 in the reference player, and 6% more weights. P7 also takes P1's place: level with or ahead of P1 at every milestone, with 6% fewer weights.
+- The third eight is the least used of P8's three eights to 128: read 2.49 times a board and 9.6% of its weights written, against A8's 3.86 and 12.1% and B8's 2.64 and 13.6%. It is read about as often as the outer eight it overlaps (E8-A, 2.45).
+- Coverage, the J2 measure, again ranked a shape above one that played as well. It is not a guide to which eight-cell table to add.
+
+| Table in P8 at 500,000 | Written | Reads a board | Mean coherence |
+|---|---:|---:|---:|
+| E8-A | 8.9% | 2.45 | 0.598 |
+| N9-A, N9-B | 4.3%, 4.9% | | 0.605, 0.597 |
+| A8 to 128 | 12.1% | 3.86 | 0.575 |
+| B8 to 128 | 13.6% | 2.64 | 0.556 |
+| 0-1-2-3-4-5-8-9 to 128 | 9.6% | 2.49 | 0.601 |
+
+| Checkpoint | Tables | Step: below 8192, 8192, 16384, 32768 | Small-tile share of the step | Small-tile weights written |
+|---|---:|---|---|---:|
+| P1 at 500,000 | 14 | 1.161, 1.008, 0.988, 1.743 | 20%, 19%, 16%, 12% | 7.7% |
+| P8 at 500,000 | 14 | 1.117, 0.932, 0.961, 1.808 | 20%, 18%, 15%, 11% | 7.5% |
+
+P8 trained in 1.40 h (4.53B transitions, 901,610 a second) with a peak of 6.1 GB, against P1's 1.26 h and 7.3 GB; the laptop was less quiet during P8.
+
+**Inference speed** (`logs/throughput-phase10.log`, timed from 13:58 on 19 December with nothing else running; one thread; the control first, in the middle and last).
+
+| Architecture | Weights | Tables | Afterstate values a second | Depth-3 decisions a second | Against the control's mean |
+|---|---:|---:|---:|---:|---:|
+| Control | 288,832,981 | 13 | 2.24M to 2.45M | 1,508, 1,551, 1,541 | 1,533 |
+| F3 | 265,256,590 | 13 | 2.36M | 1,596 | +4.1% |
+| P7 | 265,256,590 | 13 | 2.31M | 1,572 | +2.5% |
+| P1 | 282,033,806 | 14 | 2.16M | 1,532 | −0.1% |
+| P8 | 282,033,806 | 14 | 2.19M | 1,510 | −1.5% |
+
+The control's three timings spread by 2.8%, so only F3's gain is clearly beyond the noise. P7 searches at least as fast as the control.
+
+**Where the exploration leaves the candidates** (500,000 games unless stated; one training seed each).
+
+| Arm | Weights | Greedy in the reference player, less the control | Chain conversion, less the control |
+|---|---:|---:|---:|
+| P7 | 265,256,590 (−8.2%) | +11,170 ± 2,784 | +0.70 ± 1.18 |
+| P8 | 282,033,806 (−2.4%) | +7,736 ± 2,758 | +2.21 ± 1.17 |
+| P1 | 282,033,806 (−2.4%) | +6,945 ± 2,782 | +1.21 ± 1.16 |
+| F3 | 265,256,590 (−8.2%) | +2,751 ± 2,733 | +1.91 ± 1.15 |
+| F3 at 1M | | −4,252 ± 3,138 | +0.06 ± 1.13 |
+| P1 at 1M | | +6,512 ± 3,210 | +0.70 ± 1.12 |
+
+P7 is the best candidate at 500,000 games: the most greedy play in the reference player at the second-smallest weight count, and no worse in chain conversion. No arm leads the control in chain conversion by more than two standard errors, and P1's greedy lead at 1M did not survive whole games at depth 3, so P7 needs 1M games and a whole-game depth-3 comparison before it can be called better. Those, and second seeds, wait for review.
