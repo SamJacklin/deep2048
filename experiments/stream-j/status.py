@@ -54,7 +54,7 @@ def main():
     batt = re.sub(r"\s*\(id=\d+\)\s*", " ", batt[1]).split("present")[0].strip(" ;") if len(batt) > 1 else "unknown"
     free = shutil.disk_usage(".").free / 2**30
     print(f"Status at {clock}. Disk {free:.0f} GiB free; battery {batt.split(None, 1)[-1]}")
-    if running("experiments/stream-j/screen.py") and os.path.exists(f"{L}/whole-1000000.log"):
+    if running("bin/python3 experiments/stream-j/screen.py") and os.path.exists(f"{L}/whole-1000000.log"):
         tail = [l.strip() for l in open(f"{L}/whole-1000000.log") if l.strip()][-2:]
         print("Whole games at depth 3: " + "; ".join(tail))
     elif not running("experiments/stream-j/queue.sh"):
