@@ -64,7 +64,7 @@ Exploration phase, 19 December (section 10):
 - F3 at 1M is level with the control on every measure (greedy alone +2,289 ± 3,401, in the reference player −4,252 ± 3,138, chain conversion +0.06 ± 1.13 points), with 8.2% fewer weights. Its chain lead at 500,000 games did not last.
 - P7 (R5's tables plus A8 and B8 to 128: N9-C and the central eight out, 8.2% fewer weights than the control) is the strongest arm at 500,000 games in the reference player: +11,170 ± 2,784 against the control, +8,418 ± 2,785 against F3 at the same weights, +4,225 ± 2,791 against P1 with 6% fewer weights. Its chain conversion is level with the control (+0.70 ± 1.18 points). The staircase eight to 128 recovers all of R5's chain loss (+7.90 ± 1.15 points over R5).
 - P8 (P7 plus a third eight to 128, chosen by coverage) is level with P1 at the same weights and adds nothing to P7. Coverage mis-ranked the shape again.
-- P7 is the candidate to review: the best greedy player in the reference player at 500,000 games with the second-fewest weights. P1's greedy lead did not survive whole games at depth 3, so P7's needs 1M games and that comparison before it means more.
+- P7 at 1M (run on request): the best greedy player in the reference player of any arm (433,011, +9,470 ± 3,215 over the control), and level with the control in 700 whole games at depth 3 (517,174 against 523,522, −6,348 ± 9,117; 32768s −0.43 ± 2.65 points). It ties the control at depth 3 with 8.2% fewer weights; it does not beat it.
 
 ## The eleven questions
 
@@ -865,6 +865,28 @@ P8 trained in 1.40 h (4.53B transitions, 901,610 a second) with a peak of 6.1 GB
 
 The control's three timings spread by 2.8%, so only F3's gain is clearly beyond the noise. P7 searches at least as fast as the control.
 
+**P7 at 1M games and whole games at depth 3** (requested 20 December). P7 trained from 500,000 games 21:35 to 23:27 on 20 December, was evaluated by 23:31, and played 700 whole games in the reference player at depth 3 on the control's and P1's seeds (0 on) by 00:15 on 21 December (`logs/whole-1000000.log`, `data/screen-whole-p7-1000000.npy`).
+
+| At 1M | Greedy alone | Greedy in the reference player | Chain conversion | Chain512 conversion |
+|---|---:|---:|---:|---:|
+| P7 | 393,268 ± 2,409 | 433,011 ± 2,784 | 64.3% | 69.6% |
+| P7 less the control | +13,883 ± 3,340 | +9,470 ± 3,215 | −0.18 ± 1.14 | −1.89 ± 1.07 |
+| P7 less F3 | +11,595 ± 3,453 | +13,723 ± 3,263 | −0.24 ± 1.14 | −2.81 ± 1.06 |
+| P7 less P1 | −4,639 ± 3,399 | +2,958 ± 3,336 | −0.88 ± 1.13 | −1.05 ± 1.08 |
+
+| Whole games at depth 3, second network at 1M, 700 games | Score | Reaches a 32768 |
+|---|---:|---:|
+| Control | 523,522 ± 7,268 | 49.4% |
+| P1 | 509,163 ± 7,051 | 46.6% |
+| P7 | 517,174 ± 6,981 | 49.0% |
+| P7 less the control | −6,348 ± 9,117 | −0.43 ± 2.65 points |
+| P7 less P1 | +8,011 ± 8,819 | +2.43 ± 2.57 points |
+
+- P7 has the highest greedy score in the reference player of any arm at 1M (433,011), +9,470 ± 3,215 over the control with 8.2% fewer weights. Its greedy lead held from 500,000 games to 1M.
+- In whole games at depth 3 it is level with the control: −6,348 ± 9,117 and −0.43 points of 32768s, under one standard error. Chain conversion predicted this: level at both ages, and chain512 1.89 ± 1.07 points behind at 1M.
+- So P7 matches the control at depth 3 with 8.2% fewer weights, and plays better greedily. It is not shown to be a better second network at depth 3. It does better than P1 there (+8,011 ± 8,819), though not by a margin these 700 games can resolve.
+- Learning step at 1M: 0.766, 0.659, 0.634, 1.239 (control 0.758, 0.653, 0.672, 1.229); small-tile weights written 8.8%. A8 and B8 to 128 are read 3.84 and 2.58 times a board and 14.4% and 16.5% written. Training to 1M took 3.14 h (10.96B transitions) with a peak of 6.2 GB, against the control's 3.20 h and 7.6 GB.
+
 **Where the exploration leaves the candidates** (500,000 games unless stated; one training seed each).
 
 | Arm | Weights | Greedy in the reference player, less the control | Chain conversion, less the control |
@@ -876,4 +898,4 @@ The control's three timings spread by 2.8%, so only F3's gain is clearly beyond 
 | F3 at 1M | | −4,252 ± 3,138 | +0.06 ± 1.13 |
 | P1 at 1M | | +6,512 ± 3,210 | +0.70 ± 1.12 |
 
-P7 is the best candidate at 500,000 games: the most greedy play in the reference player at the second-smallest weight count, and no worse in chain conversion. No arm leads the control in chain conversion by more than two standard errors, and P1's greedy lead at 1M did not survive whole games at depth 3, so P7 needs 1M games and a whole-game depth-3 comparison before it can be called better. Those, and second seeds, wait for review.
+P7 is the best candidate: the most greedy play in the reference player at 500,000 games and at 1M, with 8.2% fewer weights. At 1M it is level with the control in whole games at depth 3 (−6,348 ± 9,117), which chain conversion predicted. It is a smaller network of equal depth-3 strength and better greedy strength, not a stronger second network. Second seeds wait for review.

@@ -1922,6 +1922,41 @@
    "chain512 conversion, less R1, se": 1.107
   },
   {
+   "arm": "p7",
+   "what": "P7: R5 + A8 and B8 to 128",
+   "weights": 265256590,
+   "games": 1000000,
+   "transitions": 10962900639,
+   "training_hours": 3.143,
+   "peak_memory_gb": 6.18,
+   "alone_16384": 85.2,
+   "alone_32768": 29.98,
+   "greedy alone": 393267.839,
+   "greedy alone, se": 2408.832,
+   "greedy in the reference player": 433011.26,
+   "greedy in the reference player, se": 2783.718,
+   "chain conversion": 64.275,
+   "chain conversion, se": 0.834,
+   "chain512 conversion": 69.575,
+   "chain512 conversion, se": 0.823,
+   "greedy alone, less control": 13883.266,
+   "greedy alone, less control, se": 3339.651,
+   "greedy in the reference player, less control": 9470.265,
+   "greedy in the reference player, less control, se": 3214.746,
+   "chain conversion, less control": -0.182,
+   "chain conversion, less control, se": 1.143,
+   "chain512 conversion, less control": -1.886,
+   "chain512 conversion, less control, se": 1.067,
+   "greedy alone, less R1": "",
+   "greedy alone, less R1, se": "",
+   "greedy in the reference player, less R1": "",
+   "greedy in the reference player, less R1, se": "",
+   "chain conversion, less R1": "",
+   "chain conversion, less R1, se": "",
+   "chain512 conversion, less R1": "",
+   "chain512 conversion, less R1, se": ""
+  },
+  {
    "arm": "p8",
    "what": "P8: P7 + 0-1-2-3-4-5-8-9 to 128",
    "weights": 282033806,
@@ -3938,6 +3973,66 @@
    "chain512 conversion": [
     0.927,
     1.06
+   ]
+  },
+  {
+   "games": 1000000,
+   "difference": "P7 less F3, the same weights: B8 to 128 in place of the central eight",
+   "greedy alone": [
+    11594.753,
+    3452.637
+   ],
+   "greedy in the reference player": [
+    13722.648,
+    3263.266
+   ],
+   "chain conversion": [
+    -0.242,
+    1.143
+   ],
+   "chain512 conversion": [
+    -2.812,
+    1.063
+   ]
+  },
+  {
+   "games": 1000000,
+   "difference": "P7 less the control",
+   "greedy alone": [
+    13883.266,
+    3339.651
+   ],
+   "greedy in the reference player": [
+    9470.265,
+    3214.746
+   ],
+   "chain conversion": [
+    -0.182,
+    1.143
+   ],
+   "chain512 conversion": [
+    -1.886,
+    1.067
+   ]
+  },
+  {
+   "games": 1000000,
+   "difference": "P7 less P1: B8 to 128 and A8 to 128 without the central eight and N9-C",
+   "greedy alone": [
+    -4639.017,
+    3398.695
+   ],
+   "greedy in the reference player": [
+    2957.9,
+    3336.456
+   ],
+   "chain conversion": [
+    -0.878,
+    1.135
+   ],
+   "chain512 conversion": [
+    -1.055,
+    1.08
    ]
   }
  ],
@@ -8976,6 +9071,39 @@
     374.8,
     446.4,
     641.8
+   ]
+  },
+  {
+   "name": "p7-1000000",
+   "games": 1000000,
+   "rate": 0.02,
+   "tables": 13,
+   "reads_a_board": [
+    78.61,
+    76.82,
+    75.47,
+    75.8
+   ],
+   "step": [
+    0.7664,
+    0.6586,
+    0.6343,
+    1.2388
+   ],
+   "small_share_of_step": [
+    0.1802,
+    0.1631,
+    0.1408,
+    0.1004
+   ],
+   "coherence_six": 0.4218,
+   "coherence_small": 0.5654,
+   "written_small": 0.088,
+   "mean_abs_td_error": [
+    277.3,
+    343.3,
+    402.7,
+    665.2
    ]
   },
   {

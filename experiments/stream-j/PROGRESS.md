@@ -50,6 +50,7 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 | F3, carried on | the same run from its 500,000-game checkpoint | 265,256,590 | 1,000,000 | done: trained 08:46 to 10:44 on 19 December, evaluated by 10:49 |
 | P7 | R5 + A8 to 128 + B8 to 128 | 265,256,590 | 500,000 | done: smoke run 10:49, trained 10:52 to 12:11, evaluated by 12:21 |
 | P8 | P7 + 0-1-2-3-4-5-8-9 to 128 | 282,033,806 | 500,000 | done: trained 12:21 to 13:47, evaluated by 13:57 |
+| P7, carried on | the same run from its 500,000-game checkpoint | 265,256,590 | 1,000,000 | done: trained 21:35 to 23:27 on 20 December, evaluated by 23:31, whole games at depth 3 by 00:15 |
 
 ## Resources so far
 
@@ -126,3 +127,6 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 19 Dec 12:21. P7 at 500,000 games evaluated: the strongest arm at this age greedily, 348,957 alone and 395,965 in the reference player. Less the control +12,236 ± 3,307 and +11,170 ± 2,784, chain +0.70 ± 1.18 points; less F3, the same weights, +8,379 ± 3,278 and +8,418 ± 2,785, chain −1.21 ± 1.17 points; less R5 chain +7.90 ± 1.15 points. Trained in 1.30 h, peak 6.2 GB. P8 started.
 - 19 Dec 13:57. P8 at 500,000 games evaluated: level with P1 at the same weights (greedy alone +2,925 ± 3,280, in the reference player +791 ± 2,741, chain +1.00 ± 1.15 points, chain512 −2.21 ± 1.11 points) and with P7 (in the reference player −3,433 ± 2,833). The third eight adds nothing. P7 less P1 at 500,000: +2,734 ± 3,299 and +4,225 ± 2,791 with 6% fewer weights. The queue is empty; inference speed timed with nothing else running.
 - 19 Dec 14:05. Inference speed on the quiet machine, depth-3 decisions a second on one thread: the control 1,508, 1,551 and 1,541; F3 1,596; P7 1,572; P1 1,532; P8 1,510. End of the exploration phase; nothing is running, nothing is promoted, extended or merged.
+- 20 Dec 21:35. On request, P7 carried on from 500,000 games to 1M, then 700 whole games at depth 3 against the control at 1M. 23 GiB of disk free.
+- 20 Dec 23:31. P7 at 1M evaluated: greedy alone 393,268, in the reference player 433,011 (the highest of any arm at 1M); less the control +13,883 ± 3,340 and +9,470 ± 3,215, chain −0.18 ± 1.14 points, chain512 −1.89 ± 1.07 points; less P1 −4,639 ± 3,399 and +2,958 ± 3,336.
+- 21 Dec 00:15. Whole games at depth 3, 700 on the control's seeds: P7 517,174 ± 6,981 (a 32768 in 49.0%) against the control's 523,522 (49.4%); P7 less the control −6,348 ± 9,117 and −0.43 ± 2.65 points, less P1 +8,011 ± 8,819. Level with the control at depth 3 with 8.2% fewer weights. Nothing running, promoted or merged.
