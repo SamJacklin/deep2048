@@ -899,3 +899,73 @@ The control's three timings spread by 2.8%, so only F3's gain is clearly beyond 
 | P1 at 1M | | +6,512 ± 3,210 | +0.70 ± 1.12 |
 
 P7 is the best candidate: the most greedy play in the reference player at 500,000 games and at 1M, with 8.2% fewer weights. At 1M it is level with the control in whole games at depth 3 (−6,348 ± 9,117), which chain conversion predicted. It is a smaller network of equal depth-3 strength and better greedy strength, not a stronger second network. Second seeds wait for review.
+
+## 11. P7's maturity run to 2M (21 December 2026)
+
+Requested on 21 December: P7 carried on from 1M to 2M on the unchanged recipe, evaluated at 1.5M and 2M against the original Split512 run of the same age (the same 13 tables, recipe and seed; its checkpoints exist at 500,000, 1M, 2M and 3.3M, not 1.5M), with Stream F's fresh control as a further reference where it exists (to 1M); 1,000 whole games at depth 3 at 2M; and the search uplift on identical seeds. No second seed, no change of rate, P8 not extended, nothing merged. P7 trained from 1M 14:51 to 18:47 on 21 December; the whole games and uplift ended at 20:32 (`logs/eval-p7.log`, `logs/eval-historical.log`, `logs/whole-2000000.log`, `logs/uplift.log`).
+
+Definitions. Greedy scores are 4,000 games from seeds 600,000 on, alone and in the reference player. The depth-3 search columns take the chain benchmark's 3,303 boards (from games in which the reference player has made a 16384 and not yet a 32768) and play on from each in the reference player at depth 3: the depth-3 search score is the points added, and the conversion the share of boards from which it makes a 32768 (chain512: the 3,129 boards of the variant with a 512 made). Search uplift is the reference player's depth-3 whole-game score less its greedy score on the same seeds (0 on), game for game (`uplift.py`).
+
+**Each run's own figures, by training age.**
+
+| Run | Games | Greedy score alone | Greedy score in the reference player | Depth-3 search score | Boards reaching 32768 at depth 3: chain | chain512 |
+|---|---:|---:|---:|---:|---:|---:|
+| Fresh control | 300,000 | 294,638 | 354,026 | 33,104 | 41.6% | 60.9% |
+| P7 | 300,000 | 298,475 | 361,215 | 35,688 | 45.4% | 60.9% |
+| Original Split512 | 500,000 | 333,957 | 379,159 | 45,200 | 59.2% | 67.6% |
+| Fresh control | 500,000 | 336,720 | 384,796 | 44,363 | 58.1% | 66.8% |
+| P7 | 500,000 | 348,957 | 395,965 | 44,889 | 58.8% | 67.6% |
+| Original Split512 | 1,000,000 | 377,964 | 423,158 | 49,296 | 65.4% | 70.2% |
+| Fresh control | 1,000,000 | 379,385 | 423,541 | 48,698 | 64.5% | 71.5% |
+| P7 | 1,000,000 | 393,268 | 433,011 | 48,582 | 64.3% | 69.6% |
+| P7 | 1,500,000 | 403,206 | 439,541 | 50,612 | 67.3% | 72.8% |
+| Original Split512 | 2,000,000 | 401,078 | 439,602 | 50,054 | 66.5% | 71.7% |
+| P7 | 2,000,000 | 408,751 | 443,948 | 50,504 | 67.2% | 72.0% |
+
+**P7 less the original Split512 run of the same age** (paired on the same games and boards).
+
+| Games | Greedy score alone | Greedy score in the reference player | Depth-3 search score | Chain | Chain512 |
+|---:|---:|---:|---:|---:|---:|
+| 500,000 | +14,999 ± 3,287 | +16,807 ± 2,760 | −311 ± 772 | −0.45 ± 1.15 | +0.00 ± 1.13 |
+| 1,000,000 | +15,303 ± 3,406 | +9,854 ± 3,246 | −714 ± 737 | −1.09 ± 1.10 | −0.64 ± 1.08 |
+| 1.5M against the original at 2M | +2,128 ± 3,390 | −61 ± 3,369 | +557 ± 735 | +0.85 ± 1.10 | +1.02 ± 1.04 |
+| 2,000,000 | +7,674 ± 3,393 | +4,347 ± 3,389 | +450 ± 725 | +0.70 ± 1.08 | +0.26 ± 1.05 |
+
+**Whole games at depth 3 and search uplift** (the reference player, seeds 0 on; 700 games at 1M, 1,000 at 2M).
+
+| Second network | Games | Greedy score, same seeds | Depth-3 score | Reaches a 32768 at depth 3 | Search uplift |
+|---|---:|---:|---:|---:|---:|
+| Reference (Split512 at 6.6M) | 1,000 | 471,477 ± 6,061 | 561,258 ± 6,161 | 58.3% | +89,780 ± 8,532 |
+| Fresh control at 1M | 700 | 422,110 ± 6,306 | 523,522 ± 7,268 | 49.4% | +101,412 ± 9,371 |
+| P1 at 1M | 700 | 443,288 ± 6,792 | 509,163 ± 7,051 | 46.6% | +65,875 ± 9,706 |
+| P7 at 1M | 700 | 431,834 ± 6,635 | 517,174 ± 6,981 | 49.0% | +85,340 ± 9,799 |
+| Original Split512 at 2M | 1,000 | 445,912 ± 5,740 | 535,031 ± 6,024 | 52.7% | +89,119 ± 8,258 |
+| P7 at 2M | 1,000 | 441,839 ± 5,604 | 538,643 ± 6,100 | 52.7% | +96,804 ± 8,434 |
+
+| Paired | Games | Greedy, same seeds | Depth-3 score | Search uplift |
+|---|---:|---:|---:|---:|
+| P7 less the original at 2M | 1,000 | −4,073 ± 6,670 | +3,613 ± 7,758 | +7,685 ± 10,249 |
+| P7 less the fresh control at 1M | 700 | +9,724 ± 7,673 | −6,348 ± 9,117 | −16,072 ± 11,737 |
+| P1 less the fresh control at 1M | 700 | +21,178 ± 7,864 | −14,359 ± 9,384 | −35,538 ± 11,822 |
+| P7 at 2M less P7 at 1M | 700 | +9,265 ± 7,777 | | +10,967 ± 12,138 |
+
+**Tuple utilisation and learning step** (`logs/learning-p7-*.log`).
+
+| Checkpoint | Step: below 8192, 8192, 16384, 32768 | Small-tile share of the step | Mean coherence: six-cell, small-tile | Small-tile weights written |
+|---|---|---|---|---:|
+| P7 at 500,000 | 1.087, 0.942, 0.958, 1.644 | 16%, 16%, 14%, 10% | 0.459, 0.587 | 7.3% |
+| P7 at 1M | 0.766, 0.659, 0.634, 1.239 | 18%, 16%, 14%, 10% | 0.422, 0.565 | 8.8% |
+| P7 at 1.5M | 0.621, 0.504, 0.502, 1.081 | 18%, 17%, 14%, 10% | 0.397, 0.550 | 9.9% |
+| P7 at 2M | 0.513, 0.450, 0.424, 0.877 | 19%, 17%, 15%, 11% | 0.379, 0.541 | 10.8% |
+| Fresh control at 1M | 0.758, 0.653, 0.672, 1.229 | 18%, 16%, 13%, 10% | 0.420, 0.566 | 7.7% |
+
+**Training resources.** P7 to 2M: 24.57B transitions in 6.94 h of training, peak 6.2 GB; the original run to 2M: 23.98B in 5.77 h, peak 6.6 GB (on another machine state; the throughput table in section 10 is the like-for-like speed).
+
+**What the maturity run shows.**
+
+- P7's greedy lead over the original run of the same age is largest early and narrows with training: about +15,000 alone at 500,000 and 1M, +7,674 ± 3,393 at 2M; in the reference player +16,807, +9,854, then +4,347 ± 3,389.
+- Its depth-3 strength is level with the original at every age measured: the depth-3 search score and both conversions are within one standard error at 500,000, 1M and 2M, and the whole games at 2M are level (+3,613 ± 7,758; a 32768 in 52.7% of games for both).
+- The search uplift gap that P7 showed against the control at 1M (−16,072 ± 11,737) is gone at 2M (+7,685 ± 10,249 against the original). Its greedy lead no longer comes with a smaller gain from search. Neither difference is beyond the noise.
+- So at 2M P7 matches the original Split512 run at depth 3 with 8.2% fewer weights and slightly better greedy play. It does not yet beat it. It also reached the original's 2M strength by 1.5M on every evaluated measure.
+- The learning step falls with age as in every run (0.513 at 2M against 0.766 at 1M), and the small-tile tables' share of it holds at 15% to 19%.
+- On request after these results, P7 carries on to 3.3M, the original run's next checkpoint and the last age at which its recipe is P7's (section 12, when it reports).

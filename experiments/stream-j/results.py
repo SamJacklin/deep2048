@@ -39,7 +39,7 @@ ARMS = {
     "p7": ("stream-j-p7-r5-two-eights-128-seed42", "P7: R5 + A8 and B8 to 128", 265_256_590, None),
     "p8": ("stream-j-p8-r5-three-eights-128-seed42", "P8: P7 + 0-1-2-3-4-5-8-9 to 128", 282_033_806, None),
 }
-MILESTONES = (100_000, 300_000, 500_000, 1_000_000, 1_500_000, 2_000_000)
+MILESTONES = (100_000, 300_000, 500_000, 1_000_000, 1_500_000, 2_000_000, 3_300_000)
 KINDS = ("chain", "chain512")
 OUTCOMES = ("greedy alone", "greedy in the reference player", "chain conversion", "chain512 conversion")
 when = lambda s: datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))

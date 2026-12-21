@@ -93,6 +93,8 @@ All from the repository root.
 | P8's third eight | `uv run python experiments/stream-j/p8_select.py` | `logs/p8-select.log`, `data/p8-select.json` |
 | Inference speed | `bash experiments/stream-j/throughput.sh` | `logs/throughput.log` |
 | Whole games at depth 3 in the reference player (seeds 0 on) | `uv run python experiments/stream-j/screen.py CHECKPOINT NAME whole --games 700 [--against NAME]` | `logs/whole-1000000.log`, `data/screen-whole-NAME.npy` |
+| Search uplift on identical seeds: greedy whole games on the seeds a depth-3 whole run played | `uv run python experiments/stream-j/uplift.py CHECKPOINT NAME GAMES [--against NAME ...]` | `logs/uplift.log`, `data/greedy-whole-NAME.npy` |
+| P7's maturity runs: the original Split512 run at 2M or 3.3M, P7 to that age, 1,000 whole games each at depth 3, uplift | `caffeinate -i bash experiments/stream-j/maturity.sh` (2M), `maturity33.sh` (3.3M), `>> logs/queue.log` | `logs/eval-historical.log`, `logs/eval-p7.log`, `logs/whole-2000000.log`, `logs/whole-3300000.log` |
 | Results, contrasts, curves | `uv run python experiments/stream-j/results.py figures` | `logs/results.log`, `data/results.csv`, `data/contrasts.csv`, `data/results.json`, `figures/` |
 | Diagnostics figures | `uv run python experiments/stream-j/figures.py` | `figures/` |
 
@@ -145,7 +147,9 @@ Not in git. Each run's folder under `checkpoints/ntuple/` holds `games_N.npz` at
 | P7 | 300,000 | 2,303,237,176 | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_300000.npz` | weights | 45,627,988 | 0.21 GB | `cd93a8f6ed03da53e8f1b2ada97df65ff4c6dd2bffbe24e0679914c0819278e0` |
 | P7 | 500,000 | 4,567,079,014 | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_500000.npz` | weights | 54,208,648 | 0.24 GB | `25db1d0ed46ab10a639d523de7b35f92b08e2bf49bab16f54d14d1c767edd55e` |
 | P7 | 1,000,000 | 10,962,900,639 | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_1000000.npz` | weights | 66,281,364 | 0.29 GB | `ae3424b0653b97862d53eb7177e6e2c13ea9c7a72ae886dd217749b486d3baf1` |
-| P7 | 1,000,000 |  | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.86 GB | `1de11a8a8d1ba852727e3b49152a9ae42d9a2e50ab0289aa89627d6fd0b7ffea` |
+| P7 | 1,500,000 | 17,703,996,327 | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_1500000.npz` | weights | 73,118,787 | 0.31 GB | `92b45d9de6af2a62b6623abede889fb74757479d34c43ac4f3e778fdc5345967` |
+| P7 | 2,000,000 | 24,571,935,605 | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_2000000.npz` | weights | 77,644,376 | 0.33 GB | `835e2f83a140100e610e247e2d810d639f7afc63df83f8974842fca47f680119` |
+| P7 | 2,000,000 |  | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/latest.npz` | weights and coherence sums, resumable |  | 0.99 GB | `88c63330e91f931d09a4130901202f6bdbc0ef13500f24fc6022d36453d39ce7` |
 | P8 | 100,000 | 480,644,817 | `checkpoints/ntuple/stream-j-p8-r5-three-eights-128-seed42/games_100000.npz` | weights | 31,062,850 | 0.14 GB | `71181c595dca06fb7a9947763ddaaae6b1930ac52764101763627befe8cf61b6` |
 | P8 | 300,000 | 2,279,689,879 | `checkpoints/ntuple/stream-j-p8-r5-three-eights-128-seed42/games_300000.npz` | weights | 46,338,079 | 0.21 GB | `f56ca8a0688fd4a76651eb24049dc05104eca5897279882dbdccd6db4ec18957` |
 | P8 | 500,000 | 4,530,187,262 | `checkpoints/ntuple/stream-j-p8-r5-three-eights-128-seed42/games_500000.npz` | weights | 55,364,363 | 0.25 GB | `ccc21830d7bf8c2ed7a18752e00549deadfc086e6a3f8868579590f7f433f027` |
