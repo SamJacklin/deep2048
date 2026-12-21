@@ -57,7 +57,7 @@ def main():
     if running("bin/python3 experiments/stream-j/screen.py") and os.path.exists(f"{L}/whole-1000000.log"):
         tail = [l.strip() for l in open(f"{L}/whole-1000000.log") if l.strip()][-2:]
         print("Whole games at depth 3: " + "; ".join(tail))
-    elif not running("experiments/stream-j/queue.sh"):
+    elif not (running("experiments/stream-j/queue.sh") or running("experiments/stream-j/maturity.sh")):
         print("The queue is not running.")
     if last is None:
         return
