@@ -11,7 +11,7 @@ ARM=$1; STOP=$2
 R=$(arm_run $ARM) || exit 1
 [ "$ARM" = control ] && { echo "the control is Stream F's: carry it on with experiments/stream-f/train.sh"; exit 1; }
 C=checkpoints/ntuple/$R/latest.npz
-MILESTONES=" 100000 300000 500000 1000000 2000000 3300000 4600000 5600000 6600000 "
+MILESTONES=" 100000 300000 500000 1000000 1500000 2000000 3300000 4600000 5600000 6600000 "
 at=0
 if [ -f "$C" ]; then
   at=$(uv run python -c "import json,numpy as np; print(json.loads(str(np.load('$C')['metadata']))['games_played'])" 2>/dev/null)

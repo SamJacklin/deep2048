@@ -19,7 +19,7 @@ from results import ARMS, KINDS, MILESTONES, OUTCOMES, contrast, outcomes  # noq
 
 L = "experiments/stream-j/logs"
 WINDOW = 10  # rows of 1,000 training games
-COMPARED = {"f3": ["control", "p1"], "p7": ["f3", "r5", "p3", "control"], "p8": ["p1", "p7", "f3", "control"]}
+COMPARED = {"f3": ["control", "p1"], "p7": ["historical", "control", "p1", "f3"], "p8": ["p1", "p7", "f3", "control"]}
 short = lambda arm: ARMS[arm][1].split(":")[0]
 
 

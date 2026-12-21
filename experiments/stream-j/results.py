@@ -21,6 +21,7 @@ from experiments.audit import bench
 # arm: (run, what it is, weights, the factorial cell it fills as (geometry, largest tile, cells))
 ARMS = {
     "control": ("stream-f-control-split512-seed42", "R0 / F5: the original 13 tables", 288_832_981, ("A", 64, 9)),
+    "historical": ("methods-8x6-scratch-stall-small-three-split512", "Original Split512 run: the 13 tables, the same recipe and seed", 288_832_981, None),
     "r1": ("stream-j-r1-two-nines-seed42", "R1: N9-C removed", 248_479_374, None),
     "r2": ("stream-j-r2-no-outer-eight-seed42", "R2: outer eight removed", 272_055_765, None),
     "r3": ("stream-j-r3-no-central-eight-seed42", "R3: central eight removed", 272_055_765, None),
@@ -38,7 +39,7 @@ ARMS = {
     "p7": ("stream-j-p7-r5-two-eights-128-seed42", "P7: R5 + A8 and B8 to 128", 265_256_590, None),
     "p8": ("stream-j-p8-r5-three-eights-128-seed42", "P8: P7 + 0-1-2-3-4-5-8-9 to 128", 282_033_806, None),
 }
-MILESTONES = (100_000, 300_000, 500_000, 1_000_000, 2_000_000)
+MILESTONES = (100_000, 300_000, 500_000, 1_000_000, 1_500_000, 2_000_000)
 KINDS = ("chain", "chain512")
 OUTCOMES = ("greedy alone", "greedy in the reference player", "chain conversion", "chain512 conversion")
 when = lambda s: datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
@@ -240,7 +241,7 @@ if __name__ == "__main__":
                             ("p3", "f3", "P3 less F3: the central eight removed from F3"), ("p3", "control", "P3 less the control"), ("p1", "control", "P1 less the control"), ("p1", "f3", "P1 less F3: the second eight to 128"), ("p1", "f4", "P1 less F4: the second eight to 128"),
                             ("f3", "control", "F3 less the control"), ("p7", "f3", "P7 less F3, the same weights: B8 to 128 in place of the central eight"),
                             ("p7", "control", "P7 less the control"), ("p7", "r5", "P7 less R5: the two eights to 128"), ("p7", "p3", "P7 less P3: B8 to 128"),
-                            ("p8", "p1", "P8 less P1, the same weights: the third eight in place of the central eight"), ("p8", "p7", "P8 less P7: the third eight to 128"), ("p7", "p1", "P7 less P1: B8 to 128 and A8 to 128 without the central eight and N9-C"),
+                            ("p8", "p1", "P8 less P1, the same weights: the third eight in place of the central eight"), ("p8", "p7", "P8 less P7: the third eight to 128"), ("p7", "p1", "P7 less P1: B8 to 128 and A8 to 128 without the central eight and N9-C"), ("p7", "historical", "P7 less the original Split512 run"),
                             ("p8", "control", "P8 less the control"), ("p8", "f3", "P8 less F3")):
             if (a, g) not in at or (b, g) not in at:
                 continue
