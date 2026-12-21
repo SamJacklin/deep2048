@@ -60,7 +60,7 @@ def main():
     if running("bin/python3 experiments/stream-j/screen.py") and logs:
         tail = [l.strip() for l in open(logs[-1]) if l.strip()][-2:]
         print("Whole games at depth 3: " + "; ".join(tail))
-    elif not (running("experiments/stream-j/queue.sh") or running("experiments/stream-j/maturity.sh")):
+    elif not (running("experiments/stream-j/queue.sh") or running("experiments/stream-j/maturity")):
         print("The queue is not running.")
     if last is None:
         return
