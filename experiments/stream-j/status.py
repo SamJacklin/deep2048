@@ -16,11 +16,13 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import results  # noqa: E402
 from results import ARMS, KINDS, MILESTONES, OUTCOMES, contrast, outcomes  # noqa: E402
+from common import saved  # noqa: E402
 
 L = "experiments/stream-j/logs"
 WINDOW = 10  # rows of 1,000 training games
 COMPARED = {"f3": ["control", "p1"], "p7": ["historical", "control", "p1", "f3"], "p8": ["p1", "p7", "f3", "control"]}
-short = lambda arm: ARMS[arm][1].split(":")[0]
+NAMES = {"control": "Fresh control (Stream F)", "historical": "Original Split512 run"}
+short = lambda arm: NAMES.get(arm) or ARMS[arm][1].split(":")[0]
 
 
 def rows(arm):
@@ -109,22 +111,55 @@ def main():
     if done:
         g = done[-1]
         results.PREFIX = {k: pickle.load(open(results.bench.KINDS[k][0], "rb"))["games"] for k in KINDS}
-        print(f"\nEvaluated at {g:,} games (paired, ± one standard error; conversion in points):\n")
-        print("| | " + " | ".join(o.capitalize() for o in OUTCOMES) + " |")
-        print("|---|" + "---:|" * len(OUTCOMES))
-        mine = outcomes(arm, g)
-        print(f"| {short(arm)} | " + " | ".join(("pending" if o not in mine else f"{mine[o].mean():,.1f}" if "conversion" in o
-                                                else f"{mine[o].mean():,.0f}") for o in OUTCOMES) + " |")
+        runs = [(arm, g)] + [(arm, h) for h in done[-2:-1]]
         for a in COMPARED.get(arm, ["control"]):
-            theirs = outcomes(a, g)
-            if theirs is None:
+            ages = [h for h in MILESTONES if measures(a, h) is not None]
+            near = [g] if g in ages else [] if a != "historical" else [h for h in (max([h for h in ages if h < g], default=None), min([h for h in ages if h > g], default=None)) if h]
+            runs += [(a, h) for h in near]
+        print(f"\nEvaluated at {g:,} games. Each run's own figures, then {short(arm)} less each, game for game on the same seeds and boards "
+              f"(± one standard error). Depth-3 columns are the reference player searching to depth 3 from the chain benchmark's boards "
+              f"(a 16384 made, the 32768 not yet): the points it adds, and the share of boards on which it goes on to make a 32768.\n")
+        print("| Run | Games | " + " | ".join(SHOWN.values()) + " |")
+        print("|---|---:|" + "---:|" * len(SHOWN))
+        got = {r: measures(*r) for r in runs}
+        for (a, h), m in got.items():
+            print(f"| {short(a)} | {h:,} | " + " | ".join(cell(m, o) for o in SHOWN) + " |")
+        mine = got[(arm, g)]
+        for (a, h), m in got.items():
+            if (a, h) == (arm, g):
                 continue
             cells = []
-            for o in OUTCOMES:
-                c = contrast([(1, mine.get(o)), (-1, theirs.get(o))])
-                cells.append("pending" if c is None else f"{c[0]:+.2f} ± {c[1]:.2f}" if "conversion" in o else f"{c[0]:+,.0f} ± {c[1]:,.0f}")
-            print(f"| less {short(a)} | " + " | ".join(cells) + " |")
+            for o in SHOWN:
+                c = contrast([(1, mine.get(o)), (-1, m.get(o))])
+                cells.append("pending" if c is None else f"{c[0]:+.2f} ± {c[1]:.2f} points" if "reaching" in SHOWN[o] else f"{c[0]:+,.0f} ± {c[1]:,.0f}")
+            print(f"| {short(arm)} less {short(a)} at {h:,} | | " + " | ".join(cells) + " |")
 
+
+SHOWN = {"greedy alone": "Greedy score alone", "greedy in the reference player": "Greedy score in the reference player",
+         "chain points": "Depth-3 search score from the chain boards", "chain conversion": "Depth-3 search: chain boards reaching 32768",
+         "chain512 conversion": "Depth-3 search: chain512 boards reaching 32768"}
+
+
+def measures(arm, g):
+    """The run's per-game and per-board outcomes at g, with the depth-3 points added on the chain boards, or None."""
+    m = outcomes(arm, g)
+    if m is None:
+        return None
+    try:
+        x = np.load(saved("screen-chain", f"{arm}-{g}.npy"))
+        seeds = sorted(results.PREFIX["chain"])[: len(x)]
+        carried = np.array([results.PREFIX["chain"][s][2] != 0 for s in seeds])
+        start = np.array([results.PREFIX["chain"][s][0] for s in seeds], float)
+        m["chain points"] = x[carried, 0] - start[carried]
+    except FileNotFoundError:
+        pass
+    return m
+
+
+def cell(m, o):
+    if o not in m:
+        return "pending"
+    return f"{m[o].mean():.1f}%" if "conversion" in o else f"{m[o].mean():,.0f}"
 
 if __name__ == "__main__":
     main()
