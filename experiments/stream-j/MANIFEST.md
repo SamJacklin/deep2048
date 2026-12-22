@@ -94,7 +94,7 @@ All from the repository root.
 | Inference speed | `bash experiments/stream-j/throughput.sh` | `logs/throughput.log` |
 | Whole games at depth 3 in the reference player (seeds 0 on) | `uv run python experiments/stream-j/screen.py CHECKPOINT NAME whole --games 700 [--against NAME]` | `logs/whole-1000000.log`, `data/screen-whole-NAME.npy` |
 | Search uplift on identical seeds: greedy whole games on the seeds a depth-3 whole run played | `uv run python experiments/stream-j/uplift.py CHECKPOINT NAME GAMES [--against NAME ...]` | `logs/uplift.log`, `data/greedy-whole-NAME.npy` |
-| P7's maturity runs: the original Split512 run at 2M, 3.3M, 4.6M, 5.6M or 6.6M, P7 to that age, whole games at depth 3, uplift | `caffeinate -i bash experiments/stream-j/maturity.sh` (2M), `maturity33.sh` (3.3M), `maturity66.sh` (the later phases to 6.6M), `>> logs/queue.log` | `logs/eval-historical.log`, `logs/eval-p7.log`, `logs/whole-2000000.log`, `logs/whole-3300000.log` |
+| P7's maturity runs: the original Split512 run at 2M, 3.3M, 4.6M, 5.6M or 6.6M, P7 to that age, whole games at depth 3, uplift | `caffeinate -i bash experiments/stream-j/maturity.sh` (2M), `maturity33.sh` (3.3M), `maturity_stall.sh` (the later phases by the original's stall rule, `stall.py`; `maturity66.sh`, fixed ages, was stopped before training), `>> logs/queue.log` | `logs/eval-historical.log`, `logs/eval-p7.log`, `logs/whole-2000000.log`, `logs/whole-3300000.log` |
 | Results, contrasts, curves | `uv run python experiments/stream-j/results.py figures` | `logs/results.log`, `data/results.csv`, `data/contrasts.csv`, `data/results.json`, `figures/` |
 | Diagnostics figures | `uv run python experiments/stream-j/figures.py` | `figures/` |
 
