@@ -968,4 +968,37 @@ Definitions. Greedy scores are 4,000 games from seeds 600,000 on, alone and in t
 - The search uplift gap that P7 showed against the control at 1M (−16,072 ± 11,737) is gone at 2M (+7,685 ± 10,249 against the original). Its greedy lead no longer comes with a smaller gain from search. Neither difference is beyond the noise.
 - So at 2M P7 matches the original Split512 run at depth 3 with 8.2% fewer weights and slightly better greedy play. It does not yet beat it. It also reached the original's 2M strength by 1.5M on every evaluated measure.
 - The learning step falls with age as in every run (0.513 at 2M against 0.766 at 1M), and the small-tile tables' share of it holds at 15% to 19%.
-- On request after these results, P7 carries on to 3.3M, the original run's next checkpoint and the last age at which its recipe is P7's (section 12, when it reports).
+- On request after these results, P7 carried on to 3.3M, the original run's next checkpoint and the last age at which its recipe is P7's (section 12).
+
+## 12. P7 to 3.3M (21 to 22 December 2026)
+
+Requested on 21 December, if the 2M result held (it did): P7 carried on from 2M to 3.3M on the unchanged recipe, against the original Split512 run at 3.3M (`stall_3300000.npz`, the end of its first phase, after which its recipe changed). The same evaluation as at 2M (`maturity33.sh`). The original was evaluated 20:32 to 22:08 on 21 December (slow: the laptop slept in the seconds between the 2M and 3.3M scripts and ran it in background wakes until woken; the figures are unaffected); P7 trained from 22:08 to 03:05, and the whole games and uplift ended at 04:28 on 22 December.
+
+**Each run's own figures at 3.3M, with P7 at 2M.**
+
+| Run | Games | Greedy score alone | Greedy score in the reference player | Depth-3 search score | Boards reaching 32768 at depth 3: chain | chain512 |
+|---|---:|---:|---:|---:|---:|---:|
+| P7 | 2,000,000 | 408,751 | 443,948 | 50,504 | 67.2% | 72.0% |
+| Original Split512 | 3,300,000 | 412,791 | 452,728 | 51,716 | 68.8% | 73.7% |
+| P7 | 3,300,000 | 414,722 | 461,277 | 51,963 | 69.2% | 74.4% |
+| P7 less the original at 3.3M | | +1,931 ± 3,374 | +8,549 ± 3,537 | +247 ± 732 | +0.45 ± 1.09 | +0.64 ± 1.04 |
+| P7 at 3.3M less P7 at 2M | | +5,971 ± 3,313 | +17,329 ± 3,495 | +1,459 ± 743 | +2.03 ± 1.11 | +2.36 ± 1.03 |
+
+**Whole games at depth 3 and search uplift at 3.3M** (1,000 games, seeds 0 on, the reference player).
+
+| Second network | Greedy score, same seeds | Depth-3 score | Reaches a 32768 at depth 3 | Search uplift |
+|---|---:|---:|---:|---:|
+| Reference (Split512 at 6.6M) | 471,477 ± 6,061 | 561,258 ± 6,161 | 58.3% | +89,780 ± 8,532 |
+| Original Split512 at 3.3M | 453,797 ± 5,821 | 552,834 ± 6,180 | 56.3% | +99,038 ± 8,456 |
+| P7 at 3.3M | 454,777 ± 5,923 | 547,803 ± 5,975 | 56.5% | +93,026 ± 8,364 |
+| P7 less the original | +980 ± 6,943 | −5,032 ± 7,573 | +0.20 ± 2.08 points | −6,011 ± 10,331 |
+
+**Learning at 3.3M.** Step 0.394, 0.300, 0.311, 0.768 (2M: 0.513, 0.450, 0.424, 0.877); small-tile share 20%, 20%, 17%, 11%; small-tile weights written 12.5%. A8 and B8 to 128 now have 20.4% and 24.4% of their weights written, E8-A 14.0%, the nines 7.6% and 8.6%. Training to 3.3M: 42.69B transitions in 11.89 h, peak 6.2 GB; the original 41.87B in 10.36 h, peak 6.6 GB.
+
+**What the run to 3.3M shows.**
+
+- P7 at 3.3M is the strongest greedy player in the stream: 461,277 in the reference player, +8,549 ± 3,537 over the original of the same age (2.4 standard errors).
+- At depth 3 it is level with the original at 3.3M, as at 2M: on the chain boards (+247 ± 732 points, +0.45 points of conversion) and in 1,000 whole games (−5,032 ± 7,573; a 32768 in 56.5% against 56.3%).
+- On the seeds of the whole games the two greedy players are level (+980 ± 6,943), so the reference player's 8,549 greedy lead on seeds 600,000 on does not show on seeds 0 to 999; the uplift difference (−6,011 ± 10,331) is within the noise.
+- Across 500,000, 1M, 2M and 3.3M, P7 has matched the original Split512 run at depth 3 at every age, with 8.2% fewer weights and a greedy lead that is real at most ages. It has not beaten it at depth 3 at any age. Both reach about 98% of the reference player's depth-3 score at 3.3M, against its second network's 6.6M games and four-phase recipe.
+- Stopped for review. Nothing is promoted, merged or extended further; no second seed, rate change or P8 extension.

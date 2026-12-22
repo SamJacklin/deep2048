@@ -136,3 +136,6 @@ One training process at a time. The control (R0, and F5 of the factorial) is Str
 - 21 Dec 18:52. P7 at 2M: 408,751, 443,948, chain 67.2%, chain512 72.0%; less the original at 2M +7,674 ± 3,393 alone, +4,347 ± 3,389 in the reference player, chain +0.70 ± 1.08 points.
 - 21 Dec 20:32. Whole games at depth 3 at 2M, 1,000 on seeds 0 on: P7 538,643 ± 6,100, the original 535,031 ± 6,024 (a 32768 in 52.7% for both); P7 less the original +3,613 ± 7,758. Uplift P7 +96,804 ± 8,434, the original +89,119 ± 8,258. Level at depth 3 with 8.2% fewer weights.
 - 21 Dec 20:33. On request (if the 2M result held), P7 carried on to 3.3M against the original at 3.3M (`maturity33.sh`); 19 GiB of disk free.
+- 21 Dec 22:08. The original run at 3.3M evaluated (slowly: the laptop slept between scripts): greedy alone 412,791, in the reference player 452,728, chain 68.8%, chain512 73.7%. P7 to 3.3M started.
+- 22 Dec 03:13. P7 at 3.3M: 414,722, 461,277, chain 69.2%, chain512 74.4%; less the original +1,931 ± 3,374 alone, +8,549 ± 3,537 in the reference player, chain +0.45 ± 1.09 points.
+- 22 Dec 04:28. Whole games at depth 3 at 3.3M, 1,000 on seeds 0 on: the original 552,834 ± 6,180 (56.3%), P7 547,803 ± 5,975 (56.5%); P7 less the original −5,032 ± 7,573. Uplift the original +99,038 ± 8,456, P7 +93,026 ± 8,364. Level at depth 3 again. Stopped for review; nothing running.
