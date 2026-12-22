@@ -3,7 +3,8 @@
 # (the original Split512 run's convention: every session seeds the spawns with 42 + games played and starts its
 # late-start pool empty). From the repository root:
 #   bash experiments/stream-j/train.sh ARM STOP >> experiments/stream-j/logs/train-ARM.log 2>&1
-# ARM is an arm of arms.sh. Trains to STOP games in all at TC rate 0.02 and keeps the weights at each milestone passed
+# ARM is an arm of arms.sh. RATE sets the rate (default 0.02) and RESET=1 resets the coherence sums on resuming, as
+# the original run did at 3.3M. Trains to STOP games in all at TC rate RATE and keeps the weights at each milestone passed
 # as games_N.npz (compressed, no coherence sums). latest.npz holds the sums for resuming; when STOP is reached it is
 # saved again compressed, the same arrays in less room, since many arms' resumable files have to fit on this disk.
 source experiments/stream-j/arms.sh
@@ -21,7 +22,7 @@ fi
 for (( g = (at / 100000 + 1) * 100000; g <= STOP; g += 100000 )); do
   free=$(df -g . | tail -1 | awk '{print $4}')
   if [ "$free" -lt 9 ]; then echo "== $(date '+%d %b %H:%M') stopped before $R to $g: only $free GiB of disk free"; exit 1; fi
-  from=""; [ -f "$C" ] && from="--resume $C"
+  from=""; [ -f "$C" ] && from="--resume $C${RESET:+ --reset-coherence}"
   echo "== $(date '+%d %b %H:%M:%S') $R to $g games at TC rate ${RATE:-0.02} ${from:-from zero} ($free GiB of disk free)"
   env $RECIPE $(arm_settings $ARM) NTUPLE_LEARNING_RATE=${RATE:-0.02} /usr/bin/time -l uv run python -u scripts/train_ntuple.py --run $R --games $g $from 2>&1 \
     | grep --line-buffered -v "Warning\|warn\|pedantic\|numba/issues\|^  $\|^$" | grep --line-buffered -v '^ *"\|^ *[][{}],*$\|page\|swaps\|signals\|context switches\|messages\|block .*put operations\|instructions retired\|cycles elapsed\|shared text\|unshared'
