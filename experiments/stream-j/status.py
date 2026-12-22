@@ -15,7 +15,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 import results  # noqa: E402
-from results import ARMS, KINDS, MILESTONES, OUTCOMES, contrast, outcomes  # noqa: E402
+from results import ARMS, KINDS, OUTCOMES, contrast, outcomes  # noqa: E402
 from common import saved  # noqa: E402
 
 L = "experiments/stream-j/logs"
@@ -108,13 +108,13 @@ def main():
                   f"{now['rate_16384'][0] - table[a]['rate_16384'][0]:+.1f} points | "
                   f"{now['rate_32768'][0] - table[a]['rate_32768'][0]:+.1f} points |")
 
-    done = [g for g in MILESTONES if os.path.exists(f"experiments/stream-j/data/monitor-{arm}-{g}.npz")]
+    done = evaluated(arm)
     if done:
         g = done[-1]
         results.PREFIX = {k: pickle.load(open(results.bench.KINDS[k][0], "rb"))["games"] for k in KINDS}
         runs = [(arm, g)] + [(arm, h) for h in done[-2:-1]]
         for a in COMPARED.get(arm, ["control"]):
-            ages = [h for h in MILESTONES if measures(a, h) is not None]
+            ages = [h for h in evaluated(a) if measures(a, h) is not None]
             near = [g] if g in ages else [] if a != "historical" else [h for h in (max([h for h in ages if h < g], default=None), min([h for h in ages if h > g], default=None)) if h]
             runs += [(a, h) for h in near]
         print(f"\nEvaluated at {g:,} games. Each run's own figures, then {short(arm)} less each, game for game on the same seeds and boards "
@@ -139,6 +139,12 @@ def main():
 SHOWN = {"greedy alone": "Greedy score alone", "greedy in the reference player": "Greedy score in the reference player",
          "chain points": "Depth-3 search score from the chain boards", "chain conversion": "Depth-3 search: chain boards reaching 32768",
          "chain512 conversion": "Depth-3 search: chain512 boards reaching 32768"}
+
+
+def evaluated(arm):
+    """The ages at which the run has a greedy evaluation: the milestones and the stall points."""
+    found = (re.fullmatch(rf"monitor-{arm}-(\d+)\.npz", f) for f in os.listdir("experiments/stream-j/data"))
+    return sorted(int(m[1]) for m in found if m)
 
 
 def measures(arm, g):
