@@ -19,7 +19,7 @@ from results import ARMS, KINDS, MILESTONES, OUTCOMES, contrast, outcomes  # noq
 from common import saved  # noqa: E402
 
 L = "experiments/stream-j/logs"
-WINDOW = 10  # rows of 1,000 training games
+WINDOW = 50  # rows of 1,000 training games: the stall rule's smoothing
 COMPARED = {"f3": ["control", "p1"], "p7": ["historical", "control", "p1", "f3"], "p8": ["p1", "p7", "f3", "control"]}
 NAMES = {"control": "Fresh control (Stream F)", "historical": "Original Split512 run"}
 short = lambda arm: NAMES.get(arm) or ARMS[arm][1].split(":")[0]
