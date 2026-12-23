@@ -1,0 +1,35 @@
+12:18 A-K0-to32 already done
+12:18 A-K0-full
+[A-K0-full] done in 3,424 s (0 games from earlier shards): 3,585 carried on, makes the 32768 64.5%, gains 76,855 to there, ends at 598,387; 748 decisions a second a thread, peak memory 1.6 GB
+13:15 A-K5-to32
+[A-K5-to32] done in 848 s (0 games from earlier shards): 3,585 carried on, makes the 32768 62.6%, gains 75,425 to there; 760 decisions a second a thread, peak memory 1.6 GB
+14:02 A-K0-sham-to32
+[A-K0-sham-to32] done in 551 s (0 games from earlier shards): 3,585 carried on, makes the 32768 64.5%, gains 76,855 to there; 1,181 decisions a second a thread, peak memory 1.4 GB
+14:12 B-K0-to32
+[B-K0-to32] done in 491 s (0 games from earlier shards): 3,626 carried on, makes the 32768 65.0%, gains 77,111 to there; 1,341 decisions a second a thread, peak memory 1.5 GB
+14:26 B-K0-full
+[B-K0-full] done in 2,484 s (0 games from earlier shards): 3,626 carried on, makes the 32768 65.0%, gains 77,111 to there, ends at 596,500; 1,038 decisions a second a thread, peak memory 1.7 GB
+15:08 B-K0-sham-to32
+[B-K0-sham-to32] done in 508 s (0 games from earlier shards): 3,626 carried on, makes the 32768 65.0%, gains 77,111 to there; 1,294 decisions a second a thread, peak memory 1.7 GB
+ok   A K0 against q4-split512-beta0-boundary-to32-d3-4000.npy, score, largest tile and last board: 4,000 of 4,000 the same
+ok   A K5 against q4-split64-beta0-boundary-to32-d3-4000.npy, score, largest tile and last board: 4,000 of 4,000 the same
+ok   B K0 against q4b-split512-beta0-boundary-to32-d3-4000-from300000.npy, score, largest tile and last board: 4,000 of 4,000 the same
+ok   A K0-sham (to32) against K0, every stop, state and result (to32, first32, thresholds): 4,000 of 4,000 the same
+     A K0-sham took the switch in 3,258 games (3,258 of K0's reach the entry alive), 225 decisions each, and returned in 2,959
+ok   B K0-sham (to32) against K0, every stop, state and result (to32, first32, thresholds): 4,000 of 4,000 the same
+     B K0-sham took the switch in 3,279 games (3,279 of K0's reach the entry alive), 226 decisions each, and returned in 3,008
+ok   B K0 against the reference's own games (chain.py), the state at the first 32768 and the end of the game: 4,000 of 4,000 the same
+ok   A K0 after the 32768 from the archive's random streams, against post32-split512-beta0-boundary-d3-4000.npy: 300 of 300 the same
+| Through the first 32768 or the end before it | Arrivals | M ≥ 32,000 | M ≥ 32,256 | M ≥ 32,512 | M ≥ 32,768 | Tile made |
+|---|---:|---:|---:|---:|---:|---:|
+| A · K0, this run | 3,585 | 3,259 | 3,214 | 2,962 | 2,593 | 2,313 |
+| A · K0, archived arrays | 3,585 | 3,259 | 3,214 | 2,962 | 2,593 | 2,313 |
+| A · K0, runbook | 3,585 | 3,259 | 3,214 | 2,962 | 2,593 | 2,313 |
+| A · K5, this run | 3,585 | 3,221 | 3,147 | 3,016 | 2,560 | 2,245 |
+| A · K5, archived arrays | 3,585 | 3,221 | 3,147 | 3,016 | 2,560 | 2,245 |
+| A · K5, runbook | 3,585 | 3,221 | 3,147 | 3,016 | 2,560 | 2,245 |
+| B · K0, this run | 3,626 | 3,280 | 3,231 | 3,011 | 2,646 | 2,357 |
+| B · K0, archived arrays | 3,626 | 3,280 | 3,231 | 3,011 | 2,646 | 2,357 |
+| B · K0, runbook | 3,626 | 3,280 | 3,231 | 3,011 | 2,646 | 2,357 |
+all checks pass
+15:54 history done

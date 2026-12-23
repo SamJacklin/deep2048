@@ -11,7 +11,7 @@ Can a temporary switch to Split64 improve fixed depth-3 play? Frozen weights, no
 | Branch | `exp/stream-k-short-switch`, made from Stream J's `4769c79` |
 | Inventory | done: no earlier Stream K runs; all inputs present and their digests as recorded |
 | Routing rule, player, tests | written; see the log |
-| Replays of history, sham | pending |
+| Replays of history, sham | done: every row the archive's, the sham a no-op (`logs/parity.log`) |
 | Plan frozen (`plan.json`) | pending, before any switching arm is run on a panel |
 | K-A: K1 against K0 on panel A | pending |
 | K-B: K1 against K0 on panel B | pending |
@@ -51,3 +51,52 @@ choices by mass, the main network before the first 16384 and Split512 after the 
 in legs with `dual.py`'s own search, returning to Python at each mass threshold and at the first 32768 to read the
 generator's state. A first smoke run on panel A's first 40 arrivals matched the archive exactly for K0, K5 and the
 sham (40 of 40 each: score, largest tile, last board).
+
+**23 December, 12:00. Tests.** `test_policy.py` (18 tests, no checkpoints) and `test_replay.py` (12 tests on panel A's
+first 32 arrivals with the real checkpoints) pass. The replay tests cover: K0 and K5 replay the archive; the sham
+equals K0 and does take the switch; K1 equals K0 up to the entry and takes one turn; a game carried on from a saved
+stop ends the same; workers, order and the shadow change nothing; the search equals a search with no table; whole
+games from the deal replay the archive.
+
+**One difference from the archive, by design.** The archive's games after the first 32768
+(`post32-split512-beta0-boundary-d3-4000`) gave each first-32768 board a new random stream
+(`default_rng([i, 32768])`). The runbook continues each game on its own saved stream, and so does the player. Checked
+on seed 0: the reference search from the archive's stream gives 796,084, as archived; from the game's own stream it
+gives 699,244, as the player does. So final scores here are not row for row the archive's; the player's search after
+the 32768 is checked against the archive from the archive's streams, and against the reference search from its own.
+
+**23 December, 12:00 to 15:20. Replays of history and the sham** (`queue.sh history`; 10 threads).
+
+| Run | Arrivals | Make the 32768 | Score gained to there | Mean final score (capped) | Time | Decisions a second a thread | Peak memory |
+|---|---|---|---|---|---|---|---|
+| A, K0 to the 32768 | 3,585 | 2,313 (64.5%) | 76,855 | | 702 s | 928 | 1.6 GB |
+| A, K0 to the end | 3,585 | 2,313 (64.5%) | 76,855 | 598,387 | 3,424 s | 748 | 1.6 GB |
+| A, K5 to the 32768 | 3,585 | 2,245 (62.6%) | 75,425 | | 848 s | 760 | 1.6 GB |
+| A, sham to the 32768 | 3,585 | 2,313 (64.5%) | 76,855 | | 551 s | 1,181 | 1.4 GB |
+| B, K0 to the 32768 | 3,626 | 2,357 (65.0%) | 77,111 | | 491 s | 1,341 | 1.5 GB |
+| B, K0 to the end | 3,626 | 2,357 (65.0%) | 77,111 | 596,500 | 2,484 s | 1,038 | 1.7 GB |
+| B, sham to the 32768 | 3,626 | 2,357 (65.0%) | 77,111 | | 508 s | 1,294 | 1.7 GB |
+
+Times exclude a spell asleep during the last run (the lid was shut; a game's clock does not run while the machine
+sleeps). The spread in decisions a second is the machine's other load and heat, not the arm.
+
+**23 December, 15:54. Parity** (`parity.py 300`, `logs/parity.log`): every check passes.
+
+| Check | Result |
+|---|---|
+| A, K0 against the archived array: score, largest tile, last board | 4,000 of 4,000 the same |
+| A, K5 against the archived array | 4,000 of 4,000 the same |
+| B, K0 against the archived array | 4,000 of 4,000 the same |
+| A, sham against K0: every stop, generator state and result | 4,000 of 4,000 the same |
+| B, sham against K0 | 4,000 of 4,000 the same |
+| B, K0 to the end against the reference's own games (`chain.py`): state at the first 32768 and the end | 4,000 of 4,000 the same |
+| A, K0 after the 32768 from the archive's streams against the archive | 300 of 300 the same |
+
+The sham took the switch in every game alive at the entry (A 3,258, B 3,279), about 225 decisions each, and handed
+back in 2,959 and 3,008. The counts by mass equal the archive's and the runbook's:
+
+| Through the first 32768 or the end before it | Arrivals | M ≥ 32,000 | M ≥ 32,256 | M ≥ 32,512 | M ≥ 32,768 | Tile made |
+|---|---:|---:|---:|---:|---:|---:|
+| A, K0 | 3,585 | 3,259 | 3,214 | 2,962 | 2,593 | 2,313 |
+| A, K5 | 3,585 | 3,221 | 3,147 | 3,016 | 2,560 | 2,245 |
+| B, K0 | 3,626 | 3,280 | 3,231 | 3,011 | 2,646 | 2,357 |

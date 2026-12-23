@@ -68,6 +68,8 @@ if __name__ == "__main__":
             "panel A, K0 (archived)": {"arrivals": 3585, "M>=32000": 3259, "M>=32256": 3214, "M>=32512": 2962, "M>=32768": 2593, "tile": 2313},
             "panel A, K5 (archived)": {"arrivals": 3585, "M>=32000": 3221, "M>=32256": 3147, "M>=32512": 3016, "M>=32768": 2560, "tile": 2245},
             "panel B, K0 (archived)": {"arrivals": 3626, "M>=32000": 3280, "M>=32256": 3231, "M>=32512": 3011, "M>=32768": 2646, "tile": 2357},
+            "final scores (capped), each game carried on from its own stream": {"panel A, K0": 598_387, "panel B, K0": 596_500},
+            "a trial of analyse.py on panel A's first 200 source games": "K5 minus K0 in final score -14,501 [-48,729, +19,728] over 186 arrivals; the files were deleted",
             "hybrid arms": "none. K1 had been played only by the replay tests, on panel A's first 32 arrivals, read as pass or fail"},
     }
     json.dump(plan, open(PLAN, "w"), indent=1)
