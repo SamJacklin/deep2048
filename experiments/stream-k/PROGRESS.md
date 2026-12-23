@@ -12,7 +12,7 @@ Can a temporary switch to Split64 improve fixed depth-3 play? Frozen weights, no
 | Inventory | done: no earlier Stream K runs; all inputs present and their digests as recorded |
 | Routing rule, player, tests | written; see the log |
 | Replays of history, sham | done: every row the archive's, the sham a no-op (`logs/parity.log`) |
-| Plan frozen (`plan.json`) | pending, before any switching arm is run on a panel |
+| Plan frozen (`plan.json`) | done, 23 December 16:00, at `52663a7`, before any switching arm was run on a panel |
 | K-A: K1 against K0 on panel A | pending |
 | K-B: K1 against K0 on panel B | pending |
 | K-C, K-D | only as the K1 result indicates |
@@ -100,3 +100,8 @@ back in 2,959 and 3,008. The counts by mass equal the archive's and the runbook'
 | A, K0 | 3,585 | 3,259 | 3,214 | 2,962 | 2,593 | 2,313 |
 | A, K5 | 3,585 | 3,221 | 3,147 | 3,016 | 2,560 | 2,245 |
 | B, K0 | 3,626 | 3,280 | 3,231 | 3,011 | 2,646 | 2,357 |
+
+**23 December, 16:00. Plan frozen.** `plan.json` was written at `52663a7`, after the replays of history and before
+any switching arm was run on a panel. It lists what had been seen by then: the archived counts above, Split512's
+final scores on both panels, and a 200-game trial of the analysis script on K5 against K0. K1 had been played only by
+the replay tests, on panel A's first 32 arrivals, read as pass or fail.

@@ -1,0 +1,340 @@
+{
+ "written": "2026-12-23T15:55:01",
+ "commit": "52663a7bccf556b79461e698e217fd3a1ce4177b",
+ "question": "Does a temporary turn under Split64, while the real board's mass is at least 32,000 and below 32,512, leave Split512 with more games it can finish, at a higher mean score?",
+ "checkpoints": {
+  "main": {
+   "path": "checkpoints/ntuple/small-three-nolate/latest.npz",
+   "sha256": "73007d74400bb4cec3ea21eb7c201649fcd53f9751a2334d9f88072b5681739a"
+  },
+  "split512": {
+   "path": "checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz",
+   "sha256": "a9668d825c2f3b7d6c0f44a57ed6c8afe261014712da57b036a74ed26cda5118"
+  },
+  "split64": {
+   "path": "checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split64/latest.npz",
+   "sha256": "9655030b3c080611bf169c474bc7619213a27fdabe68438f40d6e84af06c2955"
+  }
+ },
+ "roles": {
+  "main": "plays to the first 16384 in every arm",
+  "split512": "the incumbent late network, and every arm's network after the first 32768",
+  "split64": "the temporary expert"
+ },
+ "not_used": {
+  "p7": {
+   "path": "checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_6400000.npz",
+   "sha256": "f80987726340950157ef6ca3a827ec5638ef0bc2abe8074302da5f9a40c28d1f",
+   "note": "frozen for later work; outside the primary experiment. P7 did not become the incumbent (Stream J: -4,113 +/- 5,447 against Split512 over 2,000 whole games)"
+  }
+ },
+ "code_sha256": {
+  "experiments/stream-k/policy.py": "2028835d2decdba4c71cc8e0cd74b514999df0f62e1486bd6144f6d1f8436d08",
+  "experiments/stream-k/player.py": "743252a006e959f285ba37f80e1ed029df40f5be4b0e8a07a50daf313d777783",
+  "experiments/stream-k/run.py": "76566426da55a3c5f8e3adb8806b9a07017844aff584d6a9f6096ce9d07fa88e",
+  "experiments/stream-k/analyse.py": "6ceb8e05f9ffbe3cd314f6c679cf61575be8dbb81d1ea0d6b7fe4797a4838826",
+  "experiments/stream-k/parity.py": "732203a5a376d72ec23ae5b6f8246084a0797427d898e359b20d6cc6dcecb397",
+  "experiments/search/dual.py": "8126ebfdc1a0e19976e1176698619ba5b315cc936a62a96ec501759d6feafc0e",
+  "experiments/audit/ref.py": "e63239d489686bed1477f82cc40abad72d2a9a83c474b775c311d89681416481"
+ },
+ "archive_sha256": {
+  "q4-split512-beta0-boundary-to32-d3-4000": {
+   "games": "a5c0b90ef3d2661ed2965a6ba9f3c8c8bb2810022a6f07b01919c4317c75fca4",
+   "boards": "a632a37b5f33e3ffc47d7d246a8bbbdadb28c515e75ee0b3b2b1d57637ff2c57"
+  },
+  "q4-split64-beta0-boundary-to32-d3-4000": {
+   "games": "a0c18a94c0135bd226d7e9fbe9b5ae0fc8bd49cad47d109eb50cc5194a17e595",
+   "boards": "4b40318894b86b588fcca58f05b24ac9a290f120cec55a5e03542776cc2eecdd"
+  },
+  "q4b-split512-beta0-boundary-to32-d3-4000-from300000": {
+   "games": "f486c81506219291ffbac44f8a9dca27ea1d173c5d2a8457aef66c1e4da3fab4",
+   "boards": "c72a3fb313c304d8b35249f521ef0520840a150a504c9a0745b19253439be88c"
+  },
+  "post32-split512-beta0-boundary-d3-4000": {
+   "games": "8fb79736fd4c3b12eea37fd0fe4644ad99c05dd511979995e4b69b05887da487",
+   "boards": "6d47cd674b66c8e14efbcaa81e64f12e556f30d7e5ca746407efb47f1f1f8d5d"
+  },
+  "post32-q4-split512-beta0-boundary-to32-d3-4000.pkl": "576f7e8a009c55e2f12420873551df7d6c20711ea203ff7bc9fe8e7b3cb9d023",
+  "chain-split512-d3-4000-from300000-reference.pkl": "5bd9ac23dade24d6834f4a3fdc2c190938020fa49c928eab347d1114b3ae1688"
+ },
+ "panels": {
+  "A": {
+   "file": "experiments/paired-games/games/arrivals-q4-d3-4000-from0.pkl",
+   "sha256": "3abca536c47ccf823d12f7746692ef886b3aba17da2117f3bc65fcd893d346de",
+   "seeds": [
+    0,
+    3999
+   ],
+   "source_games": 4000,
+   "quarter_arrivals": 3585,
+   "played_to_the_arrival_by": "Split64 (6.4M)"
+  },
+  "B": {
+   "file": "experiments/paired-games/games/arrivals-q4b-split512-d3-4000-from300000.pkl",
+   "sha256": "1baca7e14911d159c674f8fda52dc53d929df3509bb31f2cbc3be4dfba8b62f7",
+   "seeds": [
+    300000,
+    303999
+   ],
+   "source_games": 4000,
+   "quarter_arrivals": 3626,
+   "played_to_the_arrival_by": "Split512 (6.6M)"
+  }
+ },
+ "search": "dual.py's own functions, loaded unchanged: three player decisions, two chance layers between them, every legal move, every empty cell, 90% twos and 10% fours, no cutoff, the first of the best moves. BOUNDARY=1, BETA=0, SHARE=1, GOAL=0, OWN and HANDOVER unset. One network searches the whole tree from a root",
+ "mass": "M is the sum of the real tile faces of the board a move is chosen from. Thresholds are read on the first board after a spawn at or above them",
+ "thresholds": [
+  31744,
+  32000,
+  32256,
+  32512,
+  32768
+ ],
+ "arms": {
+  "K0": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    1,
+    1,
+    1
+   ],
+   "alternate": "split64",
+   "purpose": "Split512 throughout: the incumbent"
+  },
+  "K0-sham": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    1,
+    2,
+    1
+   ],
+   "alternate": "split512",
+   "purpose": "K1's routing with Split512 in both slots: the implementation control"
+  },
+  "K1": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    1,
+    2,
+    1
+   ],
+   "alternate": "split64",
+   "purpose": "Split64 for 32,000 <= M < 32,512: the primary hypothesis"
+  },
+  "K2": {
+   "enter": 32256,
+   "leave": 32512,
+   "route": [
+    1,
+    2,
+    1
+   ],
+   "alternate": "split64",
+   "purpose": "Split64 for 32,256 <= M < 32,512: is preparation necessary?"
+  },
+  "K3": {
+   "enter": 31744,
+   "leave": 32512,
+   "route": [
+    1,
+    2,
+    1
+   ],
+   "alternate": "split64",
+   "purpose": "Split64 for 31,744 <= M < 32,512: does earlier preparation help?"
+  },
+  "K4": {
+   "enter": 32000,
+   "leave": 32768,
+   "route": [
+    1,
+    2,
+    1
+   ],
+   "alternate": "split64",
+   "purpose": "Split64 for 32,000 <= M < 32,768: does a later return help?"
+  },
+  "K5": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    2,
+    2,
+    2
+   ],
+   "alternate": "split64",
+   "purpose": "Split64 throughout until the first 32768: the single-expert control"
+  },
+  "D555": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    1,
+    1,
+    1
+   ],
+   "alternate": "split64",
+   "purpose": "crossed path: Split512 then Split512 then Split512"
+  },
+  "D556": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    1,
+    1,
+    2
+   ],
+   "alternate": "split64",
+   "purpose": "crossed path: Split512 then Split512 then Split64"
+  },
+  "D565": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    1,
+    2,
+    1
+   ],
+   "alternate": "split64",
+   "purpose": "crossed path: Split512 then Split64 then Split512"
+  },
+  "D566": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    1,
+    2,
+    2
+   ],
+   "alternate": "split64",
+   "purpose": "crossed path: Split512 then Split64 then Split64"
+  },
+  "D655": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    2,
+    1,
+    1
+   ],
+   "alternate": "split64",
+   "purpose": "crossed path: Split64 then Split512 then Split512"
+  },
+  "D656": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    2,
+    1,
+    2
+   ],
+   "alternate": "split64",
+   "purpose": "crossed path: Split64 then Split512 then Split64"
+  },
+  "D665": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    2,
+    2,
+    1
+   ],
+   "alternate": "split64",
+   "purpose": "crossed path: Split64 then Split64 then Split512"
+  },
+  "D666": {
+   "enter": 32000,
+   "leave": 32512,
+   "route": [
+    2,
+    2,
+    2
+   ],
+   "alternate": "split64",
+   "purpose": "crossed path: Split64 then Split64 then Split64"
+  }
+ },
+ "primary": {
+  "comparison": "K1 minus K0",
+  "panels": [
+   "A",
+   "B"
+  ],
+  "unit": "one quarter arrival, paired by source seed with the same board, score and generator state",
+  "outcomes": [
+   "final raw score (capped as the reference's: a game stops at a second 32768)",
+   "whether the first 32768 is made",
+   "score to the first 32768 or the end before it",
+   "points after the first 32768, zero for a game that ended first"
+  ],
+  "also": "the same differences over all 4,000 source games of a panel, a game that ended before its arrival counting zero"
+ },
+ "analysis": {
+  "interval": "mean +/- 1.96 standard errors of the per-game differences, standard deviation with ddof 1",
+  "rates": "percentage points",
+  "panels": "A and B reported separately; neither is independent confirmation, both informed earlier research",
+  "exploratory": "timing variants K2 to K4, K5, the crossed paths, subgroups and any rare-configuration counts"
+ },
+ "advance_k1_to_fresh_whole_games_if": [
+  "on each panel the conversion gain is at least 2 percentage points (72 more hits of 3,585 on A, 73 more of 3,626 on B) and the mean final-score difference is positive",
+  "or, with a smaller conversion gain, both panels' 95% intervals for the final-score difference are above zero"
+ ],
+ "otherwise": {
+  "K1 loses games before 32,256": "K2",
+  "K1 stays weak inside the interval and parts very late": "K3",
+  "K1 reaches 32,512 more often but loses afterwards": "the crossed pilot, then K4 if indicated",
+  "K1 works on A only": "the crossed pilot on B",
+  "no change in survival, conversion or score although actions change": "close the timing experiment",
+  "rule": "one justified variant at a time, on A first and then B, under the same advancement rule; every variant tried is reported and K1's result stays in the report"
+ },
+ "crossed_pilot": {
+  "games": 500,
+  "sample": "numpy default_rng(731).choice of the panel's sorted arriving seeds, without replacement, before any filtering on outcomes",
+  "paths": "D555 to D666: the network to M >= 32,000, the one to M >= 32,512, the one to the first 32768; Split512 after it. Paths that share a prefix are the same game to the fork, so each is run from the arrival"
+ },
+ "fresh_screen": {
+  "seeds": [
+   800000,
+   801999
+  ],
+  "games": 2000,
+  "note": "whole games from the deal, K0 against the one frozen candidate, run only if a candidate advances. Not used anywhere before (PROGRESS.md lists the seed blocks found in use)"
+ },
+ "confirmation": "not started by Stream K without the user's word: its seeds, size and rule are frozen then. The final evaluation seeds 200,000 to 209,999 are not read",
+ "scoring_caveat": "every score here is capped as the archived ones are. An uncapped claim needs the wider board of the runbook's section 5.3, not yet built",
+ "already_seen_when_written": {
+  "panel A, K0 (archived)": {
+   "arrivals": 3585,
+   "M>=32000": 3259,
+   "M>=32256": 3214,
+   "M>=32512": 2962,
+   "M>=32768": 2593,
+   "tile": 2313
+  },
+  "panel A, K5 (archived)": {
+   "arrivals": 3585,
+   "M>=32000": 3221,
+   "M>=32256": 3147,
+   "M>=32512": 3016,
+   "M>=32768": 2560,
+   "tile": 2245
+  },
+  "panel B, K0 (archived)": {
+   "arrivals": 3626,
+   "M>=32000": 3280,
+   "M>=32256": 3231,
+   "M>=32512": 3011,
+   "M>=32768": 2646,
+   "tile": 2357
+  },
+  "final scores (capped), each game carried on from its own stream": {
+   "panel A, K0": 598387,
+   "panel B, K0": 596500
+  },
+  "a trial of analyse.py on panel A's first 200 source games": "K5 minus K0 in final score -14,501 [-48,729, +19,728] over 186 arrivals; the files were deleted",
+  "hybrid arms": "none. K1 had been played only by the replay tests, on panel A's first 32 arrivals, read as pass or fail"
+ }
+}
