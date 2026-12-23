@@ -60,3 +60,184 @@ historical-3300000 on chain: 3,303 boards in 84 s; makes the 32768 68.8% ± 0.8,
 historical-3300000 on chain512: 3,129 boards in 40 s; makes the 32768 73.7% ± 0.8, rewards 51,210 ± 523
     against the reference: the 32768 -1.60 ± 1.03 points (75.3%), rewards -1,092 ± 684 (52,302)
 == 21 Dec 22:08:23 historical-3300000 done
+== 22 Dec 11:43:33 historical-4600000
+historical-4600000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_4600000.npz), 288,832,981 weights
+alone: 4,000 greedy games, seeds 600,000 on, 1,529,836 moves a second on 10 threads: score 419,819 ± 2,338; 8192 in 97.3%, 16384 in 88.4%, 32768 in 36.8% (41.6% of the games with a 16384); moves a game 15,345, 7,292 in the earlier stage and 8,053 in the later
+values, first 1,000 games:
+| Stage | Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|---:|
+| earlier | 7,299,999 | 349,673 | 342,082 | +14,783 ± 4,571 | +14.03 | 246.6 |
+| later | 8,102,641 | 277,145 | 149,908 | +161,277 ± 3,037 | -11.82 | 412.5 |
+tables:
+| Table | Weights | Not zero | Reads a board: earlier | later | Adds to a value, mean: earlier | later | Mean size of what it adds: earlier | later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| S6-A | 16,777,216 | 9,347,475 | 8.00 | 8.00 | 64,855.08 | 52,794.57 | 64,855.26 | 52,801.12 |
+| S6-B | 16,777,216 | 9,441,057 | 8.00 | 8.00 | 23,040.44 | 19,178.36 | 23,051.56 | 19,598.94 |
+| S6-C | 16,777,216 | 8,464,023 | 8.00 | 8.00 | 78,690.44 | 61,427.23 | 78,694.71 | 62,695.99 |
+| S6-D | 16,777,216 | 9,500,801 | 8.00 | 8.00 | 24,638.47 | 19,432.04 | 24,642.25 | 19,672.11 |
+| S6-E | 16,777,216 | 9,130,579 | 8.00 | 8.00 | 35,576.22 | 28,960.25 | 35,584.46 | 29,136.43 |
+| S6-F | 16,777,216 | 8,359,878 | 8.00 | 8.00 | 31,637.90 | 20,351.32 | 31,644.41 | 21,256.81 |
+| S6-G | 16,777,216 | 9,091,547 | 8.00 | 8.00 | 29,580.98 | 23,620.67 | 29,584.19 | 23,750.55 |
+| S6-H | 16,777,216 | 8,969,108 | 8.00 | 8.00 | 52,327.04 | 43,015.15 | 52,328.89 | 43,071.56 |
+| E8-A | 16,777,216 | 2,623,149 | 2.69 | 2.27 | 3,738.65 | 3,387.38 | 3,799.71 | 3,446.51 |
+| E8-B | 16,777,216 | 4,535,047 | 3.74 | 2.79 | 1,082.16 | 909.28 | 1,199.70 | 964.55 |
+| N9-A | 40,353,607 | 3,501,800 | 1.98 | 1.67 | 1,884.71 | 1,667.14 | 2,035.55 | 1,795.05 |
+| N9-B | 40,353,607 | 3,961,553 | 2.20 | 1.82 | 1,371.43 | 1,363.08 | 1,703.05 | 1,557.39 |
+| N9-C | 40,353,607 | 4,947,358 | 3.33 | 2.51 | 1,249.38 | 1,038.67 | 1,338.78 | 1,075.27 |
+reference player, greedy, 4,000 games: score 471,912 ± 3,055, 16384 in 90.6%, 32768 in 41.1% (45.3% of the games with a 16384)
+    against reference: alone -1,573 ± 3,325; in the reference player -5,748 ± 3,591
+== 22 Dec 11:49:17 historical-4600000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_4600000.npz)
+historical-4600000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_4600000.npz), 288,832,981 weights
+alone: 4,000 greedy games, seeds 600,000 on, 1,989,578 moves a second on 10 threads: score 419,819 ± 2,338; 8192 in 97.3%, 16384 in 88.4%, 32768 in 36.8% (41.6% of the games with a 16384); moves a game 15,345, 7,292 in the earlier stage and 8,053 in the later
+values, first 1,000 games:
+| Stage | Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|---:|
+| earlier | 7,299,999 | 349,673 | 342,082 | +14,783 ± 4,571 | +14.03 | 246.6 |
+| later | 8,102,641 | 277,145 | 149,908 | +161,277 ± 3,037 | -11.82 | 412.5 |
+tables:
+| Table | Weights | Not zero | Reads a board: earlier | later | Adds to a value, mean: earlier | later | Mean size of what it adds: earlier | later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| S6-A | 16,777,216 | 9,347,475 | 8.00 | 8.00 | 64,855.08 | 52,794.57 | 64,855.26 | 52,801.12 |
+| S6-B | 16,777,216 | 9,441,057 | 8.00 | 8.00 | 23,040.44 | 19,178.36 | 23,051.56 | 19,598.94 |
+| S6-C | 16,777,216 | 8,464,023 | 8.00 | 8.00 | 78,690.44 | 61,427.23 | 78,694.71 | 62,695.99 |
+| S6-D | 16,777,216 | 9,500,801 | 8.00 | 8.00 | 24,638.47 | 19,432.04 | 24,642.25 | 19,672.11 |
+| S6-E | 16,777,216 | 9,130,579 | 8.00 | 8.00 | 35,576.22 | 28,960.25 | 35,584.46 | 29,136.43 |
+| S6-F | 16,777,216 | 8,359,878 | 8.00 | 8.00 | 31,637.90 | 20,351.32 | 31,644.41 | 21,256.81 |
+| S6-G | 16,777,216 | 9,091,547 | 8.00 | 8.00 | 29,580.98 | 23,620.67 | 29,584.19 | 23,750.55 |
+| S6-H | 16,777,216 | 8,969,108 | 8.00 | 8.00 | 52,327.04 | 43,015.15 | 52,328.89 | 43,071.56 |
+| E8-A | 16,777,216 | 2,623,149 | 2.69 | 2.27 | 3,738.65 | 3,387.38 | 3,799.71 | 3,446.51 |
+| E8-B | 16,777,216 | 4,535,047 | 3.74 | 2.79 | 1,082.16 | 909.28 | 1,199.70 | 964.55 |
+| N9-A | 40,353,607 | 3,501,800 | 1.98 | 1.67 | 1,884.71 | 1,667.14 | 2,035.55 | 1,795.05 |
+| N9-B | 40,353,607 | 3,961,553 | 2.20 | 1.82 | 1,371.43 | 1,363.08 | 1,703.05 | 1,557.39 |
+| N9-C | 40,353,607 | 4,947,358 | 3.33 | 2.51 | 1,249.38 | 1,038.67 | 1,338.78 | 1,075.27 |
+reference player, greedy, 4,000 games: score 471,912 ± 3,055, 16384 in 90.6%, 32768 in 41.1% (45.3% of the games with a 16384)
+    against reference: alone -1,573 ± 3,325; in the reference player -5,748 ± 3,591
+historical-4600000 on chain: 3,303 boards in 125 s; makes the 32768 71.3% ± 0.8, rewards 53,433 ± 530
+    against the reference: the 32768 -0.09 ± 1.05 points (71.4%), rewards -68 ± 705 (53,501)
+historical-4600000 on chain512: 3,129 boards in 56 s; makes the 32768 74.2% ± 0.8, rewards 51,585 ± 520
+    against the reference: the 32768 -1.09 ± 1.03 points (75.3%), rewards -717 ± 685 (52,302)
+== 22 Dec 11:54:26 historical-4600000 done
+== 22 Dec 11:54:26 historical-5200000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/would_stall_5200000.npz)
+historical-5200000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/would_stall_5200000.npz), 288,832,981 weights
+alone: 4,000 greedy games, seeds 600,000 on, 2,798,879 moves a second on 10 threads: score 427,885 ± 2,349; 8192 in 97.5%, 16384 in 88.9%, 32768 in 38.9% (43.7% of the games with a 16384); moves a game 15,613, 7,308 in the earlier stage and 8,305 in the later
+values, first 1,000 games:
+| Stage | Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|---:|
+| earlier | 7,340,491 | 350,387 | 348,053 | +7,962 ± 4,606 | +13.87 | 220.3 |
+| later | 8,318,687 | 275,789 | 153,734 | +155,021 ± 3,053 | -10.67 | 385.0 |
+tables:
+| Table | Weights | Not zero | Reads a board: earlier | later | Adds to a value, mean: earlier | later | Mean size of what it adds: earlier | later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| S6-A | 16,777,216 | 9,479,573 | 8.00 | 8.00 | 64,168.91 | 52,140.69 | 64,169.18 | 52,145.81 |
+| S6-B | 16,777,216 | 9,613,046 | 8.00 | 8.00 | 23,143.49 | 19,373.77 | 23,155.65 | 19,787.40 |
+| S6-C | 16,777,216 | 8,607,748 | 8.00 | 8.00 | 78,558.26 | 60,304.57 | 78,562.59 | 61,773.29 |
+| S6-D | 16,777,216 | 9,658,822 | 8.00 | 8.00 | 24,825.27 | 19,411.14 | 24,828.53 | 19,656.03 |
+| S6-E | 16,777,216 | 9,271,987 | 8.00 | 8.00 | 35,880.48 | 29,054.95 | 35,886.61 | 29,221.16 |
+| S6-F | 16,777,216 | 8,522,166 | 8.00 | 8.00 | 31,841.86 | 20,220.04 | 31,848.42 | 21,209.53 |
+| S6-G | 16,777,216 | 9,248,705 | 8.00 | 8.00 | 29,938.64 | 23,721.10 | 29,941.33 | 23,854.48 |
+| S6-H | 16,777,216 | 9,102,422 | 8.00 | 8.00 | 52,457.32 | 43,008.64 | 52,459.54 | 43,062.66 |
+| E8-A | 16,777,216 | 2,695,130 | 2.69 | 2.27 | 3,890.66 | 3,491.87 | 3,945.28 | 3,548.42 |
+| E8-B | 16,777,216 | 4,707,023 | 3.74 | 2.79 | 1,084.68 | 915.00 | 1,200.17 | 969.15 |
+| N9-A | 40,353,607 | 3,606,774 | 1.97 | 1.66 | 1,914.17 | 1,689.40 | 2,064.88 | 1,815.32 |
+| N9-B | 40,353,607 | 4,070,645 | 2.20 | 1.82 | 1,383.85 | 1,381.65 | 1,719.54 | 1,574.65 |
+| N9-C | 40,353,607 | 5,103,071 | 3.35 | 2.52 | 1,299.34 | 1,075.82 | 1,383.86 | 1,111.11 |
+reference player, greedy, 4,000 games: score 472,445 ± 3,080, 16384 in 90.6%, 32768 in 40.6% (44.8% of the games with a 16384)
+    against reference: alone +6,493 ± 3,311; in the reference player -5,215 ± 3,637
+historical-5200000 on chain: 3,303 boards in 151 s; makes the 32768 71.6% ± 0.8, rewards 53,623 ± 528
+    against the reference: the 32768 +0.24 ± 1.05 points (71.4%), rewards +122 ± 701 (53,501)
+historical-5200000 on chain512: 3,129 boards in 70 s; makes the 32768 76.2% ± 0.8, rewards 52,844 ± 507
+    against the reference: the 32768 +0.83 ± 0.99 points (75.3%), rewards +542 ± 660 (52,302)
+== 22 Dec 12:00:03 historical-5200000 done
+== 22 Dec 12:00:03 historical-5600000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_5600000.npz)
+historical-5600000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_5600000.npz), 288,832,981 weights
+alone: 4,000 greedy games, seeds 600,000 on, 2,097,961 moves a second on 10 threads: score 429,747 ± 2,293; 8192 in 97.8%, 16384 in 89.4%, 32768 in 38.2% (42.7% of the games with a 16384); moves a game 15,688, 7,328 in the earlier stage and 8,360 in the later
+values, first 1,000 games:
+| Stage | Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|---:|
+| earlier | 7,304,416 | 350,956 | 345,024 | +13,257 ± 4,612 | +13.46 | 222.8 |
+| later | 8,222,510 | 277,147 | 151,364 | +158,206 ± 3,046 | -11.09 | 386.3 |
+tables:
+| Table | Weights | Not zero | Reads a board: earlier | later | Adds to a value, mean: earlier | later | Mean size of what it adds: earlier | later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| S6-A | 16,777,216 | 9,555,076 | 8.00 | 8.00 | 63,906.27 | 52,034.13 | 63,906.55 | 52,039.83 |
+| S6-B | 16,777,216 | 9,711,644 | 8.00 | 8.00 | 23,241.02 | 19,333.46 | 23,252.74 | 19,784.60 |
+| S6-C | 16,777,216 | 8,691,110 | 8.00 | 8.00 | 78,562.44 | 60,898.54 | 78,569.77 | 62,403.86 |
+| S6-D | 16,777,216 | 9,749,641 | 8.00 | 8.00 | 24,925.12 | 19,586.54 | 24,929.34 | 19,828.72 |
+| S6-E | 16,777,216 | 9,354,636 | 8.00 | 8.00 | 36,054.17 | 29,217.64 | 36,061.48 | 29,381.45 |
+| S6-F | 16,777,216 | 8,615,245 | 8.00 | 8.00 | 31,962.37 | 20,432.17 | 31,968.84 | 21,439.44 |
+| S6-G | 16,777,216 | 9,338,503 | 8.00 | 8.00 | 30,151.97 | 23,978.81 | 30,155.09 | 24,115.70 |
+| S6-H | 16,777,216 | 9,180,565 | 8.00 | 8.00 | 52,538.33 | 43,070.95 | 52,540.84 | 43,125.68 |
+| E8-A | 16,777,216 | 2,738,446 | 2.69 | 2.27 | 3,933.14 | 3,526.26 | 3,990.41 | 3,583.71 |
+| E8-B | 16,777,216 | 4,807,439 | 3.74 | 2.78 | 1,089.37 | 917.61 | 1,205.04 | 971.56 |
+| N9-A | 40,353,607 | 3,669,463 | 1.97 | 1.66 | 1,909.38 | 1,692.26 | 2,073.52 | 1,821.39 |
+| N9-B | 40,353,607 | 4,135,496 | 2.20 | 1.82 | 1,371.70 | 1,378.04 | 1,738.25 | 1,575.85 |
+| N9-C | 40,353,607 | 5,196,480 | 3.35 | 2.51 | 1,310.80 | 1,080.73 | 1,396.45 | 1,115.88 |
+reference player, greedy, 4,000 games: score 477,927 ± 3,113, 16384 in 90.6%, 32768 in 42.1% (46.5% of the games with a 16384)
+    against reference: alone +8,354 ± 3,267; in the reference player +267 ± 3,603
+historical-5600000 on chain: 3,303 boards in 83 s; makes the 32768 70.4% ± 0.8, rewards 52,777 ± 535
+    against the reference: the 32768 -1.00 ± 1.06 points (71.4%), rewards -724 ± 707 (53,501)
+historical-5600000 on chain512: 3,129 boards in 37 s; makes the 32768 75.0% ± 0.8, rewards 52,089 ± 515
+    against the reference: the 32768 -0.29 ± 1.00 points (75.3%), rewards -213 ± 666 (52,302)
+== 22 Dec 12:04:12 historical-5600000 done
+== 22 Dec 12:04:12 historical-6100000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/would_stall_6100000.npz)
+historical-6100000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/would_stall_6100000.npz), 288,832,981 weights
+alone: 4,000 greedy games, seeds 600,000 on, 1,870,895 moves a second on 10 threads: score 428,244 ± 2,288; 8192 in 97.9%, 16384 in 89.9%, 32768 in 37.8% (42.0% of the games with a 16384); moves a game 15,630, 7,331 in the earlier stage and 8,299 in the later
+values, first 1,000 games:
+| Stage | Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|---:|
+| earlier | 7,317,242 | 350,341 | 358,452 | -1,090 ± 4,582 | +14.78 | 220.2 |
+| later | 8,623,246 | 273,188 | 156,314 | +150,019 ± 3,063 | -9.99 | 399.6 |
+tables:
+| Table | Weights | Not zero | Reads a board: earlier | later | Adds to a value, mean: earlier | later | Mean size of what it adds: earlier | later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| S6-A | 16,777,216 | 9,638,247 | 8.00 | 8.00 | 63,033.24 | 51,031.82 | 63,033.55 | 51,037.63 |
+| S6-B | 16,777,216 | 9,820,350 | 8.00 | 8.00 | 23,369.77 | 19,470.54 | 23,381.46 | 19,918.13 |
+| S6-C | 16,777,216 | 8,783,517 | 8.00 | 8.00 | 77,939.34 | 58,834.45 | 77,943.23 | 60,577.83 |
+| S6-D | 16,777,216 | 9,849,052 | 8.00 | 8.00 | 25,096.10 | 19,432.46 | 25,101.22 | 19,683.99 |
+| S6-E | 16,777,216 | 9,445,454 | 8.00 | 8.00 | 36,086.86 | 28,910.50 | 36,094.65 | 29,094.25 |
+| S6-F | 16,777,216 | 8,718,035 | 8.00 | 8.00 | 32,086.17 | 20,201.44 | 32,091.89 | 21,250.08 |
+| S6-G | 16,777,216 | 9,437,569 | 8.00 | 8.00 | 30,457.67 | 23,978.29 | 30,461.26 | 24,092.67 |
+| S6-H | 16,777,216 | 9,265,590 | 8.00 | 8.00 | 52,287.05 | 42,504.03 | 52,289.55 | 42,565.22 |
+| E8-A | 16,777,216 | 2,788,664 | 2.69 | 2.27 | 4,129.04 | 3,655.92 | 4,174.46 | 3,709.53 |
+| E8-B | 16,777,216 | 4,917,707 | 3.74 | 2.77 | 1,108.95 | 933.58 | 1,222.99 | 985.48 |
+| N9-A | 40,353,607 | 3,743,979 | 1.98 | 1.66 | 1,960.42 | 1,717.16 | 2,106.14 | 1,845.50 |
+| N9-B | 40,353,607 | 4,213,013 | 2.20 | 1.81 | 1,423.25 | 1,407.54 | 1,745.28 | 1,591.73 |
+| N9-C | 40,353,607 | 5,306,827 | 3.33 | 2.48 | 1,363.18 | 1,110.17 | 1,446.81 | 1,145.67 |
+reference player, greedy, 4,000 games: score 470,416 ± 3,066, 16384 in 90.6%, 32768 in 40.4% (44.6% of the games with a 16384)
+    against reference: alone +6,851 ± 3,218; in the reference player -7,244 ± 3,641
+historical-6100000 on chain: 3,303 boards in 83 s; makes the 32768 71.3% ± 0.8, rewards 53,392 ± 530
+    against the reference: the 32768 -0.09 ± 1.06 points (71.4%), rewards -109 ± 708 (53,501)
+historical-6100000 on chain512: 3,129 boards in 36 s; makes the 32768 74.8% ± 0.8, rewards 51,940 ± 516
+    against the reference: the 32768 -0.51 ± 1.00 points (75.3%), rewards -362 ± 662 (52,302)
+== 22 Dec 12:08:10 historical-6100000 done
+== 22 Dec 12:08:10 historical-6600000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz)
+historical-6600000 (checkpoints/ntuple/methods-8x6-scratch-stall-small-three-split512/stall_6600000.npz), 288,832,981 weights
+alone: 4,000 greedy games, seeds 600,000 on, 1,843,043 moves a second on 10 threads: score 421,392 ± 2,325; 8192 in 97.5%, 16384 in 88.2%, 32768 in 35.9% (40.7% of the games with a 16384); moves a game 15,412, 7,298 in the earlier stage and 8,114 in the later
+values, first 1,000 games:
+| Stage | Afterstates | Value | Rewards collected afterwards | Value less rewards (± over games) | Mean TD error | Mean absolute TD error |
+|---|---:|---:|---:|---:|---:|---:|
+| earlier | 7,298,335 | 349,789 | 342,658 | +14,425 ± 4,630 | +13.71 | 225.1 |
+| later | 8,125,244 | 275,867 | 151,242 | +158,640 ± 3,074 | -11.58 | 395.3 |
+tables:
+| Table | Weights | Not zero | Reads a board: earlier | later | Adds to a value, mean: earlier | later | Mean size of what it adds: earlier | later |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| S6-A | 16,777,216 | 9,712,874 | 8.00 | 8.00 | 62,429.38 | 50,925.11 | 62,429.60 | 50,930.33 |
+| S6-B | 16,777,216 | 9,917,737 | 8.00 | 8.00 | 23,454.66 | 19,627.04 | 23,466.16 | 20,034.85 |
+| S6-C | 16,777,216 | 8,865,386 | 8.00 | 8.00 | 77,523.75 | 59,443.80 | 77,529.04 | 61,191.95 |
+| S6-D | 16,777,216 | 9,938,911 | 8.00 | 8.00 | 25,215.37 | 19,838.68 | 25,219.36 | 20,057.20 |
+| S6-E | 16,777,216 | 9,526,667 | 8.00 | 8.00 | 36,088.33 | 29,226.74 | 36,097.47 | 29,382.40 |
+| S6-F | 16,777,216 | 8,810,490 | 8.00 | 8.00 | 32,159.89 | 20,695.37 | 32,165.02 | 21,626.50 |
+| S6-G | 16,777,216 | 9,525,558 | 8.00 | 8.00 | 30,683.82 | 24,464.04 | 30,686.91 | 24,563.04 |
+| S6-H | 16,777,216 | 9,342,893 | 8.00 | 8.00 | 52,047.60 | 42,667.34 | 52,050.39 | 42,715.74 |
+| E8-A | 16,777,216 | 2,835,053 | 2.70 | 2.27 | 4,266.28 | 3,753.63 | 4,311.19 | 3,806.38 |
+| E8-B | 16,777,216 | 5,018,925 | 3.74 | 2.78 | 1,119.78 | 941.69 | 1,232.38 | 993.24 |
+| N9-A | 40,353,607 | 3,812,556 | 1.98 | 1.66 | 1,973.13 | 1,728.82 | 2,122.61 | 1,855.33 |
+| N9-B | 40,353,607 | 4,284,246 | 2.20 | 1.81 | 1,433.67 | 1,423.08 | 1,766.63 | 1,601.95 |
+| N9-C | 40,353,607 | 5,409,095 | 3.33 | 2.49 | 1,393.35 | 1,131.56 | 1,477.14 | 1,166.42 |
+reference player, greedy, 4,000 games: score 477,660 ± 3,095, 16384 in 90.6%, 32768 in 42.6% (47.0% of the games with a 16384)
+    against reference: alone +0 ± 0; in the reference player +0 ± 0
+historical-6600000 on chain: 3,303 boards in 133 s; makes the 32768 71.4% ± 0.8, rewards 53,501 ± 529
+    against the reference: the 32768 +0.00 ± 0.00 points (71.4%), rewards +0 ± 0 (53,501)
+historical-6600000 on chain512: 3,129 boards in 61 s; makes the 32768 75.3% ± 0.8, rewards 52,302 ± 513
+    against the reference: the 32768 +0.00 ± 0.00 points (75.3%), rewards +0 ± 0 (52,302)
+== 22 Dec 12:13:32 historical-6600000 done

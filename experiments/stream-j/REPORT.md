@@ -4,6 +4,8 @@ Final status at 15:27 GMT on 16 December 2026, 23 hours 33 minutes into a 24-hou
 
 Resumed on 19 December 2026 for an architectural exploration phase (section 10): F3 carried on to 1M games, then two new arms, P7 and P8, to 500,000 games. Sections 1 to 9 are as they stood at the end of the first budget; section 10 and the verdict's last part report the new phase, finished at 13:57 on 19 December.
 
+P7's maturity runs followed on request from 21 to 23 December (sections 11 to 13): P7 trained on from 1M through the original Split512 run's four phases, changing phase by that run's own stall rule, and ended at 6.4M at 04:35 on 23 December. The verdict's last part reports them.
+
 Three kinds of statement are kept apart throughout:
 
 - **Measured**: a number read off the existing weights, the boards or a trained arm.
@@ -65,6 +67,12 @@ Exploration phase, 19 December (section 10):
 - P7 (R5's tables plus A8 and B8 to 128: N9-C and the central eight out, 8.2% fewer weights than the control) is the strongest arm at 500,000 games in the reference player: +11,170 ± 2,784 against the control, +8,418 ± 2,785 against F3 at the same weights, +4,225 ± 2,791 against P1 with 6% fewer weights. Its chain conversion is level with the control (+0.70 ± 1.18 points). The staircase eight to 128 recovers all of R5's chain loss (+7.90 ± 1.15 points over R5).
 - P8 (P7 plus a third eight to 128, chosen by coverage) is level with P1 at the same weights and adds nothing to P7. Coverage mis-ranked the shape again.
 - P7 at 1M (run on request): the best greedy player in the reference player of any arm (433,011, +9,470 ± 3,215 over the control), and level with the control in 700 whole games at depth 3 (517,174 against 523,522, −6,348 ± 9,117; 32768s −0.43 ± 2.65 points). It ties the control at depth 3 with 8.2% fewer weights; it does not beat it.
+
+P7's maturity, 21 to 23 December (sections 11 to 13), against the original Split512 run (the same recipe and seed, the 13 tables):
+
+- P7 ends level with the original. Its final network (6.4M, ended by the stall rule) less the reference player's second network (the original at 6.6M) in 2,000 whole games at depth 3: −4,113 ± 5,447 (560,376 against 564,489; a 32768 in 57.9% against 58.9%). Greedy on the same seeds −655 ± 5,071, search uplift −3,458 ± 7,456. It does this with 8.2% fewer weights and 200,000 fewer games.
+- It never beat the original at depth 3 at any age (500,000 to 6.4M). Its greedy lead in the reference player was real at 3.3M (+8,549 ± 3,537), lost in phase 2, regained in phase 3 (+3,757 ± 3,637 at the phase-3 ends) and within the noise at the end (−1,197 ± 3,675).
+- P7 is not a tangible improvement on the reference player. Nothing is promoted or merged; a second seed was not run.
 
 ## The eleven questions
 
@@ -1002,3 +1010,73 @@ Requested on 21 December, if the 2M result held (it did): P7 carried on from 2M 
 - On the seeds of the whole games the two greedy players are level (+980 ± 6,943), so the reference player's 8,549 greedy lead on seeds 600,000 on does not show on seeds 0 to 999; the uplift difference (−6,011 ± 10,331) is within the noise.
 - Across 500,000, 1M, 2M and 3.3M, P7 has matched the original Split512 run at depth 3 at every age, with 8.2% fewer weights and a greedy lead that is real at most ages. It has not beaten it at depth 3 at any age. Both reach about 98% of the reference player's depth-3 score at 3.3M, against its second network's 6.6M games and four-phase recipe.
 - Stopped for review. Nothing is promoted, merged or extended further; no second seed, rate change or P8 extension.
+
+## 13. P7 through the later phases by the original's stall rule (22 to 23 December 2026)
+
+Requested on 22 December: P7 carried on through the original Split512 run's later phases, which change phase by that run's own stall rule, not at fixed ages (`stall.py`, from scripts/methods.py: every 100,000 games, a gain under 3,000 in score and under 0.5 points in the 32768 rate over 500,000 games, each smoothed over 50,000; floors 1.5M then 1M; a stall in the last phase ends the run). Replayed on the original's history the rule gives its stalls exactly: 3.3M, 4.6M, 5.6M, the end at 6.6M, and would-have points at 5.2M and 6.1M. P7 had trained to 3.3M at 0.02, 100,000 games past its rule-based stall at 3.2M, so its second phase starts at 3.3M, the original's own start. `maturity_stall.sh` ran from 11:49 on 22 December to 04:35 on 23 December; P7 trained 3.3M to 6.4M in 13.18 h, peak 5.5 GB.
+
+**Phase changes.** P7 left each phase earlier than the original. In both later phases P7's 32768 gain fell under the threshold first and its score gain followed.
+
+| Phase (rate) | Original: start to stall | P7: start to stall | P7: would-have points |
+|---|---|---|---|
+| 2 (0.02, coherence sums reset) | 3.3M to 4.6M | 3.3M to 4.4M | 3.8M (the reset dip inside the window) |
+| 3 (0.005) | 4.6M to 5.6M (would have at 5.2M) | 4.4M to 5.4M | 5.0M, 5.1M, 5.2M, 5.3M |
+| 4 (0.00125) | 5.6M to 6.6M, the end (would have at 6.1M) | 5.4M to 6.4M, the end | 5.9M, 6.0M, 6.1M, 6.2M, 6.3M |
+
+**Training games.** P7 has reached a 32768 in fewer of its own training games than the original of the same age at every check from 3.8M, and from 4.3M by 2 to 4 points (50,000-game means, about 7 to 13 standard errors), while its score is level within about 2,000. This does not carry over to the reference player (below).
+
+**Each run's own figures** (4,000 greedy games from seeds 600,000; depth 3 from the chain and chain512 boards).
+
+| Run | Games | Greedy score alone | Greedy score in the reference player | Depth-3 search score | Boards reaching 32768 at depth 3: chain | chain512 |
+|---|---:|---:|---:|---:|---:|---:|
+| P7, end of phase 1 | 3,300,000 | 414,722 | 461,277 | 51,963 | 69.2% | 74.4% |
+| P7, end of phase 2 | 4,400,000 | 424,237 | 469,085 | 52,208 | 69.6% | 72.5% |
+| P7 | 4,600,000 | 424,591 | 478,277 | 52,143 | 69.5% | 75.0% |
+| P7, end of phase 3 | 5,400,000 | 425,190 | 481,684 | 52,889 | 70.7% | 74.3% |
+| P7 | 5,600,000 | 423,145 | 475,993 | 52,253 | 69.8% | 75.1% |
+| P7, the end | 6,400,000 | 423,828 | 476,463 | 53,196 | 71.1% | 73.4% |
+| Original, end of phase 1 | 3,300,000 | 412,791 | 452,728 | 51,716 | 68.8% | 73.7% |
+| Original, end of phase 2 | 4,600,000 | 419,819 | 471,912 | 53,433 | 71.3% | 74.2% |
+| Original, would have ended phase 3 | 5,200,000 | 427,885 | 472,445 | 53,623 | 71.6% | 76.2% |
+| Original, end of phase 3 | 5,600,000 | 429,747 | 477,927 | 52,777 | 70.4% | 75.0% |
+| Original, would have ended phase 4 | 6,100,000 | 428,244 | 470,416 | 53,392 | 71.3% | 74.8% |
+| Original, the end (the reference player's second network) | 6,600,000 | 421,392 | 477,660 | 53,501 | 71.4% | 75.3% |
+
+**P7 less the original, game for game** (± one standard error; conversions in points).
+
+| Comparison | Greedy alone | In the reference player | Depth-3 search score | Chain | Chain512 |
+|---|---:|---:|---:|---:|---:|
+| Same age, 4.6M | +4,772 ± 3,241 | +6,364 ± 3,619 | −1,290 ± 716 | −1.82 ± 1.07 | +0.77 ± 1.04 |
+| Same age, 5.6M | −6,602 ± 3,190 | −1,934 ± 3,610 | −524 ± 725 | −0.61 ± 1.08 | +0.06 ± 1.01 |
+| Phase-2 ends: 4.4M less 4.6M | +4,418 ± 3,219 | −2,828 ± 3,575 | −1,225 ± 714 | −1.70 ± 1.07 | −1.76 ± 1.04 |
+| Phase-3 ends: 5.4M less 5.6M | −4,557 ± 3,180 | +3,757 ± 3,637 | +112 ± 722 | +0.30 ± 1.08 | −0.77 ± 1.04 |
+| Would-have points: 5.4M less 5.2M | −2,695 ± 3,252 | +9,239 ± 3,665 | −734 ± 715 | −0.94 ± 1.07 | −1.89 ± 1.01 |
+| Would-have points: 6.4M less 6.1M | −4,416 ± 3,182 | +6,047 ± 3,612 | −196 ± 710 | −0.12 ± 1.06 | −1.44 ± 1.03 |
+| The ends: 6.4M less 6.6M | +2,435 ± 3,203 | −1,197 ± 3,675 | −305 ± 698 | −0.21 ± 1.04 | −1.95 ± 1.01 |
+| P7's phase 2: 4.4M less 3.3M | +9,515 ± 3,158 | +7,808 ± 3,525 | +245 ± 720 | +0.36 ± 1.07 | −1.89 ± 1.03 |
+| P7's phase 3: 5.4M less 4.4M | +953 ± 3,154 | +12,600 ± 3,572 | +681 ± 714 | +1.09 ± 1.07 | +1.79 ± 1.02 |
+| P7's phase 4: 6.4M less 5.4M | −1,362 | −5,221 | +307 | +0.4 | −0.9 |
+
+(The last row is the difference of the figures above, without a paired error.)
+
+**Whole games at depth 3 and search uplift at the end** (2,000 games, seeds 0 on, the reference player).
+
+| Second network | Greedy score, same seeds | Depth-3 score | Reaches a 32768 at depth 3 | Search uplift |
+|---|---:|---:|---:|---:|
+| Reference (the original at 6.6M) | 474,733 ± 4,365 | 564,489 ± 4,350 | 58.9% | +89,756 ± 6,068 |
+| P7 at 6.4M | 474,078 ± 4,344 | 560,376 ± 4,349 | 57.9% | +86,298 ± 6,260 |
+| P7 less the reference | −655 ± 5,071 | −4,113 ± 5,447 | −1.0 points | −3,458 ± 7,456 |
+
+On the first 1,000 seeds the reference's figures are 561,258 and 58.3% (sections 11 and 12); over 2,000 they are 564,489 and 58.9%.
+
+**Learning.** The effective step, one update's move of a board's own value as a share of its error, falls with each rate cut: 0.0061, 0.0047, 0.0054 and 0.0142 (below 8192, 8192, 16384, 32768) at 4.4M and rate 0.02; 0.0016, 0.0013, 0.0016 and 0.0036 at 5.4M and 0.005; 0.0005, 0.0005, 0.0005 and 0.0010 at 6.4M and 0.00125. Section 12's step by stage (below 8192, 8192, 16384, 32768): 0.307, 0.237, 0.269, 0.712 at 4.4M; 0.322, 0.267, 0.317, 0.725 at 5.4M; 0.415, 0.362, 0.384, 0.767 at 6.4M; the small-tile tables' share of it 25% to 36% throughout.
+
+**What the later phases show.**
+
+- P7 ends level with the original Split512 run: in 2,000 whole games at depth 3 −4,113 ± 5,447 against the reference player (57.9% of games reaching 32768 against 58.9%), greedy on the same seeds −655 ± 5,071, uplift −3,458 ± 7,456. Every difference is within one standard error. It gets there with 8.2% fewer weights and 200,000 fewer training games.
+- It is not a tangible improvement. P7 does not replace the reference player's second network.
+- The two runs reach the same place by different routes. The original made its depth-3 gain in phase 2 (+1,717 in depth-3 search score, 3.3M to 4.6M) and none after. P7 gained little at depth 3 in phase 2, losing its 3.3M lead in the reference player (−2,828 ± 3,575 at the phase-2 ends), and made it up in phase 3 (+12,600 ± 3,572 in the reference player, +681 ± 714 in depth-3 search score).
+- P7's best network is its phase-3 end (5.4M): 481,684 in the reference player, +4,024 ± 3,604 over the reference player's second network (1.1 standard errors), with depth 3 level (−612 ± 709). Phase 4 added nothing measurable to either run.
+- P7's lower 32768 rate in its own training games sits in standalone play. In the reference player, where the main network plays to the first 16384, it does not show. That fits P7's standalone deficit at the phase-3 ends (−4,557 ± 3,180) beside its lead in the reference player (+3,757 ± 3,637).
+- Across every age and phase, P7 has matched the original Split512 run at depth 3 and never beaten it. Its greedy lead in the reference player was real at 3.3M (2.4 standard errors) and is within the noise at the end.
+- Nothing is promoted, merged or extended; no second seed. Every checkpoint is kept: P7 at 4.4M, 4.6M, 5.4M, 5.6M and 6.4M as `games_G.npz`, and `latest.npz` at 6.4M with its coherence sums.
