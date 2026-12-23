@@ -39,7 +39,8 @@ ARMS = {
     "p7": ("stream-j-p7-r5-two-eights-128-seed42", "P7: R5 + A8 and B8 to 128", 265_256_590, None),
     "p8": ("stream-j-p8-r5-three-eights-128-seed42", "P8: P7 + 0-1-2-3-4-5-8-9 to 128", 282_033_806, None),
 }
-MILESTONES = (100_000, 300_000, 500_000, 1_000_000, 1_500_000, 2_000_000, 3_300_000, 4_600_000, 5_600_000, 6_600_000)
+MILESTONES = (100_000, 300_000, 500_000, 1_000_000, 1_500_000, 2_000_000, 3_300_000, 4_400_000, 4_600_000, 5_200_000,
+              5_400_000, 5_600_000, 6_100_000, 6_400_000, 6_600_000)
 KINDS = ("chain", "chain512")
 OUTCOMES = ("greedy alone", "greedy in the reference player", "chain conversion", "chain512 conversion")
 when = lambda s: datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
@@ -390,7 +391,7 @@ if __name__ == "__main__":
                 for arm, (x, y, e) in pts.items():
                     colour = F.INK if arm == "control" else F.BLUE if arm.startswith("r") else F.AQUA if arm.startswith("p") else F.ORANGE
                     ax.errorbar(x, y, yerr=e, color=colour, marker="o", markersize=7, capsize=2, linewidth=1.2, markeredgecolor="white", markeredgewidth=1.2,
-                                label={"c": "control", "r": "removal arm", "f": "factorial arm", "p": "allocation candidate"}[arm[0]])
+                                label={"c": "control", "r": "removal arm", "f": "factorial arm", "p": "allocation candidate", "h": "original Split512 run"}[arm[0]])
                     # the label goes on the side with fewer other points close by
                     near = lambda lo, hi: sum(1 for a, (x2, y2, _) in pts.items() if a != arm and lo < x2 - x <= hi and abs(y2 - y) < 0.07 * tall)
                     left = near(-0.09 * span, 0) < near(0, 0.09 * span)
