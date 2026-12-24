@@ -1,0 +1,999 @@
+{
+ "version": "stream-l/v1",
+ "rows": 6532,
+ "features": 127,
+ "feature_sets": {
+  "1": 23,
+  "2": 82,
+  "3": 127
+ },
+ "distinct_canonical_boards": 2267,
+ "outer_folds": 5,
+ "inner_folds": 4,
+ "gates": {
+  "always K0": {
+   "A": {
+    "arrivals": 3585,
+    "selected": 0,
+    "switch_fraction_of_disagreements": 0.0,
+    "score": {
+     "n": 3585,
+     "mean": 0.0,
+     "se": 0.0,
+     "lower": 0.0,
+     "upper": 0.0
+    },
+    "score_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "score_per_source_game": 0.0,
+    "hits": {
+     "n": 3585,
+     "mean": 0.0,
+     "se": 0.0,
+     "lower": 0.0,
+     "upper": 0.0
+    },
+    "net_hits": 0,
+    "rescues": 0,
+    "losses": 0,
+    "score_to_first_tile": 0.0,
+    "score_after_tile": 0.0
+   },
+   "B": {
+    "arrivals": 3626,
+    "selected": 0,
+    "switch_fraction_of_disagreements": 0.0,
+    "score": {
+     "n": 3626,
+     "mean": 0.0,
+     "se": 0.0,
+     "lower": 0.0,
+     "upper": 0.0
+    },
+    "score_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "score_per_source_game": 0.0,
+    "hits": {
+     "n": 3626,
+     "mean": 0.0,
+     "se": 0.0,
+     "lower": 0.0,
+     "upper": 0.0
+    },
+    "net_hits": 0,
+    "rescues": 0,
+    "losses": 0,
+    "score_to_first_tile": 0.0,
+    "score_after_tile": 0.0
+   },
+   "pooled": {
+    "arrivals": 7211,
+    "selected": 0,
+    "switch_fraction_of_disagreements": 0.0,
+    "score": {
+     "n": 7211,
+     "mean": 0.0,
+     "se": 0.0,
+     "lower": 0.0,
+     "upper": 0.0
+    },
+    "score_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "score_per_source_game": 0.0,
+    "hits": {
+     "n": 7211,
+     "mean": 0.0,
+     "se": 0.0,
+     "lower": 0.0,
+     "upper": 0.0
+    },
+    "net_hits": 0,
+    "rescues": 0,
+    "losses": 0,
+    "score_to_first_tile": 0.0,
+    "score_after_tile": 0.0
+   }
+  },
+  "always K1": {
+   "A": {
+    "arrivals": 3585,
+    "selected": 3255,
+    "switch_fraction_of_disagreements": 1.0,
+    "score": {
+     "n": 3585,
+     "mean": 1245.6881450488145,
+     "se": 3559.329878793689,
+     "lower": -5730.598417386816,
+     "upper": 8221.974707484445
+    },
+    "score_bootstrap": [
+     -5886.622992992899,
+     8101.405499108816
+    ],
+    "score_per_source_game": 1116.448,
+    "hits": {
+     "n": 3585,
+     "mean": 0.6136680613668062,
+     "se": 0.9751760590205353,
+     "lower": -1.2976770143134428,
+     "upper": 2.525013137047055
+    },
+    "net_hits": 22,
+    "rescues": 622,
+    "losses": 600,
+    "score_to_first_tile": 437.489539748954,
+    "score_after_tile": 808.1986052998606
+   },
+   "B": {
+    "arrivals": 3626,
+    "selected": 3277,
+    "switch_fraction_of_disagreements": 1.0,
+    "score": {
+     "n": 3626,
+     "mean": -1304.0055157198015,
+     "se": 3473.631308736957,
+     "lower": -8112.322880844237,
+     "upper": 5504.311849404635
+    },
+    "score_bootstrap": [
+     -8519.945822476027,
+     5859.4912726585435
+    ],
+    "score_per_source_game": -1182.081,
+    "hits": {
+     "n": 3626,
+     "mean": -0.5239933811362383,
+     "se": 0.9574314216983519,
+     "lower": -2.400558967665008,
+     "upper": 1.3525722053925315
+    },
+    "net_hits": -19,
+    "rescues": 593,
+    "losses": 612,
+    "score_to_first_tile": -345.11196911196913,
+    "score_after_tile": -958.8935466078324
+   },
+   "pooled": {
+    "arrivals": 7211,
+    "selected": 6532,
+    "switch_fraction_of_disagreements": 1.0,
+    "score": {
+     "n": 7211,
+     "mean": -36.407155734294825,
+     "se": 2486.280384228924,
+     "lower": -4909.516708822986,
+     "upper": 4836.702397354396
+    },
+    "score_bootstrap": [
+     -4913.277249841416,
+     4841.349828852576
+    ],
+    "score_per_source_game": -32.8165,
+    "hits": {
+     "n": 7211,
+     "mean": 0.041603106365275276,
+     "se": 0.6832338838945041,
+     "lower": -1.2975353060679526,
+     "upper": 1.3807415187985033
+    },
+    "net_hits": 3,
+    "rescues": 1215,
+    "losses": 1212,
+    "score_to_first_tile": 43.96394397448343,
+    "score_after_tile": -80.37109970877826
+   },
+   "minus_margin_rule": {
+    "A": {
+     "n": 3585,
+     "mean": -1198.9701534170154,
+     "se": 2074.964069316905,
+     "lower": -5265.899729278149,
+     "upper": 2867.959422444118
+    },
+    "B": {
+     "n": 3626,
+     "mean": -3550.7600661886377,
+     "se": 1991.8135009274065,
+     "lower": -7454.714528006354,
+     "upper": 353.1943956290788
+    },
+    "pooled": {
+     "n": 7211,
+     "mean": -2381.5509638052977,
+     "se": 1437.7794287870552,
+     "lower": -5199.598644227926,
+     "upper": 436.49671661733055
+    }
+   }
+  },
+  "margin rule": {
+   "A": {
+    "arrivals": 3585,
+    "selected": 2184,
+    "switch_fraction_of_disagreements": 0.6709677419354839,
+    "score": {
+     "n": 3585,
+     "mean": 2444.65829846583,
+     "se": 2891.6634752462373,
+     "lower": -3223.002113016795,
+     "upper": 8112.318709948455
+    },
+    "score_bootstrap": [
+     -3759.2065436913795,
+     8208.906632993574
+    ],
+    "score_per_source_game": 2191.025,
+    "hits": {
+     "n": 3585,
+     "mean": 0.8926080892608089,
+     "se": 0.7909012919032657,
+     "lower": -0.6575584428695919,
+     "upper": 2.4427746213912096
+    },
+    "net_hits": 32,
+    "rescues": 418,
+    "losses": 386,
+    "score_to_first_tile": 622.1935843793584,
+    "score_after_tile": 1822.4647140864713
+   },
+   "B": {
+    "arrivals": 3626,
+    "selected": 2200,
+    "switch_fraction_of_disagreements": 0.6713457430576747,
+    "score": {
+     "n": 3626,
+     "mean": 2246.754550468836,
+     "se": 2845.064492141495,
+     "lower": -3329.571854128494,
+     "upper": 7823.080955066166
+    },
+    "score_bootstrap": [
+     -3797.767880357596,
+     8001.289495956088
+    ],
+    "score_per_source_game": 2036.683,
+    "hits": {
+     "n": 3626,
+     "mean": 0.441257584114727,
+     "se": 0.7849747303334945,
+     "lower": -1.0972928873389223,
+     "upper": 1.9798080555683764
+    },
+    "net_hits": 16,
+    "rescues": 413,
+    "losses": 397,
+    "score_to_first_tile": 300.85714285714283,
+    "score_after_tile": 1945.8974076116933
+   },
+   "pooled": {
+    "arrivals": 7211,
+    "selected": 4384,
+    "switch_fraction_of_disagreements": 0.6711573790569504,
+    "score": {
+     "n": 7211,
+     "mean": 2345.1438080710027,
+     "se": 2028.011638017889,
+     "lower": -1629.7590024440597,
+     "upper": 6320.046618586065
+    },
+    "score_bootstrap": [
+     -1953.7051372915314,
+     6506.890814087849
+    ],
+    "score_per_source_game": 2113.854,
+    "hits": {
+     "n": 7211,
+     "mean": 0.6656497018444044,
+     "se": 0.5571131296611224,
+     "lower": -0.42629203229139534,
+     "upper": 1.757591435980204
+    },
+    "net_hits": 48,
+    "rescues": 831,
+    "losses": 783,
+    "score_to_first_tile": 460.611843017612,
+    "score_after_tile": 1884.5319650533906
+   }
+  },
+  "ridge, out of fold": {
+   "A": {
+    "arrivals": 3585,
+    "selected": 1503,
+    "switch_fraction_of_disagreements": 0.46175115207373274,
+    "score": {
+     "n": 3585,
+     "mean": 330.35871687587166,
+     "se": 2428.769072160713,
+     "lower": -4430.028664559127,
+     "upper": 5090.7460983108695
+    },
+    "score_bootstrap": [
+     -4528.762643102857,
+     5031.892239626572
+    ],
+    "score_per_source_game": 296.084,
+    "hits": {
+     "n": 3585,
+     "mean": 0.502092050209205,
+     "se": 0.6660002845832668,
+     "lower": -0.8032685075739978,
+     "upper": 1.8074526079924078
+    },
+    "net_hits": 18,
+    "rescues": 294,
+    "losses": 276,
+    "score_to_first_tile": 354.0463040446304,
+    "score_after_tile": -23.687587168758718
+   },
+   "B": {
+    "arrivals": 3626,
+    "selected": 1518,
+    "switch_fraction_of_disagreements": 0.46322856270979557,
+    "score": {
+     "n": 3626,
+     "mean": 120.99393270821842,
+     "se": 2385.7384326750102,
+     "lower": -4555.053395334801,
+     "upper": 4797.041260751238
+    },
+    "score_bootstrap": [
+     -4921.052185846693,
+     4915.142971602605
+    ],
+    "score_per_source_game": 109.681,
+    "hits": {
+     "n": 3626,
+     "mean": 0.13789299503585217,
+     "se": 0.6486224151322438,
+     "lower": -1.1334069386233456,
+     "upper": 1.4091929286950502
+    },
+    "net_hits": 5,
+    "rescues": 279,
+    "losses": 274,
+    "score_to_first_tile": 108.85824600110314,
+    "score_after_tile": 12.135686707115278
+   },
+   "pooled": {
+    "arrivals": 7211,
+    "selected": 3021,
+    "switch_fraction_of_disagreements": 0.4624923453766075,
+    "score": {
+     "n": 7211,
+     "mean": 225.0811260574123,
+     "se": 1701.9903402621906,
+     "lower": -3110.819940856481,
+     "upper": 3560.9821929713057
+    },
+    "score_bootstrap": [
+     -3259.9455216890606,
+     3502.65533759642
+    ],
+    "score_per_source_game": 202.8825,
+    "hits": {
+     "n": 7211,
+     "mean": 0.3189571488004438,
+     "se": 0.4647402768335573,
+     "lower": -0.5919337937933284,
+     "upper": 1.229848091394216
+    },
+    "net_hits": 23,
+    "rescues": 573,
+    "losses": 550,
+    "score_to_first_tile": 230.75523505755098,
+    "score_after_tile": -5.674109000138677
+   },
+   "minus_margin_rule": {
+    "A": {
+     "n": 3585,
+     "mean": -2114.299581589958,
+     "se": 2213.7060595951266,
+     "lower": -6453.163458396406,
+     "upper": 2224.5642952164903
+    },
+    "B": {
+     "n": 3626,
+     "mean": -2125.7606177606176,
+     "se": 2145.4653403042757,
+     "lower": -6330.872684756998,
+     "upper": 2079.3514492357626
+    },
+    "pooled": {
+     "n": 7211,
+     "mean": -2120.0626820135903,
+     "se": 1541.0323254915268,
+     "lower": -5140.486039976982,
+     "upper": 900.360675949802
+    }
+   }
+  },
+  "boosting, out of fold": {
+   "A": {
+    "arrivals": 3585,
+    "selected": 1761,
+    "switch_fraction_of_disagreements": 0.5410138248847927,
+    "score": {
+     "n": 3585,
+     "mean": 1864.8680613668062,
+     "se": 2587.447363140893,
+     "lower": -3206.528770389343,
+     "upper": 6936.264893122956
+    },
+    "score_bootstrap": [
+     -3314.015989147137,
+     6855.3367711866
+    ],
+    "score_per_source_game": 1671.388,
+    "hits": {
+     "n": 3585,
+     "mean": 0.5578800557880056,
+     "se": 0.7046018513454173,
+     "lower": -0.8231395728490124,
+     "upper": 1.9388996844250235
+    },
+    "net_hits": 20,
+    "rescues": 329,
+    "losses": 309,
+    "score_to_first_tile": 382.21478382147836,
+    "score_after_tile": 1482.6532775453277
+   },
+   "B": {
+    "arrivals": 3626,
+    "selected": 1711,
+    "switch_fraction_of_disagreements": 0.5221238938053098,
+    "score": {
+     "n": 3626,
+     "mean": 174.54715940430225,
+     "se": 2513.3266758949535,
+     "lower": -4751.573125349807,
+     "upper": 5100.667444158411
+    },
+    "score_bootstrap": [
+     -4938.056305668073,
+     5052.471673936279
+    ],
+    "score_per_source_game": 158.227,
+    "hits": {
+     "n": 3626,
+     "mean": 0.1654715940430226,
+     "se": 0.6867907893255274,
+     "lower": -1.180638353035011,
+     "upper": 1.5115815411210565
+    },
+    "net_hits": 6,
+    "rescues": 313,
+    "losses": 307,
+    "score_to_first_tile": 114.40816326530613,
+    "score_after_tile": 60.13899613899614
+   },
+   "pooled": {
+    "arrivals": 7211,
+    "selected": 3472,
+    "switch_fraction_of_disagreements": 0.5315370483772198,
+    "score": {
+     "n": 7211,
+     "mean": 1014.9022327000416,
+     "se": 1803.2198887091881,
+     "lower": -2519.408749169967,
+     "upper": 4549.213214570051
+    },
+    "score_bootstrap": [
+     -2578.4437361715054,
+     4684.353073012004
+    ],
+    "score_per_source_game": 914.8075,
+    "hits": {
+     "n": 7211,
+     "mean": 0.36056025516571905,
+     "se": 0.4918795398494967,
+     "lower": -0.6035236429392945,
+     "upper": 1.3246441532707327
+    },
+    "net_hits": 26,
+    "rescues": 642,
+    "losses": 616,
+    "score_to_first_tile": 247.55013174317017,
+    "score_after_tile": 767.3521009568715
+   },
+   "minus_margin_rule": {
+    "A": {
+     "n": 3585,
+     "mean": -579.7902370990237,
+     "se": 2234.638309221455,
+     "lower": -4959.681323173076,
+     "upper": 3800.100848975028
+    },
+    "B": {
+     "n": 3626,
+     "mean": -2072.207391064534,
+     "se": 2089.187149966354,
+     "lower": -6167.014204998588,
+     "upper": 2022.5994228695195
+    },
+    "pooled": {
+     "n": 7211,
+     "mean": -1330.241575370961,
+     "se": 1528.9271757792917,
+     "lower": -4326.938839898373,
+     "upper": 1666.4556891564507
+    }
+   }
+  },
+  "random, ridge's rate": {
+   "A": {
+    "arrivals": 3585,
+    "selected": 1537,
+    "switch_fraction_of_disagreements": 0.47219662058371736,
+    "score": {
+     "n": 3585,
+     "mean": 1681.2317991631799,
+     "se": 2447.6671079034218,
+     "lower": -3116.1957323275265,
+     "upper": 6478.659330653886
+    },
+    "score_bootstrap": [
+     -3264.756051427317,
+     6697.360814874343
+    ],
+    "score_per_source_game": 1506.804,
+    "hits": {
+     "n": 3585,
+     "mean": 0.36262203626220363,
+     "se": 0.6666095720715747,
+     "lower": -0.9439327249980827,
+     "upper": 1.66917679752249
+    },
+    "net_hits": 13,
+    "rescues": 292,
+    "losses": 279,
+    "score_to_first_tile": 248.59358437935845,
+    "score_after_tile": 1432.6382147838215
+   },
+   "B": {
+    "arrivals": 3626,
+    "selected": 1516,
+    "switch_fraction_of_disagreements": 0.4626182483979249,
+    "score": {
+     "n": 3626,
+     "mean": -1787.873138444567,
+     "se": 2314.4947300239023,
+     "lower": -6324.282809291416,
+     "upper": 2748.5365324022814
+    },
+    "score_bootstrap": [
+     -6253.529011887236,
+     2636.4980466702686
+    ],
+    "score_per_source_game": -1620.707,
+    "hits": {
+     "n": 3626,
+     "mean": -0.49641478212906787,
+     "se": 0.6409040852983223,
+     "lower": -1.7525867893137796,
+     "upper": 0.7597572250556439
+    },
+    "net_hits": -18,
+    "rescues": 261,
+    "losses": 279,
+    "score_to_first_tile": -326.69718698290126,
+    "score_after_tile": -1461.1759514616658
+   },
+   "pooled": {
+    "arrivals": 7211,
+    "selected": 3053,
+    "switch_fraction_of_disagreements": 0.4673913043478261,
+    "score": {
+     "n": 7211,
+     "mean": -63.18291499098599,
+     "se": 1683.8356913302218,
+     "lower": -3363.5008699982204,
+     "upper": 3237.1350400162487
+    },
+    "score_bootstrap": [
+     -3530.2886245095538,
+     3404.1864137655925
+    ],
+    "score_per_source_game": -56.9515,
+    "hits": {
+     "n": 7211,
+     "mean": -0.06933851060879212,
+     "se": 0.46226495664116857,
+     "lower": -0.9753778256254825,
+     "upper": 0.8367008044078982
+    },
+    "net_hits": -5,
+    "rescues": 553,
+    "losses": 558,
+    "score_to_first_tile": -40.687283317154346,
+    "score_after_tile": -22.495631673831646
+   },
+   "minus_margin_rule": {
+    "A": {
+     "n": 3585,
+     "mean": -763.42649930265,
+     "se": 2549.867086898679,
+     "lower": -5761.165989624061,
+     "upper": 4234.312991018761
+    },
+    "B": {
+     "n": 3626,
+     "mean": -4034.6276889134033,
+     "se": 2503.921943159908,
+     "lower": -8942.314697506823,
+     "upper": 873.0593196800164
+    },
+    "pooled": {
+     "n": 7211,
+     "mean": -2408.3267230619886,
+     "se": 1786.6821563580186,
+     "lower": -5910.223749523705,
+     "upper": 1093.570303399728
+    }
+   }
+  }
+ },
+ "transfer": {
+  "A to B": {
+   "training_rows": 3255,
+   "removed_for_shared_boards": 2240,
+   "test_rows": 3277,
+   "ridge": {
+    "feature_set": 1,
+    "setting": 10000.0,
+    "arrivals": 3626,
+    "selected": 7,
+    "switch_fraction_of_disagreements": 0.0021361000915471468,
+    "score": {
+     "n": 3626,
+     "mean": 232.35521235521236,
+     "se": 131.98719355530025,
+     "lower": -26.339687013176103,
+     "upper": 491.0501117236008
+    },
+    "score_bootstrap": [
+     -0.007634950178368566,
+     656.9162451025779
+    ],
+    "score_per_source_game": 210.63,
+    "hits": {
+     "n": 3626,
+     "mean": 0.027578599007170437,
+     "se": 0.027578599007170433,
+     "lower": -0.026475455046883613,
+     "upper": 0.08163265306122448
+    },
+    "net_hits": 1,
+    "rescues": 1,
+    "losses": 0,
+    "score_to_first_tile": 18.39161610590182,
+    "score_after_tile": 213.96359624931054,
+    "minus_margin_rule": {
+     "n": 3626,
+     "mean": -2014.3993381136238,
+     "se": 2842.1828982198313,
+     "lower": -7585.077818624493,
+     "upper": 3556.2791423972453
+    }
+   },
+   "boosting": {
+    "feature_set": 2,
+    "setting": 3,
+    "arrivals": 3626,
+    "selected": 1162,
+    "switch_fraction_of_disagreements": 0.3545926151968264,
+    "score": {
+     "n": 3626,
+     "mean": -35.15830115830116,
+     "se": 2059.992300609055,
+     "lower": -4072.7432103520487,
+     "upper": 4002.4266080354464
+    },
+    "score_bootstrap": [
+     -3984.772971093129,
+     3886.860914835125
+    ],
+    "score_per_source_game": -31.871,
+    "hits": {
+     "n": 3626,
+     "mean": -0.027578599007170437,
+     "se": 0.5686256139938001,
+     "lower": -1.1420848024350185,
+     "upper": 1.0869276044206777
+    },
+    "net_hits": -1,
+    "rescues": 212,
+    "losses": 213,
+    "score_to_first_tile": -7.976833976833976,
+    "score_after_tile": -27.18146718146718,
+    "minus_margin_rule": {
+     "n": 3626,
+     "mean": -2281.912851627137,
+     "se": 2514.0934770137205,
+     "lower": -7209.53606657403,
+     "upper": 2645.7103633197553
+    }
+   }
+  },
+  "B to A": {
+   "training_rows": 3277,
+   "removed_for_shared_boards": 2261,
+   "test_rows": 3255,
+   "ridge": {
+    "feature_set": 3,
+    "setting": 10000.0,
+    "arrivals": 3585,
+    "selected": 110,
+    "switch_fraction_of_disagreements": 0.03379416282642089,
+    "score": {
+     "n": 3585,
+     "mean": -413.2820083682008,
+     "se": 611.3502561993898,
+     "lower": -1611.5285105190048,
+     "upper": 784.9644937826031
+    },
+    "score_bootstrap": [
+     -1695.0032620412082,
+     757.719301285841
+    ],
+    "score_per_source_game": -370.404,
+    "hits": {
+     "n": 3585,
+     "mean": -0.05578800557880056,
+     "se": 0.16738476991606316,
+     "lower": -0.3838621546142843,
+     "upper": 0.2722861434566832
+    },
+    "net_hits": -2,
+    "rescues": 17,
+    "losses": 19,
+    "score_to_first_tile": -39.26359832635983,
+    "score_after_tile": -374.018410041841,
+    "minus_margin_rule": {
+     "n": 3585,
+     "mean": -2857.9403068340307,
+     "se": 2866.4727023254977,
+     "lower": -8476.226803392006,
+     "upper": 2760.346189723945
+    }
+   },
+   "boosting": {
+    "feature_set": 3,
+    "setting": 3,
+    "arrivals": 3585,
+    "selected": 1222,
+    "switch_fraction_of_disagreements": 0.37542242703533024,
+    "score": {
+     "n": 3585,
+     "mean": 211.79358437935844,
+     "se": 2231.512523405209,
+     "lower": -4161.970961494851,
+     "upper": 4585.5581302535675
+    },
+    "score_bootstrap": [
+     -4428.701237777349,
+     4559.047445873281
+    ],
+    "score_per_source_game": 189.82,
+    "hits": {
+     "n": 3585,
+     "mean": 0.3068340306834031,
+     "se": 0.6028568017543523,
+     "lower": -0.8747653007551274,
+     "upper": 1.4884333621219334
+    },
+    "net_hits": 11,
+    "rescues": 239,
+    "losses": 228,
+    "score_to_first_tile": 210.25718270571826,
+    "score_after_tile": 1.5364016736401673,
+    "minus_margin_rule": {
+     "n": 3585,
+     "mean": -2232.8647140864714,
+     "se": 2606.405895410122,
+     "lower": -7341.42026909031,
+     "upper": 2875.6908409173675
+    }
+   }
+  }
+ },
+ "folds": {
+  "ridge": [
+   {
+    "fold": 0,
+    "test_rows": 1236,
+    "test_groups": 439,
+    "feature_set": 2,
+    "setting": 10000.0,
+    "inner_gain_per_training_row": 1810.9569486404835
+   },
+   {
+    "fold": 1,
+    "test_rows": 1446,
+    "test_groups": 445,
+    "feature_set": 3,
+    "setting": 10000.0,
+    "inner_gain_per_training_row": 2672.411325206449
+   },
+   {
+    "fold": 2,
+    "test_rows": 1098,
+    "test_groups": 446,
+    "feature_set": 2,
+    "setting": 10000.0,
+    "inner_gain_per_training_row": -645.5495031284505
+   },
+   {
+    "fold": 3,
+    "test_rows": 1418,
+    "test_groups": 484,
+    "feature_set": 2,
+    "setting": 100.0,
+    "inner_gain_per_training_row": 980.2025811497849
+   },
+   {
+    "fold": 4,
+    "test_rows": 1334,
+    "test_groups": 453,
+    "feature_set": 2,
+    "setting": 10000.0,
+    "inner_gain_per_training_row": 18.200076952674106
+   }
+  ],
+  "boosting": [
+   {
+    "fold": 0,
+    "test_rows": 1236,
+    "test_groups": 439,
+    "feature_set": 2,
+    "setting": 3,
+    "inner_gain_per_training_row": 3233.5996978851963
+   },
+   {
+    "fold": 1,
+    "test_rows": 1446,
+    "test_groups": 445,
+    "feature_set": 3,
+    "setting": 3,
+    "inner_gain_per_training_row": 4875.145890680299
+   },
+   {
+    "fold": 2,
+    "test_rows": 1098,
+    "test_groups": 446,
+    "feature_set": 3,
+    "setting": 2,
+    "inner_gain_per_training_row": 1726.9547294810452
+   },
+   {
+    "fold": 3,
+    "test_rows": 1418,
+    "test_groups": 484,
+    "feature_set": 3,
+    "setting": 2,
+    "inner_gain_per_training_row": 2789.2811888932342
+   },
+   {
+    "fold": 4,
+    "test_rows": 1334,
+    "test_groups": 453,
+    "feature_set": 1,
+    "setting": 3,
+    "inner_gain_per_training_row": 1765.3736052327818
+   }
+  ]
+ },
+ "random_expected_gain": {
+  "A": 576.1212318114618,
+  "B": -603.0925693492835,
+  "pooled": -16.83803084404542
+ },
+ "calibration": {
+  "ridge": [
+   {
+    "predicted": -14732.638242381345,
+    "realised": 1092.4743687834737,
+    "se": 6170.029207809312,
+    "rows": 1307
+   },
+   {
+    "predicted": -5307.711888972336,
+    "realised": 963.850038255547,
+    "se": 6081.1493213180265,
+    "rows": 1307
+   },
+   {
+    "predicted": -617.9044461894125,
+    "realised": -124.08269525267994,
+    "se": 6151.206777497095,
+    "rows": 1306
+   },
+   {
+    "predicted": 4294.382278648641,
+    "realised": -5219.2067381317,
+    "se": 6057.325526473534,
+    "rows": 1306
+   },
+   {
+    "predicted": 16029.888176417979,
+    "realised": 3084.3705972434914,
+    "se": 6232.899821282318,
+    "rows": 1306
+   }
+  ],
+  "boosting": [
+   {
+    "predicted": -27160.115959419534,
+    "realised": -10283.262433052792,
+    "se": 6148.287856718585,
+    "rows": 1307
+   },
+   {
+    "predicted": -6934.436101280334,
+    "realised": 5651.846977811782,
+    "se": 6180.460534693449,
+    "rows": 1307
+   },
+   {
+    "predicted": 1726.7787863679998,
+    "realised": 2241.23124042879,
+    "se": 6199.045903491369,
+    "rows": 1306
+   },
+   {
+    "predicted": 11354.877581525387,
+    "realised": 12708.588055130169,
+    "se": 5987.508582161672,
+    "rows": 1306
+   },
+   {
+    "predicted": 27047.60040907623,
+    "realised": -10515.877488514549,
+    "se": 6153.020316910581,
+    "rows": 1306
+   }
+  ],
+  "margin difference": [
+   {
+    "predicted": -756.7208673574886,
+    "realised": -10523.136954858455,
+    "se": 6155.603574521592,
+    "rows": 1307
+   },
+   {
+    "predicted": -14.210057048961934,
+    "realised": 1574.3871461361898,
+    "se": 6232.173204767908,
+    "rows": 1307
+   },
+   {
+    "predicted": 69.9046230001785,
+    "realised": -7782.245022970904,
+    "se": 6150.782202853769,
+    "rows": 1306
+   },
+   {
+    "predicted": 179.7055833206419,
+    "realised": 8791.773353751914,
+    "se": 6185.060895983924,
+    "rows": 1306
+   },
+   {
+    "predicted": 937.9586087041048,
+    "realised": 7745.053598774885,
+    "se": 5949.577812008626,
+    "rows": 1306
+   }
+  ]
+ },
+ "search_overhead": {
+  "second_searches_to_the_first_disagreement_mean": 9.6843233312921,
+  "second_searches_where_no_disagreement_mean": 5.8,
+  "arrivals_entering_without_disagreement": 5
+ }
+}
