@@ -33,7 +33,7 @@ from deep_2048.game import bitboard as bb  # noqa: E402
 
 RATE = 0.02
 PSEUDO, SWEEPS, TOLERANCE, PASSES = 8.0, 48, 1.0, 8
-DRAWS, MARGIN, ANCHOR_BELOW, STEP, C_PASSES = 8, 500.0, 0.5, 0.25, 16
+DRAWS, MARGIN, ANCHOR_BELOW, STEP, C_PASSES, MIN_NORM = 8, 500.0, 0.5, 0.25, 16, 1e-4
 ERRORS, SQUARES, UPDATES, HITS, ENDS, STEPS = range(6)
 
 
@@ -433,7 +433,7 @@ def train_c(nets, starts, sizes, name="C", workers=os.cpu_count()):
                    "named_second_move": int(sum(named)), "named_move_on_other_draws": float(np.mean(screened)), "named_move_on_other_draws_se": float(np.std(screened, ddof=1) / np.sqrt(len(screened))),
                    "second_move_named_on_other_draws": float(np.mean([s for s, b in zip(screened, named) if b == 1])) if sum(named) else None, "passes": []}
             for passes in range(C_PASSES):
-                short, moved = 0, 0.0
+                short, moved, same = 0, 0.0, 0
                 for i in np.argsort([r["seed"] * 10_000 + r["move"] for r in roots]):
                     r, better = roots[i], named[i]
                     q, n = np.zeros(2), np.zeros(2, np.int64)
@@ -451,10 +451,14 @@ def train_c(nets, starts, sizes, name="C", workers=os.cpu_count()):
                     at, inverse = np.unique(np.concatenate([cells[0][: n[0]], cells[1][: n[1]]]), return_inverse=True)
                     direction = np.bincount(inverse, np.concatenate([coefficients[0][: n[0]], -coefficients[1][: n[1]]]))
                     norm = float(direction @ direction)
-                    if norm > 0:
-                        flat[at] += STEP * deficit / norm * direction
-                        moved += abs(STEP * deficit) / np.sqrt(norm)
-                log["passes"].append({"pass": passes + 1, "roots_short_of_their_margin": short, "mean_step": moved / len(roots), "largest_correction": float(np.abs(table).max())})
+                    if norm < MIN_NORM:  # the two moves rest on the same leaves: no bounded step parts them
+                        same += 1
+                        continue
+                    change = STEP * deficit / norm * direction
+                    change *= min(1.0, MARGIN / np.abs(change).max())
+                    flat[at] += change
+                    moved += float(np.sqrt(change @ change))
+                log["passes"].append({"pass": passes + 1, "roots_short_of_their_margin": short, "roots_with_no_direction": same, "mean_step": moved / len(roots), "largest_correction": float(np.abs(table).max())})
                 print(f"[{name}] {size:,} roots, pass {passes + 1}: {short} of {log['trained_on']} trained roots short of their margin, largest correction {np.abs(table).max():,.0f}; {time.perf_counter() - began:,.0f} s", flush=True)
             R.save(f"{name}-{size}", table, {"arm": "C", "roots": size, "training_arrivals": len(starts), "draws": DRAWS, "margin": MARGIN, "anchor_below": ANCHOR_BELOW, "step": STEP, "log": log, "seconds": round(time.perf_counter() - began)})
             print(f"[{name}] {size:,} roots: the move named on {DRAWS} draws is worth {log['named_move_on_other_draws']:+,.0f} ± {log['named_move_on_other_draws_se']:,.0f} over the other on the other {DRAWS}; "
