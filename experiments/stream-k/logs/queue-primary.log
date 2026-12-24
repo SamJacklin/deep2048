@@ -1,0 +1,77 @@
+15:55 A-K1-to32
+[A-K1-to32] done in 520 s (0 games from earlier shards): 3,585 carried on, makes the 32768 65.1%, gains 77,292 to there; 1,255 decisions a second a thread, peak memory 2.1 GB
+16:04 A-K1-full
+00:12 A-K1-to32 already done
+00:12 A-K1-full
+[A-K1-full] done in 1,742 s (1,200 games from earlier shards): 3,585 carried on, makes the 32768 65.1%, gains 77,292 to there, ends at 599,633; 853 decisions a second a thread, peak memory 1.6 GB
+00:42 B-K1-to32
+[B-K1-to32] done in 558 s (0 games from earlier shards): 3,626 carried on, makes the 32768 64.5%, gains 76,766 to there; 1,181 decisions a second a thread, peak memory 2.0 GB
+00:52 B-K1-full
+[B-K1-full] done in 2,506 s (0 games from earlier shards): 3,626 carried on, makes the 32768 64.5%, gains 76,766 to there, ends at 595,196; 1,002 decisions a second a thread, peak memory 1.7 GB
+## Panel A: 3,585 arrivals of 4,000 source games, each arm minus K0
+
+| Panel / arm | N | Live at M ≥ 32,512 | Hits | Δ hit pp [95% CI] | Δ score to stop ± se | Δ post score ± se | Δ final score [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A / K0 | 3,585 | 2,959 | 2,313 (64.5%) | reference | — | — | reference |
+| A / K1 | 3,585 | 3,042 | 2,335 (65.1%) | +0.61 [-1.30, +2.53] | +437 ± 653 | +808 ± 2,986 | +1,246 [-5,731, +8,222] |
+
+Counting a game that ended before its arrival as zero, over all 4,000 source games:
+
+| Panel / arm | N | Live at M ≥ 32,512 | Hits | Δ hit pp [95% CI] | Δ score to stop ± se | Δ post score ± se | Δ final score [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A / K0 | 4,000 | 2,959 | 2,313 (57.8%) | reference | — | — | reference |
+| A / K1 | 4,000 | 3,042 | 2,335 (58.4%) | +0.55 [-1.16, +2.26] | +392 ± 585 | +724 ± 2,676 | +1,116 [-5,136, +7,369] |
+
+Games crossing each mass, through the first 32768 or the end before it (alive there in brackets), and the tile:
+
+| Arm | M ≥ 31,744 | M ≥ 32,000 | M ≥ 32,256 | M ≥ 32,512 | M ≥ 32,768 | Tile made | Ends in [32,256, 32,512) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| K0 | 3,345 (3,343) | 3,259 (3,258) | 3,214 (3,210) | 2,962 (2,959) | 2,593 (2,581) | 2,313 | 252 |
+| K1 | 3,345 (3,343) | 3,259 (3,258) | 3,176 (3,172) | 3,049 (3,042) | 2,623 (2,603) | 2,335 | 127 |
+
+### K1 minus K0
+
+- Makes the 32768 where K0 does not in 622 games, fails where K0 makes it in 600: net +22 hits.
+- Reaching each mass, points: 31,744 +0.00 ± 0.00, 32,000 +0.00 ± 0.00, 32,256 -1.06 ± 0.26, 32,512 +2.43 ± 0.55, 32,768 +0.84 ± 0.86.
+- Alive at each mass, points: 31,744 +0.00 ± 0.00, 32,000 +0.00 ± 0.00, 32,256 -1.06 ± 0.28, 32,512 +2.32 ± 0.55, 32,768 +0.61 ± 0.87.
+- Final score 599,633 against 598,387: +1,246 [-5,731, +8,222], of which +437 to the first 32768 or the end before it and +808 after it. Paired SD 213,114.
+- Games stopped at two 32768s (capped): 0 against 1.
+- Alive at M ≥ 32,512: both 2,803, K1 only 239, K0 only 156. Of those alive there, K1 makes the 32768 in 76.8% and K0 in 78.2% (different boards: a description, not a comparison of finishers). Where only K1 is alive it makes it in 74.1%; where both are, 77.0% against 78.2%.
+- The alternate network took its turn in 3,258 games, 226 decisions each: 3,042 handed back, 216 ended in its turn, 0 made the tile in it. 3,235 games reach a different result at the first 32768 or the end before it.
+- Split512 would have moved differently on 16.9% of the alternate's decisions; in 3,255 of 3,258 games at least once, in 318 on the very first. Decisions from the entry to the first difference, quartiles: [3.0, 9.0, 14.0].
+
+written to experiments/stream-k/data/analysis-A.json
+## Panel B: 3,626 arrivals of 4,000 source games, each arm minus K0
+
+| Panel / arm | N | Live at M ≥ 32,512 | Hits | Δ hit pp [95% CI] | Δ score to stop ± se | Δ post score ± se | Δ final score [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B / K0 | 3,626 | 3,008 | 2,357 (65.0%) | reference | — | — | reference |
+| B / K1 | 3,626 | 3,061 | 2,338 (64.5%) | -0.52 [-2.40, +1.35] | -345 ± 640 | -959 ± 2,912 | -1,304 [-8,112, +5,504] |
+
+Counting a game that ended before its arrival as zero, over all 4,000 source games:
+
+| Panel / arm | N | Live at M ≥ 32,512 | Hits | Δ hit pp [95% CI] | Δ score to stop ± se | Δ post score ± se | Δ final score [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B / K0 | 4,000 | 3,008 | 2,357 (58.9%) | reference | — | — | reference |
+| B / K1 | 4,000 | 3,061 | 2,338 (58.5%) | -0.47 [-2.18, +1.23] | -313 ± 580 | -869 ± 2,640 | -1,182 [-7,354, +4,990] |
+
+Games crossing each mass, through the first 32768 or the end before it (alive there in brackets), and the tile:
+
+| Arm | M ≥ 31,744 | M ≥ 32,000 | M ≥ 32,256 | M ≥ 32,512 | M ≥ 32,768 | Tile made | Ends in [32,256, 32,512) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| K0 | 3,377 (3,373) | 3,280 (3,279) | 3,231 (3,227) | 3,011 (3,008) | 2,646 (2,633) | 2,357 | 220 |
+| K1 | 3,377 (3,373) | 3,280 (3,279) | 3,210 (3,208) | 3,064 (3,061) | 2,627 (2,611) | 2,338 | 146 |
+
+### K1 minus K0
+
+- Makes the 32768 where K0 does not in 593 games, fails where K0 makes it in 612: net -19 hits.
+- Reaching each mass, points: 31,744 +0.00 ± 0.00, 32,000 +0.00 ± 0.00, 32,256 -0.58 ± 0.24, 32,512 +1.46 ± 0.51, 32,768 -0.52 ± 0.83.
+- Alive at each mass, points: 31,744 +0.00 ± 0.00, 32,000 +0.00 ± 0.00, 32,256 -0.52 ± 0.24, 32,512 +1.46 ± 0.52, 32,768 -0.61 ± 0.83.
+- Final score 595,196 against 596,500: -1,304 [-8,112, +5,504], of which -345 to the first 32768 or the end before it and -959 after it. Paired SD 209,169.
+- Games stopped at two 32768s (capped): 0 against 0.
+- Alive at M ≥ 32,512: both 2,858, K1 only 203, K0 only 150. Of those alive there, K1 makes the 32768 in 76.4% and K0 in 78.4% (different boards: a description, not a comparison of finishers). Where only K1 is alive it makes it in 69.0%; where both are, 76.9% against 78.6%.
+- The alternate network took its turn in 3,279 games, 226 decisions each: 3,061 handed back, 218 ended in its turn, 0 made the tile in it. 3,253 games reach a different result at the first 32768 or the end before it.
+- Split512 would have moved differently on 17.0% of the alternate's decisions; in 3,277 of 3,279 games at least once, in 300 on the very first. Decisions from the entry to the first difference, quartiles: [2.0, 8.0, 13.0].
+
+written to experiments/stream-k/data/analysis-B.json
+01:35 primary done

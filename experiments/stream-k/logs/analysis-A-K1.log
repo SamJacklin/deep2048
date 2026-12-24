@@ -1,0 +1,33 @@
+## Panel A: 3,585 arrivals of 4,000 source games, each arm minus K0
+
+| Panel / arm | N | Live at M ≥ 32,512 | Hits | Δ hit pp [95% CI] | Δ score to stop ± se | Δ post score ± se | Δ final score [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A / K0 | 3,585 | 2,959 | 2,313 (64.5%) | reference | — | — | reference |
+| A / K1 | 3,585 | 3,042 | 2,335 (65.1%) | +0.61 [-1.30, +2.53] | +437 ± 653 | +808 ± 2,986 | +1,246 [-5,731, +8,222] |
+
+Counting a game that ended before its arrival as zero, over all 4,000 source games:
+
+| Panel / arm | N | Live at M ≥ 32,512 | Hits | Δ hit pp [95% CI] | Δ score to stop ± se | Δ post score ± se | Δ final score [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A / K0 | 4,000 | 2,959 | 2,313 (57.8%) | reference | — | — | reference |
+| A / K1 | 4,000 | 3,042 | 2,335 (58.4%) | +0.55 [-1.16, +2.26] | +392 ± 585 | +724 ± 2,676 | +1,116 [-5,136, +7,369] |
+
+Games crossing each mass, through the first 32768 or the end before it (alive there in brackets), and the tile:
+
+| Arm | M ≥ 31,744 | M ≥ 32,000 | M ≥ 32,256 | M ≥ 32,512 | M ≥ 32,768 | Tile made | Ends in [32,256, 32,512) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| K0 | 3,345 (3,343) | 3,259 (3,258) | 3,214 (3,210) | 2,962 (2,959) | 2,593 (2,581) | 2,313 | 252 |
+| K1 | 3,345 (3,343) | 3,259 (3,258) | 3,176 (3,172) | 3,049 (3,042) | 2,623 (2,603) | 2,335 | 127 |
+
+### K1 minus K0
+
+- Makes the 32768 where K0 does not in 622 games, fails where K0 makes it in 600: net +22 hits.
+- Reaching each mass, points: 31,744 +0.00 ± 0.00, 32,000 +0.00 ± 0.00, 32,256 -1.06 ± 0.26, 32,512 +2.43 ± 0.55, 32,768 +0.84 ± 0.86.
+- Alive at each mass, points: 31,744 +0.00 ± 0.00, 32,000 +0.00 ± 0.00, 32,256 -1.06 ± 0.28, 32,512 +2.32 ± 0.55, 32,768 +0.61 ± 0.87.
+- Final score 599,633 against 598,387: +1,246 [-5,731, +8,222], of which +437 to the first 32768 or the end before it and +808 after it. Paired SD 213,114.
+- Games stopped at two 32768s (capped): 0 against 1.
+- Alive at M ≥ 32,512: both 2,803, K1 only 239, K0 only 156. Of those alive there, K1 makes the 32768 in 76.8% and K0 in 78.2% (different boards: a description, not a comparison of finishers). Where only K1 is alive it makes it in 74.1%; where both are, 77.0% against 78.2%.
+- The alternate network took its turn in 3,258 games, 226 decisions each: 3,042 handed back, 216 ended in its turn, 0 made the tile in it. 3,235 games reach a different result at the first 32768 or the end before it.
+- Split512 would have moved differently on 16.9% of the alternate's decisions; in 3,255 of 3,258 games at least once, in 318 on the very first. Decisions from the entry to the first difference, quartiles: [3.0, 9.0, 14.0].
+
+written to experiments/stream-k/data/analysis-A.json

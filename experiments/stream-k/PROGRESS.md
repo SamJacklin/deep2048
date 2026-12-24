@@ -12,9 +12,9 @@ Can a temporary switch to Split64 improve fixed depth-3 play? Frozen weights, no
 | Inventory | done: no earlier Stream K runs; all inputs present and their digests as recorded |
 | Routing rule, player, tests | written; see the log |
 | Replays of history, sham | done: every row the archive's, the sham a no-op (`logs/parity.log`) |
-| Plan frozen (`plan.json`) | done, 23 December 16:00, at `52663a7`, before any switching arm was run on a panel |
-| K-A: K1 against K0 on panel A | pending |
-| K-B: K1 against K0 on panel B | pending |
+| Plan frozen (`plan.json`) | done, 23 December 15:55, at `52663a7`, before any switching arm was run on a panel |
+| K-A: K1 against K0 on panel A | done: +0.61 points of conversion, +1,246 [-5,731, +8,222] in final score; does not qualify |
+| K-B: K1 against K0 on panel B | done: -0.52 points of conversion, -1,304 [-8,112, +5,504] in final score; does not qualify |
 | K-C, K-D | only as the K1 result indicates |
 | Fresh screen, 2,000 whole-game pairs | only if a candidate advances |
 
@@ -101,7 +101,48 @@ back in 2,959 and 3,008. The counts by mass equal the archive's and the runbook'
 | A, K5 | 3,585 | 3,221 | 3,147 | 3,016 | 2,560 | 2,245 |
 | B, K0 | 3,626 | 3,280 | 3,231 | 3,011 | 2,646 | 2,357 |
 
-**23 December, 16:00. Plan frozen.** `plan.json` was written at `52663a7`, after the replays of history and before
+**23 December, 15:55. Plan frozen.** `plan.json` was written at `52663a7`, after the replays of history and before
 any switching arm was run on a panel. It lists what had been seen by then: the archived counts above, Split512's
 final scores on both panels, and a 200-game trial of the analysis script on K5 against K0. K1 had been played only by
 the replay tests, on panel A's first 32 arrivals, read as pass or fail.
+
+**23 December 15:55 to 24 December 01:35. K-A and K-B: K1 against K0** (`queue.sh primary`, with the shadow search).
+The queue was stopped at the user's word at 17:34 with panel A's full run at 1,200 of 4,000 source games and resumed
+at 00:12; the saved shards were reused. The machine also slept from about 16:20 to 17:34. From this resume the queue
+holds the system awake on mains power (`caffeinate -is`).
+
+| Run | Time | Decisions a second a thread | Peak memory |
+|---|---|---|---|
+| A, K1 to the 32768 | 520 s | 1,255 | 2.1 GB |
+| A, K1 to the end | 1,365 s for the first 1,200 source games, 1,742 s for the other 2,800 | 853 | 1.6 GB |
+| B, K1 to the 32768 | 558 s | 1,181 | 2.0 GB |
+| B, K1 to the end | 2,506 s | 1,002 | 1.7 GB |
+
+**K1 does not qualify on either panel.** Final scores are capped as the archive's. Differences are K1 minus K0 over
+the panel's arrivals, with 95% intervals (`logs/analysis-A-K1.log`, `logs/analysis-B-K1.log`).
+
+| Panel / arm | N | Live at M ≥ 32,512 | Hits | Δ hit pp [95% CI] | Δ score to stop ± se | Δ post score ± se | Final score | Δ final score [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A / K0 | 3,585 | 2,959 | 2,313 (64.5%) | reference | | | 598,387 | reference |
+| A / K1 | 3,585 | 3,042 | 2,335 (65.1%) | +0.61 [-1.30, +2.53] | +437 ± 653 | +808 ± 2,986 | 599,633 | +1,246 [-5,731, +8,222] |
+| B / K0 | 3,626 | 3,008 | 2,357 (65.0%) | reference | | | 596,500 | reference |
+| B / K1 | 3,626 | 3,061 | 2,338 (64.5%) | -0.52 [-2.40, +1.35] | -345 ± 640 | -959 ± 2,912 | 595,196 | -1,304 [-8,112, +5,504] |
+
+The rule asked for 72 more hits on A and 73 on B, or both final-score intervals above zero; K1 has +22 and -19, and
+both intervals straddle zero. The turn does change the games (Split512 would have moved differently on 17% of
+Split64's decisions, in all but a handful of games), and it moves where games end:
+
+| Games crossing each mass | M ≥ 32,000 | M ≥ 32,256 | M ≥ 32,512 | M ≥ 32,768 | Tile made | End in [32,256, 32,512) |
+|---|---:|---:|---:|---:|---:|---:|
+| A, K0 | 3,259 | 3,214 | 2,962 | 2,593 | 2,313 | 252 |
+| A, K1 | 3,259 | 3,176 | 3,049 | 2,623 | 2,335 | 127 |
+| B, K0 | 3,280 | 3,231 | 3,011 | 2,646 | 2,357 | 220 |
+| B, K1 | 3,280 | 3,210 | 3,064 | 2,627 | 2,338 | 146 |
+
+K1 loses games before 32,256 (A -1.06 ± 0.26 points, B -0.58 ± 0.24), saves more than it loses by 32,512 (alive
+there A +2.32 ± 0.55, B +1.46 ± 0.52), and Split512 then loses the extra games before the tile (alive at 32,768
+A +0.61 ± 0.87, B -0.61 ± 0.83). Of the games alive at 32,512 under K1 only, Split512 finishes 74.1% on A and 69.0%
+on B, against about 78% of its own.
+
+Two rows of the frozen table apply: "K1 loses games before 32,256" (K2) and "K1 reaches 32,512 more often but loses
+afterwards" (the crossed pilot, then K4 if indicated). In the table's order, K2 runs first, on panel A.

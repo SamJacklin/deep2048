@@ -14,7 +14,7 @@ run() {
         echo "$(date '+%H:%M') $name already done"
     else
         echo "$(date '+%H:%M') $name"
-        caffeinate -i uv run python $K/run.py "$@" >> $K/logs/$name.log 2>&1
+        caffeinate -is uv run python $K/run.py "$@" >> $K/logs/$name.log 2>&1
         tail -1 $K/logs/$name.log
     fi
 }
@@ -28,7 +28,7 @@ history)
     run B K0 to32
     run B K0 full
     run B K0-sham to32
-    caffeinate -i uv run python $K/parity.py 300 > $K/logs/parity.log 2>&1 || true
+    caffeinate -is uv run python $K/parity.py 300 > $K/logs/parity.log 2>&1 || true
     grep -E "^(ok  |FAIL|     |\||all checks|[0-9]+ check)" $K/logs/parity.log
     grep -q "all checks pass" $K/logs/parity.log
     ;;
