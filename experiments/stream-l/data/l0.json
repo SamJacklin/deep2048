@@ -1,0 +1,124 @@
+{
+ "A": {
+  "arrivals": 3585,
+  "disagreements": 3255,
+  "k0_live_exit": 2959,
+  "k1_live_exit": 3042,
+  "k0_hits": 2313,
+  "k1_hits": 2335,
+  "k1_only_hits": 622,
+  "k0_only_hits": 600,
+  "final_difference": 1245.6881450488145,
+  "k0_final": 598387.4153417016,
+  "k1_final": 599633.1034867504,
+  "margin_selected": 2184,
+  "margin_net_hits": 32,
+  "margin_gain": 2444.65829846583,
+  "survival": {
+   "k1_only": [
+    239,
+    177
+   ],
+   "k0_only": [
+    156,
+    120
+   ],
+   "both": [
+    2803,
+    2193,
+    2158
+   ],
+   "neither": 387
+  }
+ },
+ "B": {
+  "arrivals": 3626,
+  "disagreements": 3277,
+  "k0_live_exit": 3008,
+  "k1_live_exit": 3061,
+  "k0_hits": 2357,
+  "k1_hits": 2338,
+  "k1_only_hits": 593,
+  "k0_only_hits": 612,
+  "final_difference": -1304.0055157198015,
+  "k0_final": 596500.0408163265,
+  "k1_final": 595196.0353006067,
+  "margin_selected": 2200,
+  "margin_net_hits": 16,
+  "margin_gain": 2246.754550468836,
+  "survival": {
+   "k1_only": [
+    203,
+    140
+   ],
+   "k0_only": [
+    150,
+    111
+   ],
+   "both": [
+    2858,
+    2246,
+    2198
+   ],
+   "neither": 415
+  }
+ },
+ "pooled": {
+  "arrivals": 7211,
+  "disagreements": 6532,
+  "k0_live_exit": 5967,
+  "k1_live_exit": 6103,
+  "k0_hits": 4670,
+  "k1_hits": 4673,
+  "k1_only_hits": 1215,
+  "k0_only_hits": 1212,
+  "final_difference": -36.407155734294825,
+  "k0_final": 597438.3625017335,
+  "k1_final": 597401.9553459992,
+  "margin_selected": 4384,
+  "margin_net_hits": 48,
+  "margin_gain": 2345.1438080710027,
+  "survival": {
+   "k1_only": [
+    442,
+    317
+   ],
+   "k0_only": [
+    306,
+    231
+   ],
+   "both": [
+    5661,
+    4439,
+    4356
+   ],
+   "neither": 802
+  }
+ },
+ "d566": {
+  "live_exits": 3042,
+  "split512_hits": 2335,
+  "split64_hits": 2228
+ },
+ "no_disagreement": 679,
+ "files": {
+  "A-K0-full.pkl": "a3171343fca61957b5bdfa9fa82c6b7a36beb88f9309a03be3a5579fa6983a42",
+  "A-K1-full.pkl": "bae21f1b4c1881a60067f2b7af677dc57984d6aa9fe3e33c00a782e0b66f9704",
+  "B-K0-full.pkl": "b7ed94bf647c03bd6d272a4fa9493bb0b8da49f115e88a1eecadfebcc536454b",
+  "B-K1-full.pkl": "b81308664a6252429a38f3d7b8dc7b7c449bbd8207b50e6f60e5251f9b4953a2",
+  "A-K2-full.pkl": "df78336b30af5b038abd0e95da3af1ef39c9d319cc5f6488008bffa182f9759e",
+  "A-D566-to32.pkl": "253dd5df974b77663b492b6bc24055d0b3c291050827b5ae2364d84030a454ae",
+  "pilot-A-seeds.json": "b64bfd1d041bb4d6582c4693c91f3c03801829a6e2b71b76e4b7691a07450746"
+ },
+ "k_commit": "b6afeace8b5e3fa67abad9f43df2bd268cbd4154",
+ "k_inputs": {
+  "main": "73007d74400bb4cec3ea21eb7c201649fcd53f9751a2334d9f88072b5681739a",
+  "split512": "a9668d825c2f3b7d6c0f44a57ed6c8afe261014712da57b036a74ed26cda5118",
+  "split64": "9655030b3c080611bf169c474bc7619213a27fdabe68438f40d6e84af06c2955",
+  "experiments/stream-k/policy.py": "2028835d2decdba4c71cc8e0cd74b514999df0f62e1486bd6144f6d1f8436d08",
+  "experiments/stream-k/player.py": "743252a006e959f285ba37f80e1ed029df40f5be4b0e8a07a50daf313d777783",
+  "experiments/search/dual.py": "8126ebfdc1a0e19976e1176698619ba5b315cc936a62a96ec501759d6feafc0e",
+  "experiments/paired-games/games/arrivals-q4-d3-4000-from0.pkl": "3abca536c47ccf823d12f7746692ef886b3aba17da2117f3bc65fcd893d346de",
+  "experiments/paired-games/games/arrivals-q4b-split512-d3-4000-from300000.pkl": "1baca7e14911d159c674f8fda52dc53d929df3509bb31f2cbc3be4dfba8b62f7"
+ }
+}
