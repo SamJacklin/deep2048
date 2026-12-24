@@ -1,0 +1,20 @@
+{
+  "frozen": "before any Stream O outcome was played",
+  "question": "In which part of the first 16384 to 32768 attempt does one extra search decision improve the eventual tile?",
+  "arms": {
+    "quarter": {"entry": 0, "live": {"B": 3626, "A": 3585}},
+    "31744": {"entry": 31744, "live": {"B": 3373}},
+    "32512": {"entry": 32512, "live": {"B": 3008}}
+  },
+  "intervention": "the next 64 player decisions at full-width depth 4, ending early at death or the first 32768, then K0 at depth 3 to the tile or death; the same network, root, boundary reading, moves and scoring",
+  "probe_decisions": 64,
+  "entry_rule": "the stored quarter arrival, or K0's first live board after a spawn at or above the mass; a game without one keeps K0's outcome at zero difference",
+  "denominator": {"B": 3626, "A": 3585},
+  "k0_hits": {"B": 2357, "A": 2313},
+  "endpoint": "the first actual 32768 tile, per source seed, probe minus K0",
+  "development": {"panel": "B", "pilot_seeds": 32, "se_multiplier": 2.394, "coverage": "98.33%, three comparisons"},
+  "minimum_detectable_effect": "(2.394 + 0.8416) standard errors: 80% power at the adjusted level, from the observed discordance",
+  "confirmation": {"panel": "A", "se_multiplier": 1.96, "rule": "only the arm with the largest positive change over the full panel B denominator, and only if its adjusted lower endpoint is above zero; it replicates if its 95% lower endpoint on A is above zero"},
+  "if_replicated": "carry its successes on both panels from their saved states to the end with K0 and report paired final scores, failures included, against K0's stored ones",
+  "if_none": "stop; no further arm, length, depth or stage"
+}
