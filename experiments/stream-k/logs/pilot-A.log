@@ -1,0 +1,72 @@
+## Panel A, crossed pilot: 500 sampled arrivals, eight paths each, scores to the end of the game
+
+Checked: paths that share a prefix are the same game to the fork; D555 is K0's games; D565 is K1's games.
+
+Each path from the quarter arrival, of all the sampled games:
+
+| Path | Preparation → window → finish | Alive at M ≥ 32,000 | Reach M ≥ 32,512 | Alive at M ≥ 32,512 | … of those alive at the entry | Make the 32768 | Score gained from the arrival |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| D555 | Split512 → Split512 → Split512 | 90.8% | 82.8% | 82.6% | 91.0% | 329 (65.8%) | 251,030 |
+| D556 | Split512 → Split512 → Split64 | 90.8% | 82.8% | 82.6% | 91.0% | 304 (60.8%) | 227,477 |
+| D565 | Split512 → Split64 → Split512 | 90.8% | 85.6% | 85.4% | 94.1% | 312 (62.4%) | 241,436 |
+| D566 | Split512 → Split64 → Split64 | 90.8% | 85.6% | 85.4% | 94.1% | 313 (62.6%) | 240,184 |
+| D655 | Split64 → Split512 → Split512 | 90.4% | 79.4% | 79.2% | 87.6% | 295 (59.0%) | 223,108 |
+| D656 | Split64 → Split512 → Split64 | 90.4% | 79.4% | 79.2% | 87.6% | 301 (60.2%) | 234,812 |
+| D665 | Split64 → Split64 → Split512 | 90.4% | 85.8% | 85.8% | 94.9% | 305 (61.0%) | 229,081 |
+| D666 | Split64 → Split64 → Split64 | 90.4% | 85.8% | 85.8% | 94.9% | 306 (61.2%) | 234,542 |
+
+The window: Split64 minus Split512 for 32,000 ≤ M < 32,512, with the preparation and the finish held fixed:
+
+| Preparation | Finish | Δ alive at M ≥ 32,512, pp | Δ makes the 32768, pp | Δ score |
+|---|---:|---:|---:|---:|
+| Split512 | Split512 | +2.80 [-0.23, +5.83] | -3.40 [-8.43, +1.63] | -9,594 [-27,950, +8,761] |
+| Split512 | Split64 | +2.80 [-0.23, +5.83] | +1.80 [-3.59, +7.19] | +12,706 [-6,847, +32,259] |
+| Split64 | Split512 | +6.60 [+3.59, +9.61] | +2.00 [-3.41, +7.41] | +5,973 [-12,950, +24,896] |
+| Split64 | Split64 | +6.60 [+3.59, +9.61] | +1.00 [-4.31, +6.31] | -270 [-19,767, +19,226] |
+
+The finish: Split64 minus Split512 from M ≥ 32,512 to the first 32768, on identical exit boards (the same preparation and window):
+
+| Preparation | Window | Live exits | Split512 makes the 32768 | Split64 makes it | Δ pp on those exits | Split512's score from the exit | Split64's | Δ on those exits | Δ score over all games |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Split512 | Split512 | 413 | 79.7% | 73.6% | -6.05 [-11.38, -0.73] | 263,899 | 235,385 | -28,515 [-48,304, -8,725] | -23,553 [-39,923, -7,183] |
+| Split512 | Split64 | 427 | 73.1% | 73.3% | +0.23 [-4.99, +5.45] | 244,004 | 242,537 | -1,467 [-21,227, +18,294] | -1,252 [-18,125, +15,620] |
+| Split64 | Split512 | 396 | 74.5% | 76.0% | +1.52 [-3.82, +6.85] | 240,076 | 254,854 | +14,778 [-6,403, +35,960] | +11,705 [-5,075, +28,484] |
+| Split64 | Split64 | 429 | 71.1% | 71.3% | +0.23 [-5.42, +5.89] | 228,516 | 234,881 | +6,365 [-14,605, +27,335] | +5,461 [-12,530, +23,452] |
+
+The extra survivors: exits alive under Split64's window where Split512's window (same preparation) had ended the game, and exits alive under both, by finisher:
+
+| Preparation | Alive at M ≥ 32,512 under | Exit boards from | Games | Split512 finishes | Split64 finishes |
+|---|---:|---:|---:|---:|---:|
+| Split512 | Split64's window only | Split64 | 37 | 51.4% | 67.6% |
+| Split512 | both windows | Split64 | 390 | 75.1% | 73.8% |
+| Split512 | Split512's window only | Split512 | 23 | 78.3% | 60.9% |
+| Split64 | Split64's window only | Split64 | 47 | 70.2% | 72.3% |
+| Split64 | both windows | Split64 | 382 | 71.2% | 71.2% |
+| Split64 | Split512's window only | Split512 | 14 | 42.9% | 64.3% |
+
+The preparation: Split64 minus Split512 from the arrival to M ≥ 32,000, with the window and the finish held fixed:
+
+| Window | Finish | Δ alive at M ≥ 32,000, pp | Δ makes the 32768, pp | Δ score |
+|---|---:|---:|---:|---:|
+| Split512 | Split512 | -0.40 [-3.95, +3.15] | -6.80 [-12.51, -1.09] | -27,923 [-48,312, -7,533] |
+| Split512 | Split64 | -0.40 [-3.95, +3.15] | -0.60 [-6.41, +5.21] | +7,335 [-13,823, +28,493] |
+| Split64 | Split512 | -0.40 [-3.95, +3.15] | -1.40 [-7.57, +4.77] | -12,355 [-34,539, +9,828] |
+| Split64 | Split64 | -0.40 [-3.95, +3.15] | -1.40 [-7.54, +4.74] | -5,642 [-27,670, +16,387] |
+
+Does the window's effect depend on the preparation? Its effect after Split512's preparation minus its effect after Split64's, game by game:
+
+| Finish | Δ makes the 32768, pp | Δ score |
+|---|---:|---:|
+| Split512 | -5.40 [-12.54, +1.74] | -15,567 [-41,253, +10,118] |
+| Split64 | +0.80 [-6.83, +8.43] | +12,977 [-14,502, +40,455] |
+
+Exit boards alive at M ≥ 32,512, by the preparation and the window that made them:
+
+| Preparation | Window | Boards | Hold a 512 | Hold a 256 | Empty cells | Legal moves | 16384 to 2048 in order on an edge |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Split512 | Split512 | 413 | 99.8% | 0.2% | 1.15 | 3.22 | 97.6% |
+| Split512 | Split64 | 427 | 99.1% | 0.9% | 1.36 | 3.18 | 97.0% |
+| Split64 | Split512 | 396 | 100.0% | 0.0% | 1.10 | 3.26 | 97.5% |
+| Split64 | Split64 | 429 | 99.8% | 0.2% | 1.21 | 3.18 | 97.2% |
+
+written to experiments/stream-k/data/pilot-A.json

@@ -16,7 +16,7 @@ Can a temporary switch to Split64 improve fixed depth-3 play? Frozen weights, no
 | K-A: K1 against K0 on panel A | done: +0.61 points of conversion, +1,246 [-5,731, +8,222] in final score; does not qualify |
 | K-B: K1 against K0 on panel B | done: -0.52 points of conversion, -1,304 [-8,112, +5,504] in final score; does not qualify |
 | K-C: K2 on panel A | done: -0.33 points of conversion, -3,102 [-9,719, +3,514] in final score; not repeated on B |
-| K-D: crossed pilot, 500 games on panel A | running |
+| K-D: crossed pilot, 500 games on panel A | done: neither network finishes K1's exit boards better (73.1% against 73.3%), and both finish them less often than Split512 finishes its own (79.7%) |
 | Fresh screen, 2,000 whole-game pairs | only if a candidate advances |
 
 ## Seed blocks found in use (the project has no ledger)
@@ -171,3 +171,51 @@ only, Split512 finishes 63.0%. K2 does not qualify and is not promising, so it i
 was not what held K1 back; the games saved in the window are lost after the handback. That is the table's row
 "reaches 32,512 more often but loses afterwards": the crossed pilot, on panel A, 500 arrivals drawn with
 `default_rng(731)` before any pilot game was played (`data/pilot-A-seeds.json`).
+
+**24 December, 02:30 to 03:43. K-D: the crossed pilot on panel A** (`crossed.py`; 500 arrivals, eight paths, each to
+the 32768 and to the end; no shadow search). About 70 to 110 s a path to the 32768 and 320 to 630 s to the end; peak
+memory 1.6 to 2.4 GB. `logs/pilot-A.log`, `data/pilot-A.json`. Checked: paths that share a prefix are the same game
+to the fork, D555 is K0's games and D565 is K1's.
+
+| Path | Preparation → window → finish | Alive at M ≥ 32,000 | Alive at M ≥ 32,512 | Make the 32768 | Score gained from the arrival |
+|---|---|---:|---:|---:|---:|
+| D555 (K0) | Split512 → Split512 → Split512 | 90.8% | 82.6% | 329 (65.8%) | 251,030 |
+| D556 | Split512 → Split512 → Split64 | 90.8% | 82.6% | 304 (60.8%) | 227,477 |
+| D565 (K1) | Split512 → Split64 → Split512 | 90.8% | 85.4% | 312 (62.4%) | 241,436 |
+| D566 | Split512 → Split64 → Split64 | 90.8% | 85.4% | 313 (62.6%) | 240,184 |
+| D655 | Split64 → Split512 → Split512 | 90.4% | 79.2% | 295 (59.0%) | 223,108 |
+| D656 | Split64 → Split512 → Split64 | 90.4% | 79.2% | 301 (60.2%) | 234,812 |
+| D665 | Split64 → Split64 → Split512 | 90.4% | 85.8% | 305 (61.0%) | 229,081 |
+| D666 | Split64 → Split64 → Split64 | 90.4% | 85.8% | 306 (61.2%) | 234,542 |
+
+The finish on identical exit boards, Split64 minus Split512 from M ≥ 32,512 to the first 32768:
+
+| Preparation | Window | Live exits | Split512 makes the 32768 | Split64 makes it | Δ pp [95% CI] | Δ score from the exit [95% CI] |
+|---|---|---:|---:|---:|---:|---:|
+| Split512 | Split512 | 413 | 79.7% | 73.6% | -6.05 [-11.38, -0.73] | -28,515 [-48,304, -8,725] |
+| Split512 | Split64 | 427 | 73.1% | 73.3% | +0.23 [-4.99, +5.45] | -1,467 [-21,227, +18,294] |
+| Split64 | Split512 | 396 | 74.5% | 76.0% | +1.52 [-3.82, +6.85] | +14,778 [-6,403, +35,960] |
+| Split64 | Split64 | 429 | 71.1% | 71.3% | +0.23 [-5.42, +5.89] | +6,365 [-14,605, +27,335] |
+
+What the pilot says, with 500 games' precision (about ±5 points on a rate, ±19,000 on a score):
+
+- **The window.** Split64 keeps more games alive to 32,512 after either preparation (+2.8 points after Split512's,
+  +6.6 [+3.6, +9.6] after Split64's), as on the whole panel.
+- **The finish.** On the boards Split64's window hands over, the two networks finish equally often (73.1% against
+  73.3%), and both less often than Split512 finishes its own exits (79.7%). On Split512's own exits Split64 is the
+  worse finisher by 6 points. So the handback is not too early: keeping Split64 to the tile (D566) makes 313 against
+  K1's 312. The boards the window saves are harder to finish for either network.
+- **The extra survivors.** Of the 37 games alive at 32,512 under Split64's window only, Split512 finishes 51% and
+  Split64 68%; in the 390 alive under both, Split512 finishes 75.1% of Split64's exit boards against 79.7% of its
+  own. On the whole panel that last gap is smaller (77.0% against 78.2% on A, 76.9% against 78.6% on B).
+- **The preparation.** Split64 from the arrival to 32,000 costs Split512's path 6.8 points of conversion
+  [-12.5, -1.1] and 27,900 points [-48,300, -7,500]: nothing supports an earlier switch (K3).
+- **The exit boards look alike** on the descriptors: a 512 on nearly all, 1.1 to 1.4 empty cells, 3.2 legal moves,
+  16384 to 2048 in order on an edge in 97%. The difference between them is not in these counts.
+
+In this sample K1 is 3.4 points below K0 [-8.4, +1.6]; on the whole panel it is +0.61. The sample is for the
+contrasts within it, not for K1 against K0.
+
+K4 is not indicated by the pilot, but the finisher's interval on K1's exits (±5 points) cannot exclude the 2 to 3
+points K4 would need. That one contrast is being expanded to the whole of panel A: path D566 to the 32768, on the
+same 3,042 exit boards as K1.

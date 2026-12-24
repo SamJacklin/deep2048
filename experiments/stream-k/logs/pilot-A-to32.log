@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/samjacklin/Documents/Coding Projects/deep2048/experiments/stream-k/crossed.py", line 90, in <module>
+    same = check(runs, panel)
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/samjacklin/Documents/Coding Projects/deep2048/experiments/stream-k/crossed.py", line 79, in check
+    assert all(runs[path]["games"][s]["to32"] == whole["games"][s]["to32"] and runs[path]["games"][s]["end"] == whole["games"][s]["end"] for s in seeds), f"D{path} is not {arm}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: D555 is not K0
