@@ -15,7 +15,8 @@ Can a temporary switch to Split64 improve fixed depth-3 play? Frozen weights, no
 | Plan frozen (`plan.json`) | done, 23 December 15:55, at `52663a7`, before any switching arm was run on a panel |
 | K-A: K1 against K0 on panel A | done: +0.61 points of conversion, +1,246 [-5,731, +8,222] in final score; does not qualify |
 | K-B: K1 against K0 on panel B | done: -0.52 points of conversion, -1,304 [-8,112, +5,504] in final score; does not qualify |
-| K-C, K-D | only as the K1 result indicates |
+| K-C: K2 on panel A | done: -0.33 points of conversion, -3,102 [-9,719, +3,514] in final score; not repeated on B |
+| K-D: crossed pilot, 500 games on panel A | running |
 | Fresh screen, 2,000 whole-game pairs | only if a candidate advances |
 
 ## Seed blocks found in use (the project has no ledger)
@@ -146,3 +147,27 @@ on B, against about 78% of its own.
 
 Two rows of the frozen table apply: "K1 loses games before 32,256" (K2) and "K1 reaches 32,512 more often but loses
 afterwards" (the crossed pilot, then K4 if indicated). In the table's order, K2 runs first, on panel A.
+
+**24 December, 01:36 to 02:29. K-C: K2 on panel A** (Split64 only for 32,256 ≤ M < 32,512; with the shadow search).
+To the 32768 in 519 s, to the end in 2,551 s, 990 decisions a second a thread, peak memory 1.7 GB.
+`logs/analysis-A-K1-K2.log`.
+
+| Panel / arm | N | Live at M ≥ 32,512 | Hits | Δ hit pp [95% CI] | Δ score to stop ± se | Δ post score ± se | Final score | Δ final score [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A / K0 | 3,585 | 2,959 | 2,313 (64.5%) | reference | | | 598,387 | reference |
+| A / K1 | 3,585 | 3,042 | 2,335 (65.1%) | +0.61 [-1.30, +2.53] | +437 ± 653 | +808 ± 2,986 | 599,633 | +1,246 [-5,731, +8,222] |
+| A / K2 | 3,585 | 3,049 | 2,301 (64.2%) | -0.33 [-2.11, +1.45] | -180 ± 604 | -2,922 ± 2,846 | 595,285 | -3,102 [-9,719, +3,514] |
+
+| Games crossing each mass | M ≥ 32,000 | M ≥ 32,256 | M ≥ 32,512 | M ≥ 32,768 | Tile made | End in [32,256, 32,512) |
+|---|---:|---:|---:|---:|---:|---:|
+| A, K0 | 3,259 | 3,214 | 2,962 | 2,593 | 2,313 | 252 |
+| A, K1 | 3,259 | 3,176 | 3,049 | 2,623 | 2,335 | 127 |
+| A, K2 | 3,259 | 3,214 | 3,050 | 2,582 | 2,301 | 164 |
+
+Delaying the switch does keep Split512's games to 32,256 (the same 3,214) and K2 still has 90 more alive at 32,512
+(+2.51 ± 0.38 points), in half the decisions (113 a game against 226). Split512 then loses all of them and a few
+more before the tile: alive at 32,768 -0.28 ± 0.78 points, 12 fewer hits. Of the 138 games alive at 32,512 under K2
+only, Split512 finishes 63.0%. K2 does not qualify and is not promising, so it is not repeated on B. The early loss
+was not what held K1 back; the games saved in the window are lost after the handback. That is the table's row
+"reaches 32,512 more often but loses afterwards": the crossed pilot, on panel A, 500 arrivals drawn with
+`default_rng(731)` before any pilot game was played (`data/pilot-A-seeds.json`).
