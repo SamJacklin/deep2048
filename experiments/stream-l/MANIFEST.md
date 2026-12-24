@@ -29,6 +29,7 @@ are loaded and P7's arrays again after training.
 | L3 training games | 6,000,000 to 6,001,535; held-out training games 6,001,536 to 6,001,791 |
 | L3 development | 6,010,000 on until 512 gate arrivals (at most 6,010,999); second block 6,020,000 to 6,020,639 |
 | L3 training continuations | `default_rng([20261224, 30, source seed, replicate])` |
+| L3-C sample of roots | `default_rng([20261224, 32])` |
 | L3-C forced continuations | `default_rng([20261224, 31, source seed, root move, future])` |
 | L4 whole-game screen, reserved | 6,500,000 to 6,501,999 |
 

@@ -164,7 +164,6 @@ def per_root(result):
     out = {}
     for arm in ARMS:
         branches = [result["futures"][f][arm] for f in sorted(result["futures"])]
-        full = [b for b in branches if b["end"] is not None and (b["first32"] is None or b["end"][3] > b["first32"][2])]
         whole = [result["futures"][f][arm] for f in range(FULL)]
         out[arm] = {"hit": 100.0 * np.mean([b["first32"] is not None for b in branches]), "exit": 100.0 * np.mean([b["exit"] is not None and b["exit"][4] > 0 for b in branches]),
                     "to_stop": np.mean([b["to32"][0] - result["score"] for b in branches]), "final": np.mean([b["end"][0] - result["score"] for b in whole]), "hit_whole": 100.0 * np.mean([b["first32"] is not None for b in whole]),
