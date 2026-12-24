@@ -1,0 +1,95 @@
+{
+ "name": "A-10000",
+ "version": "r8x20-v1",
+ "tables": 8,
+ "bits": 20,
+ "weights": 8388608,
+ "bytes": 33554432,
+ "sha256": "7e26aa21f882cce99d3034dcb14e832b97681ec78aff7a585f6e8486bf08ba9a",
+ "base": [
+  "checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_6400000.npz",
+  "f80987726340950157ef6ca3a827ec5638ef0bc2abe8074302da5f9a40c28d1f"
+ ],
+ "nonzero": 812168,
+ "largest": 63501.109375,
+ "rms_of_nonzero": 274.8750781575283,
+ "arm": "A",
+ "continuations": 10000,
+ "training_arrivals": 1298,
+ "rate": 0.02,
+ "seconds": 19,
+ "curve": [
+  {
+   "continuations": 1000,
+   "mean_abs_td_error": 1923.49761982975,
+   "rms_td_error": 8401.810310096058,
+   "hit_rate": 0.6,
+   "moves": 427.927
+  },
+  {
+   "continuations": 2000,
+   "mean_abs_td_error": 2009.9340366728009,
+   "rms_td_error": 8455.087759729913,
+   "hit_rate": 0.549,
+   "moves": 415.746
+  },
+  {
+   "continuations": 3000,
+   "mean_abs_td_error": 1990.8742767827782,
+   "rms_td_error": 7957.480119648185,
+   "hit_rate": 0.605,
+   "moves": 425.155
+  },
+  {
+   "continuations": 4000,
+   "mean_abs_td_error": 2010.5852424787147,
+   "rms_td_error": 8313.122023801698,
+   "hit_rate": 0.578,
+   "moves": 419.766
+  },
+  {
+   "continuations": 5000,
+   "mean_abs_td_error": 2008.1594190885448,
+   "rms_td_error": 8057.389167901843,
+   "hit_rate": 0.613,
+   "moves": 424.478
+  },
+  {
+   "continuations": 6000,
+   "mean_abs_td_error": 2060.720528530007,
+   "rms_td_error": 8242.067662999783,
+   "hit_rate": 0.589,
+   "moves": 421.558
+  },
+  {
+   "continuations": 7000,
+   "mean_abs_td_error": 2078.8983043448147,
+   "rms_td_error": 8201.061779244013,
+   "hit_rate": 0.558,
+   "moves": 414.81
+  },
+  {
+   "continuations": 8000,
+   "mean_abs_td_error": 2108.2564912494827,
+   "rms_td_error": 8226.424533235635,
+   "hit_rate": 0.571,
+   "moves": 414.835
+  },
+  {
+   "continuations": 9000,
+   "mean_abs_td_error": 2047.3282426874248,
+   "rms_td_error": 8047.410708633679,
+   "hit_rate": 0.591,
+   "moves": 422.848
+  },
+  {
+   "continuations": 10000,
+   "mean_abs_td_error": 2101.910236896913,
+   "rms_td_error": 8314.071580398753,
+   "hit_rate": 0.596,
+   "moves": 425.228
+  }
+ ],
+ "cells_touched": 812168,
+ "collisions_note": "a cell is shared by every pattern that hashes to it; cells touched of 8,388,608 above"
+}

@@ -1,0 +1,38 @@
+12:13 natural.py training
+[natural-training] done: 1,536 games, 1,298 gate arrivals, 1,302 s
+12:36 natural.py held-out
+[natural-held-out] done: 256 games, 217 gate arrivals, 765 s
+12:49 train.py A --sizes 10000
+P7's file and arrays are unchanged (f80987726340, cc42865a8e0d)
+12:50 train.py B --sizes 10000
+P7's file and arrays are unchanged (f80987726340, cc42865a8e0d)
+12:51 train.py C --sizes 1024
+P7's file and arrays are unchanged (f80987726340, cc42865a8e0d)
+13:09 evaluate.py screen A-10000
+[development A-10000] 512 of 512 in 21 s: 330 make the 32768 (64.5%), mean score there or at the end 428,844
+13:10 evaluate.py screen B-10000
+[development B-10000] 512 of 512 in 25 s: 342 make the 32768 (66.8%), mean score there or at the end 430,387
+13:12 evaluate.py screen C-1024
+[development C-1024] 512 of 512 in 21 s: 335 make the 32768 (65.4%), mean score there or at the end 429,456
+13:13 evaluate.py screen Split512 --finish split512
+13:15 train.py B --sizes 50000 100000
+[development Split512 + split512] 354 of 354 finished in 204 s: mean final score 717,045
+13:17 natural.py second
+P7's file and arrays are unchanged (f80987726340, cc42865a8e0d)
+13:23 evaluate.py screen B-50000
+[development B-50000] 512 of 512 in 36 s: 327 make the 32768 (63.9%), mean score there or at the end 428,473
+13:25 evaluate.py screen B-100000
+[development B-100000] 512 of 512 in 30 s: 316 make the 32768 (61.7%), mean score there or at the end 426,880
+13:27 evaluate.py chain B-10000
+[chain512 B-10000] 3,129 of 3,129 in 114 s: 2,314 make the 32768 (74.0%), mean score there or at the end 435,548
+13:31 evaluate.py chain A-10000
+[chain512 A-10000] 3,129 of 3,129 in 111 s: 2,300 make the 32768 (73.5%), mean score there or at the end 435,259
+13:34 evaluate.py chain C-1024
+[chain512 C-1024] 3,129 of 3,129 in 97 s: 2,258 make the 32768 (72.2%), mean score there or at the end 434,376
+13:37 evaluate.py chain B-100000
+[chain512 B-100000] 3,129 of 3,129 in 104 s: 2,223 make the 32768 (71.0%), mean score there or at the end 433,607
+13:40 second queue done
+[natural-second] done: 640 games, 540 gate arrivals, 1,386 s
+13:41 evaluate.py report
+C-1024       conversion 72.2%, mean score 434,376, rare positions 0 of 45
+13:41 queue done

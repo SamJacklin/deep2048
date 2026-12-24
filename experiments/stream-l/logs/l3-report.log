@@ -1,0 +1,23 @@
+
+development: 512 gate arrivals
+arm          conversion  to 32768/end  +Split512       +P7          conv − P7 [95% CI]             score − P7 [95% CI]  viable
+A-10000           64.5%       428,844                            -5.1% [-10.7%, +0.5%]           -3,433 [-7,190, +324]   False
+B-10000           66.8%       430,387                             -2.7% [-8.2%, +2.7%]         -1,889 [-5,550, +1,772]    True
+B-100000          61.7%       426,880                            -7.8% [-13.5%, -2.1%]         -5,397 [-9,243, -1,551]   False
+B-50000           63.9%       428,473                            -5.7% [-11.3%, -0.0%]             -3,803 [-7,603, -4]   False
+C-1024            65.4%       429,456                             -4.1% [-9.5%, +1.3%]           -2,821 [-6,434, +792]   False
+P7                69.5%       432,277    608,049   611,295                                                                    
+Split512          69.1%       432,212    614,743                  -0.4% [-5.9%, +5.1%]            -65 [-3,775, +3,646]        
+
+second: 540 gate arrivals
+arm          conversion  to 32768/end  +Split512       +P7          conv − P7 [95% CI]             score − P7 [95% CI]  viable
+P7                74.6%       435,786    632,652   631,521                                                                    
+Split512          74.6%       435,826    631,045                  +0.0% [-5.2%, +5.2%]            +40 [-3,449, +3,528]        
+
+chain512: 3,129 live boards, 45 rare positions
+P7           conversion 73.4%, mean score 435,191, rare positions 0 of 45
+Split512     conversion 75.3%, mean score 436,652, rare positions 33 of 45
+A-10000      conversion 73.5%, mean score 435,259, rare positions 0 of 45
+B-10000      conversion 74.0%, mean score 435,548, rare positions 0 of 45
+B-100000     conversion 71.0%, mean score 433,607, rare positions 0 of 45
+C-1024       conversion 72.2%, mean score 434,376, rare positions 0 of 45

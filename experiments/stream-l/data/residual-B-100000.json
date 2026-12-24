@@ -1,0 +1,121 @@
+{
+ "name": "B-100000",
+ "version": "r8x20-v1",
+ "tables": 8,
+ "bits": 20,
+ "weights": 8388608,
+ "bytes": 33554432,
+ "sha256": "ea88747eb915913e2217599e8f02787fd46ef001d2aa069bd4fffc8755f38649",
+ "base": [
+  "checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_6400000.npz",
+  "f80987726340950157ef6ca3a827ec5638ef0bc2abe8074302da5f9a40c28d1f"
+ ],
+ "nonzero": 4355468,
+ "largest": 166999.0,
+ "rms_of_nonzero": 3159.58816449996,
+ "arm": "B",
+ "continuations": 100000,
+ "training_arrivals": 1298,
+ "held_out_arrivals": 217,
+ "pseudo_count": 8.0,
+ "rounds": [
+  {
+   "round": 1,
+   "states": 6698053,
+   "spawns_with_a_move_inside": 21501227,
+   "moves_inside_the_set": 39802906,
+   "sweeps": 48,
+   "last_change": 8613.483817672182,
+   "mean_shift": 3724.3618969166723,
+   "rms_shift": 20566.10684053462,
+   "fit_curve": [
+    {
+     "pass": 1,
+     "training_rms": 9277.923314082293,
+     "held_out_rms": 9901.976184814805
+    },
+    {
+     "pass": 2,
+     "training_rms": 9059.712090829524,
+     "held_out_rms": 9867.16478009894
+    },
+    {
+     "pass": 3,
+     "training_rms": 9019.44453381835,
+     "held_out_rms": 9862.1182198577
+    },
+    {
+     "pass": 4,
+     "training_rms": 9003.587104349866,
+     "held_out_rms": 9855.721769215497
+    },
+    {
+     "pass": 5,
+     "training_rms": 8995.214636600484,
+     "held_out_rms": 9849.781617566057
+    },
+    {
+     "pass": 6,
+     "training_rms": 8990.117243950966,
+     "held_out_rms": 9844.873720748335
+    },
+    {
+     "pass": 7,
+     "training_rms": 8986.748998063524,
+     "held_out_rms": 9840.943145325893
+    },
+    {
+     "pass": 8,
+     "training_rms": 8984.397615533882,
+     "held_out_rms": 9837.795648898598
+    }
+   ],
+   "passes_kept": 8,
+   "held_out_rms": 9837.795648898598,
+   "held_out_rms_of_zero": 16522.30908888858,
+   "cells_with_rows": 4010723,
+   "continuations": 50000,
+   "greedy_hit_rate": 0.604,
+   "anchors": 5608224,
+   "held_out_states": 451386,
+   "seconds": 124
+  },
+  {
+   "round": 2,
+   "states": 11414518,
+   "spawns_with_a_move_inside": 36908597,
+   "moves_inside_the_set": 70528862,
+   "sweeps": 48,
+   "last_change": 9621.646249816637,
+   "mean_shift": 3739.136499265488,
+   "rms_shift": 21361.32720380827,
+   "fit_curve": [
+    {
+     "pass": 1,
+     "training_rms": 10245.869896580129,
+     "held_out_rms": 10948.039189581317
+    },
+    {
+     "pass": 2,
+     "training_rms": 9989.449692993829,
+     "held_out_rms": 10948.555103528839
+    },
+    {
+     "pass": 3,
+     "training_rms": 9941.229059680658,
+     "held_out_rms": 10949.890453735847
+    }
+   ],
+   "passes_kept": 1,
+   "held_out_rms": 10948.039189581317,
+   "held_out_rms_of_zero": 16838.295875883225,
+   "cells_with_rows": 4658362,
+   "continuations": 50000,
+   "greedy_hit_rate": 0.5233,
+   "anchors": 9337350,
+   "held_out_states": 494621,
+   "seconds": 320
+  }
+ ],
+ "seconds": 320
+}
