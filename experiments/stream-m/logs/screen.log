@@ -1,0 +1,29 @@
+[development M48] 128 of 512 in 23 s: 87 make the 32768, mean score there or at the end 431,142
+[development M48] 256 of 512 in 29 s: 179 make the 32768, mean score there or at the end 432,376
+[development M48] 384 of 512 in 35 s: 272 make the 32768, mean score there or at the end 433,072
+[development M48] 512 of 512 in 41 s: 355 make the 32768, mean score there or at the end 432,071
+[development Mexact] 128 of 512 in 13 s: 95 make the 32768, mean score there or at the end 435,394
+[development Mexact] 256 of 512 in 27 s: 183 make the 32768, mean score there or at the end 433,463
+[development Mexact] 384 of 512 in 39 s: 273 make the 32768, mean score there or at the end 433,226
+[development Mexact] 512 of 512 in 51 s: 359 make the 32768, mean score there or at the end 432,596
+
+development: 512 arrivals
+arm         hits  conversion  score to stop
+P7           356       69.5%        432,277
+Split512     354       69.1%        432,212
+B-10000      342       66.8%        430,387
+M48          355       69.3%        432,071
+Mexact       359       70.1%        432,596
+
+pair                 net hits  won/lost     conversion, pp [95% CI]          score to stop [95% CI]
+Mexact - P7                +3     96/93        +0.59 [-4.68, +5.85]           +320 [-3,216, +3,855]
+M48 - B-10000             +13   113/100        +2.54 [-3.05, +8.13]         +1,684 [-2,074, +5,442]
+M48 - P7                   -1   101/102        -0.20 [-5.65, +5.26]           -205 [-3,870, +3,460]
+Mexact - M48               +4     96/92        +0.78 [-4.47, +6.03]           +525 [-3,002, +4,051]
+Mexact - Split512          +5   107/102        +0.98 [-4.56, +6.52]           +384 [-3,335, +4,104]
+M48: 33,696,404 of 171,041,509 leaves found (19.7%), 97.5% of 224,279 searches touch the table, 13.2% of decisions differ from P7's; first action differs at 184 starts; 44 s
+   by mass: 31,744+ 18.6% found/17.4% changed, 32,000+ 21.2% found/13.7% changed, 32,256+ 20.6% found/13.4% changed, 32,512+ 22.6% found/7.2% changed, 32,768+ 8.8% found/13.4% changed
+Mexact: 34,105,898 of 171,385,113 leaves found (19.9%), 97.6% of 224,620 searches touch the table, 13.8% of decisions differ from P7's; first action differs at 184 starts; 51 s
+   by mass: 31,744+ 18.8% found/17.6% changed, 32,000+ 21.2% found/14.8% changed, 32,256+ 20.9% found/14.2% changed, 32,512+ 23.1% found/7.7% changed, 32,768+ 8.6% found/12.9% changed
+
+qualifies for the second block: None

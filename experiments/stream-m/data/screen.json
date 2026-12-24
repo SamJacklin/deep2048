@@ -1,0 +1,205 @@
+{
+ "development": {
+  "arms": {
+   "P7": {
+    "hits": 356,
+    "conversion": 0.6953125,
+    "score_to_stop": 432276.8046875
+   },
+   "Split512": {
+    "hits": 354,
+    "conversion": 0.69140625,
+    "score_to_stop": 432212.0
+   },
+   "B-10000": {
+    "hits": 342,
+    "conversion": 0.66796875,
+    "score_to_stop": 430387.4921875
+   },
+   "M48": {
+    "hits": 355,
+    "conversion": 0.693359375,
+    "score_to_stop": 432071.4609375
+   },
+   "Mexact": {
+    "hits": 359,
+    "conversion": 0.701171875,
+    "score_to_stop": 432596.3046875
+   }
+  },
+  "coverage": {
+   "M48": {
+    "leaves": 171041509,
+    "found": 33696404,
+    "leaf_coverage": 0.19700717210113014,
+    "searches": 224279,
+    "searches_with_a_hit": 0.9751425679622256,
+    "decisions_changed": 0.13167973818324497,
+    "first_action_changed_at_starts": 184,
+    "seconds": 44,
+    "by_mass": [
+     {
+      "from": 31744,
+      "searches": 58355,
+      "leaf_coverage": 0.1861720902294671,
+      "decisions_changed": 0.17444949018935824
+     },
+     {
+      "from": 32000,
+      "searches": 57177,
+      "leaf_coverage": 0.21161586779697258,
+      "decisions_changed": 0.13678577050212498
+     },
+     {
+      "from": 32256,
+      "searches": 53351,
+      "leaf_coverage": 0.2055523244451448,
+      "decisions_changed": 0.13356825551536053
+     },
+     {
+      "from": 32512,
+      "searches": 48745,
+      "leaf_coverage": 0.22615120986103338,
+      "decisions_changed": 0.07217150476971997
+     },
+     {
+      "from": 32768,
+      "searches": 6651,
+      "leaf_coverage": 0.08805816460862587,
+      "decisions_changed": 0.13351375732972484
+     }
+    ]
+   },
+   "Mexact": {
+    "leaves": 171385113,
+    "found": 34105898,
+    "leaf_coverage": 0.19900152004450936,
+    "searches": 224620,
+    "searches_with_a_hit": 0.9763867865728786,
+    "decisions_changed": 0.13755231056896092,
+    "first_action_changed_at_starts": 184,
+    "seconds": 51,
+    "by_mass": [
+     {
+      "from": 31744,
+      "searches": 58280,
+      "leaf_coverage": 0.18758781709274555,
+      "decisions_changed": 0.1755662319835278
+     },
+     {
+      "from": 32000,
+      "searches": 57232,
+      "leaf_coverage": 0.21218332178940644,
+      "decisions_changed": 0.14780192899077438
+     },
+     {
+      "from": 32256,
+      "searches": 53604,
+      "leaf_coverage": 0.20877689010604222,
+      "decisions_changed": 0.14183643011715544
+     },
+     {
+      "from": 32512,
+      "searches": 48982,
+      "leaf_coverage": 0.23081043828858375,
+      "decisions_changed": 0.07676289249111919
+     },
+     {
+      "from": 32768,
+      "searches": 6522,
+      "leaf_coverage": 0.08617930467077674,
+      "decisions_changed": 0.12925482980680772
+     }
+    ]
+   }
+  },
+  "pairs": {
+   "Mexact - P7": {
+    "net_hits": 3,
+    "won": 96,
+    "lost": 93,
+    "conversion_pp": {
+     "mean": 0.5859375,
+     "se": 2.68760397413985,
+     "low": -4.681766289314106,
+     "high": 5.853641289314106
+    },
+    "score_to_stop": {
+     "mean": 319.5,
+     "se": 1803.8900946852393,
+     "low": -3216.124585583069,
+     "high": 3855.124585583069
+    }
+   },
+   "M48 - B-10000": {
+    "net_hits": 13,
+    "won": 113,
+    "lost": 100,
+    "conversion_pp": {
+     "mean": 2.5390625,
+     "se": 2.851068193961102,
+     "low": -3.04903116016376,
+     "high": 8.12715616016376
+    },
+    "score_to_stop": {
+     "mean": 1683.96875,
+     "se": 1917.2055382645076,
+     "low": -2073.7541049984347,
+     "high": 5441.691604998435
+    }
+   },
+   "M48 - P7": {
+    "net_hits": -1,
+    "won": 101,
+    "lost": 102,
+    "conversion_pp": {
+     "mean": -0.1953125,
+     "se": 2.785482915836588,
+     "low": -5.654859015039712,
+     "high": 5.264234015039712
+    },
+    "score_to_stop": {
+     "mean": -205.34375,
+     "se": 1869.8458511291783,
+     "low": -3870.241618213189,
+     "high": 3459.554118213189
+    }
+   },
+   "Mexact - M48": {
+    "net_hits": 4,
+    "won": 96,
+    "lost": 92,
+    "conversion_pp": {
+     "mean": 0.78125,
+     "se": 2.680386340861501,
+     "low": -4.4723072280885425,
+     "high": 6.0348072280885425
+    },
+    "score_to_stop": {
+     "mean": 524.84375,
+     "se": 1799.2838201248799,
+     "low": -3001.7525374447646,
+     "high": 4051.4400374447646
+    }
+   },
+   "Mexact - Split512": {
+    "net_hits": 5,
+    "won": 107,
+    "lost": 102,
+    "conversion_pp": {
+     "mean": 0.9765625,
+     "se": 2.826031348265071,
+     "low": -4.562458942599539,
+     "high": 6.515583942599539
+    },
+    "score_to_stop": {
+     "mean": 384.3046875,
+     "se": 1897.6342756653278,
+     "low": -3335.0584928040425,
+     "high": 4103.6678678040425
+    }
+   }
+  }
+ },
+ "repeated_on_second_block": null
+}
