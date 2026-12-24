@@ -165,7 +165,7 @@ def report():
                 for mine, theirs, tag in (("split512", "split512", "final, both finished by Split512"), ("p7", "p7", "final, both finished by P7"), ("p7", "split512", "final, this arm finished by P7 and the other by Split512")):
                     if mine in c and theirs in other and not (label == "minus P7" and mine != theirs):
                         row[label][tag] = paired(c[mine], other[theirs])
-            if "minus P7" in row:
+            if "minus P7" in row and name != "Split512":
                 d = row["minus P7"]
                 row["viable"] = bool(d["conversion"]["mean"] >= VIABLE_CONVERSION and d["score_to_first_32768_or_end"]["mean"] >= VIABLE_SE * d["score_to_first_32768_or_end"]["se"])
             rows[name] = row
