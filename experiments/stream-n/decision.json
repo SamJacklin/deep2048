@@ -1,0 +1,13 @@
+{
+  "frozen": "2026-12-24, before any candidate conversion was played",
+  "candidate": "exits.jsonl.gz, sha256 61afcfde6d937d0d6754e57addb9d7aadb4d7ef325b495a16c22f7ed6d3d493e",
+  "endpoint": "the first actual 32768 tile, from the saved exit, by Stream K's K0 at full-width depth 3; the 424 dead boards are misses",
+  "starts": {"A": 2841, "B": 2888, "AB": 5729},
+  "k0_hits": {"A": 2232, "B": 2276, "AB": 4508},
+  "minimum_hits_AB": 4623,
+  "panels_must_improve_strictly": true,
+  "ci95_lower_AB_must_exceed": 0,
+  "interval": "mean of the per-seed differences (candidate hit minus K0 hit) plus or minus 1.96 sample standard errors",
+  "if_any_fails": "close this version and report; no threshold changes, pruning or variants",
+  "if_all_pass": "carry the successful candidates from first32 to the end with K0 and compare final scores over the 5,729 starts and all 8,000 source seeds"
+}
