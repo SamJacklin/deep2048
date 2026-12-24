@@ -17,7 +17,9 @@ Can a temporary switch to Split64 improve fixed depth-3 play? Frozen weights, no
 | K-B: K1 against K0 on panel B | done: -0.52 points of conversion, -1,304 [-8,112, +5,504] in final score; does not qualify |
 | K-C: K2 on panel A | done: -0.33 points of conversion, -3,102 [-9,719, +3,514] in final score; not repeated on B |
 | K-D: crossed pilot, 500 games on panel A | done: neither network finishes K1's exit boards better (73.1% against 73.3%), and both finish them less often than Split512 finishes its own (79.7%) |
-| Fresh screen, 2,000 whole-game pairs | only if a candidate advances |
+| The finish on K1's exits, all of panel A (D566) | done: Split64 finishes 73.2% of them against Split512's 76.8%, -3.52 points [-5.45, -1.58] |
+| Fresh screen, 2,000 whole-game pairs | not run: no candidate advances. Seeds 800,000 to 801,999 stay unused |
+| Verdict | fixed switching closed; Split512 stays the late network. `REPORT.md` |
 
 ## Seed blocks found in use (the project has no ledger)
 
@@ -219,3 +221,21 @@ contrasts within it, not for K1 against K0.
 K4 is not indicated by the pilot, but the finisher's interval on K1's exits (±5 points) cannot exclude the 2 to 3
 points K4 would need. That one contrast is being expanded to the whole of panel A: path D566 to the 32768, on the
 same 3,042 exit boards as K1.
+
+**24 December, 03:44 to 03:53. The finish on K1's exits, all of panel A** (path D566 to the 32768; 485 s). D566 is
+K1 with Split64 kept from M ≥ 32,512 to the tile, so its 3,042 live exits are K1's, board for board (checked).
+
+| Finisher from M ≥ 32,512 | Makes the 32768 | Of the 3,042 live exits | Δ pp on those exits [95% CI] |
+|---|---:|---:|---:|
+| Split512 (K1) | 2,335 | 76.8% | reference |
+| Split64 (D566) | 2,228 | 73.2% | -3.52 [-5.45, -1.58] |
+
+Against K0 over all 3,585 arrivals D566 is -2.37 points [-4.36, -0.38]. A later handback is worse, so K4 is not
+run. Of the 239 exits alive under K1 only, the two finish alike (74.1% and 73.6%); of the 2,803 alive under both
+windows Split512 finishes 77.0% of Split64's boards and Split64 73.2%, against Split512's 78.2% of its own.
+
+**24 December, 04:00. Closed.** No arm qualifies and no row of the frozen table points to another variant: K2
+answered the early loss, the pilot and D566 the handback, and the pilot's preparation contrast speaks against K3.
+No fresh screen and no confirmation. Pooled over both panels' 7,211 arrivals K1 minus K0 is -36 points
+[-4,910, +4,837] and +0.04 points of conversion [-1.30, +1.38]. About 7 machine-hours in all. `REPORT.md` has the
+tables; `MANIFEST.md` the inputs and commands.

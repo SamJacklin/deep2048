@@ -43,7 +43,8 @@ later work and is not loaded by anything here.
 | `data/PANEL-ARM-full.pkl` | The same games carried on from their own saved states to the end with Split512 |
 | `data/PANEL-ARM-STOP-pilot.pkl`, `data/pilot-PANEL-seeds.json` | The crossed pilot's paths and its sampled seeds |
 | `data/analysis-PANEL.json`, `data/pilot-PANEL.json` | The analyses' figures |
-| `logs/` | Each run's progress, the parity check and the analyses as printed |
+| `logs/` | Each run's progress, the parity check, the tests and the analyses as printed |
+| `REPORT.md`, `PROGRESS.md` | The result and the dated log of how it was reached |
 | `data/shards/` | Not committed: the merged run files hold the same games |
 
 Every run file records its inputs' digests, the commit, the timings, the workers, the machine and the peak memory.
@@ -57,6 +58,10 @@ experiments/stream-k/queue.sh history     # the replays of history, the sham, th
 experiments/stream-k/queue.sh primary     # K1 against K0 on panels A and B, then the analysis
 experiments/stream-k/queue.sh A K2 to32 --shadow     # one run
 uv run python experiments/stream-k/analyse.py A K1 K2
+uv run python experiments/stream-k/crossed.py A sample     # the pilot's 500 seeds, drawn once
+uv run python experiments/stream-k/run.py A D565 full --seeds experiments/stream-k/data/pilot-A-seeds.json --tag pilot     # each of D555 to D666
+uv run python experiments/stream-k/crossed.py A
+experiments/stream-k/queue.sh A D566 to32     # the Split64 finish on K1's exits, the whole panel
 ```
 
 Games are deterministic given the panel, the arm and the checkpoints, so a rerun reproduces every record; only the
