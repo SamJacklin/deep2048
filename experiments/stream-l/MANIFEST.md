@@ -14,7 +14,7 @@ checkpoint, and the final evaluation seeds 200,000 to 209,999 are never read.
 | P7 at 6.4M: L3's frozen base, 265,256,590 late weights | `checkpoints/ntuple/stream-j-p7-r5-two-eights-128-seed42/games_6400000.npz` | `f8098772…a40c28d1f` |
 | The search | `experiments/search/dual.py` through `experiments/audit/ref.py`, unchanged | `8126ebfd…feafc0e` |
 | Stream K's paired games (commit `b6afeac`) | `experiments/stream-k/data/{A,B}-K{0,1}-full.pkl`, `A-K2-full.pkl`, `A-D566-to32.pkl`, `pilot-A-seeds.json` | in `dataset.py` and `plan.json` |
-| The chain512 boards and their results | `experiments/paired-games/games/arrivals-chain512-split512-d3-4000-from300000.pkl`, `chain512-split512-beta0-boundary-to32-d3-4000-from300000.npy`, `experiments/stream-j/data/screen-chain512-p7-6400000.npy` | read by `rare.py` |
+| The chain512 boards and their results | `experiments/paired-games/games/arrivals-chain512-split512-d3-4000-from300000.pkl`, `chain512-split512-beta0-boundary-to32-d3-4000-from300000.npy`, `experiments/stream-j/data/screen-chain512-p7-6400000.npy` | read by `evaluate.py` |
 
 A Stream K file is loaded only if its sha256 is the one pinned in `dataset.py`. Checkpoints are hashed before they
 are loaded and P7's arrays again after training.

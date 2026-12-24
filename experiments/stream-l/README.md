@@ -22,6 +22,7 @@ Every command runs from the repository root. Nothing writes to a checkpoint, and
 | `train.py` | L3: arms A (TD on the correction), B (model-based replay), C (search-aware preference) |
 | `evaluate.py` | L3: zero-correction parity, paired screens from gate arrivals, chain512, the report |
 | `common.py`, `freeze.py` | pinned checkpoints, random streams, shards; the plan's writer |
+| `queue.sh` | the L3 steps in the order they were run, detached and resumable |
 | `test_data.py`, `test_replay.py`, `test_residual.py` | the tests |
 
 ## Without checkpoints: L0 and L1
@@ -46,6 +47,7 @@ uv run pytest experiments/stream-l -q                                   # 30 tes
 uv run python experiments/stream-l/counterfactual.py gate                # the margin gate online, 64 games
 uv run python experiments/stream-l/counterfactual.py run pilot --roots 16   # the first shard of the pilot
 uv run python experiments/stream-l/evaluate.py parity                    # a table of zeros is P7 (needs natural.py development)
+uv run python experiments/stream-l/train.py A --sizes 1000              # a short training run (needs natural.py training)
 ```
 
 ### L2: new futures from the first disagreement (about 25 minutes)
@@ -66,7 +68,7 @@ for block in development training held-out second; do uv run python experiments/
 
 ```sh
 uv run python experiments/stream-l/train.py A --sizes 10000 50000 100000   # continuations; minutes
-uv run python experiments/stream-l/train.py B --sizes 10000                # continuations; minutes
+uv run python experiments/stream-l/train.py B --sizes 10000 50000 100000    # continuations; minutes
 uv run python experiments/stream-l/train.py C --sizes 1024                 # labelled roots; about 15 minutes
 ```
 
@@ -87,6 +89,12 @@ uv run python experiments/stream-l/evaluate.py report                           
 
 Every arm starts from the same gate arrivals with each arrival's own board, score and generator state, so arms are
 paired game for game.
+
+All of L3 in one detached job, skipping steps already done:
+
+```sh
+nohup experiments/stream-l/queue.sh > /dev/null 2>&1 &     # progress in experiments/stream-l/logs/queue.log
+```
 
 ## Resuming
 

@@ -12,8 +12,10 @@ Times are GMT on the MacBook (Apple M4, 10 threads, 16 GB).
 | Plan frozen | done, `16c5e98`, before any gate was fitted or any new game played |
 | L1: gates at the first disagreement | done: no learned gate qualifies; the margin rule is a diagnostic only (`L1_REPORT.md`) |
 | L2: new futures from the first disagreement | pilot done (128 roots, 4,096 branches): no arm ahead of Split512; not expanded (`data/l2-pilot.json`) |
-| L3: correction to frozen P7 | zero-correction parity done (128/128, 128/128, 45/45); natural positions and baselines running; arms A, B, C written and smoke-tested |
-| L4: whole games | only if L1 or L3 justifies it |
+| L3: correction to frozen P7 | done: arms A, B, C all below P7 on the 512 development arrivals; B worse at 50,000 and 100,000; none advances (`data/l3.json`) |
+| L4: whole games | not run: no arm met the advance rule; seeds 6,500,000 to 6,501,999 unused |
+| Tests | Stream L 30 of 30; repository 346 of 346 |
+| Report | `REPORT.md` |
 
 ## Log
 
@@ -68,3 +70,34 @@ pass (`test_data.py` 14, `test_replay.py` 8, `test_residual.py` 8).
 
 **11:48. Power.** The laptop has been on battery since about 10:55 (48% at 11:48). Every run is in shards and
 resumes from them with the same command.
+
+**11:57 to 12:13. Interruption.** A VS Code update ended the session and its background jobs (the natural
+positions at 768 of 1,536 training games, the Split512 baseline part finished). Restarted as one detached queue,
+`queue.sh`, which skips finished steps and resumes the rest from their shards. The laptop was on battery
+from about 10:55 to about 12:50 and may have slept; the queue carried on by itself.
+
+**12:49 to 13:12. L3 pilots.** Natural positions: 1,298 training arrivals, 217 held-out, 542 development (the
+first 512 used), 540 second block. A (10,000 continuations, 19 s), B (10,000, 43 s), C (1,024 roots; labels 1,020
+s). Development screens against P7's 69.5%: A 64.5% (-5.1 points [-10.7, +0.5]), B 66.8% (-2.7 [-8.2, +2.7]),
+C 65.4% (-4.1 [-9.5, +1.3]). Only B is inside the viability rule.
+
+**13:09. Arm C's first run diverged** (largest correction 3 × 10^17): a root whose two moves rest on almost the
+same leaves gave a direction of vanishing norm, and the step divides by it. Fixed in `02fb85a`: such a root is
+skipped (9 or 10 of 1,024 a pass) and no cell moves by more than 500 a step. The labels were kept; the table was
+refitted (largest correction 8,806) and the screen above is of the refitted table. The first run's log is
+`logs/train-C-1024-first-run.log`. STEP 0.25 and 16 passes are choices of the implementation, set before any
+screen.
+
+**13:15 to 13:40. B at 50,000 and 100,000** (each from zeros, two rounds): 63.9% (-5.7 [-11.3, -0.0]) and 61.7%
+(-7.8 [-13.5, -2.1]). No arm is viable at its last size, so A and C were not enlarged, no correction was finished
+to the end of the game or run on the second block, and L4 is not run. Chain512 (3,129 boards) against P7's 73.4%:
+A +0.1 points, B at 10,000 +0.6, C -1.2, B at 100,000 -2.3 [-4.4, -0.3]; rare positions 0 of 45 for every
+correction (Split512 33).
+
+**13:41 to 14:20. Second block, baselines only.** P7 and Split512 from the 540 second-block arrivals, finished to
+the end: 74.6% each; compact P7 minus Split512 in final score +476 [-18,680, +19,630] (development -3,448
+[-23,610, +16,710]). A use of the second block the plan did not list: it was meant for an advancing arm.
+
+**14:25. Checks.** Whole games from the deal through `residual.play` with a table of zeros equal Stream J's saved
+P7 games in 16 of 16 (the path L4 would take). Stream L's tests 30 of 30 on the final code; the repository's 346
+of 346. `REPORT.md` written.
