@@ -40,14 +40,17 @@ def test_roots_are_drawn_decisions(roots):
         assert r["other"] == -1 or bb.move(np.uint64(r["board"]), r["other"])[0] != r["board"]
 
 
-def test_a_future_is_the_reference_player(net, roots):
-    """The reference's own game function, from the same board and generator, after either move."""
-    root = next(r for r in roots if r["other"] >= 0)
+@pytest.mark.parametrize("top_cell", [False, True])
+def test_a_future_is_the_reference_player(net, roots, top_cell):
+    """The reference's own game function, from the same board and generator, after either move. A 16384 in the last cell
+    makes the board too big for a signed integer."""
+    root = next(r for r in roots if r["other"] >= 0 and (r["board"] >= 2**63) == top_cell)
     played = futures.play(net, root, "screen", 6)
     for name in ("best", "other"):
         for future in range(6):
             rng = futures.stream("B", root["seed"], root["decision"], "screen", future)
-            board = bb.spawn_tile_seeded(bb.move(np.uint64(root["board"]), root[name])[0], rng)
+            after = np.uint64(bb.move(np.uint64(root["board"]), root[name])[0])
+            board = np.uint64(bb.spawn_tile_seeded(after, rng))
             _, tile, _, _ = ref.game(net.weights, net.layout, net.weights, net.layout, net.weights, net.layout, 0.0, 3, True, True, 1.0, 0.0, False, False, board, 0, rng)
             assert (tile == 32768) == (played[name][future] == "1")
 

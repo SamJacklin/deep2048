@@ -94,10 +94,10 @@ def play(net, root, phase, count):
     """Each future's outcome after the best move and after the runner-up, as two strings, and the decisions played."""
     table, unused, out, moves = new_transpositions(), np.zeros(0, np.uint64), {}, 0
     for name in ("best", "other"):
-        after, hits = bb.move(np.uint64(root["board"]), root[name])[0], []
+        after, hits = np.uint64(bb.move(np.uint64(root["board"]), root[name])[0]), []
         for future in range(count):
             rng = stream(root["panel"], root["seed"], root["decision"], phase, future)
-            made, _, _, n = finish(net.weights, net.layout, bb.spawn_tile_seeded(after, rng), rng, table, unused)
+            made, _, _, n = finish(net.weights, net.layout, np.uint64(bb.spawn_tile_seeded(after, rng)), rng, table, unused)
             hits.append("1" if made else "0")
             moves += n
         out[name] = "".join(hits)
