@@ -1,0 +1,19 @@
+{
+  "frozen": "before any Stream P future was played",
+  "question": "On boards K0 reaches on its last stretch to the first 32768, is the runner-up sometimes the better move, and how much would choosing it be worth?",
+  "region": "K0's decisions from its first live board of mass 32512 or more to the first 32768 or death: 43% of the reference's losses after the 16384, over about 120 decisions",
+  "live_entries": {"B": 3008},
+  "roots": "2 decisions drawn uniformly without replacement from each live game's own decisions there, whatever its outcome",
+  "roots_per_game": 2,
+  "moves": "the depth-3 search's best and second-best moves; a board with one legal move counts as no gain",
+  "endpoint": "the first actual 32768 tile, each future finished by K0 at full-width depth 3, both moves given the same generator",
+  "screen_futures": 32,
+  "switch_if_net_hits_at_least": 4,
+  "test_futures": 256,
+  "primary": "the runner-up's conversion minus the best move's over the switched boards, on the fresh test futures only; mean and 1.96 standard errors clustered by source game",
+  "confirm": "repeat unchanged on panel A only if the primary's lower endpoint is above zero on B; confirmed if it is above zero on A too",
+  "summed_gain": "per game, its number of decisions in the region times the mean gain of its drawn boards (zero where not switched), averaged over all 16384 arrivals: to first order the conversion gained by switching wherever the screen would. 4.91 points is the brief's need from this stage alone",
+  "arrivals": {"A": 3585, "B": 3626},
+  "secondary": "from the screen, which neither uses: the runner-up against the best move where depth 4 prefers the runner-up, by depth-3 margin, and the spread of true differences from the covariance of the screen's halves",
+  "if_not_above_zero": "stop; no other region, threshold or number of futures"
+}
